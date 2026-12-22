@@ -44,7 +44,7 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 
 ## Versi Lengkap yang Tertunda
 
-Belum ada.
+- L-001 (`lab/notes/`): versi lengkap ada pada pemilik dan menunggu repo privat dapat diakses.
 
 ## Catatan Sesi
 
@@ -54,3 +54,4 @@ Belum ada.
 - 2026-12-22: Alur diubah menjadi eksplorasi bertahap dengan gerbang kematangan. Pembagian "Sesi" pada antrean kini hanya menunjukkan urutan.
 - 2026-12-22: Arah minat pemilik dicatat di WORKFLOW.md dan antrean diurutkan ulang.
 - 2026-12-22: Bilangan radio dikeluarkan dari arah minat, sedangkan graf fuzzy dimasukkan.
+- 2026-12-22: Eksplorasi pertama membuka L-001 dari PB-001. Repo privat catatan belum dapat diakses dari sesi terjadwal, sehingga catatan aman ditulis di `lab/`.
