@@ -55,3 +55,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-22: Arah minat pemilik dicatat di WORKFLOW.md dan antrean diurutkan ulang.
 - 2026-12-22: Bilangan radio dikeluarkan dari arah minat, sedangkan graf fuzzy dimasukkan.
 - 2026-12-22: Eksplorasi pertama membuka L-001 dari PB-001. Repo privat catatan belum dapat diakses dari sesi terjadwal, sehingga catatan aman ditulis di `lab/`.
+- 2026-12-22: Eksplorasi kedua melanjutkan L-001 ke tahap Penguji. Repo privat catatan tetap tidak dapat diakses, sehingga versi lengkapnya tertunda.

@@ -2,7 +2,7 @@
 
 - **Asal:** PB-001
 - **Bidang:** optimasi, fuzzy
-- **Sesi:** 2026-12-22
+- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB
 
 ## Masalah
 
@@ -16,12 +16,18 @@ Bobot kriteria pada TOPSIS dan Fuzzy TOPSIS jarang diketahui dengan pasti. Yang 
 - [Shyur dan Shih (2024), Resolving Rank Reversal in TOPSIS](https://informatica.vu.lt/journal/INFORMATICA/article/1356/text): pembalikan peringkat akibat alternatif baru, dengan bobot tetap sama.
 - [Fuzzy TOPSIS method based on alpha level sets](https://www.academia.edu/62209742/Fuzzy_TOPSIS_method_based_on_alpha_level_sets_with_an_application_to_bridge_risk_assessment): selang kedekatan dihitung untuk tiap alternatif secara terpisah.
 - [Salo dan Punkka, Ranking Intervals and Dominance Relations for Ratio-Based Efficiency Analysis](https://sal.aalto.fi/publications/pdf-files/tpun13_public.pdf): dominasi untuk semua bobot pada rasio efisiensi, dengan bobot masukan dan keluaran yang terpisah.
+- [Liern dan Pérez-Gladish (2022), Multiple criteria ranking method based on functional proximity index: un-weighted TOPSIS](https://link.springer.com/article/10.1007/s10479-020-03718-1): bobot menjadi variabel keputusan dengan batas bawah dan atas. Hanya abstraknya yang terbuka.
+- [López-García, Liern, dan Pérez-Gladish (2023), Determining the underlying role of corporate sustainability criteria](https://link.springer.com/10.1007/s10479-023-05543-8): selang kedekatan tiap alternatif dan pencarian satu vektor bobot bersama, dengan jarak Manhattan.
+- [A multi-criteria decision support system to evaluate the effectiveness of training courses (2024)](https://arxiv.org/pdf/2412.01351): un-weighted TOPSIS dengan jarak Euclid dan batas bobot, diselesaikan secara numerik. Optimalitas global tidak dibahas.
+- [Relatively Robust Multicriteria Decisions](https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00510): ketahanan terhadap semua bobot untuk fungsi jumlah berbobot. TOPSIS tidak ditemukan pada bagian yang terbaca.
+- [Boveroux, Carvalho, Lodi, dan Louveaux (2026), On the Complexity of Linear Programs with Parametric Constraint Matrices](https://arxiv.org/pdf/2610.20422): kompleksitas program linear dengan satu parameter pada matriks kendala.
+- [Utility Inspired Generalizations of TOPSIS (2025)](https://arxiv.org/html/2504.08014): perumuman agregasi TOPSIS untuk bobot tertentu.
 
 Sebagian halaman di atas hanya terbaca sebagian, sehingga perlu dibaca ulang secara penuh.
 
 ## Celah
 
-Pada artikel yang diperiksa, perbandingan dua alternatif di bawah bobot yang sama untuk seluruh kisaran bobot belum dibahas dengan jaminan eksak.
+Pada artikel yang diperiksa, perbandingan dua alternatif di bawah bobot yang sama untuk seluruh kisaran bobot belum dibahas dengan jaminan eksak. Pencarian ulang dengan istilah un-weighted TOPSIS menemukan model yang mengoptimalkan kedekatan tiap alternatif dalam kisaran bobot. Pada halaman yang terbuka, kompleksitas model itu belum dibahas.
 
 ## Pertanyaan
 
@@ -29,6 +35,12 @@ Pada artikel yang diperiksa, perbandingan dua alternatif di bawah bobot yang sam
 2. Apakah jawabannya berbeda untuk dua alternatif dan untuk banyak alternatif?
 3. Bagaimana pengaruh jarak fuzzy dibandingkan dengan jarak Euclid biasa?
 
+## Belum Terbuka
+
+- Naskah lengkap Liern dan Pérez-Gladish (2022), karena halaman yang terbuka hanya memuat abstrak.
+- Bouslah dkk. (2023) di International Transactions in Operational Research, karena situsnya menolak akses.
+- Naskah lengkap Salo dan Punkka perlu dibaca ulang.
+
 ## Langkah Berikutnya
 
-Cari ulang dengan istilah lain, terutama pada literatur bobot tidak lengkap dan optimasi pecahan. Lanjutkan pengujian menurut catatan lengkap pemilik.
+Tahap Penguji pada sesi lain. Baca dahulu catatan lengkap dari pemilik, lalu periksa naskah lengkap Liern dan Pérez-Gladish (2022), karya yang mengutipnya, dan literatur optimasi pecahan.
