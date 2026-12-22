@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --ink: #0f2b22;
-  --muted: #40675a;
-  --green: #175c45;
-  --paper: #e7f3ef;
-  --line: #c0d7d0;
-  --soft: #d9ebe5;
-  --accent: #1cbb86;
+  --ink: #0c2b2b;
+  --muted: #3c6666;
+  --green: #115b5b;
+  --paper: #e6f3f3;
+  --line: #bdd7d7;
+  --soft: #d6ebeb;
+  --accent: #10b8b8;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   font-size: 14px;
 }
@@ -105,11 +105,11 @@ h1 { font-size: 1.4rem; line-height: 1.2; letter-spacing: -.025em; font-weight: 
 
 /* ---------- Pembaca ide ---------- */
 body:has(dialog[open]) { overflow: hidden; }
-.reader { width: min(1080px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 9px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px #121f1a66; }
-.reader::backdrop { background: #0a0d0ccc; backdrop-filter: blur(3px); }
+.reader { width: min(1080px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 9px; background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px #111e1e66; }
+.reader::backdrop { background: #0a0d0dcc; backdrop-filter: blur(3px); }
 .reader-shell { display: flex; flex-direction: column; max-height: calc(100dvh - 32px); }
-.reader-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 12px; background: #0e3528; color: #fff; flex-wrap: wrap; }
-.reader-close { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: #b6ead9; border: 0; padding: 5px 4px; border-radius: 5px; }
+.reader-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 12px; background: #0b3434; color: #fff; flex-wrap: wrap; }
+.reader-close { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: #aceaea; border: 0; padding: 5px 4px; border-radius: 5px; }
 .reader-close:hover { background: #ffffff1c; }
 .reader-nav-icon { display: block; width: 15px; height: 15px; flex: none; }
 .reader-actions { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -124,9 +124,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .reader-toc a:hover { color: var(--green); border-left-color: var(--green); background: var(--soft); }
 .reader-body { padding: 8px 32px 24px 12px; max-width: 760px; }
 .reader-loading { color: var(--muted); }
-.reader-note { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; padding: 7px 16px; font-size: .78rem; color: var(--muted); background: #ecf4f1; border-top: 1px solid var(--line); }
-.reader-meta-field { padding: 2px 8px; border: 1px solid #1b684e; border-radius: 7px; background: #1b684e; color: #fff; font-weight: 600; }
-:root[data-theme="dark"] .reader-meta-field { border-color: #267158; background: #16523e; color: #eefaf6; }
+.reader-note { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; padding: 7px 16px; font-size: .78rem; color: var(--muted); background: #ebf4f4; border-top: 1px solid var(--line); }
+.reader-meta-field { padding: 2px 8px; border: 1px solid #156666; border-radius: 7px; background: #156666; color: #fff; font-weight: 600; }
+:root[data-theme="dark"] .reader-meta-field { border-color: #1f6f6f; background: #115050; color: #ecfafa; }
 .reader-meta-tags { margin-left: 2px; }
 .prose { font-size: 15px; line-height: 1.6; }
 .prose h3 { font-size: 1.2rem; letter-spacing: -.02em; margin: 22px 0 7px; padding-top: 4px; scroll-margin-top: 12px; }
@@ -137,7 +137,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .prose strong { color: #0f2420; }
 .prose a { color: var(--green); }
 .prose code { background: #e9efe8; padding: 1px 5px; border-radius: 4px; font-size: .88em; }
-.prose pre { background: #0e3528; color: #dcefe9; padding: 14px; border-radius: 9px; overflow: auto; }
+.prose pre { background: #0b3434; color: #d9efef; padding: 14px; border-radius: 9px; overflow: auto; }
 .prose pre code { background: none; padding: 0; }
 .prose blockquote { margin: 0 0 14px; padding: 8px 14px; border-left: 3px solid var(--accent); background: #fff; color: var(--muted); }
 .prose .math-block { overflow-x: auto; margin: 10px 0 16px; white-space: pre-wrap; }
@@ -161,43 +161,43 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* Compact preferences: no global navigation links. */
 :root {
-  --surface: #f6fbfa;
-  --surface-hover: #e4f4ef;
-  --surface-open: #def1ea;
-  --control-line: #91cfba;
-  --primary-fill: #176048;
+  --surface: #f6fbfb;
+  --surface-hover: #e1f5f5;
+  --surface-open: #dcf1f1;
+  --control-line: #84cfcf;
+  --primary-fill: #115e5e;
   --primary-text: #ffffff;
-  --primary-count: #cfebe1;
-  --status-new-bg: #d9ece6; --status-new-fg: #164938;
+  --primary-count: #cbebeb;
+  --status-new-bg: #d7ecec; --status-new-fg: #124848;
   --status-dev-bg: #e6f3e9; --status-dev-fg: #215a42;
   --status-done-bg: #ecefee; --status-done-fg: #505a55;
   --status-draft-bg: #fbf0d6; --status-draft-fg: #7c5514;
-  --proposal-line: #44af8c;
-  --proposal-closed-line: #97c6b6;
+  --proposal-line: #3aadad;
+  --proposal-closed-line: #8ec6c6;
   --warning: #824f11;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #eff2f1;
-  --muted: #a3b5af;
-  --green: #15d293;
+  --ink: #eef2f2;
+  --muted: #a1b5b5;
+  --green: #08cdcd;
   --paper: #0f1111;
-  --surface: #161918;
-  --surface-hover: #1f2322;
-  --surface-open: #222826;
-  --line: #283531;
-  --control-line: #384c45;
-  --soft: #1f2422;
-  --accent: #19bd86;
-  --primary-fill: #1a6049;
+  --surface: #161919;
+  --surface-hover: #1e2323;
+  --surface-open: #222828;
+  --line: #263535;
+  --control-line: #364c4c;
+  --soft: #1e2424;
+  --accent: #0eb9b9;
+  --primary-fill: #145f5f;
   --primary-text: #ffffff;
-  --primary-count: #cfece2;
-  --status-new-bg: #18352b; --status-new-fg: #98e1c9;
+  --primary-count: #cbecec;
+  --status-new-bg: #153535; --status-new-fg: #89e2e2;
   --status-dev-bg: #233d30; --status-dev-fg: #a6e2bc;
   --status-done-bg: #2f2f33; --status-done-fg: #d2d2d8;
   --status-draft-bg: #45391e; --status-draft-fg: #ffda90;
-  --proposal-line: #446f61;
-  --proposal-closed-line: #41534d;
+  --proposal-line: #3f6f6f;
+  --proposal-closed-line: #3f5353;
   --warning: #ffda90;
 }
 .header-controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
@@ -225,8 +225,8 @@ body:has(dialog[open]) { overflow: hidden; }
 .prose strong { color: var(--ink); }
 .prose code { background: var(--soft); }
 .prose pre code { background: none; color: inherit; }
-.reader-bar { background: #0e3528; }
-:root[data-theme="dark"] .reader-bar { background: #111514; }
+.reader-bar { background: #0b3434; }
+:root[data-theme="dark"] .reader-bar { background: #111515; }
 .reader-btn.pin-button { color: #ffffff; background: #ffffff14; border-color: #ffffff33; padding: 4px 7px; font-size: .82rem; }
 .reader-btn.pin-button:hover { background: #ffffff26; }
 .reader-btn.pin-button[aria-pressed="true"], .reader-btn[aria-pressed="true"] { color: #d1f3df; background: #2f6a50; border-color: #77b797; }
@@ -258,15 +258,15 @@ body:has(dialog[open]) { overflow: hidden; }
 .reader-btn.pin-button[aria-pressed="true"], .reader-btn.icon-button[aria-pressed="true"] { background: #ffffff24; color: #ffffff; border-color: #ffffff55; }
 :root[data-theme="dark"] .reader::backdrop { background: #000d; }
 :root[data-theme="dark"] .reader-close { color: #e4e4e7; }
-:root[data-theme="dark"] .prose pre { color: #e4e4e7; background: #1a1f1d; }
+:root[data-theme="dark"] .prose pre { color: #e4e4e7; background: #191f1f; }
 @media (max-width: 620px) {
   .header-controls { gap: 5px; }
   .segmented + .segmented { padding-left: 5px; }
   .segmented button { width: 32px; height: 32px; padding: 0; }
 }
 
-/* Emerald light theme; keep dark neutral and status badges semantic. */
-:root[data-theme="light"] :is(a,button,input,select,summary):focus-visible { outline-color: #20775a; }
+/* Teal light theme; keep dark neutral and status badges semantic. */
+:root[data-theme="light"] :is(a,button,input,select,summary):focus-visible { outline-color: #187575; }
 
 /* Font Awesome Free 6.7.2 angle-right (CC BY 4.0); ordered lists unchanged. */
 .prose ul { list-style: none; padding-left: 1.2em; }

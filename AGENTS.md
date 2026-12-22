@@ -44,4 +44,4 @@ ID bersifat tetap: publikasi `PB-001`, arah `PB-001-A01`, ide `RS-0001`. ID yang
 - Semua ekspresi matematika ditulis sebagai LaTeX `$...$`.
 - Uraian tidak menyebut agent, AI, atau proses penyusunan. Catatan proses hanya pada STATUS.md dan riwayat Git.
 - Setiap perubahan `assets/` disertai kenaikan parameter `?v=` pada `index.html`.
-- Tema situs bernuansa hijau zamrud pada mode terang dan gelap, sebagai pembeda dari `ide-riset-s1` yang biru. Warna badge status dan warna kotak arah tetap mengikuti maknanya.
+- Tema situs bernuansa toska pada mode terang dan gelap, sebagai pembeda dari `ide-riset-s1` yang biru. Warna badge status dan warna kotak arah tetap mengikuti maknanya.
