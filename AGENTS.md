@@ -12,7 +12,8 @@ Berlaku untuk semua agent yang bekerja di `aryafilan/ide-riset`. Pemilik: aryafi
 
 - Sumber acuan adalah profil Google Scholar pemilik, dilengkapi Garuda dan repositori UIN Malang.
 - Seleksi berdasarkan **topik**, bukan urutan penulis: graf, kombinatorika, optimasi, dan fuzzy.
-- Tidak dicatat: pendidikan dan pelatihan, kriptografi, pembelajaran mesin umum, persamaan diferensial, sertifikat hak cipta, dan prosiding sebagai editor.
+- Tidak dicatat: **artikel yang berasal dari skripsi mahasiswa bimbingan**, yaitu semua artikel di Jurnal Riset Mahasiswa Matematika dan artikel lain dengan mahasiswa sebagai penulis pertama. Tempatnya di `ide-riset-s1`. Jangan memasukkannya kembali.
+- Tidak dicatat pula: pendidikan dan pelatihan, kriptografi, pembelajaran mesin umum, persamaan diferensial, sertifikat hak cipta, dan prosiding sebagai editor.
 - `basis` menyatakan dasar isi catatan: `naskah` (naskah dibaca), `abstrak`, atau `judul`. Jangan menulis hasil atau rumus yang tidak terbaca pada sumber.
 - `s1_record` menghubungkan karya ke skripsi di `ide-riset-s1`. Baca arah yang sudah ada di sana supaya tidak diulang. Arah di sini harus naik tingkat, bukan salinan.
 
