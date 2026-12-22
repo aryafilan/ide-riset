@@ -2,7 +2,7 @@
 
 - **Asal:** PB-001
 - **Bidang:** optimasi, fuzzy
-- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB, 2026-12-23 pukul 02.32 WIB (penguji)
+- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB, 2026-12-23 pukul 02.32 WIB (penguji), 2026-12-23 pukul 05.32 WIB
 
 ## Masalah
 
@@ -26,12 +26,17 @@ Bobot kriteria pada TOPSIS dan Fuzzy TOPSIS jarang diketahui dengan pasti. Yang 
 - [O'Shea dkk. (2026), Weight stability intervals for multi-criteria decision analysis using the weighted sum model](https://research.ucc.ie/en/publications/weight-stability-intervals-for-multi-criteria-decision-analysis-u/): kisaran kestabilan bobot pada model jumlah berbobot. Hanya abstraknya yang terbuka.
 - [Exact and stochastic methods for robustness analysis in the context of Imprecise Data Envelopment Analysis (2023)](https://link.springer.com/article/10.1007/s12351-023-00755-z): dominasi yang pasti dan yang mungkin pada rasio efisiensi. TOPSIS tidak dibahas.
 - [The General Stability of Ranking (2026)](https://arxiv.org/html/2607.01546): kestabilan peringkat pada ruang bobot untuk fungsi skor linear. TOPSIS tidak dibahas.
+- [Chakraborty, TOPSIS and Modified TOPSIS](https://opus.lib.uts.edu.au/bitstream/10453/147973/2/TOPSIS%20and%20Modified%20TOPSIS.pdf): membandingkan dua cara memasukkan bobot ke dalam jarak pada 126 himpunan bobot. Kompleksitas dan dominasi tidak dibahas.
+- [Ranking firms based on their financial and diversity performance using multiple-stage unweighted TOPSIS](https://link.springer.com/article/10.1007/s10479-021-04480-8): selang kedekatan tiap alternatif dengan batas bobot. Optimalitas global dan perbandingan berpasangan tidak dibahas.
+- [Bonya, Twum, dan Etwire (2025), A Revised TOPSIS with Weighted Euclidean Distances](https://www.iosrjournals.org/iosr-jm/papers/Vol21-issue3/Ser-3/B2103031428.pdf): cara lain memasukkan bobot ke dalam jarak, diuji pada dua vektor bobot.
 
 Sebagian halaman di atas hanya terbaca sebagian, sehingga perlu dibaca ulang secara penuh.
 
 ## Celah
 
 Pada artikel yang diperiksa, perbandingan dua alternatif di bawah bobot yang sama untuk seluruh kisaran bobot belum dibahas dengan jaminan eksak. Pencarian ulang dengan istilah un-weighted TOPSIS menemukan model yang mengoptimalkan kedekatan tiap alternatif dalam kisaran bobot. Pada halaman yang terbuka, kompleksitas model itu belum dibahas. Pencarian ulang pada sesi penguji dengan istilah weight stability interval, dominasi rasio, dan ruang bobot tidak menemukan artikel yang mendahului masalah ini. Karya terdekat yang baru ditemukan ialah Tarim dkk. (2026).
+
+Pencarian pada sesi 05.32 WIB dengan istilah kompleksitas, bobot ordinal, dan informasi bobot tak lengkap juga tidak menemukan artikel yang mendahului.
 
 ## Pertanyaan
 
@@ -40,15 +45,16 @@ Pada artikel yang diperiksa, perbandingan dua alternatif di bawah bobot yang sam
 3. Bagaimana pengaruh jarak fuzzy dibandingkan dengan jarak Euclid biasa?
 4. Apa perbedaan mendasar antara masalah ini dan kestabilan bobot pada compromise programming?
 5. Seberapa besar arti hasilnya bila banyaknya kriteria kecil, seperti pada penerapan umumnya?
+6. Literatur memakai lebih dari satu cara memasukkan bobot ke dalam jarak. Definisi mana yang dipakai pada PB-001, dan perlukah masalahnya dirumuskan untuk tiap definisi?
 
 ## Belum Terbuka
 
 - Naskah lengkap Liern dan Pérez-Gladish (2022), karena halaman yang terbuka hanya memuat abstrak.
 - Bouslah dkk. (2023) di International Transactions in Operational Research, karena situsnya menolak akses.
 - Naskah lengkap Salo dan Punkka perlu dibaca ulang.
-- Naskah lengkap Tarim dkk. (2026) dan O'Shea dkk. (2026).
+- Naskah lengkap Tarim dkk. (2026) dan O'Shea dkk. (2026). Halaman ringkasan Tarim dkk. tidak dapat dibuka pada sesi 05.32 WIB.
 - Sensitivity analysis on PROMETHEE and TOPSIS weights (2014), karena situsnya menolak akses.
 
 ## Langkah Berikutnya
 
-Penelaahan pertama selesai dan gagasan ini belum gugur, tetapi ditahan pada tahap Penguji. Cocokkan hasil telaah dengan catatan lengkap dari pemilik, baca naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022), lalu jawab pertanyaan 4 dan 5.
+Gagasan ini belum gugur dan tetap ditahan pada tahap Penguji. Versi lengkap sesi 05.32 WIB ada pada pemilik dan perlu ditelaah oleh sesi lain. Baca naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022), lalu jawab pertanyaan 6.
