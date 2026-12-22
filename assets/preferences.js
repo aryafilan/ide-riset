@@ -28,7 +28,7 @@
     });
     if(kind==="theme"){
       const meta=document.querySelector('meta[name="theme-color"]');
-      if(meta)meta.setAttribute("content",choice==="dark"?"#1d1717":"#fefafa");
+      if(meta)meta.setAttribute("content",choice==="dark"?"#161918":"#f8fcfa");
     }
     if(kind==="view" && previous!==choice)document.dispatchEvent(new CustomEvent("catalog-view-change"));
   }
