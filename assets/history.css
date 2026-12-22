@@ -191,3 +191,8 @@
 .history-status.active { background: #fbf0d6; color: #6b4600; }
 :root[data-theme="dark"] .history-status.active { background: #45391e; color: #ffda90; }
 :root[data-theme="dark"] .reader-meta-field.label-chip { background: #8a5a00; border-color: #8a5a00; color: #fff; }
+/* Tombol filter label di baris bidang. */
+.field.label-filter { border-color: #b98a35; }
+.field.label-filter.selected { background: #8a5a00; border-color: #8a5a00; color: #fff; }
+.field.label-filter.selected [data-label-count] { color: #fbf0d6; }
+.field [data-label-count] { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }

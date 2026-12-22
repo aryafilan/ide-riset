@@ -8,7 +8,7 @@ const byId = id => document.getElementById(id);
 const fieldOptions = byId("field-options");
 const search = byId("search"), status = byId("status"), year = byId("year");
 const cards = byId("cards"), message = byId("message"), results = byId("result-count"), stat = byId("active-stat");
-let ideas = [], records = [], entries = [], parents = new Map(), selectedField = "all", loaded = false, pinnedOnly = false;
+let ideas = [], records = [], entries = [], parents = new Map(), selectedField = "all", loaded = false, pinnedOnly = false, selectedLabel = "";
 const prefs=window.catalogPrefs;
 const pinFilter=byId("pinned-only");
 
@@ -59,6 +59,7 @@ function buildEntries() {
 function matches(entry) {
   const d=entry.data;
   if(pinnedOnly && !prefs.hasPin(d.id)) return false;
+  if(selectedLabel && !(d.labels||[]).includes(selectedLabel)) return false;
   if(selectedField!=="all" && !d.fields.includes(selectedField)) return false;
   if(status.value!=="all" && statusOf(entry)!==status.value) return false;
   if(year.value!=="all" && (year.value==="unresearched" ? statusOf(entry)!=="new" : entry.kind!=="history" || String(d.year)!==year.value)) return false;
@@ -171,6 +172,7 @@ function refreshCounts() {
     const node=document.querySelector('[data-count="'+f+'"]');
     if(node) node.textContent=String(f==="all"?entries.length:entries.filter(e=>e.data.fields.includes(f)).length);
   }
+  document.querySelectorAll("[data-label-count]").forEach(n=>{n.textContent=String(entries.filter(e=>(e.data.labels||[]).includes(n.dataset.labelCount)).length);});
   [...year.querySelectorAll("option[data-history-year]")].forEach(o=>o.remove());
   [...new Set(records.map(r=>r.year))].sort((a,b)=>b-a).forEach(y=>{
     const o=element("option",String(y));o.value=String(y);o.dataset.historyYear="true";year.append(o);
@@ -190,25 +192,33 @@ function render() {
   }
   if(cards.textContent.includes("$")) typeset(cards);   // rumus LaTeX pada judul, ringkasan, dan detail
   message.hidden=true;
-  byId("reset").classList.toggle("is-idle",!(search.value.trim()||status.value!=="all"||year.value!=="all"||pinnedOnly||selectedField!=="all"));
+  byId("reset").classList.toggle("is-idle",!(search.value.trim()||status.value!=="all"||year.value!=="all"||pinnedOnly||selectedLabel||selectedField!=="all"));
   results.textContent=filtered.length+" dari "+entries.length+" judul · "+filtered.filter(e=>statusOf(e)==="active").length+" sedang diteliti · "+filtered.filter(e=>statusOf(e)==="new").length+" ide riset · "+filtered.filter(e=>statusOf(e)==="developable").length+" bisa dikembangkan · "+filtered.filter(e=>statusOf(e)==="completed").length+" menunggu telaah"+(filtered.some(e=>statusOf(e)==="archived")?" · "+filtered.filter(e=>statusOf(e)==="archived").length+" arsip":"");
   if(!entries.length)showMessage("Belum ada judul yang tercatat","Ide dan publikasi akan tampil di sini setelah ditambahkan pengelola.");
   else if(!filtered.length)showMessage(pinnedOnly?"Tidak ada judul dipin yang cocok":"Tidak ada penelitian yang cocok",pinnedOnly?"Pin dulu judul yang menarik, atau ubah filter.":"Coba kata kunci lain atau hapus filter.");
 }
 function chooseField(field) {
   selectedField=field;
-  for(const item of fieldOptions.querySelectorAll("button")) {
+  for(const item of fieldOptions.querySelectorAll("button[data-field]")) {
     const active=item.dataset.field===field;item.classList.toggle("selected",active);item.setAttribute("aria-pressed",String(active));
+  }
+}
+function chooseLabel(value) {   // label jenjang; dapat digabung dengan filter bidang
+  selectedLabel=value;
+  for(const b of fieldOptions.querySelectorAll("button[data-label]")) {
+    const active=b.dataset.label===value;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active));
   }
 }
 function syncPinFilter() {
   prefs.updatePinFilter(pinFilter,entries.filter(e=>prefs.hasPin(e.data.id)).length,pinnedOnly);
 }
-function resetInputs() {search.value="";status.value="all";year.value="all";pinnedOnly=false;syncPinFilter();chooseField("all");}
+function resetInputs() {search.value="";status.value="all";year.value="all";pinnedOnly=false;syncPinFilter();chooseField("all");chooseLabel("");}
 pinFilter.addEventListener("click",()=>{pinnedOnly=!pinnedOnly;syncPinFilter();render();});
 document.addEventListener("catalog-pins-change",()=>{syncPinFilter();render();});   // pin memindahkan judul ke atas
 document.addEventListener("catalog-view-change",()=>prefs.syncCatalogView(cards));
 fieldOptions.addEventListener("click",event=>{
+  const tag=event.target.closest("button[data-label]");
+  if(tag){chooseLabel(selectedLabel===tag.dataset.label?"":tag.dataset.label);render();return;}
   const button=event.target.closest("button[data-field]");if(!button)return;chooseField(button.dataset.field);render();
 });
 search.addEventListener("input",render);status.addEventListener("change",render);year.addEventListener("change",render);
