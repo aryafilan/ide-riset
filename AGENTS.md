@@ -6,7 +6,7 @@ Berlaku untuk semua agent yang bekerja di `aryafilan/ide-riset`. Pemilik: aryafi
 
 - Merawat agenda riset dengan sasaran jurnal terindeks Scopus.
 - Menelaah publikasi terdahulu dan menyusun arah pengembangannya.
-- Mencatat ide baru **yang berasal dari pemilik**. Agent boleh mengusulkan arah pada publikasi terdahulu, tetapi tidak membuat ide baru di `ideas/` tanpa permintaan pemilik.
+- Mencatat ide baru dari pemilik, serta mencari dan mematangkan ide baru lewat sesi eksplorasi terjadwal. Ide hasil eksplorasi hanya masuk `ideas/` setelah lolos gerbang kematangan pada [WORKFLOW.md](WORKFLOW.md).
 
 ## 2. Publikasi yang Dicatat
 
@@ -28,10 +28,12 @@ Riwayat Git menyimpan isi yang sudah dihapus. Karena itu, jangan pernah menulis 
 
 Label `S3` pada `labels` menandai riset doktoral. Entrinya hanya memuat masalah dan tujuan. Jangan menyalin teorema, contoh penyangkal, hasil eksperimen, atau tautan dari repo privatnya. Isinya hanya diubah atas permintaan pemilik.
 
+Catatan kerja yang memuat dugaan, bukti, atau hasil uji disimpan di repo privat `aryafilan/ide-riset-lab`, bukan di sini. Berkas yang tidak ditautkan dari situs tetap dapat dibaca publik.
+
 ## 4. Prosedur
 
 1. `git pull --rebase origin main`, lalu baca STATUS.md dan RESEARCH-GUIDELINES.md.
-2. Kerjakan bagian teratas antrean yang belum selesai.
+2. Ikuti alur eksplorasi dan kurasi pada WORKFLOW.md.
 3. Verifikasi rujukan dan komputasi sesuai panduan mutu.
 4. Jalankan `python3 scripts/validate.py` sampai lolos.
 5. Perbarui STATUS.md, commit semua perubahan bersama, `git pull --rebase origin main`, lalu push ke `main`. Jangan force-push.

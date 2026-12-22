@@ -2,14 +2,15 @@
 
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Selama repo publik, jangan tulis dugaan atau temuan rahasia di sini (lihat AGENTS.md bagian 3).
 
-- **Tahap saat ini:** telaah arah pengembangan publikasi terdahulu.
-- **Langkah berikutnya:** butir pertama yang belum dicentang.
-- **Kriteria selesai:** semua butir dicentang, yaitu memiliki 1 sampai 3 arah atau alasan tertulis mengapa tidak dilanjutkan.
+- **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
+- **Langkah berikutnya:** ambil gagasan dari papan catatan kerja; bila kosong, mulai dari butir pertama antrean.
+- **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
+- **Kurasi terakhir:** belum pernah
 - **Terakhir diperbarui:** 2026-12-22
 
 ## Antrean
 
-Butir disusun agar karya yang bertopik dekat ditelaah bersama. Tiga karya per sesi adalah batas atas, bukan target. Tinjauan literatur didahulukan sebelum arah ditulis (lihat RESEARCH-GUIDELINES.md).
+Butir disusun agar karya yang bertopik dekat ditelaah bersama. Tinjauan literatur didahulukan sebelum arah ditulis (lihat RESEARCH-GUIDELINES.md).
 
 ### Sesi 1
 
@@ -54,3 +55,4 @@ Belum ada.
 - 2026-12-22: Fondasi repo dibuat dan 30 karya dicatat. Belum ada arah pengembangan.
 - 2026-12-22: 16 artikel yang berasal dari skripsi mahasiswa dikeluarkan atas keputusan pemilik. Tersisa 14 karya; ID yang dihapus tidak dipakai ulang.
 - 2026-12-22: Standar arah diperdalam: tinjauan literatur singkat, kemungkinan kontribusi, dan potensi rencana kini wajib. Antrean disusun ulang menjadi lima sesi.
+- 2026-12-22: Alur diubah menjadi eksplorasi bertahap dengan gerbang kematangan. Pembagian "Sesi" pada antrean kini hanya menunjukkan urutan.

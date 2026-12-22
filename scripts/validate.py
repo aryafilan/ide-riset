@@ -93,6 +93,10 @@ def main():
         if not check(f.is_file(), f"{p}: berkas Markdown tidak ada"): continue
         t = f.read_text(encoding="utf-8"); lines = t.splitlines()
         check(lines[:1] == ["# " + d["title"]], f"{p}: judul berbeda dengan Markdown")
+        if d["status"] == "ready":
+            check("## Tinjauan Literatur Singkat" in lines, f"{p}: ide ready memerlukan Tinjauan Literatur Singkat")
+            sec = t.split("## Artikel Terdekat", 1)[-1].split("\n## ", 1)[0]
+            check(len(set(re.findall(r"\]\((https://[^)\s]+)\)", sec))) >= 4, f"{p}: ide ready memerlukan minimal empat artikel terdekat")
         for h in HEADINGS: check(f"## {h}" in lines, f"{p}: bagian '{h}' tidak ada")
         body = "\n".join(l for l in t.split("\n## Riwayat Revisi")[0].splitlines()[1:] if not l.startswith("|"))
         bad = sorted(set(problems(body))); check(not bad, f"{p}: matematika di luar LaTeX: {bad[:8]}")

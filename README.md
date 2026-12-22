@@ -14,6 +14,7 @@ Ide untuk skripsi S1 berada di [ide-riset-s1](https://github.com/aryafilan/ide-r
 - [AGENTS.md](AGENTS.md): aturan kerja semua agent.
 - [RESEARCH-GUIDELINES.md](RESEARCH-GUIDELINES.md): standar mutu, cek kebaruan, dan status.
 - [templates/IDEA.md](templates/IDEA.md): format ide riset.
+- [WORKFLOW.md](WORKFLOW.md): alur eksplorasi, gerbang kematangan, dan kurasi.
 - [STATUS.md](STATUS.md): antrean kerja dan langkah berikutnya.
 
 Situs berupa HTML statis yang membaca kedua katalog. Jalankan secara lokal dengan `python3 -m http.server`, lalu buka `http://localhost:8000`.
