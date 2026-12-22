@@ -22,6 +22,23 @@ Ada dua kegiatan yang dipisahkan. **Eksplorasi** mematangkan gagasan di catatan 
 
 Setiap sesi memilih satu gagasan, paling banyak dua, dan memajukannya setahap demi setahap. Mendalami gagasan yang ada didahulukan daripada menambah benih. Papan memuat paling banyak enam gagasan aktif.
 
+## Arah Minat
+
+Bagian ini mengungguli urutan sumber gagasan di bawah.
+
+**Dikejar:**
+
+1. Optimasi, terutama optimasi pada graf dan optimasi kombinatorial.
+2. Algoritma optimasi baru.
+3. Fuzzy, misalnya pengambilan keputusan, kestabilan peringkat, dan optimasi fuzzy.
+
+**Dihindari:**
+
+- **Aljabar murni**, termasuk graf dari ring atau grup yang nilainya hanya aljabar.
+- **Graf fuzzy.** Minat pada fuzzy berada di luar graf fuzzy. Entri S3 tidak terpengaruh.
+
+**Syarat untuk algoritma baru.** Mengganti metafora atau menggabungkan dua metaheuristik tidak cukup. Harus ada gagasan struktural yang menjelaskan mengapa algoritma itu bekerja, ditambah minimal satu dari: jaminan mutu, bukti kebenaran, batas kompleksitas, atau karakterisasi kasus yang menguntungkannya. Pembandingnya harus metode terbaik yang tersedia, dengan anggaran evaluasi yang sama, instance baku, dan uji statistik. Kasus kekalahan ikut dilaporkan.
+
 ## Sumber Gagasan
 
 1. Publikasi terdahulu pada antrean STATUS.md.
