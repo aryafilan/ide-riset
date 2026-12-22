@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {"graf", "kombinatorika", "optimasi", "fuzzy"}
 PUB = {"id", "title", "author", "position", "year", "venue", "kind", "primary_field", "fields", "summary", "object",
        "method", "result", "basis", "tags", "sources", "s1_record", "extensions", "updated"}
-EXT = {"id", "title", "proposal", "importance", "gap", "nearest_works", "target_result", "risk", "venues",
+EXT = {"id", "title", "proposal", "importance", "literature", "contributions", "plan", "gap", "nearest_works", "target_result", "risk", "venues",
        "detail_level", "checked", "origin", "status", "idea_id", "created", "updated"}
 IDEA = {"id", "title", "slug", "path", "primary_field", "fields", "summary", "object", "importance", "potential",
         "contribution", "exploration", "related", "labels", "status", "tags", "checked", "created", "updated"}
@@ -61,9 +61,14 @@ def main():
             q = str(e.get("id")); ext_n += 1
             if not check(set(e) - {"closed_reason"} == EXT, f"{q}: kunci salah: {sorted((set(e) - {'closed_reason'}) ^ EXT)}"): continue
             check(re.fullmatch(re.escape(p) + r"-A\d{2,}", q) and q not in seen, f"{q}: ID salah atau ganda"); seen.add(q)
-            keys = ("title", "proposal", "importance", "gap", "target_result", "risk")
+            keys = ("title", "proposal", "importance", "literature", "gap", "target_result", "risk")
             for k in keys: check(text(e[k]), f"{q}: {k} kosong")
             check(not re.search(r"\banalisis\b", e["title"], re.I), f"{q}: judul memakai kata 'Analisis'")
+            check(len(str(e["literature"]).split()) >= 60, f"{q}: tinjauan literatur terlalu singkat (minimal 60 kata)")
+            check(isinstance(e["nearest_works"], list) and len(e["nearest_works"]) >= 4, f"{q}: perlu minimal empat artikel terdekat")
+            for k, n in (("contributions", 2), ("plan", 4)):
+                if check(isinstance(e[k], list) and len(e[k]) >= n and all(text(v) for v in e[k]), f"{q}: {k} minimal {n} butir"):
+                    for v in e[k]: no_raw_math(q, {k: v}, (k,))
             works_ok(q, e["nearest_works"]); no_raw_math(q, e, keys)
             check(isinstance(e["venues"], list) and all(text(v) for v in e["venues"]), f"{q}: venues salah")
             check(e["detail_level"] in {"ringkas", "lengkap"}, f"{q}: detail_level salah")

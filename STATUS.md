@@ -9,27 +9,33 @@ Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Sel
 
 ## Antrean
 
-Butir disusun agar karya yang bertopik dekat ditelaah bersama. Lima karya per sesi adalah batas atas, bukan target.
+Butir disusun agar karya yang bertopik dekat ditelaah bersama. Tiga karya per sesi adalah batas atas, bukan target. Tinjauan literatur didahulukan sebelum arah ditulis (lihat RESEARCH-GUIDELINES.md).
 
 ### Sesi 1
 
 - [ ] PB-017: On the Relation of the Total Graph of a Ring and a Product of Graphs
 - [ ] PB-007: On the Forgotten Index and Jacobson Graphs Associated with Integer Rings Modulo $n$
-- [ ] PB-020: Survey on Topological Indices and Graphs Associated with a Commutative Ring
 - [ ] PB-027: Indeks Jumlah Jarak Eksentrik Graf Invers dari Grup Quaternion Diperumum
 
 ### Sesi 2
 
-- [ ] PB-025: Magic Labelings of Distance at Most 2
+- [ ] PB-020: Survey on Topological Indices and Graphs Associated with a Commutative Ring
 - [ ] PB-023: On the Distance Spectrum and Distance Energy of Complement of Subgroup Graphs of Dihedral Group
 - [ ] PB-021: Color Laplacian and Color Signless Laplacian Energy of Complement of Subgroup Graph of Dihedral Group
-- [ ] PB-001: Fuzzy TOPSIS Ranking Stability under Membership-Function Variations across Alternative-Closeness Scenarios
 
 ### Sesi 3
+
+- [ ] PB-025: Magic Labelings of Distance at Most 2
+- [ ] PB-001: Fuzzy TOPSIS Ranking Stability under Membership-Function Variations across Alternative-Closeness Scenarios
+
+### Sesi 4
 
 - [ ] PB-022: Radius, Pusat, Diameter, dan Bilangan Radio dari Graf Flake
 - [ ] PB-024: On the Domination Number and Chromatic Number of Flake Graph
 - [ ] PB-030: Pelabelan Radio dan Bilangan Radio pada Beberapa Kelas Graf
+
+### Sesi 5
+
 - [ ] PB-026: Fungsi Iterasi dari Subdivisi dan Operasi Graf Garis pada Graf
 - [ ] PB-029: Operasi Graf Garis dan Subdivisi pada Komplemen Graf Konjungsi dari Grup Dihedral
 - [ ] PB-028: Segmentasi Citra dengan Graf Pohon Merentang Minimum
@@ -47,3 +53,4 @@ Belum ada.
 
 - 2026-12-22: Fondasi repo dibuat dan 30 karya dicatat. Belum ada arah pengembangan.
 - 2026-12-22: 16 artikel yang berasal dari skripsi mahasiswa dikeluarkan atas keputusan pemilik. Tersisa 14 karya; ID yang dihapus tidak dipakai ulang.
+- 2026-12-22: Standar arah diperdalam: tinjauan literatur singkat, kemungkinan kontribusi, dan potensi rencana kini wajib. Antrean disusun ulang menjadi lima sesi.

@@ -49,7 +49,7 @@ function buildEntries() {
     const related=entry.kind==="idea" ? (parents.get(d.id)||[]) : [];
     const text=[d.id,d.title,d.summary,d.author,d.venue,d.year,d.object,d.method,d.result,d.importance,d.potential,d.contribution,...(d.exploration||[]),...(d.applications||[]),
       ...(d.tags||[]),...(d.labels||[]),...d.fields.map(f=>FIELD[f]||f),...d.fields,
-      ...(d.extensions||[]).flatMap(p=>[p.id,p.title,p.proposal,p.gap,p.target_result]),...related.flatMap(r=>[r.title,r.author,r.year,r.summary])];
+      ...(d.extensions||[]).flatMap(p=>[p.id,p.title,p.proposal,p.gap,p.target_result,p.literature,...(p.contributions||[])]),...related.flatMap(r=>[r.title,r.author,r.year,r.summary])];
     return {...entry,haystack:normalize(text.join(" "))};
   });
   const rank={active:0,new:1,developable:2,completed:3,archived:4};
@@ -124,9 +124,14 @@ function historyDetail(d) {
     d.extensions.forEach(p=>{
       const prop=element("article",null,"history-proposal "+p.status);
       prop.append(element("h3",p.title),element("p",p.proposal));
-      [["Celah Riset","gap"],["Mengapa Penting","importance"],["Target Hasil","target_result"],["Risiko","risk"]].forEach(([label,k])=>{
-        if(p[k]) prop.append(element("h4",label),element("p",p[k]));
-      });
+      const part=(label,k)=>{
+        if(!p[k] || !p[k].length) return;
+        prop.append(element("h4",label));
+        if(!Array.isArray(p[k])){prop.append(element("p",p[k]));return;}
+        const list=element(k==="plan"?"ol":"ul",null,"proposal-list");
+        p[k].forEach(x=>list.append(element("li",x)));prop.append(list);
+      };
+      [["Tinjauan Literatur Singkat","literature"],["Celah Riset","gap"],["Mengapa Penting","importance"],["Kemungkinan Kontribusi","contributions"],["Target Hasil","target_result"],["Potensi Rencana","plan"],["Risiko","risk"]].forEach(([label,k])=>part(label,k));
       if((p.nearest_works||[]).length){
         prop.append(element("h4","Artikel Terdekat"));
         p.nearest_works.forEach(w=>{

@@ -17,6 +17,10 @@
 
 [Definisi yang diperlukan, contoh kecil, lalu pertanyaan utama.]
 
+## Tinjauan Literatur Singkat
+
+[Sintesis 100 sampai 200 kata: yang sudah diketahui, metode yang dipakai, dan yang masih terbuka.]
+
 ## Celah Riset
 
 [Apa yang belum dibahas pada artikel yang diperiksa.]

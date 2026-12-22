@@ -196,3 +196,5 @@
 .field.label-filter.selected { background: #8a5a00; border-color: #8a5a00; color: #fff; }
 .field.label-filter.selected [data-label-count] { color: #fbf0d6; }
 .field [data-label-count] { color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.proposal-list { margin: 0 0 6px; padding-left: 20px; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+.proposal-list li { margin: 3px 0; }
