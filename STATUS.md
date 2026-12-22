@@ -16,8 +16,6 @@ Butir disusun agar karya yang bertopik dekat ditelaah bersama. Tinjauan literatu
 
 - [ ] PB-001: Fuzzy TOPSIS Ranking Stability under Membership-Function Variations across Alternative-Closeness Scenarios
 - [ ] PB-028: Segmentasi Citra dengan Graf Pohon Merentang Minimum
-- [ ] PB-022: Radius, Pusat, Diameter, dan Bilangan Radio dari Graf Flake
-- [ ] PB-030: Pelabelan Radio dan Bilangan Radio pada Beberapa Kelas Graf
 - [ ] PB-024: On the Domination Number and Chromatic Number of Flake Graph
 
 ### Berikutnya: hanya bila ada sisi optimasi atau algoritma
@@ -25,8 +23,10 @@ Butir disusun agar karya yang bertopik dekat ditelaah bersama. Tinjauan literatu
 - [ ] PB-025: Magic Labelings of Distance at Most 2
 - [ ] PB-026: Fungsi Iterasi dari Subdivisi dan Operasi Graf Garis pada Graf
 
-### Ditahan: bertumpu pada aljabar
+### Ditahan: aljabar atau bilangan radio
 
+- [ ] PB-022: Radius, Pusat, Diameter, dan Bilangan Radio dari Graf Flake
+- [ ] PB-030: Pelabelan Radio dan Bilangan Radio pada Beberapa Kelas Graf
 - [ ] PB-017: On the Relation of the Total Graph of a Ring and a Product of Graphs
 - [ ] PB-007: On the Forgotten Index and Jacobson Graphs Associated with Integer Rings Modulo $n$
 - [ ] PB-027: Indeks Jumlah Jarak Eksentrik Graf Invers dari Grup Quaternion Diperumum
@@ -53,3 +53,4 @@ Belum ada.
 - 2026-12-22: Standar arah diperdalam: tinjauan literatur singkat, kemungkinan kontribusi, dan potensi rencana kini wajib. Antrean disusun ulang menjadi lima sesi.
 - 2026-12-22: Alur diubah menjadi eksplorasi bertahap dengan gerbang kematangan. Pembagian "Sesi" pada antrean kini hanya menunjukkan urutan.
 - 2026-12-22: Arah minat pemilik dicatat di WORKFLOW.md dan antrean diurutkan ulang.
+- 2026-12-22: Bilangan radio dikeluarkan dari arah minat, sedangkan graf fuzzy dimasukkan.

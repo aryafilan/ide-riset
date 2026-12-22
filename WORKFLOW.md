@@ -31,11 +31,12 @@ Bagian ini mengungguli urutan sumber gagasan di bawah.
 1. Optimasi, terutama optimasi pada graf dan optimasi kombinatorial.
 2. Algoritma optimasi baru.
 3. Fuzzy, misalnya pengambilan keputusan, kestabilan peringkat, dan optimasi fuzzy.
+4. Graf fuzzy, terutama yang bertemu dengan optimasi atau algoritma. Hindari tumpang-tindih dengan riset doktoral pemilik, yaitu konektivitas max-product, konektivitas multijalur, dan penguatan sisi beranggaran.
 
 **Dihindari:**
 
 - **Aljabar murni**, termasuk graf dari ring atau grup yang nilainya hanya aljabar.
-- **Graf fuzzy.** Minat pada fuzzy berada di luar graf fuzzy. Entri S3 tidak terpengaruh.
+- **Bilangan radio dan pelabelan radio.**
 
 **Syarat untuk algoritma baru.** Mengganti metafora atau menggabungkan dua metaheuristik tidak cukup. Harus ada gagasan struktural yang menjelaskan mengapa algoritma itu bekerja, ditambah minimal satu dari: jaminan mutu, bukti kebenaran, batas kompleksitas, atau karakterisasi kasus yang menguntungkannya. Pembandingnya harus metode terbaik yang tersedia, dengan anggaran evaluasi yang sama, instance baku, dan uji statistik. Kasus kekalahan ikut dilaporkan.
 
