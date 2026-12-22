@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id" data-theme="light" data-view="cards">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agenda riset teori graf, kombinatorika, optimasi, dan fuzzy: publikasi terdahulu, arah pengembangan, dan ide baru.">
+  <meta name="theme-color" content="#f9fbfe">
+  <title>Animathics Academy | Ide Riset</title>
+  <script src="assets/preferences.js?v=20261222a"></script>
+  <link rel="stylesheet" href="assets/style.css?v=20261222a">
+  <link rel="stylesheet" href="assets/history.css?v=20261222a">
+  <script src="assets/app.js?v=20261222a" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke katalog</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">∴</span> <span class="brand-name">Animathics Academy<span class="brand-sep"> | </span><span class="brand-sub">Ide Riset</span></span></a>
+      <div class="header-controls">
+        <div class="segmented" role="group" aria-label="Tema">
+          <button type="button" data-theme-choice="light" aria-label="Mode terang" title="Mode terang" aria-pressed="true"><svg class="ui-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+          <button type="button" data-theme-choice="dark" aria-label="Mode gelap" title="Mode gelap" aria-pressed="false"><svg class="ui-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg></button>
+        </div>
+        <div class="segmented" role="group" aria-label="Tampilan">
+          <button type="button" data-view-choice="cards" aria-label="Tampilan kartu" title="Tampilan kartu" aria-pressed="true"><svg class="ui-icon icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg></button>
+          <button type="button" data-view-choice="list" aria-label="Tampilan daftar" title="Tampilan daftar" aria-pressed="false"><svg class="ui-icon icon-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6h12M9 12h12M9 18h12"/><rect x="3" y="5" width="2" height="2" rx=".4"/><rect x="3" y="11" width="2" height="2" rx=".4"/><rect x="3" y="17" width="2" height="2" rx=".4"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-title">
+        <h1 id="catalog-title">Agenda Riset</h1>
+        <div class="stat" id="active-stat" aria-live="polite">Memuat katalog…</div>
+      </div>
+      <div class="fields" aria-label="Filter bidang" id="field-options">
+        <button type="button" class="field selected" data-field="all" aria-pressed="true"><span>Semua bidang</span><span data-count="all">—</span></button>
+        <button type="button" class="field" data-field="graf" aria-pressed="false"><span>Teori Graf</span><span data-count="graf">—</span></button>
+        <button type="button" class="field" data-field="fuzzy" aria-pressed="false"><span>Fuzzy</span><span data-count="fuzzy">—</span></button>
+        <button type="button" class="field" data-field="optimasi" aria-pressed="false"><span>Optimasi</span><span data-count="optimasi">—</span></button>
+        <button type="button" class="field" data-field="kombinatorika" aria-pressed="false"><span>Kombinatorika</span><span data-count="kombinatorika">—</span></button>
+      </div>
+      <div class="filters">
+        <label class="search-label"><span class="sr-only">Cari penelitian</span><svg class="ui-icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" placeholder="Cari judul, topik, atau nama penulis"></label>
+        <label class="select-label"><span>Status</span><select id="status"><option value="all">Semua status</option><option value="new">Ide Riset</option><option value="developable">Bisa Dikembangkan</option><option value="completed">Menunggu Telaah</option><option value="archived">Arsip</option></select></label>
+        <label class="select-label"><span>Tahun</span><select id="year"><option value="all">Semua tahun</option><option value="unresearched">Belum diteliti</option></select></label>
+        <button type="button" class="reset pin-filter" id="pinned-only" aria-label="Tampilkan judul dipin (0)" title="Tampilkan judul dipin" aria-pressed="false"><svg class="ui-icon icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="pin-shape" d="M16 9V4l1-1H7l1 1v5l-4 5v2h16v-2l-4-5Z"/><path d="M12 16v6"/></svg><span>0</span></button>
+        <button type="button" class="reset" id="reset" aria-label="Hapus filter" title="Hapus filter"><svg class="ui-icon reset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="reset-text">Hapus filter</span></button>
+      </div>
+      <p id="result-count" class="result-count" role="status">Memuat data…</p>
+      <p id="load-warning" class="notice" role="alert" hidden></p>
+      <div id="cards" class="history-table unified-table switchable-catalog" aria-label="Daftar penelitian dan ide"></div>
+      <noscript><p class="notice">Pencarian dan filter membutuhkan JavaScript. Semua ide tetap dapat dibaca di <a href="https://github.com/aryafilan/ide-riset/tree/main/ideas">GitHub</a>.</p></noscript>
+      <section class="notice" id="message" hidden></section>
+    </section>
+  </main>
+  <dialog id="reader" class="reader" aria-labelledby="reader-title">
+    <div class="reader-shell">
+      <div class="reader-bar">
+        <button type="button" class="reader-close" id="reader-close" aria-label="Kembali ke katalog" title="Kembali ke katalog"><svg class="reader-nav-icon" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160zm352-160l-160 160c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L301.3 256 438.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0z"/></svg><svg class="reader-nav-icon" aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path d="M448 96l0 128-160 0 0-128 160 0zm0 192l0 128-160 0 0-128 160 0zM224 224L64 224 64 96l160 0 0 128zM64 288l160 0 0 128L64 416l0-128zM64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32z"/></svg></button>
+        <div class="reader-actions">
+          <button type="button" class="reader-btn pin-button" id="reader-pin" aria-label="Pin judul" title="Pin judul" aria-pressed="false"><svg class="ui-icon icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="pin-shape" d="M16 9V4l1-1H7l1 1v5l-4 5v2h16v-2l-4-5Z"/><path d="M12 16v6"/></svg></button>
+          <button type="button" class="reader-btn icon-button" id="reader-fullscreen" aria-label="Layar penuh" title="Layar penuh" aria-pressed="false"><svg class="ui-icon icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+          <button type="button" class="reader-btn icon-button" id="reader-close-icon" aria-label="Tutup uraian" title="Tutup uraian"><svg class="ui-icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+      <header class="reader-head" id="reader-head"></header>
+      <div class="reader-layout" id="reader-layout">
+        <nav class="reader-toc" id="reader-toc" aria-label="Daftar isi uraian"></nav>
+        <article class="reader-body prose" id="reader-body"></article>
+      </div>
+      <p class="reader-note" id="reader-meta" aria-label="Kelompok dan kata kunci" hidden></p>
+    </div>
+  </dialog>
+  <footer class="site-footer container">Dikelola oleh aryafilan. Label “Menunggu Telaah” berarti arah pengembangan karya itu belum disusun.</footer>
+</body>
+</html>

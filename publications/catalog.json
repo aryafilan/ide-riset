@@ -1,0 +1,1002 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "id": "PB-001",
+      "title": "Fuzzy TOPSIS Ranking Stability under Membership-Function Variations across Alternative-Closeness Scenarios",
+      "author": "M. N. Jauhari, M. Khudzaifah, R. D. L. N. Karisma, Juhari, dkk.",
+      "position": 1,
+      "year": 2026,
+      "venue": "Jurnal Diferensial 8(2), 201–218",
+      "kind": "artikel",
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy",
+        "optimasi"
+      ],
+      "summary": "Bagaimana kedekatan antaralternatif dan bentuk fungsi keanggotaan bersama-sama memengaruhi kestabilan peringkat pada Fuzzy TOPSIS?",
+      "object": "Varian Fuzzy TOPSIS berbasis fungsi keanggotaan, dengan tiga skenario kedekatan alternatif dan tiga jenis fungsi keanggotaan.",
+      "method": "Eksperimen terkontrol dengan bobot kriteria yang disamakan, sehingga perbedaan peringkat berasal dari geometri fungsi keanggotaan dan kedekatan alternatif.",
+      "result": "Perubahan posisi peringkat dilaporkan untuk setiap skenario kedekatan. Pengaruh bobot kriteria dinyatakan berada di luar cakupan.",
+      "basis": "abstrak",
+      "tags": [
+        "fuzzy TOPSIS",
+        "fungsi keanggotaan",
+        "kestabilan peringkat",
+        "rank reversal"
+      ],
+      "sources": [
+        {
+          "label": "Naskah",
+          "url": "https://ejurnal.undana.ac.id/index.php/JD/article/download/30625/10771/"
+        },
+        {
+          "label": "Repositori",
+          "url": "https://repository.uin-malang.ac.id/29454/1/29454.pdf"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-002",
+      "title": "Bilangan Kromatik Titik Graf Pembagi Nol atas Modul",
+      "author": "A. D. Az-Zahra, M. N. Jauhari, Juhari",
+      "position": 2,
+      "year": 2026,
+      "venue": "Jurnal Riset Mahasiswa Matematika 5(3), 244–249",
+      "kind": "artikel",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Seperti apa bentuk graf pembagi nol dari beberapa modul atas $\\mathbb{Z}$, dan berapa bilangan kromatiknya?",
+      "object": "Graf pembagi nol dari modul $\\mathbb{Z}_{pq}$, $\\mathbb{Z}_{p^2}$, dan $\\mathbb{Z}_{4p}$ atas ring $\\mathbb{Z}$, dengan $p$ dan $q$ bilangan prima lebih dari 2.",
+      "method": "Menentukan himpunan pembagi nol setiap modul, menyajikan hubungannya sebagai graf, mengenali pola grafnya, lalu menerapkan teorema-teorema yang relevan.",
+      "result": "Graf dari $\\mathbb{Z}_{pq}$ dan $\\mathbb{Z}_{4p}$ berbentuk bipartit dengan bilangan kromatik 2, sedangkan graf dari $\\mathbb{Z}_{p^2}$ berupa graf lengkap dengan bilangan kromatik $p - 1$.",
+      "basis": "abstrak",
+      "tags": [
+        "graf pembagi nol",
+        "modul",
+        "bilangan kromatik"
+      ],
+      "sources": [
+        {
+          "label": "Artikel",
+          "url": "https://ejournal.uin-malang.ac.id/index.php/jrmm/article/view/39233"
+        }
+      ],
+      "s1_record": "RB-82412",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-003",
+      "title": "Pembobotan Ulang pada Graf Berbobot Negatif untuk Menerapkan Algoritma Dijkstra dalam Menentukan Lintasan Terpendek",
+      "author": "N. T. Salsabillah, M. N. Jauhari, A. Nashichuddin",
+      "position": 2,
+      "year": 2025,
+      "venue": "Jurnal Riset Mahasiswa Matematika 5(1), 29–40",
+      "kind": "artikel",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Bagaimana agar algoritma Dijkstra tetap dapat dipakai pada graf yang memiliki bobot negatif, tanpa mengorbankan ketepatan lintasan terpendeknya?",
+      "object": "Dua graf berarah acak dengan 31 titik yang dibangkitkan dengan model Erdős–Rényi.",
+      "method": "Pembobotan ulang ala Johnson: Bellman-Ford dipakai untuk membuat semua bobot menjadi nonnegatif, lalu Dijkstra dijalankan pada graf hasil pembobotan ulang.",
+      "result": "Setelah pembobotan ulang, semua bobot menjadi nonnegatif sehingga Dijkstra dapat dipakai, dan lintasan terpendek yang dihasilkan sama dengan hasil Bellman-Ford.",
+      "basis": "abstrak",
+      "tags": [
+        "Dijkstra",
+        "Johnson",
+        "bobot negatif",
+        "lintasan terpendek"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v5i1.34383"
+        }
+      ],
+      "s1_record": "RB-76006",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-004",
+      "title": "Optimasi Algoritma Cheapest Insertion Heuristic dengan Algoritma Tabu Search dalam Pencarian Rute Terpendek",
+      "author": "S. Yulianti, M. N. Jauhari, A. Nashichuddin",
+      "position": 2,
+      "year": 2025,
+      "venue": "Jurnal Riset Mahasiswa Matematika 4(6), 367–375",
+      "kind": "artikel",
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Dapatkah rute yang dibentuk Cheapest Insertion Heuristic (CIH) diperbaiki lagi dengan Tabu Search, sehingga jarak tempuh pengambilan retribusi parkir menjadi lebih pendek?",
+      "object": "Titik-titik pengambilan retribusi parkir Dinas Perhubungan Kota Malang di Kecamatan Sukun, dengan jarak dari Google Maps.",
+      "method": "CIH membentuk rute awal dengan menyisipkan titik yang menambah jarak paling kecil, lalu Tabu Search memperbaikinya dengan daftar tabu untuk menghindari optimum lokal. Jarak sebelum dan sesudah perbaikan dibandingkan dengan uji Wilcoxon karena data tidak berdistribusi normal.",
+      "result": "Gabungan CIH dan Tabu Search menghasilkan rute yang secara signifikan lebih pendek daripada CIH saja.",
+      "basis": "abstrak",
+      "tags": [
+        "TSP",
+        "cheapest insertion",
+        "tabu search",
+        "retribusi parkir"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v4i6.33343"
+        }
+      ],
+      "s1_record": "RB-74995",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-005",
+      "title": "Energi Detour pada Graf Invers dari Grup Quaternion Diperumum",
+      "author": "I. Rohmah, M. N. Jauhari, E. Herawati",
+      "position": 2,
+      "year": 2025,
+      "venue": "Jurnal Riset Mahasiswa Matematika 4(3), 110–117",
+      "kind": "artikel",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Bagaimana rumus energi detour graf invers dari grup quaternion diperumum?",
+      "object": "Graf invers $\\Gamma_S(Q_{4n})$ dari grup quaternion diperumum $Q_{4n}$, yaitu grup nonabelian berorde $4n$, untuk $n \\ge 2$.",
+      "method": "Analisis aljabar dan teori graf: menyusun matriks detour, menghitung nilai eigennya, lalu menjumlahkan nilai mutlaknya sebagai energi detour.",
+      "result": "Energi detour graf tersebut adalah $E_{DD}(\\Gamma_S(Q_{4n})) = 32n^2 - 16n + 2$ untuk $n \\ge 2$.",
+      "basis": "abstrak",
+      "tags": [
+        "energi detour",
+        "graf invers",
+        "grup quaternion diperumum",
+        "spektrum graf"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v4i2.30060"
+        }
+      ],
+      "s1_record": "RB-70673",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-006",
+      "title": "Indeks Konektivitas Eksentrik Edis pada Graf Annihilator dari Ring Bilangan Bulat Modulo",
+      "author": "R. Amelia, M. N. Jauhari, E. Herawati",
+      "position": 2,
+      "year": 2025,
+      "venue": "Jurnal Riset Mahasiswa Matematika 4(3), 97–109",
+      "kind": "artikel",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Bagaimana rumus indeks konektivitas eksentrik Ediz untuk graf annihilator dari ring bilangan bulat modulo $p^m$?",
+      "object": "Graf annihilator ring $\\mathbb{Z}_{p^m}$ dengan $p$ prima dan $m$ bilangan bulat positif; titiknya adalah pembagi nol tak nol, dan dua titik $x, y$ bertetangga jika $\\operatorname{ann}(x) \\cup \\operatorname{ann}(y) \\ne \\operatorname{ann}(xy)$.",
+      "method": "Membentuk graf, menghitung derajat dan eksentrisitas setiap titik, menghitung indeksnya untuk beberapa kasus, menyusun dugaan rumus umum, lalu membuktikannya.",
+      "result": "Diperoleh rumus $\\xi^{E}_{c}(AG(\\mathbb{Z}_{p^m})) = p^{3m-3} - 5p^{2m-2} + 8p^{m-1} - 4$.",
+      "basis": "abstrak",
+      "tags": [
+        "graf annihilator",
+        "indeks Ediz",
+        "eksentrisitas",
+        "ring modulo"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v4i2.30059"
+        }
+      ],
+      "s1_record": "RB-70679",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-007",
+      "title": "On the Forgotten Index and Jacobson Graphs Associated with Integer Rings Modulo $n$",
+      "author": "M. N. Jauhari, S. L. Jannah, Turmudi, I. Nisfulaila",
+      "position": 1,
+      "year": 2024,
+      "venue": "KUBIK: Jurnal Publikasi Ilmiah Matematika 9(2), 231–242",
+      "kind": "artikel",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Bagaimana rumus umum F-index pada graf Jacobson dari ring bilangan bulat modulo $3p$?",
+      "object": "Graf Jacobson ring $\\mathbb{Z}_{3p}$ dengan $p$ prima, $p \\ge 5$; titiknya adalah unsur di luar radikal Jacobson, dan dua titik $x, y$ bertetangga jika $1 - xy$ bukan unit.",
+      "method": "Mengidentifikasi derajat titik dan pola ketetanggaan graf, lalu menjumlahkan pangkat tiga derajat untuk memperoleh F-index.",
+      "result": "Diperoleh $F(I_{\\mathbb{Z}_{3p}}) = (2p - 2)(p + 1)^3 + (p - 3)\\cdot 3^3 + 2(p - 1)^3 + 2^4$.",
+      "basis": "abstrak",
+      "tags": [
+        "F-index",
+        "graf Jacobson",
+        "ring modulo",
+        "indeks topologi"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.15575/kubik.v9i2.39585"
+        }
+      ],
+      "s1_record": "RB-58048",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-008",
+      "title": "Rumus Umum Pelabelan $L(2,1)$ pada Graf Koprima Grup Bilangan Bulat Modulo $m$",
+      "author": "S. N. Kamila, M. N. Jauhari, E. Herawati",
+      "position": 2,
+      "year": 2024,
+      "venue": "Jurnal Riset Mahasiswa Matematika 3(6), 274–280",
+      "kind": "artikel",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Bagaimana bentuk pelabelan $L(2,1)$ pada graf koprima dari grup bilangan bulat modulo $m$, dan berapa label terbesar yang paling kecil yang mungkin?",
+      "object": "Graf koprima dari grup $\\mathbb{Z}_m$; penelitian ini bersifat teoretis tanpa data empiris.",
+      "method": "Menentukan bentuk graf koprima $\\mathbb{Z}_m$, lalu memberi label pada titik-titiknya mengikuti aturan $L(2,1)$: titik bertetangga berbeda label sedikitnya 2, dan titik berjarak dua berbeda sedikitnya 1.",
+      "result": "Diperoleh rumus nilai $\\lambda_{2,1}$ untuk graf koprima $\\mathbb{Z}_m$. Bentuk modulus dan rumus persisnya perlu diverifikasi pada naskah lengkap sebelum dirujuk.",
+      "basis": "abstrak",
+      "tags": [
+        "pelabelan L(2,1)",
+        "graf koprima",
+        "grup modulo"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v3i6.28426"
+        }
+      ],
+      "s1_record": "RB-65932",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-009",
+      "title": "Veerebradiah Lokesha Reciprocal Status Index pada Komplemen Graf Total Diperumum dari Ring Bilangan Bulat Modulo",
+      "author": "T. S. Armeyntan, Turmudi, M. N. Jauhari",
+      "position": 3,
+      "year": 2024,
+      "venue": "Jurnal Riset Mahasiswa Matematika 3(4)",
+      "kind": "artikel",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Bagaimana bentuk umum indeks Veerabhadraiah–Lokesha reciprocal status (VLRS) pada komplemen graf total diperumum ring $\\mathbb{Z}_{2p}$?",
+      "object": "Komplemen graf total diperumum ring $\\mathbb{Z}_{2p}$ dengan $p$ prima, $p \\ge 3$; himpunan $H$ diambil sebagai himpunan pembagi nol atau himpunan unit.",
+      "method": "Menentukan himpunan pembagi nol dan unit, menghitung jarak antartitik dan reciprocal status setiap titik, lalu menurunkan indeks VLRS.",
+      "result": "Diperoleh bentuk umum indeks VLRS untuk kedua pilihan $H$. Rumus eksplisitnya tidak tercantum di abstrak.",
+      "basis": "abstrak",
+      "tags": [
+        "indeks reciprocal status",
+        "graf total diperumum",
+        "komplemen graf"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v3i4.26657"
+        }
+      ],
+      "s1_record": "RB-59272",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-010",
+      "title": "Efektivitas Parameter Algoritma Cheapest Insertion Heuristic (CIH) dalam Menentukan Rute Terpendek Bus Sekolah Gratis Kota Malang",
+      "author": "V. Dayanti, M. N. Jauhari",
+      "position": 2,
+      "year": 2024,
+      "venue": "Jurnal Riset Mahasiswa Matematika 4(1)",
+      "kind": "artikel",
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Bagaimana memilih titik awal Cheapest Insertion Heuristic supaya rute bus sekolah lebih pendek, dan ukuran graf apa yang dapat membantu memilihnya?",
+      "object": "Rute bus sekolah gratis di Kota Malang, dengan data jarak antarsekolah dari Dinas Perhubungan dan Pemerintah Kota Malang.",
+      "method": "Setiap pasangan titik awal dicoba, lalu panjang rute yang dihasilkan dikorelasikan dengan jarak antartitik awal, eksentrisitas, betweenness, eigenvector, dan closeness centrality.",
+      "result": "Pemilihan titik awal menjadi lebih efektif bila memperhatikan eigenvector centrality, yang memiliki hubungan paling kuat dengan panjang rute. Nilai korelasinya tidak tercantum jelas di abstrak.",
+      "basis": "abstrak",
+      "tags": [
+        "cheapest insertion",
+        "centrality",
+        "bus sekolah",
+        "rute terpendek"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v4i1.28244"
+        }
+      ],
+      "s1_record": "RB-65184",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-011",
+      "title": "Modifikasi Algoritma Floyd-Warshall dalam Menemukan Rute Terpendek Pemadam Kebakaran di Banyuwangi",
+      "author": "W. N. Salsabila, M. N. Jauhari",
+      "position": 2,
+      "year": 2024,
+      "venue": "Jurnal Riset Mahasiswa Matematika 4(1)",
+      "kind": "artikel",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Bagaimana algoritma Floyd-Warshall yang dimodifikasi dapat dipakai untuk mencari rute terpendek mobil pemadam kebakaran di Banyuwangi?",
+      "object": "Pos pemadam kebakaran dan lokasi-lokasi kejadian di Banyuwangi yang dimodelkan sebagai graf berbobot jarak.",
+      "method": "Floyd-Warshall untuk menghitung jarak minimum antarsemua pasangan titik, dipadukan dengan langkah pemrograman dinamis untuk memilih rute terpendek.",
+      "result": "Pengujian menunjukkan rata-rata efektivitas jarak tempuh sebesar 3.45%, sehingga penulis menilai algoritma ini efektif menghasilkan jarak yang lebih pendek.",
+      "basis": "abstrak",
+      "tags": [
+        "Floyd-Warshall",
+        "pemadam kebakaran",
+        "rute terpendek",
+        "graf"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v4i1.30009"
+        }
+      ],
+      "s1_record": "RB-70235",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-012",
+      "title": "Implementasi Fuzzy Associative Memory (FAM) untuk Mengestimasi Curah Hujan di Kota Malang",
+      "author": "Q. G. D. Lestari, M. N. Jauhari",
+      "position": 2,
+      "year": 2024,
+      "venue": "Jurnal Riset Mahasiswa Matematika 3(3)",
+      "kind": "artikel",
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy"
+      ],
+      "summary": "Seberapa akurat Fuzzy Associative Memory (FAM) untuk memperkirakan curah hujan di Kota Malang?",
+      "object": "Curah hujan Kota Malang dengan variabel input suhu, kelembapan, tekanan udara, dan kecepatan angin.",
+      "method": "Fuzzy Associative Memory, gabungan logika fuzzy dan jaringan saraf tiruan, dengan fungsi keanggotaan, matriks input dan output, serta satu aturan untuk setiap data.",
+      "result": "Hasil peramalan memiliki galat MAPE sebesar 15%, yang oleh penulis dinilai cukup baik.",
+      "basis": "abstrak",
+      "tags": [
+        "fuzzy associative memory",
+        "curah hujan",
+        "peramalan",
+        "MAPE"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v3i3.23302"
+        }
+      ],
+      "s1_record": "RB-56152",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-013",
+      "title": "Penggabungan Metode Fuzzy Simple Additive Weighting dengan Rank Order Centroid sebagai Pendukung Keputusan Penilaian Kemiskinan di Jawa Timur",
+      "author": "W. N. Wike, M. N. Jauhari, A. Nasichuddin",
+      "position": 2,
+      "year": 2023,
+      "venue": "Jurnal Riset Mahasiswa Matematika 3(1), 26–33",
+      "kind": "artikel",
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy",
+        "optimasi"
+      ],
+      "summary": "Bagaimana hasil penggabungan Fuzzy Simple Additive Weighting (FSAW) dan Rank Order Centroid (ROC) sebagai pendukung keputusan untuk menilai kemiskinan di Jawa Timur?",
+      "object": "Kabupaten/kota di Jawa Timur dengan kriteria angka harapan hidup, angka melek huruf, pengeluaran per kapita, dan jumlah penduduk.",
+      "method": "FSAW dengan bobot kriteria dari ROC dan bilangan fuzzy segitiga sebagai fungsi keanggotaan. Variasi urutan bobot menghasilkan 24 aturan.",
+      "result": "Dari 24 hasil, alternatif yang paling sering menjadi prioritas adalah Kabupaten Sampang dan Kabupaten Pamekasan, yang menurut penulis paling layak menerima bantuan pemerintah.",
+      "basis": "abstrak",
+      "tags": [
+        "fuzzy SAW",
+        "rank order centroid",
+        "kemiskinan",
+        "sistem pendukung keputusan"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v3i1.22340"
+        }
+      ],
+      "s1_record": "RB-51972",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-014",
+      "title": "Penerapan Metode Fuzzy Simple Additive Weighting pada Interpretasi Hasil Penilaian Promosi Jabatan Pegawai Negeri Sipil",
+      "author": "T. H. R. Reta, E. Alisah, M. N. Jauhari",
+      "position": 3,
+      "year": 2023,
+      "venue": "Jurnal Riset Mahasiswa Matematika 2(5), 201–207",
+      "kind": "artikel",
+      "primary_field": "fuzzy",
+      "fields": [
+        "fuzzy",
+        "optimasi"
+      ],
+      "summary": "Bagaimana Fuzzy Simple Additive Weighting dipakai untuk menafsirkan hasil penilaian promosi jabatan?",
+      "object": "Hasil penilaian promosi jabatan pegawai negeri sipil.",
+      "method": "Fuzzy Simple Additive Weighting. Rincian kriteria dan bobot belum dibaca dari naskah.",
+      "result": "Hasil rinci belum dicatat dan perlu dibaca dari naskah lengkap.",
+      "basis": "judul",
+      "tags": [
+        "fuzzy SAW",
+        "pengambilan keputusan"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v2i5.22004"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-015",
+      "title": "Agglomerative Hierarchical Clustering Analysis Based on Partially-Ordered Hasse Graph of Poverty Indicators in East Java",
+      "author": "I. M. Sabara, F. Rozi, M. N. Jauhari",
+      "position": 3,
+      "year": 2023,
+      "venue": "Proceedings of ICGT 2022, Atlantis Press, 460–469",
+      "kind": "prosiding",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Daerah mana di Jawa Timur yang memiliki indikator kemiskinan serupa jika dikelompokkan dengan klasterisasi hierarki dan urutan parsial graf Hasse?",
+      "object": "Indikator kemiskinan kabupaten/kota di Jawa Timur, antara lain rasio Gini, indeks kedalaman kemiskinan, tingkat pengangguran terbuka, dan angka harapan hidup.",
+      "method": "Uji multikolinearitas, jarak Euclid, agglomerative hierarchical clustering (single dan complete linkage), lalu urutan parsial dengan graf Hasse.",
+      "result": "Single linkage memberi hasil terbaik dengan lima klaster. Klaster 5 menonjol pada rasio Gini, klaster 4 pada indeks kedalaman kemiskinan, dan klaster 1 pada pengangguran terbuka serta angka harapan hidup.",
+      "basis": "abstrak",
+      "tags": [
+        "klasterisasi hierarki",
+        "graf Hasse",
+        "urutan parsial",
+        "kemiskinan"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2991/978-94-6463-148-7_46"
+        }
+      ],
+      "s1_record": "RB-37747",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-016",
+      "title": "Implementasi Algoritma Floyd Warshall dalam Pencarian Rute Terpendek Lokasi Tower Base Transceiver Station (BTS) pada PT Citra Akses Indonusa",
+      "author": "B. N. Savitri, M. N. Jauhari, E. Alisah, H. Fahmi",
+      "position": 2,
+      "year": 2023,
+      "venue": "Jurnal Riset Mahasiswa Matematika 2(4)",
+      "kind": "artikel",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Bagaimana mencari rute terpendek bagi petugas yang mengunjungi beberapa menara BTS dengan algoritma Floyd-Warshall?",
+      "object": "Menara BTS milik PT Citra Akses Indonusa: delapan di Kabupaten Tangerang dan tiga di Kota Tangerang.",
+      "method": "Floyd-Warshall untuk mencari rute terpendek dari titik awal melewati menara-menara terpilih, lalu dibandingkan dengan rute Google Maps dalam 30 percobaan acak.",
+      "result": "Rata-rata efektivitas rute yang dihasilkan sebesar 25.54% dibandingkan rute dari Google Maps.",
+      "basis": "abstrak",
+      "tags": [
+        "Floyd-Warshall",
+        "menara BTS",
+        "rute terpendek",
+        "graf"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v2i4.16811"
+        }
+      ],
+      "s1_record": "RB-36987",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-017",
+      "title": "On the Relation of the Total Graph of a Ring and a Product of Graphs",
+      "author": "M. N. Jauhari",
+      "position": 1,
+      "year": 2022,
+      "venue": "Jurnal Matematika MANTIK 8(2), 99–104",
+      "kind": "artikel",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Kapan graf total suatu ring dapat dikenali sebagai hasil kali dua graf yang sederhana?",
+      "object": "Graf total $T(\\Gamma(\\mathbb{Z}_{2p}))$ untuk bilangan prima ganjil $p$.",
+      "method": "Penyusunan isomorfisma eksplisit antara graf total dan hasil kali Cartesius dua graf.",
+      "result": "$T(\\Gamma(\\mathbb{Z}_{2p}))$ isomorfik dengan $P_2 \\times K_p$ (hasil kali Cartesius) untuk setiap bilangan prima ganjil $p$. Isomorfisma ini telah diperiksa ulang secara komputasi untuk $p = 3, 5, 7$.",
+      "basis": "abstrak",
+      "tags": [
+        "graf total",
+        "hasil kali Cartesius",
+        "isomorfisma graf",
+        "ring modulo"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.15642/mantik.2022.8.2.99-104"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-018",
+      "title": "Implementasi Algoritma A-Star dalam Menentukan Rute Terpendek Destinasi Wisata Kota Malang",
+      "author": "R. F. Syihabuddin, M. N. Jauhari, M. Khudzaifah, H. Fahmi",
+      "position": 2,
+      "year": 2022,
+      "venue": "Jurnal Riset Mahasiswa Matematika 1(5), 236–245",
+      "kind": "artikel",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Bagaimana algoritma A-Star dapat menentukan rute terpendek dan urutan kunjungan ke beberapa tempat wisata di Kota Malang?",
+      "object": "Sekitar 43 destinasi wisata di Kota Malang, dengan satu titik awal dan beberapa destinasi terpilih.",
+      "method": "A-Star dengan nilai heuristik berupa jarak dari setiap titik ke tujuan; destinasi berikutnya dipilih di setiap langkah. Hasilnya dibandingkan dengan rute Google Maps.",
+      "result": "Dalam 30 percobaan, rute A-Star rata-rata 44.17% lebih pendek daripada rute Google Maps.",
+      "basis": "abstrak",
+      "tags": [
+        "A-Star",
+        "heuristik",
+        "rute wisata",
+        "lintasan terpendek"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v1i5.14497"
+        }
+      ],
+      "s1_record": "RB-32489",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-019",
+      "title": "Bilangan Kromatik Titik dari Dual Graf Berlian",
+      "author": "N. H. Anwar, M. N. Jauhari, D. Ismiarti",
+      "position": 2,
+      "year": 2022,
+      "venue": "Jurnal Riset Mahasiswa Matematika 1(6)",
+      "kind": "artikel",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Berapa bilangan kromatik titik pada graf dual dari graf berlian?",
+      "object": "Graf berlian $Br_n$ dan graf dualnya $Br_n^*$ sebagai graf planar.",
+      "method": "Membentuk graf dual dari gambar planar graf berlian, lalu menentukan pewarnaan titik minimum dan membuktikannya.",
+      "result": "Bilangan kromatik titik $Br_n^*$ adalah 3 untuk $n = 2$ dan $n \\ge 4$, serta 4 untuk $n = 3$.",
+      "basis": "abstrak",
+      "tags": [
+        "pewarnaan titik",
+        "bilangan kromatik",
+        "graf dual",
+        "graf berlian"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18860/jrmm.v1i6.14517"
+        }
+      ],
+      "s1_record": "RB-32660",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-020",
+      "title": "Survey on Topological Indices and Graphs Associated with a Commutative Ring",
+      "author": "Abdussakir, Sudarman, M. N. Jauhari, F. Ali",
+      "position": 3,
+      "year": 2020,
+      "venue": "Journal of Physics: Conference Series 1562, 012008",
+      "kind": "prosiding",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Indeks topologi dan graf mana yang telah dikaji pada ring komutatif, dan kombinasi mana yang belum banyak disentuh?",
+      "object": "Graf yang dibangun dari ring komutatif dan indeks topologi yang dihitung padanya.",
+      "method": "Survei pustaka.",
+      "result": "Rangkuman konsep indeks topologi, konsep graf dari ring komutatif, dan penelitian yang menghubungkan keduanya.",
+      "basis": "abstrak",
+      "tags": [
+        "indeks topologi",
+        "ring komutatif",
+        "survei"
+      ],
+      "sources": [
+        {
+          "label": "Repositori",
+          "url": "https://repository.uin-malang.ac.id/7781/"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-021",
+      "title": "Color Laplacian and Color Signless Laplacian Energy of Complement of Subgroup Graph of Dihedral Group",
+      "author": "Abdussakir, M. N. Jauhari, N. Umar, L. A. Puspitasari",
+      "position": 2,
+      "year": 2020,
+      "venue": "Prosiding ICONQUHAS, Bandung, 2–4 Oktober 2018",
+      "kind": "prosiding",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Berapa energi Laplacian warna dan energi signless Laplacian warna pada komplemen graf subgrup dari grup dihedral?",
+      "object": "Komplemen graf subgrup dari grup dihedral untuk beberapa subgrup normal.",
+      "method": "Mengenali struktur komplemen graf, lalu memakai spektrum warna yang telah diketahui untuk kelas graf tersebut.",
+      "result": "Diperoleh rumus spektrum dan energi untuk kasus yang komplemennya berupa graf kosong atau graf bipartit lengkap $K_{n,n}$. Subgrup normal lainnya dinyatakan masih terbuka oleh penulis.",
+      "basis": "naskah",
+      "tags": [
+        "energi Laplacian warna",
+        "graf subgrup",
+        "grup dihedral"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.4108/eai.2-10-2018.2295459"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-022",
+      "title": "Radius, Pusat, Diameter, dan Bilangan Radio dari Graf Flake",
+      "author": "M. N. Jauhari",
+      "position": 1,
+      "year": 2019,
+      "venue": "Prosiding SI MaNIs 3(1)",
+      "kind": "prosiding",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Berapa radius, diameter, dan bilangan radio graf flake yang memiliki struktur menyerupai dirinya sendiri?",
+      "object": "Graf flake, yaitu graf yang disusun melalui operasi berurutan dari graf komplit.",
+      "method": "Memecah graf menjadi bagian penyusunnya, lalu menurunkan sifat jarak dan pelabelan radio dari bagian tersebut.",
+      "result": "Artikel membahas radius, pusat, diameter, dan bilangan radio graf flake. Rumus persisnya belum dicatat dan perlu dibaca dari naskah lengkap.",
+      "basis": "abstrak",
+      "tags": [
+        "graf flake",
+        "bilangan radio",
+        "pelabelan radio",
+        "swaserupa"
+      ],
+      "sources": [
+        {
+          "label": "Artikel",
+          "url": "https://urj.uin-malang.ac.id/index.php/SIMANIS/article/view/1176"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-023",
+      "title": "On the Distance Spectrum and Distance Energy of Complement of Subgroup Graphs of Dihedral Group",
+      "author": "Abdussakir, E. Susanti, Turmudi, M. N. Jauhari, N. M. Ulya",
+      "position": 4,
+      "year": 2018,
+      "venue": "Journal of Physics: Conference Series 1114, 012109",
+      "kind": "prosiding",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Bagaimana spektrum jarak dan energi jarak komplemen graf subgrup dari grup dihedral?",
+      "object": "Komplemen graf subgrup grup dihedral $D_{2m}$ untuk subgrup normal $\\langle r \\rangle$, $\\langle r^2 \\rangle$, $\\langle r^2, s \\rangle$, dan $\\langle r^2, rs \\rangle$ dengan $m > 3$.",
+      "method": "Mengenali komplemen sebagai graf multipartit lengkap, lalu menghitung nilai eigen matriks jaraknya.",
+      "result": "Energi jaraknya $8(m-1)$ bila komplemennya $K_{m,m}$, dan $8(m-2)$ untuk $\\langle r^2 \\rangle$ dengan $m$ genap. Kedua rumus telah diperiksa ulang secara numerik untuk $m = 4, 6, 8, 10$. Subgrup normal lainnya dinyatakan masih terbuka.",
+      "basis": "naskah",
+      "tags": [
+        "spektrum jarak",
+        "energi jarak",
+        "graf subgrup",
+        "grup dihedral"
+      ],
+      "sources": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1088/1742-6596/1114/1/012109"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-024",
+      "title": "On the Domination Number and Chromatic Number of Flake Graph",
+      "author": "M. N. Jauhari",
+      "position": 1,
+      "year": 2014,
+      "venue": "Mathematics Education and Graph Theory (prosiding seminar, UNISMA), 551",
+      "kind": "prosiding",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Berapa bilangan dominasi dan bilangan kromatik graf flake?",
+      "object": "Graf flake, kelas graf yang diperkenalkan penulis pada 2014.",
+      "method": "Naskah lengkap belum tersedia secara daring, sehingga isinya perlu dikonfirmasi dari arsip penulis.",
+      "result": "Naskah lengkap belum tersedia secara daring, sehingga isinya perlu dikonfirmasi dari arsip penulis.",
+      "basis": "judul",
+      "tags": [
+        "graf flake",
+        "bilangan dominasi",
+        "bilangan kromatik"
+      ],
+      "sources": [
+        {
+          "label": "Dirujuk pada artikel 2019",
+          "url": "https://urj.uin-malang.ac.id/index.php/SIMANIS/article/view/1176"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-025",
+      "title": "Magic Labelings of Distance at Most 2",
+      "author": "R. Simanjuntak, M. Elviyenti, M. N. Jauhari, A. S. Praja, I. A. Purwasih",
+      "position": 3,
+      "year": 2013,
+      "venue": "arXiv:1312.7633",
+      "kind": "pracetak",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Graf mana yang titiknya dapat dilabeli sehingga jumlah label pada setiap lingkungan-$D$ selalu sama?",
+      "object": "Graf ajaib jarak-$D$ dengan $D \\subseteq \\{0,1,2\\}$, termasuk graf siklus.",
+      "method": "Penurunan syarat perlu atau syarat cukup, sebagian memperluas syarat yang telah diketahui untuk $D = \\{1\\}$.",
+      "result": "Diperoleh syarat keberadaan pelabelan ajaib jarak-$D$, kajian pada siklus, dan kajian untuk $D \\subseteq \\{0,1,2\\}$.",
+      "basis": "abstrak",
+      "tags": [
+        "pelabelan ajaib jarak",
+        "lingkungan jarak",
+        "siklus"
+      ],
+      "sources": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/1312.7633"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-026",
+      "title": "Fungsi Iterasi dari Subdivisi dan Operasi Graf Garis pada Graf",
+      "author": "N. Jauhari",
+      "position": 1,
+      "year": 2013,
+      "venue": "Institut Teknologi Bandung",
+      "kind": "tesis",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Apa yang terjadi pada suatu graf bila subdivisi dan operasi graf garis diterapkan berulang kali?",
+      "object": "Iterasi operasi subdivisi dan operasi graf garis pada graf.",
+      "method": "Naskah lengkap belum tersedia secara daring, sehingga isinya perlu dikonfirmasi dari arsip penulis.",
+      "result": "Naskah lengkap belum tersedia secara daring, sehingga isinya perlu dikonfirmasi dari arsip penulis.",
+      "basis": "judul",
+      "tags": [
+        "graf garis",
+        "subdivisi",
+        "iterasi operasi graf"
+      ],
+      "sources": [
+        {
+          "label": "Google Scholar",
+          "url": "https://scholar.google.com/citations?user=e7wisUMAAAAJ"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-027",
+      "title": "Indeks Jumlah Jarak Eksentrik Graf Invers dari Grup Quaternion Diperumum",
+      "author": "M. N. Jauhari",
+      "position": 1,
+      "year": 2023,
+      "venue": "Laporan penelitian, LP2M UIN Malang",
+      "kind": "laporan",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Bagaimana rumus indeks jumlah jarak eksentrik pada graf invers grup quaternion diperumum?",
+      "object": "Graf invers dari grup quaternion diperumum berorde $4n$, $n \\ge 2$.",
+      "method": "Menentukan pola ketetanggaan, jarak, dan eksentrisitas titik-titik graf, lalu menurunkan rumus umumnya.",
+      "result": "Penelitian menghasilkan rumus umum indeks jumlah jarak eksentrik untuk keluarga graf tersebut. Rumus eksplisitnya tidak tercantum di abstrak.",
+      "basis": "abstrak",
+      "tags": [
+        "jumlah jarak eksentrik",
+        "graf invers",
+        "grup quaternion diperumum"
+      ],
+      "sources": [
+        {
+          "label": "Repositori",
+          "url": "https://repository.uin-malang.ac.id/17674/"
+        }
+      ],
+      "s1_record": "RB-50448",
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-028",
+      "title": "Segmentasi Citra dengan Graf Pohon Merentang Minimum",
+      "author": "M. N. Jauhari",
+      "position": 1,
+      "year": 2017,
+      "venue": "Laporan penelitian, Fakultas Sains dan Teknologi UIN Malang",
+      "kind": "laporan",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "optimasi"
+      ],
+      "summary": "Bagaimana pohon merentang minimum dipakai untuk memisahkan daerah pada citra?",
+      "object": "Citra yang dimodelkan sebagai graf dan pohon merentang minimumnya.",
+      "method": "Naskah lengkap belum tersedia secara daring, sehingga isinya perlu dikonfirmasi dari arsip penulis.",
+      "result": "Naskah lengkap belum tersedia secara daring, sehingga isinya perlu dikonfirmasi dari arsip penulis.",
+      "basis": "judul",
+      "tags": [
+        "pohon merentang minimum",
+        "segmentasi citra"
+      ],
+      "sources": [
+        {
+          "label": "Repositori",
+          "url": "https://repository.uin-malang.ac.id/3007/"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-029",
+      "title": "Operasi Graf Garis dan Subdivisi pada Komplemen Graf Konjungsi dari Grup Dihedral",
+      "author": "M. N. Jauhari",
+      "position": 1,
+      "year": 2016,
+      "venue": "Laporan penelitian, Fakultas Sains dan Teknologi UIN Malang",
+      "kind": "laporan",
+      "primary_field": "graf",
+      "fields": [
+        "graf"
+      ],
+      "summary": "Seperti apa graf garis dan subdivisi dari komplemen graf konjungsi grup dihedral?",
+      "object": "Komplemen graf konjungsi grup dihedral beserta graf garis dan subdivisinya.",
+      "method": "Naskah lengkap belum tersedia secara daring, sehingga isinya perlu dikonfirmasi dari arsip penulis.",
+      "result": "Naskah lengkap belum tersedia secara daring, sehingga isinya perlu dikonfirmasi dari arsip penulis.",
+      "basis": "judul",
+      "tags": [
+        "graf garis",
+        "subdivisi",
+        "grup dihedral"
+      ],
+      "sources": [
+        {
+          "label": "Repositori",
+          "url": "https://repository.uin-malang.ac.id/2881/"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "PB-030",
+      "title": "Pelabelan Radio dan Bilangan Radio pada Beberapa Kelas Graf",
+      "author": "M. N. Jauhari",
+      "position": 1,
+      "year": 2015,
+      "venue": "Laporan penelitian, Fakultas Sains dan Teknologi UIN Malang",
+      "kind": "laporan",
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "kombinatorika"
+      ],
+      "summary": "Berapa bilangan radio pada beberapa kelas graf yang dikaji?",
+      "object": "Beberapa kelas graf; daftar kelasnya perlu dikonfirmasi dari naskah.",
+      "method": "Naskah lengkap belum tersedia secara daring, sehingga isinya perlu dikonfirmasi dari arsip penulis.",
+      "result": "Naskah lengkap belum tersedia secara daring, sehingga isinya perlu dikonfirmasi dari arsip penulis.",
+      "basis": "judul",
+      "tags": [
+        "pelabelan radio",
+        "bilangan radio"
+      ],
+      "sources": [
+        {
+          "label": "Repositori",
+          "url": "https://repository.uin-malang.ac.id/2951/"
+        }
+      ],
+      "s1_record": null,
+      "extensions": [],
+      "updated": "2026-12-22"
+    }
+  ]
+}
