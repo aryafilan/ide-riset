@@ -12,7 +12,7 @@ PUB = {"id", "title", "author", "position", "year", "venue", "kind", "primary_fi
 EXT = {"id", "title", "proposal", "importance", "gap", "nearest_works", "target_result", "risk", "venues",
        "detail_level", "checked", "origin", "status", "idea_id", "created", "updated"}
 IDEA = {"id", "title", "slug", "path", "primary_field", "fields", "summary", "object", "importance", "potential",
-        "contribution", "exploration", "related", "status", "tags", "checked", "created", "updated"}
+        "contribution", "exploration", "related", "labels", "status", "tags", "checked", "created", "updated"}
 HEADINGS = ("Sekilas", "Masalah Penelitian", "Celah Riset", "Artikel Terdekat", "Kontribusi yang Ditargetkan",
             "Bukti Awal", "Rencana Pembuktian dan Komputasi", "Relevansi Penerapan", "Risiko dan Jalan Mundur",
             "Calon Jurnal", "Pertanyaan Terbuka", "Riwayat Revisi")
@@ -77,7 +77,8 @@ def main():
         if not check(set(d) == IDEA, f"{p}: kunci salah: {sorted(set(d) ^ IDEA)}"): continue
         check(re.fullmatch(r"RS-\d{4,}", p) and p not in seen, f"{p}: ID salah atau ganda"); seen.add(p)
         check(d["path"] == f"ideas/{p}-{d['slug']}.md", f"{p}: path salah"); paths.add(d["path"]); fields_ok(p, d)
-        check(d["status"] in {"draft", "ready", "archived"}, f"{p}: status salah")
+        check(d["status"] in {"active", "draft", "ready", "archived"}, f"{p}: status salah")
+        check(isinstance(d["labels"], list) and set(d["labels"]) <= {"S3"}, f"{p}: label salah")
         check(d["status"] != "ready" or day(d["checked"]), f"{p}: status ready memerlukan tanggal cek literatur")
         check(d["checked"] is None or day(d["checked"]), f"{p}: checked salah")
         check(all(day(d[k]) for k in ("created", "updated")), f"{p}: tanggal salah")

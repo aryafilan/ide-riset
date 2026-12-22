@@ -1,7 +1,7 @@
 "use strict";
 const REPO = "https://github.com/aryafilan/ide-riset";
 const FIELD = {graf:"Teori Graf",fuzzy:"Fuzzy",optimasi:"Optimasi",kombinatorika:"Kombinatorika"};
-const STATUS = {new:"Ide Riset",developable:"Bisa Dikembangkan",completed:"Menunggu Telaah",archived:"Arsip"};
+const STATUS = {active:"Sedang Diteliti",new:"Ide Riset",developable:"Bisa Dikembangkan",completed:"Menunggu Telaah",archived:"Arsip"};
 const ORIGINS = {agent:"Usulan pengembangan",pemilik:"Usulan pengembangan",abstrak:"Saran pengembangan dari abstrak"};
 const DATA = {"tidak-diperlukan":"Tidak diperlukan",sintetis:"Sintetis",terbuka:"Terbuka","perlu-izin":"Perlu izin","belum-dipastikan":"Belum dipastikan"};
 const byId = id => document.getElementById(id);
@@ -29,7 +29,7 @@ function showMessage(title, description, showLinks=false) {
   message.hidden=false;
 }
 function statusOf(entry) {
-  if (entry.kind==="idea") return entry.data.status==="archived" ? "archived" : "new";
+  if (entry.kind==="idea") return {archived:"archived",active:"active"}[entry.data.status] || "new";
   return entry.data.extensions.some(p=>p.status==="open") ? "developable" : "completed";
 }
 function normalize(value) {
@@ -48,11 +48,11 @@ function buildEntries() {
     const d=entry.data;
     const related=entry.kind==="idea" ? (parents.get(d.id)||[]) : [];
     const text=[d.id,d.title,d.summary,d.author,d.venue,d.year,d.object,d.method,d.result,d.importance,d.potential,d.contribution,...(d.exploration||[]),...(d.applications||[]),
-      ...(d.tags||[]),...d.fields.map(f=>FIELD[f]||f),...d.fields,
+      ...(d.tags||[]),...(d.labels||[]),...d.fields.map(f=>FIELD[f]||f),...d.fields,
       ...(d.extensions||[]).flatMap(p=>[p.id,p.title,p.proposal,p.gap,p.target_result]),...related.flatMap(r=>[r.title,r.author,r.year,r.summary])];
     return {...entry,haystack:normalize(text.join(" "))};
   });
-  const rank={new:0,developable:1,completed:2,archived:3};
+  const rank={active:0,new:1,developable:2,completed:3,archived:4};
   entries.sort((a,b)=>rank[statusOf(a)]-rank[statusOf(b)] ||
     (b.data.year||0)-(a.data.year||0) || b.data.updated.localeCompare(a.data.updated) || a.data.title.localeCompare(b.data.title,"id"));
 }
@@ -61,7 +61,7 @@ function matches(entry) {
   if(pinnedOnly && !prefs.hasPin(d.id)) return false;
   if(selectedField!=="all" && !d.fields.includes(selectedField)) return false;
   if(status.value!=="all" && statusOf(entry)!==status.value) return false;
-  if(year.value!=="all" && (year.value==="unresearched" ? entry.kind!=="idea" : entry.kind!=="history" || String(d.year)!==year.value)) return false;
+  if(year.value!=="all" && (year.value==="unresearched" ? statusOf(entry)!=="new" : entry.kind!=="history" || String(d.year)!==year.value)) return false;
   return normalize(search.value).split(/\s+/).filter(Boolean).every(term=>entry.haystack.includes(term));
 }
 function ideaDetail(d) {
@@ -149,14 +149,15 @@ function entryNode(entry) {
   const box=element("details",null,"history-record "+(entry.kind==="idea"?"new-record":"past-record"));box.id=d.id;
   const row=element("summary");
   const title=element("span",null,"history-topic");title.append(element("span",d.title));
-  const author=element("span",entry.kind==="history"?d.author:"Belum diteliti","history-author");
+  const author=element("span",entry.kind==="history"?d.author:state==="active"?"M. N. Jauhari":"Belum diteliti","history-author");
   if(entry.kind==="history") author.append(element("span",String(d.year),"history-year"));
   const fields=element("span",null,"history-fields");
+  (d.labels||[]).forEach(x=>fields.append(element("span",x,"history-field label-chip")));
   d.fields.forEach(f=>fields.append(element("span",FIELD[f]||f,"history-field")));
   const n=entry.kind==="history"?d.extensions.filter(p=>p.status==="open").length:0;
   const label=element("span",STATUS[state],"history-status "+state);
   if(n>1){const c=element("span",String(n),"count-badge");c.title=n+" arah pengembangan terbuka";c.setAttribute("aria-label",n+" arah pengembangan");label.append(c);}   // lencana angka hanya bila lebih dari satu
-  label.title={new:"Ide riset baru",developable:"Publikasi yang sudah memiliki arah pengembangan",completed:"Publikasi yang arah pengembangannya belum ditelaah",archived:"Ide yang sudah diarsipkan"}[state];
+  label.title={active:"Penelitian yang sedang berjalan",new:"Ide riset baru",developable:"Publikasi yang sudah memiliki arah pengembangan",completed:"Publikasi yang arah pengembangannya belum ditelaah",archived:"Ide yang sudah diarsipkan"}[state];
   row.append(title,author,fields,label,prefs.pinButton(d.id,d.title),element("span",d.summary,"history-preview"));
   prefs.bindCardSummary(row,()=>openCard(entry));
   box.append(row,entry.kind==="idea"?ideaDetail(d):historyDetail(d));return box;
@@ -165,7 +166,7 @@ function refreshCounts() {
   const n=state=>entries.filter(e=>statusOf(e)===state).length;
   stat.textContent=entries.length+" judul";
   syncPinFilter();
-  stat.title=n("new")+" ide riset · "+n("developable")+" bisa dikembangkan · "+n("completed")+" menunggu telaah"+(n("archived")?" · "+n("archived")+" arsip":"");
+  stat.title=n("active")+" sedang diteliti · "+n("new")+" ide riset · "+n("developable")+" bisa dikembangkan · "+n("completed")+" menunggu telaah"+(n("archived")?" · "+n("archived")+" arsip":"");
   for(const f of ["all",...Object.keys(FIELD)]) {
     const node=document.querySelector('[data-count="'+f+'"]');
     if(node) node.textContent=String(f==="all"?entries.length:entries.filter(e=>e.data.fields.includes(f)).length);
@@ -190,7 +191,7 @@ function render() {
   if(cards.textContent.includes("$")) typeset(cards);   // rumus LaTeX pada judul, ringkasan, dan detail
   message.hidden=true;
   byId("reset").classList.toggle("is-idle",!(search.value.trim()||status.value!=="all"||year.value!=="all"||pinnedOnly||selectedField!=="all"));
-  results.textContent=filtered.length+" dari "+entries.length+" judul · "+filtered.filter(e=>statusOf(e)==="new").length+" ide riset · "+filtered.filter(e=>statusOf(e)==="developable").length+" bisa dikembangkan · "+filtered.filter(e=>statusOf(e)==="completed").length+" menunggu telaah"+(filtered.some(e=>statusOf(e)==="archived")?" · "+filtered.filter(e=>statusOf(e)==="archived").length+" arsip":"");
+  results.textContent=filtered.length+" dari "+entries.length+" judul · "+filtered.filter(e=>statusOf(e)==="active").length+" sedang diteliti · "+filtered.filter(e=>statusOf(e)==="new").length+" ide riset · "+filtered.filter(e=>statusOf(e)==="developable").length+" bisa dikembangkan · "+filtered.filter(e=>statusOf(e)==="completed").length+" menunggu telaah"+(filtered.some(e=>statusOf(e)==="archived")?" · "+filtered.filter(e=>statusOf(e)==="archived").length+" arsip":"");
   if(!entries.length)showMessage("Belum ada judul yang tercatat","Ide dan publikasi akan tampil di sini setelah ditambahkan pengelola.");
   else if(!filtered.length)showMessage(pinnedOnly?"Tidak ada judul dipin yang cocok":"Tidak ada penelitian yang cocok",pinnedOnly?"Pin dulu judul yang menarik, atau ubah filter.":"Coba kata kunci lain atau hapus filter.");
 }
@@ -380,6 +381,7 @@ function setReaderMeta(data) {
   const fields=(data.fields||[]).map(f=>FIELD[f]||f);
   const tags=data.tags||[];
   readerMeta.replaceChildren();
+  (data.labels||[]).forEach(x=>readerMeta.append(element("span",x,"reader-meta-field label-chip")));
   fields.forEach(f=>readerMeta.append(element("span",f,"reader-meta-field")));
   if(tags.length) readerMeta.append(element("span",(fields.length?"· ":"")+tags.join(" · "),"reader-meta-tags"));
   readerMeta.setAttribute("aria-label",[

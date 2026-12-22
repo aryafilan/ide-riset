@@ -41,6 +41,7 @@ Satu karya mendapat nol sampai tiga arah. Nol lebih baik daripada arah yang lema
 
 ## Status Ide
 
+- `active`: sedang diteliti pemilik di luar repo ini.
 - `draft`: masalah tercatat, cek kebaruan atau bukti awal belum lengkap.
 - `ready`: celah, artikel terdekat, bukti awal, target hasil, dan risiko sudah lengkap. Bukan jaminan kebaruan atau penerimaan jurnal.
 - `archived`: tidak dilanjutkan, disertai alasan.

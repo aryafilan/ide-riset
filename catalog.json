@@ -1,4 +1,81 @@
 {
   "schema_version": 1,
-  "ideas": []
+  "ideas": [
+    {
+      "id": "RS-0001",
+      "title": "Penguatan Eksak Dua Sisi untuk Konektivitas Max-Product pada Graf Fuzzy",
+      "slug": "penguatan-eksak-dua-sisi",
+      "path": "ideas/RS-0001-penguatan-eksak-dua-sisi.md",
+      "summary": "Jika paling banyak dua sisi boleh diperkuat dengan anggaran terbatas, sisi mana yang dipilih dan berapa penguatannya agar konektivitas jaringan menjadi yang terbaik?",
+      "object": "Graf fuzzy tak berarah dengan paling banyak dua sisi yang diperkuat dan total penguatan yang dibatasi.",
+      "importance": "Penguatan dua sisi dapat saling memengaruhi, sehingga memilih sisi terbaik satu per satu belum tentu menghasilkan pasangan terbaik.",
+      "potential": "Algoritma yang menghasilkan solusi optimal beserta jaminan matematisnya.",
+      "contribution": "Penyelesaian eksak, bukan hampiran, untuk masalah penguatan paling banyak dua sisi.",
+      "exploration": [
+        "Struktur solusi optimal",
+        "Algoritma eksak",
+        "Kelas graf khusus"
+      ],
+      "related": [
+        "RS-0002"
+      ],
+      "tags": [
+        "exact-2",
+        "max-product",
+        "graf fuzzy",
+        "penguatan sisi"
+      ],
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "fuzzy",
+        "optimasi"
+      ],
+      "status": "active",
+      "labels": [
+        "S3"
+      ],
+      "checked": null,
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "RS-0002",
+      "title": "Structure-Guided Neighborhood Search untuk Penguatan Konektivitas Max-Product",
+      "slug": "sgns-penguatan-konektivitas",
+      "path": "ideas/RS-0002-sgns-penguatan-konektivitas.md",
+      "summary": "Dapatkah struktur graf menuntun pencarian sisi yang perlu diperkuat, ketika kemungkinannya terlalu banyak untuk diperiksa satu per satu?",
+      "object": "Graf fuzzy tak berarah dengan batas banyaknya sisi yang diperkuat dan batas total penguatan.",
+      "importance": "Banyaknya kombinasi sisi tumbuh cepat, sehingga jaringan yang lebih besar memerlukan pencarian yang terarah.",
+      "potential": "Penjelasan kapan informasi struktur membantu pencarian dan kapan tidak.",
+      "contribution": "Metode pencarian yang dituntun struktur graf, disertai pembandingan yang adil terhadap metode lain.",
+      "exploration": [
+        "Peran informasi struktur",
+        "Pembandingan dengan anggaran evaluasi yang sama",
+        "Pengaruh bentuk graf"
+      ],
+      "related": [
+        "RS-0001"
+      ],
+      "tags": [
+        "SGNS",
+        "max-product",
+        "graf fuzzy",
+        "metaheuristik"
+      ],
+      "primary_field": "graf",
+      "fields": [
+        "graf",
+        "fuzzy",
+        "optimasi"
+      ],
+      "status": "active",
+      "labels": [
+        "S3"
+      ],
+      "checked": null,
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    }
+  ]
 }

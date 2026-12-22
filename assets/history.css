@@ -185,3 +185,9 @@
 .history-proposal-list:has(> .history-proposal:nth-child(2)) .history-proposal::before {
   content: "Arah " counter(arah); display: block; margin-bottom: 3px; font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; opacity: .7; }
 .history-proposal.closed { background: var(--soft); border-color: var(--proposal-closed-line, #b7c2bc); }
+
+/* Label jenjang (misalnya S3) dan status penelitian yang sedang berjalan. */
+.history-field.label-chip, .reader-meta-field.label-chip { background: #8a5a00; border-color: #8a5a00; color: #fff; font-weight: 750; }
+.history-status.active { background: #fbf0d6; color: #6b4600; }
+:root[data-theme="dark"] .history-status.active { background: #45391e; color: #ffda90; }
+:root[data-theme="dark"] .reader-meta-field.label-chip { background: #8a5a00; border-color: #8a5a00; color: #fff; }

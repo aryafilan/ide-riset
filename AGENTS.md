@@ -26,6 +26,8 @@ Periksa visibilitas repo sebelum menulis arah atau ide: `gh api repos/aryafilan/
 
 Riwayat Git menyimpan isi yang sudah dihapus. Karena itu, jangan pernah menulis bagian rahasia selama repo masih publik. Jangan mengubah visibilitas repo; itu keputusan pemilik. Jangan memuat data pribadi, naskah pihak lain, atau kredensial.
 
+Label `S3` pada `labels` menandai riset doktoral. Entrinya hanya memuat masalah dan tujuan. Jangan menyalin teorema, contoh penyangkal, hasil eksperimen, atau tautan dari repo privatnya. Isinya hanya diubah atas permintaan pemilik.
+
 ## 4. Prosedur
 
 1. `git pull --rebase origin main`, lalu baca STATUS.md dan RESEARCH-GUIDELINES.md.
