@@ -2,7 +2,7 @@
 
 - **Asal:** PB-001
 - **Bidang:** optimasi, fuzzy
-- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB
+- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB, 2026-12-23 pukul 02.32 WIB (penguji)
 
 ## Masalah
 
@@ -22,25 +22,33 @@ Bobot kriteria pada TOPSIS dan Fuzzy TOPSIS jarang diketahui dengan pasti. Yang 
 - [Relatively Robust Multicriteria Decisions](https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00510): ketahanan terhadap semua bobot untuk fungsi jumlah berbobot. TOPSIS tidak ditemukan pada bagian yang terbaca.
 - [Boveroux, Carvalho, Lodi, dan Louveaux (2026), On the Complexity of Linear Programs with Parametric Constraint Matrices](https://arxiv.org/pdf/2610.20422): kompleksitas program linear dengan satu parameter pada matriks kendala.
 - [Utility Inspired Generalizations of TOPSIS (2025)](https://arxiv.org/html/2504.08014): perumuman agregasi TOPSIS untuk bobot tertentu.
+- [Tarim dkk. (2026), Sensitivity analysis and weight stability intervals for use with Compromise Programming](https://globalresearchspace.com/space?star=W7241638920): kisaran bobot yang mempertahankan peringkat berdasarkan jarak ke titik ideal. Terbit 29 November 2026. Hanya halaman ringkasannya yang terbuka.
+- [O'Shea dkk. (2026), Weight stability intervals for multi-criteria decision analysis using the weighted sum model](https://research.ucc.ie/en/publications/weight-stability-intervals-for-multi-criteria-decision-analysis-u/): kisaran kestabilan bobot pada model jumlah berbobot. Hanya abstraknya yang terbuka.
+- [Exact and stochastic methods for robustness analysis in the context of Imprecise Data Envelopment Analysis (2023)](https://link.springer.com/article/10.1007/s12351-023-00755-z): dominasi yang pasti dan yang mungkin pada rasio efisiensi. TOPSIS tidak dibahas.
+- [The General Stability of Ranking (2026)](https://arxiv.org/html/2607.01546): kestabilan peringkat pada ruang bobot untuk fungsi skor linear. TOPSIS tidak dibahas.
 
 Sebagian halaman di atas hanya terbaca sebagian, sehingga perlu dibaca ulang secara penuh.
 
 ## Celah
 
-Pada artikel yang diperiksa, perbandingan dua alternatif di bawah bobot yang sama untuk seluruh kisaran bobot belum dibahas dengan jaminan eksak. Pencarian ulang dengan istilah un-weighted TOPSIS menemukan model yang mengoptimalkan kedekatan tiap alternatif dalam kisaran bobot. Pada halaman yang terbuka, kompleksitas model itu belum dibahas.
+Pada artikel yang diperiksa, perbandingan dua alternatif di bawah bobot yang sama untuk seluruh kisaran bobot belum dibahas dengan jaminan eksak. Pencarian ulang dengan istilah un-weighted TOPSIS menemukan model yang mengoptimalkan kedekatan tiap alternatif dalam kisaran bobot. Pada halaman yang terbuka, kompleksitas model itu belum dibahas. Pencarian ulang pada sesi penguji dengan istilah weight stability interval, dominasi rasio, dan ruang bobot tidak menemukan artikel yang mendahului masalah ini. Karya terdekat yang baru ditemukan ialah Tarim dkk. (2026).
 
 ## Pertanyaan
 
 1. Seberapa sulit masalah ini secara komputasi, dan apa pengaruh bentuk himpunan bobot?
 2. Apakah jawabannya berbeda untuk dua alternatif dan untuk banyak alternatif?
 3. Bagaimana pengaruh jarak fuzzy dibandingkan dengan jarak Euclid biasa?
+4. Apa perbedaan mendasar antara masalah ini dan kestabilan bobot pada compromise programming?
+5. Seberapa besar arti hasilnya bila banyaknya kriteria kecil, seperti pada penerapan umumnya?
 
 ## Belum Terbuka
 
 - Naskah lengkap Liern dan Pérez-Gladish (2022), karena halaman yang terbuka hanya memuat abstrak.
 - Bouslah dkk. (2023) di International Transactions in Operational Research, karena situsnya menolak akses.
 - Naskah lengkap Salo dan Punkka perlu dibaca ulang.
+- Naskah lengkap Tarim dkk. (2026) dan O'Shea dkk. (2026).
+- Sensitivity analysis on PROMETHEE and TOPSIS weights (2014), karena situsnya menolak akses.
 
 ## Langkah Berikutnya
 
-Tahap Penguji pada sesi lain. Baca dahulu catatan lengkap dari pemilik, lalu periksa naskah lengkap Liern dan Pérez-Gladish (2022), karya yang mengutipnya, dan literatur optimasi pecahan.
+Penelaahan pertama selesai dan gagasan ini belum gugur, tetapi ditahan pada tahap Penguji. Cocokkan hasil telaah dengan catatan lengkap dari pemilik, baca naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022), lalu jawab pertanyaan 4 dan 5.
