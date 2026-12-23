@@ -1,5 +1,5 @@
 """L-002, Teorema 7: algoritma kueri B u {f} untuk memastikan k-klaster, dan uji
-   (i) kueri <= (beta_k+1)*OPT, (ii) klaim per putaran pada bukti (tiga letak ambang sertifikat).
+   (i) kueri <= OPT + beta_k*min(OPT, n-k) (Teorema 8, lebih kuat daripada (beta_k+1)*OPT), (ii) klaim per putaran pada bukti (tiga letak ambang sertifikat).
    Argumen: benih detik nmaks Umaks mode   (mode 0: bobot acak; 1: lawan serakah acak)"""
 import random, sys, time, itertools
 from struktur_partisi import comps, partitions
@@ -109,7 +109,7 @@ if __name__ == "__main__":
         q = sum(len(B) + (f is not None) for _, _, B, f in log)
         r, sols, P = opt(n, E, [x[0] for x in iv], [x[1] for x in iv], w, k); bk = beta_k(n, E, k)
         x = q / r / (bk + 1); big[bk] = max(big.get(bk, 0), q / r)
-        if x > 1 + 1e-9: bad += 1; print("LANGGAR", n, E, iv, k, w, q, r, bk, flush=True)
+        if q > r + bk * min(r, n - k): bad += 1; print("LANGGAR", n, E, iv, k, w, q, r, bk, flush=True)
         for t, Q in sols:                      # klaim per putaran
             for a, b, B, f in log:
                 S = set(B) | ({f} if f is not None else set())

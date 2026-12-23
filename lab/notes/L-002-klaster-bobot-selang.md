@@ -2,8 +2,8 @@
 
 - **Asal:** PB-028 (segmentasi citra dengan pohon merentang minimum)
 - **Bidang:** optimasi pada graf, algoritma, graf fuzzy
-- **Tahap:** Penguji (telaah pertama selesai; Teorema 7 masih perlu ditelaah sesi lain)
-- **Sesi:** 2026-12-23 pukul 20.32 WIB; 2026-12-23 pukul 23.32 WIB (penguji)
+- **Tahap:** Matang (Teorema 7 lolos telaah sesi lain; Teorema 8, 9, dan Proposisi 10 baru dan menunggu telaah)
+- **Sesi:** 2026-12-23 pukul 20.32 WIB; 2026-12-23 pukul 23.32 WIB (penguji); 2026-12-24 pukul 02.32 WIB (penguji kedua)
 
 ## Masalah
 
@@ -43,6 +43,17 @@ Dibuka pada sesi 23.32:
 Artikel Cicalese dan Laber tentang rasio fungsi berbiaya belum berhasil dibuka secara lengkap.
 
 Sebagian besar halaman panjang di atas hanya terbaca sebagian.
+
+Dibuka pada sesi 2026-12-24 pukul 02.32 (dibaca lewat ringkasan halaman, sebagian terpotong):
+
+- [Uncertainty Exploration: Algorithms, Competitive Analysis, and Computational Experiments (disertasi, CWI)](https://ir.cwi.nl/pub/28413/28413D.pdf): merangkum nilai ke-$k$ ($OPT+k$), himpunan termurah ($d\cdot OPT+d$), dan rasio 2 yang mencirikan basis matroid di antara sistem himpunan. Klaster, komponen, dan flat tidak ditemukan pada bagian yang terbaca (sekitar seperempat naskah).
+- [Round-Competitive Algorithms for Uncertainty Problems with Parallel Queries](https://ar5iv.labs.arxiv.org/html/2101.05032): pengurutan, minimum, dan seleksi, dihitung dalam putaran. Struktur graf atau matroid tidak ditemukan pada bagian yang terbaca.
+- [Stochastic Minimum Spanning Tree Identification with Binary Weights (2026)](https://arxiv.org/pdf/2610.40844): memastikan pohon merentang minimum pada bobot biner acak. Ikatan dipakai sebagai batas bawah pada satu lema, bukan sebagai rasio, dan partisi tidak dipastikan.
+- [Active Clustering: Robust and Efficient Hierarchical Clustering using Adaptively Selected Similarities](https://arxiv.org/pdf/1102.3887): $O(N\log N)$ kueri bila klasternya terpisah tegas. Tidak ada selang bobot atau perbandingan dengan sertifikat.
+- [Almost Asymptotically Optimal Active Clustering Through Pairwise Observations (2026)](https://arxiv.org/pdf/2602.05690): jawaban Bernoulli dan batas asimtotik, bukan rasio kompetitif.
+- [Computing the Largest Bond and the Maximum Connected Cut of a Graph](https://arxiv.org/abs/2007.04513), dibuka ulang: NP-sukar pada graf planar bipartit dan graf split, serta tidak dapat dihampiri dengan faktor konstan kecuali P = NP.
+
+Tidak terbaca pada sesi ini: naskah lengkap Cicalese dan Laber (SODA 2006), karena alamat naskahnya tidak dapat dibuka dan [halaman katalognya](https://pub.uni-bielefeld.de/record/2499677) tidak memuat abstrak; serta [The minimum cost query problem on matroids with uncertainty areas](https://arxiv.org/html/1904.11668.pdf), karena layanan pengambil halaman sedang dibatasi pada dua percobaan. Keduanya perlu dibaca sebelum naskah ditulis.
 
 ## Celah
 
@@ -120,7 +131,7 @@ Dugaan semula: untuk setiap graf terhubung $G$ dan setiap $k$ ada algoritma dete
 
 Pada kedua cabang algoritma memakai $\beta+1$ kueri, sedangkan sertifikatnya berukuran $1$. Uji sesi 20.32 melewatkannya karena kisi $1/2$ hanya memberi satu nilai di dalam $(1,2)$, padahal lawan memerlukan dua.
 
-## Teorema 7 (kueri pada $k$ tetap, rasio tepat). Terbukti, menunggu telaah sesi lain
+## Teorema 7 (kueri pada $k$ tetap, rasio tepat). Terbukti, lolos telaah sesi 2026-12-24 pukul 02.32
 
 **Parameter.** Untuk $2\le k\le n-1$, misalkan $\beta_k(G)$ banyak sisi terbanyak di antara dua bagian pada suatu partisi $V$ menjadi $k+1$ bagian terhubung.
 
@@ -139,6 +150,8 @@ Ambil $F\subset F'$ yang mencapai $\beta_r$ dan $f\notin F'$, yang ada karena $r
 Pada suatu keadaan dengan batas kini $l,u$ (elemen terkueri memiliki $l=u=w$), misalkan $a$ bobot elemen ke-$r$ Kruskal menurut $u$ dan $b$ bobot elemen ke-$(r+1)$ menurut $l$. Seri dipecah menurut indeks. *Hasilnya pasti jika dan hanya jika $a<b$, atau $a=b$ dari dua elemen berbeda.*
 
 **Bukti.** Menurut Teorema 5, hasil pasti jika dan hanya jika ada $\tau$ dengan $\mathrm{rank}\{u<\tau\}\ge r\ge\mathrm{rank}\{l<\tau\}$. Karena $\{u<\tau\}\subseteq\{l<\tau\}$, kedua himpunan itu merentang flat yang sama. Syarat pertama berarti $\tau>a$ dan syarat kedua berarti $\tau\le b$, dengan penyesuaian pada nilai seri. $\square$
+
+**Aturan seri (diperjelas pada sesi 02.32).** Pada nilai yang sama, urutannya adalah batas atas elemen yang belum dikueri, lalu bobot yang sudah diketahui, lalu batas bawah elemen yang belum dikueri. Indeks hanya memecah seri di dalam jenis yang sama. Aturan ini setara dengan mengganti $(l,u)$ oleh $(l+\varepsilon,u-\varepsilon)$. Penggantian itu tidak menambah $OPT$, karena sertifikat tetap sah pada selang yang lebih sempit. Seri antara bobot yang diketahui dan ujung selang sudah dikecualikan oleh ketentuan generik. Tanpa pengecualian itu Lema P1 dapat keliru: elemen terkueri dengan $w=a$ dan elemen lain dengan $l=a$ memberi "$a=b$ dari dua elemen berbeda", padahal hasilnya belum tentu pasti. Kode memakai ujung selang yang digeser sedikit, sehingga ujinya tidak terpengaruh.
 
 Selama belum pasti, $b\le a$, dan $b=a$ hanya bila keduanya berasal dari satu elemen $e^*$ yang bobotnya sudah diketahui.
 
@@ -164,7 +177,7 @@ Misalkan $Q$ sertifikat terkecil, $\tau^*$ ambangnya yang generik, dan $P^*$ has
 Karena $b$ tidak turun dan $a$ tidak naik, letak $\tau^*$ hanya dapat berpindah dari kasus tengah ke salah satu dari dua kasus lain, lalu menetap.
 
 - **Tengah, $b<\tau^*<a$.** Semua elemen yang dikueri memenuhi $l<\tau^*<u$ dan berada di luar $C\supseteq\mathrm{cl}(M)$. Elemen silangnya berada di $Q_s$ dan elemen dalamnya dihitung oleh Lema P2.
-- **Rendah, $\tau^*<b$ (atau $\tau^*<w_{e^*}$ bila $a=b$).** Elemen yang berbatas bawah kini kurang dari $\tau^*$ termuat di $A$, dan peringkat $A$ adalah $r$, sehingga $P^*=\mathrm{cl}(A)$. Seluruh $B$ adalah elemen dalam di luar $C\supseteq\mathrm{cl}(M)$, sehingga dihitung oleh Lema P2. Elemen berbobot kurang dari $\tau^*$ yang merentang $P^*$ semuanya berada di $A$, dan salah satunya di luar $H$, yaitu di $B$. Elemen itu belum dikueri dan $u\ge a>\tau^*$, sehingga ia anggota $Q_d$. Jadi setiap putaran memuat anggota baru $Q_d$, dan paling banyak satu kueri, yaitu $f$, tidak dihitung oleh Lema P2 atau $Q_s$.
+- **Rendah, $\tau^*<b$ (atau $\tau^*<w_{e^*}$ bila $a=b$).** Elemen yang berbatas bawah kini kurang dari $\tau^*$ termuat di $A$, dan peringkat $A$ adalah $r$, sehingga $P^*=\mathrm{cl}(A)$. Seluruh $B$ adalah elemen dalam di luar $C\supseteq\mathrm{cl}(M)$, sehingga dihitung oleh Lema P2. Setelah $Q$ dikueri, $P^*$ direntang oleh elemen berbatas atas kurang dari $\tau^*$. Semua elemen itu berbobot kurang dari $\tau^*$, sehingga berada di $A$, dan salah satunya di luar $H$, yaitu di $B$. Algoritma belum mengueri elemen itu, sehingga batas atas awalnya $\ge a>\tau^*$. Batas atasnya hanya dapat turun ke bawah $\tau^*$ karena ia dikueri oleh $Q$. Jadi ia anggota $Q_d$. Jadi setiap putaran memuat anggota baru $Q_d$, dan paling banyak satu kueri, yaitu $f$, tidak dihitung oleh Lema P2 atau $Q_s$.
 - **Tinggi, $\tau^*>a$ (atau $\tau^*>w_{e^*}$ bila $a=b$).** Elemen $C$ pasti ringan, sehingga $C\subset P^*$. Semua elemen di luar $P^*$ dengan $l\le b$ berada di $Q_s$ bila belum dikueri. Bila $B$ tidak termuat dalam satu flat $C'$, sebagian $B$ berada di luar $P^*$. Bila $B\subseteq C'\ne P^*$, seluruh $B$ berada di luar $P^*$. Bila $C'=P^*$, maka $f\notin P^*$. Kasus terakhir tidak terjadi bila $f=e^*$, sebab $e^*$ pasti ringan dan berada di $P^*$. Jadi setiap putaran memuat anggota baru $Q_s$, dengan biaya paling banyak $\beta_r+1$.
 
 **Penjumlahan.** Bila $\tau^*$ tidak pernah masuk kasus tinggi, banyak kueri paling besar $|Q_s|+\beta_r|Q_d|+|Q_d|$. Bila masuk kasus tinggi, misalkan $Q_s^1$ anggota $Q_s$ yang dikueri sebelumnya dan $Q_s^2$ sesudahnya. Banyak kueri paling besar $|Q_s^1|+\beta_r|Q_d|+(\beta_r+1)|Q_s^2|$. Keduanya tidak melebihi $(\beta_r+1)|Q|$. $\square$
@@ -175,9 +188,50 @@ Karena $b$ tidak turun dan $a$ tidak naik, letak $\tau^*$ hanya dapat berpindah 
 - Untuk ruang vektor lengkap atas $\mathbb F_q$ tanpa vektor nol, $\beta_r=q^r-q^{r-1}$. Untuk geometri proyektif, $\beta_r=q^{r-1}$.
 - Untuk himpunan sisi, rasio basis matroid paling besar 2 pada semua matroid. Untuk partisi, rasionya bergantung pada struktur matroidnya dan dapat sebesar apa pun.
 
-### Rasio pada $OPT$ besar. Hanya teruji secara komputasi
+### Rasio pada $OPT$ besar: Dugaan Q.2 selesai pada sesi 2026-12-24 pukul 02.32
 
-Batas bawah di atas memakai $OPT=1$. Pada $m$ berkas saling lepas berukuran $\beta$ dengan selang $(0,2)$ dan $m$ sisi berselang $(1,3)$, permainan eksak memberi rasio $\beta+1$ untuk $(m,\beta)\in\{(1,1),(2,1),(3,1),(2,2)\}$, dengan selisih kueri terhadap $\beta\,OPT$ sebesar $m$. **Dugaan Q.2:** rasio $\beta+1$ tetap tercapai pada $OPT=m$ untuk setiap $m$ dan $\beta$, dan banyak kueri terbaik pada $G$ paling besar $\beta_k\,OPT+\min\{n-k,k-1\}$.
+Dugaan Q.2 semula terdiri atas dua bagian. Bagian pertama, yaitu rasio $\beta+1$ tetap tercapai pada $OPT=m$ untuk setiap $m$ dan $\beta$, **terbukti** (Teorema 9). Bagian kedua, yaitu batas $\beta_k\,OPT+\min\{n-k,k-1\}$, **gugur**.
+
+**Contoh penyangkal bagian kedua.** Ambil lintasan $0,1,2,3$ dengan $n=4$ dan $k=2$. Pasangan $01$ dan $12$ masing-masing dihubungkan dua sisi berselang $(0,2)$, dan pasangan $23$ dihubungkan dua sisi berselang $(1,3)$. Di sini $\beta_2=2$ dan $\min\{n-k,k-1\}=1$. Permainan eksak memberi selisih kueri terhadap $\beta\,OPT$ sebesar $2$. Teorema 9 memberi strategi lawannya untuk $OPT=2$: enam kueri, sedangkan batas itu hanya membolehkan lima.
+
+## Teorema 8 (batas atas yang peka terhadap $OPT$). Terbukti, menunggu telaah sesi lain
+
+*Algoritma Teorema 7 memakai paling banyak*
+$$OPT+\beta_r(N)\cdot\min\{OPT,\,r\}$$
+*kueri. Untuk graf, $r=n-k$ dan $\beta_r=\beta_k(G)$.*
+
+**Lema 8a.** *$\beta_i(N)\le\beta_{i+1}(N)$ untuk $1\le i<\mathrm{rank}(N)$. Akibatnya setiap flat berperingkat $r$ memuat paling banyak $r\beta_r$ elemen.* Ambil $F\subset F'$ yang mencapai $\beta_i$ dan $x\notin F'$. Bila $e\in F'\setminus F$ berada di $\mathrm{cl}(F\cup x)$, sifat pertukaran memberi $x\in\mathrm{cl}(F\cup e)=F'$, suatu kontradiksi. Jadi $F'\setminus F\subseteq\mathrm{cl}(F'\cup x)\setminus\mathrm{cl}(F\cup x)$, dan kedua flat itu berperingkat $i+1$ dan $i$. Untuk akibatnya, jumlahkan sepanjang rantai flat $\varnothing=F_0\subset F_1\subset\dots\subset F_r$. $\square$
+
+**Bukti Teorema 8.** Pakai $Q_d$, $Q_s$, $T$, dan ketiga kasus pada bukti Teorema 7.
+
+- *Tanpa kasus tinggi.* Banyak kueri paling besar $|Q_s|+\beta_r|T|+|Q_d|$. Karena $T\subseteq Q_d$ bebas linear di dalam flat berperingkat $r$, berlaku $|T|\le\min\{OPT,r\}$.
+- *Dengan kasus tinggi.* Kasus rendah tidak pernah terjadi, sehingga setiap elemen silang yang dikueri berada di $Q_s$. Elemen dalam yang dikueri paling banyak $|P^*|\le r\beta_r$ menurut Lema 8a. Jadi banyak kueri paling besar $OPT+r\beta_r$. Teorema 7 memberi $(1+\beta_r)OPT$. Ambil yang lebih kecil. $\square$
+
+Untuk matroid seragam $\beta_r=1$, sehingga batasnya $OPT+\min\{OPT,r\}$. Bentuk ini sejalan dengan batas $OPT+k$ yang sudah dikenal untuk nilai ke-$k$. Bagian yang baru adalah faktor struktur $\beta_r$. Bila $OPT$ jauh lebih besar daripada $r\beta_r$, rasionya mendekati $1$.
+
+## Teorema 9 (ketajaman). Terbukti, menunggu telaah sesi lain
+
+*Untuk setiap $r,\beta,p\ge1$, ambil lintasan dengan $r$ berkas yang masing-masing berisi $\beta$ sisi sejajar berselang $(0,2)$, disambung $p$ sisi tunggal berselang $(1,3)$. Jadi $n=r+p+1$, $k=p+1$, $n-k=r$, dan $\beta_k=\beta$. Lawan dapat memaksa setiap algoritma deterministik mengueri semua $r\beta+p$ sisi, dengan $OPT\in\{r,p\}$.*
+
+**Strategi lawan.** Di bawah ini "terakhir" berarti terakhir di dalam berkasnya atau di antara sisi tunggal.
+
+- Sisi berkas yang bukan terakhir dijawab $1.9$. Sisi terakhir suatu berkas dijawab $0.5$, kecuali bila semua berkas lain sudah habis dan masih ada sisi tunggal; pada keadaan itu jawabannya $1.9$.
+- Sisi tunggal dijawab $2.5$. Sisi tunggal terakhir dijawab $1.5$ bila masih ada berkas yang belum habis, dan $2.5$ bila semua berkas sudah habis.
+
+**Bukti.** Selama ada berkas dan sisi tunggal yang sama-sama belum habis, keduanya dapat saling mendahului, sehingga hasil belum pasti. Ada dua akhir.
+
+- *Berkas habis lebih dulu.* Berkas terakhir bernilai minimum $1.9$, dan setiap sisi tunggal yang belum dikueri masih mungkin kurang dari $1.9$. Jadi semuanya harus dikueri. Pada akhirnya semua sisi tunggal bernilai $2.5$ dan melebihi semua batas atas berkas. Sertifikat terkecilnya adalah $p$ sisi tunggal itu.
+- *Sisi tunggal habis lebih dulu.* Ada sisi tunggal bernilai $1.5$, sedangkan setiap berkas yang belum habis hanya memiliki jawaban $1.9$ dan sisa berselang $(0,2)$. Jadi setiap berkas harus dihabiskan. Pada akhirnya setiap berkas memuat satu sisi bernilai $0.5<1$. Sertifikat terkecilnya memuat satu sisi per berkas, yaitu $r$. $\square$
+
+**Akibat.** Untuk $p=r=m$ rasionya tepat $\beta+1$ dengan $OPT=m$. Jadi rasio $\beta_k+1$ bukan gejala pada $OPT=1$ saja. Untuk $p\ge r$, akhir pertama memberi tepat $OPT+\beta r$, sama dengan batas Teorema 8. Untuk $p>r$, akhir kedua memakai lebih banyak kueri daripada batas itu, sehingga algoritma Teorema 7 tidak pernah sampai ke sana. Strategi yang sama berlaku bila sisi tunggal dibuat sejajar ($k=2$) dengan $p\le\beta$, dan inilah yang menggugurkan suku $\min\{n-k,k-1\}$.
+
+## Proposisi 10 (kesukaran menghitung $\beta_k$). Terbukti, menunggu telaah sesi lain
+
+*Untuk setiap $k\ge2$ tetap, menghitung $\beta_k(G)$ NP-sukar, termasuk pada graf planar bipartit, dan tidak dapat dihampiri dengan faktor konstan kecuali P = NP.*
+
+**Bukti.** Dari graf terhubung $G$ dengan sedikitnya satu sisi, bentuk $G'$ dengan menambah $k-1$ daun. Dua sisi ikatan terbesar $G$ bersama $k-1$ daun sebagai bagian tunggal memberi $\beta_k(G')\ge\beta(G)$. Sebaliknya, ambil partisi $G'$ menjadi $k+1$ bagian terhubung. Karena hanya ada $k-1$ daun, sedikitnya dua bagian memuat titik $G$, dan pembatasannya pada $G$ tetap terhubung. Bila dua bagian terpilih sama-sama memuat titik $G$, gabungkan bagian lain satu per satu ke salah satunya; banyak sisi di antara keduanya tidak berkurang dan hasilnya ikatan $G$. Bila salah satunya hanya daun, paling banyak ada satu sisi. Jadi $\beta_k(G')=\beta(G)$. Penambahan daun mempertahankan sifat planar dan bipartit. Kesukaran ikatan terbesar diambil dari artikel yang dibuka di atas. $\square$
+
+Algoritma Teorema 7 tidak memerlukan nilai $\beta_k$, sehingga kesukaran ini hanya mengenai penghitungan jaminannya.
 
 ## Hasil Uji
 
@@ -194,6 +248,12 @@ Batas bawah di atas memakai $OPT=1$. Pada $m$ berkas saling lepas berukuran $\be
 | `pembanding_minimaks.py` (langsung dari definisi) | Kebenaran `minimaks_halus.c` | 400 instance kecil (47 tak trivial), 0 perbedaan |
 | `algoritma_ikatan.py` | Algoritma Teorema 7 pada graf, $n\le7$, bobot acak dan lawan acak; klaim pada tiga kasus ikut diperiksa per putaran | 464447 instance tak trivial, 0 pelanggaran; $\beta_k+1$ tercapai untuk $\beta_k\le7$ |
 | `algoritma_matroid.py` | Teorema 7 pada matroid biner dan potongannya, paling banyak 10 elemen | 540274 instance tak trivial, 0 pelanggaran; $\beta_r+1$ tercapai untuk $\beta_r\le7$ |
+| `algoritma_ikatan.py` (syarat Teorema 8), benih 11 sampai 13 | Kueri $\le OPT+\beta_k\min\{OPT,n-k\}$, $n\le7$ | 454386 instance tak trivial, 0 pelanggaran |
+| `algoritma_matroid.py` (syarat Teorema 8), benih 11 sampai 13 | Kueri $\le OPT+\beta_r\min\{OPT,r\}$, paling banyak 10 elemen | 663488 instance tak trivial, 0 pelanggaran |
+| `minimaks_halus.c` dengan `ADD=2` | Nilai permainan eksak kueri $-\,OPT-\beta_k\min\{OPT,n-k\}$; $n\le7$, 4 sampai 7 sisi tak pasti, 2 nilai per sel | sekitar 1.8 juta kasus tak trivial (dengan pengulangan), tidak ada nilai positif; nilai $0$ tercapai |
+| `minimaks_halus.c`, mode `satu`, `ADD=1` | Contoh penyangkal bagian kedua Q.2 | selisih $2$, melebihi $\min\{n-k,k-1\}=1$ |
+| `lawan_teorema9.py 1 600` | Strategi lawan Teorema 9, $r,\beta\le4$, $p\le5$, paling banyak 16 sisi; semua urutan bila sisinya paling banyak 6, selain itu 600 urutan acak | 71320 urutan, 0 pelanggaran |
+| `reduksi_beta_k.py` | Proposisi 10 untuk $k=2,3$, $G$ berorde 3 sampai 5 | 300 graf, 0 penyimpangan |
 
 Tiga baris terkait Q.1 di atas berasal dari sesi 20.32 dan tidak sah sebagai dukungan, karena kisinya terlalu kasar. Batas uji lama Q.1: $n\le5$, paling banyak 5 sisi tak pasti, ujung selang bulat pada $[0,3]$, dan nilai kueri kelipatan $1/2$. Kisi ini membatasi lawan, sehingga rasio sejatinya dapat lebih besar. Kasus dihitung dengan pengulangan. Pencarian dibatasi waktu, sehingga banyak kasus dapat berbeda bila dijalankan ulang.
 
@@ -206,21 +266,22 @@ Tiga baris terkait Q.1 di atas berasal dari sesi 20.32 dan tidak sah sebagai duk
 
 - Dugaan Q.1 **gugur**; lihat contoh penyangkalnya. Pelajarannya: uji lawan pada selang memerlukan sedikitnya dua nilai per sel.
 - Rumus uji kepastian yang pertama memakai $a\le b$ tanpa syarat. Rumus itu salah bila $a$ dan $b$ berasal dari satu elemen yang sudah diketahui. Kasus $a=b$ yang sama sempat terlewat pada algoritma dan tertangkap oleh pernyataan uji.
+- Bagian kedua Dugaan Q.2 **gugur**: suku $\min\{n-k,k-1\}$ keliru karena banyak kelas silang tidak membatasi banyak sisi silang.
 - Himpunan $B\cup\{f\}$ bukan himpunan saksi pada kasus tengah. Bukti berbasis himpunan saksi biasa gagal di sini, sehingga dipakai penghitungan global Lema P2.
 
 ## Kemungkinan Kontribusi
 
-- **Utama:** Teorema 7, yaitu rasio tepat $\beta_r+1$ untuk memastikan flat Kruskal pada setiap matroid, dengan klaster single linkage sebagai kasus graf. Hasil ini kontras dengan rasio 2 untuk basis.
+- **Utama:** Teorema 7, yaitu rasio tepat $\beta_r+1$ untuk memastikan flat Kruskal pada setiap matroid, dengan klaster single linkage sebagai kasus graf. Hasil ini kontras dengan rasio 2 untuk basis. Teorema 8 dan 9 menambahkan batas $OPT+\beta_r\min\{OPT,r\}$ yang tajam.
 - **Minimum:** Teorema 1 sampai 6, yaitu struktur partisi, batas polinomial dan NP-lengkap, serta rasio tajam pada ambang tetap.
 - **Tambahan:** derajat kemungkinan dan keperluan keanggotaan klaster pada graf fuzzy, serta uji pada segmentasi citra.
 
 ## Rencana
 
-1. Sesi lain menelaah bukti Teorema 7 baris demi baris, terutama kasus rendah dan penjumlahan akhir. **Keputusan:** bila ada celah yang tidak dapat ditutup, batas atas diturunkan menjadi $2\beta_k$ atau dibatasi pada kelas graf tertentu.
-2. Baca Cicalese dan Laber secara lengkap serta cari pendahulu dengan istilah *flat*, *span*, *truncation*, dan *cocircuit*.
-3. Buktikan atau patahkan Dugaan Q.2 (rasio pada $OPT$ besar dan suku tambahan $\min\{n-k,k-1\}$).
+1. Telaah Teorema 8, Teorema 9, dan Proposisi 10 pada sesi lain. **Keputusan:** bila Teorema 8 bercelah, naskah tetap berdiri di atas Teorema 7.
+2. Baca Cicalese dan Laber serta artikel biaya kueri pada matroid secara lengkap. **Keputusan:** bila salah satunya memuat kepastian flat, kontribusi digeser ke Teorema 8 dan 9.
+3. Rapikan pembuktian dalam bahasa matroid, lalu turunkan kasus graf dan bobot fuzzy sebagai akibat.
 4. Selidiki versi acak. Dugaan lama $\max\{3/2,(\beta^\circ+1)/2\}$ harus dirumuskan ulang memakai $\beta_k$. Langkah pertamanya menghitung nilai permainan acak pada contoh penyangkal Q.1.
-5. Tentukan kompleksitas menghitung $\beta_k(G)$ dan batasnya pada graf citra. Pada graf planar sederhana, periksa apakah $\beta_k$ tetap besar akibat pengerutan daerah.
+5. Cari batas per instance yang dapat dihitung, karena $\beta_k$ NP-sukar (Proposisi 10) dan dapat besar walaupun grafnya planar.
 6. Uji algoritma pada graf citra dan data klaster baku. Pembandingnya algoritma pohon merentang minimum berasio 2 yang berhenti begitu partisi pasti, dengan anggaran kueri sama. Kasus kekalahan dilaporkan.
 7. Susun naskah.
 
@@ -240,6 +301,20 @@ Tiga baris terkait Q.1 di atas berasal dari sesi 20.32 dan tidak sah sebagai duk
 - Titik (c): kasus $c(\{l<\tau\})>k$ hanya muncul akibat nilai seri dan hilang setelah seri dipecah menurut indeks.
 - Gagasan **tidak gugur**. Pernyataan utamanya diganti Teorema 7, yang lebih kuat dan berlaku pada setiap matroid. Karena teorema itu baru disusun pada sesi ini, tahapnya belum dapat dinaikkan ke Matang.
 
+## Hasil Telaah Sesi 2026-12-24 Pukul 02.32
+
+Bukti Teorema 7 ditelaah baris demi baris oleh sesi yang tidak menyusunnya.
+
+- Titik (a), perpindahan $\tau^*$: benar. Nilai $b$ tidak turun, $a$ tidak naik, dan $\tau^*<b$ serta $\tau^*>a$ tidak dapat terjadi bersamaan selama $b\le a$.
+- Titik (b), kasus rendah: benar, tetapi alasan keanggotaan $Q_d$ kurang tepat. Elemen berbobot kurang dari $\tau^*$ belum tentu dikueri oleh $Q$; yang harus dipakai adalah elemen perentang setelah $Q$ dikueri. Kalimatnya sudah diperbaiki.
+- Titik (c), kasus $a=b$: benar setelah aturan seri diperjelas pada Lema P1.
+- Titik (d), pendahulu: kerangka himpunan termurah memastikan himpunan, bukan rentangannya. Bila basis dipakai sebagai himpunannya, batasnya $r\cdot OPT+r$ terhadap sertifikat **basis**, sedangkan sertifikat flat dapat jauh lebih kecil. Jadi Teorema 7 tidak mengikutinya. Pencarian ulang dengan istilah *flat*, *span*, *truncation*, *cocircuit*, *maximum spacing*, dan *active clustering* tidak menemukan pendahulu.
+- Batas bawah: benar untuk setiap $N$ tanpa loop dan $1\le r\le\mathrm{rank}(N)-1$.
+
+**Penilaian terhadap gerbang.** Gagasan sudah melewati tiga sesi, dan teorema utamanya ditelaah oleh sesi yang berbeda dari penyusunnya. Contoh $\beta_k$ yang besar pada graf padat membatasi nilai terapannya, tetapi hasil matroidnya berdiri sendiri. Tahapnya dinaikkan ke **Matang**. Kurasi perlu menimbang dua sumber yang belum terbaca.
+
 ## Langkah Berikutnya
 
-Sesi lain menelaah Teorema 7. Titik serang yang disarankan: (a) klaim bahwa $\tau^*$ hanya berpindah satu kali; (b) kasus rendah, yaitu apakah $f$ satu-satunya kueri yang tidak terhitung; (c) kasus $a=b$; (d) apakah hasilnya mengikuti kerangka himpunan termurah atau hasil pada matroid terpotong. Bila lolos, periksa gerbang kematangan pada kurasi.
+1. Kurasi memeriksa keenam syarat gerbang. Bila ditampilkan, Teorema 8, 9, dan Proposisi 10 disebut belum ditelaah sesi lain, kecuali telaahnya sudah dilakukan.
+2. Titik serang untuk Teorema 8: Lema 8a dan klaim bahwa kasus tinggi tidak pernah didahului kasus rendah. Untuk Teorema 9: apakah hasil benar-benar belum pasti sebelum kueri terakhir.
+3. Nilai permainan acak pada keluarga Teorema 9 dengan $r=p=1$.

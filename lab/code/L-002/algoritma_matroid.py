@@ -1,7 +1,7 @@
 """L-002, Teorema 7 versi matroid: memastikan flat peringkat r yang direntang r elemen pertama Kruskal.
 Matroid biner acak (vektor GF(2) sebagai bilangan, boleh berulang) dan matroid seragam terpotong (truncation).
 beta_r = maks |F' \\ F| atas flat F berperingkat r-1 dan F' berperingkat r yang memuatnya.
-Memeriksa kueri <= (beta_r+1)*OPT. Argumen: benih detik"""
+Memeriksa kueri <= OPT + beta_r*min(OPT, r) (Teorema 8). Argumen: benih detik"""
 import random, sys, time, itertools
 INF = 10 ** 9
 
@@ -74,5 +74,5 @@ while time.time() - t0 < float(sys.argv[2]):
     if not q: continue
     w = [lo[i] if lo[i] == up[i] else oracle(i) for i in range(m)]; o = opt(A, iv, w, r); b = beta(A, r); cnt += 1
     big[b] = max(big.get(b, 0), q / o)
-    if q > (b + 1) * o: bad += 1; print("LANGGAR", v, A.cut, r, iv, w, q, o, b)
+    if q > o + b * min(o, r): bad += 1; print("LANGGAR", v, A.cut, r, iv, w, q, o, b)
 print("matroid: tak trivial", cnt, "pelanggaran", bad, {b: round(x, 3) for b, x in sorted(big.items())})
