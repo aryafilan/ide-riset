@@ -2,7 +2,7 @@
 
 - **Asal:** PB-001
 - **Bidang:** optimasi, fuzzy
-- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB, 2026-12-23 pukul 02.32 WIB (penguji), 2026-12-23 pukul 05.32 WIB, 2026-12-23 pukul 08.32 WIB, 2026-12-23 pukul 11.32 WIB
+- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB, 2026-12-23 pukul 02.32 WIB (penguji), 2026-12-23 pukul 05.32 WIB, 2026-12-23 pukul 08.32 WIB, 2026-12-23 pukul 11.32 WIB, 2026-12-23 pukul 14.32 WIB (penguji)
 
 ## Masalah
 
@@ -29,6 +29,11 @@ Bobot kriteria pada TOPSIS dan Fuzzy TOPSIS jarang diketahui dengan pasti. Yang 
 - [Chakraborty, TOPSIS and Modified TOPSIS](https://opus.lib.uts.edu.au/bitstream/10453/147973/2/TOPSIS%20and%20Modified%20TOPSIS.pdf): membandingkan dua cara memasukkan bobot ke dalam jarak pada 126 himpunan bobot. Kompleksitas dan dominasi tidak dibahas.
 - [Ranking firms based on their financial and diversity performance using multiple-stage unweighted TOPSIS](https://link.springer.com/article/10.1007/s10479-021-04480-8): selang kedekatan tiap alternatif dengan batas bobot. Optimalitas global dan perbandingan berpasangan tidak dibahas.
 - [Bonya, Twum, dan Etwire (2025), A Revised TOPSIS with Weighted Euclidean Distances](https://www.iosrjournals.org/iosr-jm/papers/Vol21-issue3/Ser-3/B2103031428.pdf): cara lain memasukkan bobot ke dalam jarak, diuji pada dua vektor bobot.
+- [Bernasconi, Castiglioni, Celli, dan Farina (2026), A Unifying Framework for Quasi-Polynomial Optimization of Fixed-degree Polynomials](https://arxiv.org/pdf/2607.25693): penutup-$\varepsilon$ serentak untuk keluarga polinomial berderajat tetap pada politop dengan $k$ pertidaksamaan, dalam waktu $\mathrm{poly}(k)\,n^{O(\log(n|F|)/\varepsilon^2)}$. Galatnya aditif pada skala jangkauan polinomial di bola $\ell_1$. TOPSIS tidak dibahas.
+- [Kadziński, Corrente, Greco, dkk. (2014), Preferential reducts and constructs in robust multiple criteria ranking and sorting](https://link.springer.com/doi/10.1007/s00291-014-0361-z): relasi perlu dan mungkin pada regresi ordinal kokoh, dihitung dengan program linear untuk fungsi nilai aditif. TOPSIS tidak dibahas.
+- [Okul, Gencer, dan Aydogan (2014), A Method Based on SMAA-TOPSIS](https://ideas.repec.org/a/wsi/ijitdm/v13y2014i05ns0219622014500175.html): TOPSIS dengan bobot acak lewat simulasi SMAA. Hanya abstraknya yang terbuka.
+- [Xu dkk. (2025), TOPSIS model with combination weight for demand assessment of flood emergency material supplies](https://www.aimspress.com/aimspress-data/math/2025/3/PDF/math-10-03-248.pdf): kestabilan peringkat diuji dengan mengubah satu bobot sebanyak 30 langkah.
+- [Di Caprio dan Santos-Arteaga (2023), Uncertain interval TOPSIS and potentially regrettable decisions](https://docta.ucm.es/bitstreams/019cf981-99f9-485f-bd34-7f74c8e96836/download): selang pada nilai alternatif dengan bobot tetap.
 
 Sebagian halaman di atas hanya terbaca sebagian, sehingga perlu dibaca ulang secara penuh.
 
@@ -443,6 +448,115 @@ Dua pencarian dengan istilah TOPSIS, bobot selang, kompleksitas, dan optimasi gl
 - `lab/code/L-001/sertifikat_pasangan.c`: algoritma bersertifikat dan pembanding Monte Carlo.
 - `lab/code/L-001/celah_banyak_alternatif.py`: Teorema 10 dan Lema 12a.
 
+## Temuan Sesi 2026-12-23 Pukul 14.32 WIB (Penguji)
+
+Sesi ini berperan sebagai penelaah yang berusaha menggugurkan hasil sesi 11.32 WIB. Penyusun hasil itu berasal dari sesi lain.
+
+### A. Telaah bukti
+
+**Teorema 10.** Diperiksa langkah demi langkah dan lolos.
+- Butir 1 memakai $x^2+(1-x)^2\le1$, sehingga $A_l+B_l\le\|w\|^2$. Pada konstruksi Teorema 6, $\|w\|^2=k\alpha^2+\sum_jw_j^2\le k\alpha^2+\alpha\sum_jw_j=2k\alpha^2$. Jadi batas $(\sqrt{A_l}+\sqrt{B_l})^2\le4k\alpha^2$ benar.
+- Butir 3: $\big|\sum_jp_j-|I|\big|$ tidak melebihi total jarak ke bilangan bulat terdekat. Nilai $p_j=\tfrac12$ masuk ke $I$ dan berjarak $\tfrac12$, jadi tetap tercakup.
+- Butir 4: pada $S_{ij}$, kriteria titik lain dan salinan lain bernilai $\tfrac12$. Sumbangannya sama pada $A$ dan $B$, sehingga $A-B=w_i^2+w_j^2-\alpha^2$.
+- Jawaban ya juga diperiksa: $C_F=\tfrac12$, $C_{S_{ij}}\le\tfrac12$ karena paling banyak satu ujung sisi terpilih, dan $C_{D_j}\le\tfrac12$ karena $A-B\le\alpha^2-k\alpha^2\le0$.
+- Akibat W[1] dan ETH sah karena $1/\varepsilon=80k$ dan ukuran instance polinomial dalam ukuran graf.
+
+**Lema dasar.** Butir 2 dan 3 benar. Batas $\sqrt{A_l}+\sqrt{B_l}\ge\|w\|$ adalah ketaksamaan segitiga pada vektor $(w_jx_j)$ dan $(w_j(1-x_j))$. Versi berbobot $u$, yaitu $\sqrt{a\cdot u}+\sqrt{b\cdot u}\ge\sqrt{\sum_ju_j}$, mengikuti ketaksamaan Minkowski dan dipakai pada Teorema 12.
+
+**Teorema 11.** Lolos. Titik rawan yang disebut sesi 11.32 WIB, yaitu perbaikan jumlah, aman: menggeser vektor ke $W$ sejauh $e$ dalam norma satu mengubah tiap $w_j^2$ paling besar $2|\Delta w_j|$, jadi setiap $L$ berubah $O(e)$. Kelengkapan juga diperiksa: bila $i$ terbaik di $w^*$, ambil $\tau$ kisi tepat di bawah $C_i(w^*)$; titik kisi terdekat memenuhi semua syarat sampai galat $2n\eta+n\theta$, sehingga ambang penerimaan $e$ harus memuat suku ini. Galat akhirnya $C_l-C_i\le\varepsilon+O(\sqrt{en})=\varepsilon+O(\sqrt c\,\varepsilon)$.
+
+**Lema 12a.** Lolos, termasuk batas Chernoff ke bawah yang ditandai rawan.
+1. Pada satu langkah, pasangan bergerak searah $(1/c_i,-1/c_j)$ dengan $c=\beta-\alpha$ dan simpangan acak $t$ berharapan nol. Maka $E[X_i'X_j']=X_iX_j-E[t^2]/(c_ic_j)\le X_iX_j$, dan hal yang sama berlaku untuk $(1-X_i')(1-X_j')$. Jadi sifat silinder negatif berlaku untuk $X$ dan untuk $1-X$.
+2. Ekor atas: $e^{\lambda a X}=1+(e^{\lambda a}-1)X$ dengan koefisien positif untuk $\lambda>0$, sehingga $E\prod\le\prod E$ memakai silinder pada $X$. Ekor bawah: $e^{\lambda aX}=e^{\lambda a}+(1-e^{\lambda a})(1-X)$ dengan koefisien positif untuk $\lambda<0$, memakai silinder pada $1-X$.
+3. Dengan $M=\delta^2\rho^2$, $L=\ln(4m)+1$, $s^2=3ML$, dan $t=s\sqrt\mu+s^2$, berlaku $t^2/(2M(\mu+t/3))\ge L$. Ekor bawah dengan $t=s\sqrt\mu$ memberi eksponen $3L/2$. Peluang gagal total paling besar $4m\cdot e^{-L}<1$.
+4. $\sqrt{\mu+s\sqrt\mu+s^2}\le\sqrt\mu+s$, dan $\sqrt{\mu-s\sqrt\mu}\ge\sqrt\mu-s$ (bila $s>\sqrt\mu$, ruas kanan negatif).
+
+**Teorema 12.** Lolos.
+- Langkah 3: untuk $(w_j,u_j)$ dengan $w_j^2\le u_j\le$ tali busur pada $[l_j,c_j]$, $c_j=\min(h_j,\delta\rho)$, tali busur dari $l_j$ ke $\beta_j=(u_j-l_j^2)/(w_j-l_j)-l_j$ melewati titik itu, dan $w_j\le\beta_j\le c_j$. Jadi Lema 12a berlaku dengan $\alpha_j=l_j$. Kriteria dengan $l_j>\delta\rho$ pasti berada di $S$.
+- Hasil pembulatan memenuhi $\sum_j\hat w_j=1$ dan batas kotak dengan tepat, jadi $\hat w\in W$.
+- Banyak tebakan: $O(1/\varepsilon)$ untuk $\tau$, $O(\log n)$ untuk $\rho$ karena $\|w\|\in[1/\sqrt n,1]$, $n^{4/\delta^2}$ untuk $S$, dan $(1/(\varepsilon\delta))^{4/\delta^2}$ untuk sel. Hasilnya $(n/\varepsilon)^{O(\log m/\varepsilon^2)}$.
+
+**Algoritma bersertifikat.** Batas dual pada `sertifikat_pasangan.c` diperiksa. Untuk tiap $j$, maksimum $c_jw_j^2-\lambda w_j$ pada $[l_j,h_j]$ dihitung dengan benar pada ketiga kasus tanda $c_j$. Jadi $D(\lambda)$ ialah batas atas Lagrange yang sah untuk $\max_W c\cdot u$ dengan $\lambda$ apa pun, dan penolakan simpul saat batasnya negatif sah. Pengetatan kotak $l_j\ge1-\sum_{r\ne j}h_r$ juga sah. Satu-satunya celah ialah aritmetika float64 tanpa pembulatan terarah, dengan toleransi $10^{-13}$.
+
+### B. Pencarian ulang
+
+Pencarian memakai istilah *necessary and possible preference*, *robust ordinal regression*, SMAA-TOPSIS, *potentially optimal*, *weight stability region*, dan skema hampiran untuk kendala kuadratik. Tidak ditemukan artikel yang mendahului perbandingan dua alternatif TOPSIS untuk semua bobot dengan jaminan eksak atau kompleksitasnya. Regresi ordinal kokoh menghitung relasi perlu dan mungkin dengan program linear, tetapi hanya untuk fungsi nilai aditif. SMAA-TOPSIS memakai simulasi. Syarat gerbang 2 dinilai terpenuhi.
+
+**Temuan penting: Bernasconi dkk. (2026).** Kerangka mereka memberi penutup-$\varepsilon$ serentak untuk banyak polinomial pada politop dalam waktu $n^{O(\log(n|F|)/\varepsilon^2)}$, dengan $\log|F|$ pada pangkat seperti Teorema 12. Penerapan langsung pada $A_l,B_l$ tidak cukup:
+1. Galat mereka aditif pada skala jangkauan polinomial di bola $\ell_1$, yaitu skala 1.
+2. Pada TOPSIS, galat $e$ pada $A_l$ menjadi galat $\sqrt e/\|w\|$ pada $C_l$ (Lema dasar). Karena $\|w\|^2$ dapat sekecil $1/n$, misalnya bila semua bobot terkunci di sekitar $1/n$, diperlukan $e\approx\varepsilon^2/n$, sehingga pangkatnya menjadi $n\log(nm)/\varepsilon^4$.
+3. Menskalakan polinomial dengan $1/\rho^2$ memperbesar jangkauannya di bola $\ell_1$ menjadi $1/\rho^2$, jadi masalahnya tetap.
+
+Teorema 12 mengatasi skala ini dengan menebak $\rho$ dan koordinat besar. Jadi Teorema 12 **tidak langsung mengikuti** kerangka itu, tetapi tekniknya dekat. Naskah wajib merujuk Bernasconi dkk. dan Deligkas dkk., lalu menyatakan sumbangan Teorema 12 sebagai pembulatan yang peka skala, bukan teknik baru.
+
+### C. Uji komputasi baru
+
+**Algoritma bersertifikat pada instance Teorema 1.** Kode `sertifikat_subsetsum.c` membangun instance dari Subset Sum acak dengan Lema celah. Instance tidak dibuat dari bilangan genap dengan target ganjil. Setiap baris memuat 10 instance ya dan 10 instance tidak, dengan batas $2\times10^6$ simpul dan 200 detik per baris.
+
+| $\varepsilon$ | $n$, bit | ya: dilanggar / bersertifikat | tidak: median simpul | tidak: simpul maks |
+| --- | --- | --- | --- | --- |
+| $10^{-3}$ | 8, 3 | 2 / 8 | 23 | 23 |
+| $10^{-4}$ | 8, 3 | 10 / 0 | 452 | 567 |
+| $10^{-5}$ | 12, 4 | 10 / 0 | 5.502 | 6.677 |
+| $10^{-5}$ | 16, 5 | 10 / 0 | 27.438 | 66.331 |
+| $10^{-6}$ | 12, 4 | 10 / 0 | 5.660 | 6.677 |
+| $10^{-6}$ | 16, 5 | 10 / 0 | 71.419 | 89.815 |
+| $10^{-6}$ | 20, 6 | tidak selesai dalam 200 detik | | |
+
+Tafsiran:
+- Instance ya diputuskan cepat lewat bobot saksi, paling banyak 413 simpul.
+- Bila $\varepsilon$ di atas margin teoretis (sekitar $\mu/(16T^2)$), instance ya dijawab dengan sertifikat. Ini sesuai dengan arti sertifikat dan dengan Teorema 11.
+- Bila $\varepsilon$ di bawah celah, banyak simpul pada instance tidak tumbuh kira-kira sepuluh kali untuk setiap tambahan empat bilangan. Ini sesuai dengan Teorema 1 dan menunjukkan bahwa sertifikat eksak memang mahal pada instance buatan.
+- Pada data acak (sesi 11.32 WIB) simpulnya paling banyak 665. Jadi kesulitan hanya muncul pada margin yang sangat kecil.
+
+Berkas `sertifikat_pasangan.c` kini menerima `-DEPS` dan `-DNODEMAX` saat kompilasi; perilaku bawaannya tidak berubah.
+
+**Data terbit.** PB-001 memakai data efisiensi energi UCI dengan 768 bangunan dan tiga kriteria. Matriks keputusan per skenario tidak dimuat pada naskah, dan situs UCI tidak dapat dijangkau dari lingkungan kerja. Uji pada data terbit belum dilakukan.
+
+### D. Keberatan penguji yang tersisa
+
+1. **Kedalaman tiap hasil sedang.** Teorema 1 dan 6 adalah reduksi pendek. Teorema 10 menguatkan celah reduksi Teorema 6. Teorema 11 memakai program dinamis baku. Teorema 12 dekat dengan kerangka Bernasconi dkk. Nilai artikel terletak pada peta lengkapnya, bukan pada satu teorema.
+2. **Celah pangkat.** Batas bawah $N^{o(1/\varepsilon)}$ berhadapan dengan batas atas $N^{O(\log m/\varepsilon^2)}$. Celah ini wajar dibiarkan terbuka, tetapi penelaah mungkin meminta salah satunya ditajamkan.
+3. **Teorema 7** masih sketsa. Usul: keluarkan dari naskah, atau nyatakan sebagai catatan, karena peta kompleksitas tidak bergantung padanya.
+4. **Arti terapan** bertumpu pada perbandingan dengan Monte Carlo. Uji pada data terbit tetap diperlukan sebelum naskah, walaupun tidak menjadi syarat gerbang.
+5. **Teorema 5 dan 8** mengikuti Hladík dkk. dan harus ditulis sebagai akibat.
+
+### E. Penilaian gerbang
+
+| Syarat | Penilaian |
+| --- | --- |
+| 1. Minimal tiga sesi, termasuk penguji | terpenuhi: tujuh sesi, dua di antaranya penguji |
+| 2. Celah bertahan setelah pencarian ulang | terpenuhi (bagian B) |
+| 3. Dugaan utama belum terpatahkan dan tidak langsung mengikuti teorema terbit | terpenuhi untuk Teorema 1, 6, 10, 11, dan 12, dengan catatan kedekatan teknik Teorema 12 |
+| 4. Kontribusi minimum | terpenuhi: Teorema 1, 6, 10, 11 dan algoritma bersertifikat untuk dua alternatif |
+| 5. Langkah pertama jelas | terpenuhi: uji pada data terbit, lalu susun naskah |
+| 6. Layak menjadi artikel | wajar terpenuhi untuk jurnal riset operasi atau optimasi, dengan bingkai "peta kompleksitas dan hampiran" |
+
+**Keputusan:** tahap dinaikkan menjadi **Matang**. Sesi kurasi tetap wajib memeriksa ulang keenam syarat dan boleh menahannya. Bila ditampilkan, uraian harus memuat rujukan Hladík dkk., Bernasconi dkk., dan Deligkas dkk., serta menyebut Teorema 5, 8, dan 12 secara jujur seperti pada bagian D.
+
+### F. Rencana naskah (untuk kurasi)
+
+1. Rumusan dan peta kompleksitas dua alternatif (Teorema 1, Lema celah, Teorema 5 dan 8 sebagai akibat Hladík dkk.). **Titik keputusan:** bila penelaah menganggap Teorema 1 terlalu ringan, gabungkan dengan Teorema 6 dan 10.
+2. Banyak alternatif: Teorema 6 dan 10.
+3. Hampiran: Teorema 11 dan 12, ditambah Proposisi 9 dan 13.
+4. Algoritma bersertifikat dan perbandingannya dengan Monte Carlo pada data acak, instance Subset Sum, dan minimal tiga data terbit.
+5. Penerapan pada skor Fuzzy TOPSIS seperti PB-001.
+6. **Jalan mundur:** catatan pendek tentang Teorema 1, 6, dan 10 dengan algoritma bersertifikat dua alternatif.
+
+### Sumber yang dibuka pada sesi ini
+
+- Bernasconi dkk. (2026): https://arxiv.org/pdf/2607.25693 (dua kali, lewat ringkasan halaman)
+- Kadziński dkk. (2014): https://link.springer.com/doi/10.1007/s00291-014-0361-z
+- Okul dkk. (2014), abstrak: https://ideas.repec.org/a/wsi/ijitdm/v13y2014i05ns0219622014500175.html
+- Xu dkk. (2025): https://www.aimspress.com/aimspress-data/math/2025/3/PDF/math-10-03-248.pdf
+- Hu dkk., A new fuzzy multi-attribute group decision-making method based on TOPSIS and optimization models: https://arxiv.org/html/2311.15933v1 (bobot dicari lewat model maks-min; optimalitas global tidak dibahas)
+- Di Caprio dan Santos-Arteaga (2023): https://docta.ucm.es/bitstreams/019cf981-99f9-485f-bd34-7f74c8e96836/download
+- Naskah PB-001 (dibuka ulang untuk data): https://ejurnal.undana.ac.id/index.php/JD/article/download/30625/10771/
+
+### Kode
+
+- `lab/code/L-001/sertifikat_subsetsum.c`: algoritma bersertifikat pada instance Teorema 1.
+
 ## Belum Terbuka
 
 - Naskah lengkap Liern dan Pérez-Gladish (2022), karena halaman yang terbuka hanya memuat abstrak.
@@ -453,4 +567,4 @@ Dua pencarian dengan istilah TOPSIS, bobot selang, kompleksitas, dan optimasi gl
 
 ## Langkah Berikutnya
 
-Gagasan ini berada pada tahap Penguji. Ikuti "Langkah berikutnya" pada temuan sesi 11.32 WIB. Naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022) masih perlu dibaca.
+Gagasan ini berada pada tahap Matang dan menunggu sesi kurasi. Sambil menunggu, uji algoritma bersertifikat pada minimal tiga data keputusan terbit. Data UCI untuk PB-001 perlu disediakan pemilik karena situsnya tidak terjangkau. Naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022) masih perlu dibaca.

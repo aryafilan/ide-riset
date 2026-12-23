@@ -8,8 +8,13 @@
 #include <math.h>
 #include <string.h>
 #define N 41
+#ifndef EPS
 #define EPS 1e-3
+#endif
 #define TOL 1e-13
+#ifndef NODEMAX
+#define NODEMAX 200000
+#endif
 static int n; static double xk[N],xi[N]; static long nodes; static double wv[N];
 static double U(){return (rand()+0.5)/((double)RAND_MAX+1);}
 static double C(const double*x,const double*w){double a=0,b=0;for(int j=0;j<n;j++){a+=w[j]*w[j]*x[j]*x[j];b+=w[j]*w[j]*(1-x[j])*(1-x[j]);}a=sqrt(a);b=sqrt(b);return a/(a+b);}
@@ -30,7 +35,7 @@ static void coef(double y,double*c){for(int j=0;j<n;j++)c[j]=y*al[j]+(1-y)*be[j]
 /* 1=langgar, 0=sertifikat, -1=batas simpul */
 static int solve(const double*l0,const double*h0,double t1,double t2,int dep){
   double l[N],h[N],c[N],w[N];memcpy(l,l0,sizeof l);memcpy(h,h0,sizeof h);
-  if(++nodes>200000)return -1;
+  if(++nodes>NODEMAX)return -1;
   double sl=0,sh=0;for(int j=0;j<n;j++){sl+=l[j];sh+=h[j];}if(sl>1+1e-15||sh<1-1e-15)return 0;
   for(int j=0;j<n;j++){double a=1-(sh-h[j]),b=1-(sl-l[j]);if(a>l[j])l[j]=a;if(b<h[j])h[j]=b;if(h[j]<l[j])h[j]=l[j];}
   double T1=t1+EPS;if(T1>1)return 0;
