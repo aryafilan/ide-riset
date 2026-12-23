@@ -99,6 +99,98 @@ Konstruksi itu memakai titik ideal yang tetap. Bila titik ideal diambil dari dat
 
 Kompleksitas untuk himpunan bobot polihedral umum terhadap $w_j^2$ dan untuk jarak fuzzy.
 
+## Temuan Sesi 2026-12-23 Pukul 05.32 WIB
+
+Bagian ini disusun tanpa membaca temuan sesi 02.32 WIB. Alternatif $ dan $ di sini berperan seperti $ dan $ di atas.
+
+### Kaitan dengan temuan sesi 02.32 WIB
+
+- Kedua sesi menemukan reduksi Subset Sum yang sama secara terpisah. Teorema 1 di bawah juga menangani titik ideal yang diambil dari data untuk kasus dua alternatif, melalui alternatif serba 1 dan serba 0. Penyesuaian serupa untuk banyak alternatif masih terbuka.
+- Contoh eksak pada butir 2 di atas sejalan dengan hasil bahwa titik sudut saja tidak cukup.
+- Reduksi Independent Set di atas sudah menunjukkan kesulitan untuk banyak alternatif pada batas kotak. Dugaan C.3 di bawah menyangkut bobot ordinal, yang belum tercakup.
+
+### Rumusan
+
+Data dinormalkan min-maks, $x_{ij}\in[0,1]$, dengan nilai ideal 1 dan anti-ideal 0. Untuk bobot $w$ pada himpunan $W$, alternatif $i$ setidaknya sebaik $k$ tepat ketika
+$$(a_i\cdot u)(b_k\cdot u)\ge(a_k\cdot u)(b_i\cdot u),\quad a_{ij}=x_{ij}^2,\ b_{ij}=(1-x_{ij})^2 .$$
+
+- TOPSIS baku: $u_j=w_j^2$.
+- Modified TOPSIS (Deng, Yeh, Willis, 2000): $u_j=w_j$.
+- Jumlah jarak per kriteria, seperti pada Fuzzy TOPSIS berbobot tegas: bentuknya sama dan linear dalam $w$, dengan $a,b$ diganti jarak per kriteria. Ini berlaku bila solusi ideal diambil dari nilai terbobot tiap kriteria. Definisi pada PB-001 belum dicocokkan.
+
+### A. Terbukti pada sesi ini (belum ditelaah sesi lain)
+
+**Teorema 1.** Untuk TOPSIS baku dengan normalisasi min-maks dan $W=\{l\le w\le h,\ \sum w_j=1\}$, memutuskan apakah ada $w\in W$ dengan $C_k(w)\ge C_i(w)$ adalah NP-hard. Jadi memeriksa ketahanan pasangan adalah coNP-hard, walaupun hanya dua alternatif dibandingkan.
+
+*Bukti.* Reduksi dari SUBSET SUM dengan bilangan positif $s_1,\dots,s_n$ dan target $T$. Buang $s_j>T$; bila sisanya berjumlah kurang dari $T$, jawabannya tidak. Misalkan $\mu=\min s_j$, jadi $\mu\le T$.
+1. Ambil $w_0=\tfrac12$ (batas bawah sama dengan batas atas) dan $0\le w_j\le h_j=s_j/(2T)$. Akibatnya $\sum_{j\ge1}w_j=\tfrac12$.
+2. Ambil $x_{ij}=\tfrac12$ untuk semua $j$, sehingga $C_i=\tfrac12$ selalu. Dua alternatif lain, serba 1 dan serba 0, menetapkan titik ideal dan anti-ideal.
+3. Ambil $x_{kj}=(1+c_j)/2$ dengan $c_j=\mu/s_j$ dan $c_0=-\mu/T$. Semua $c$ berada pada $[-1,1]$.
+4. $C_k\ge\tfrac12$ setara dengan $\sum_j c_jw_j^2\ge0$, yaitu $\sum_{j\ge1}w_j^2/h_j\ge\tfrac12$.
+5. Karena $w_j\le h_j$, berlaku $\sum w_j^2/h_j\le\sum w_j=\tfrac12$, dan kesamaan terjadi tepat ketika setiap $w_j\in\{0,h_j\}$. Itu tepat jawaban ya pada SUBSET SUM. $\square$
+
+Catatan: reduksi ini memberi kesulitan lemah. Untuk normalisasi vektor, reduksi harus disesuaikan karena skala kolom ikut masuk.
+
+**Proposisi 2 (kasus linear, dua alternatif).** Jika $u$ berada pada politop $P$ dan penyebutnya positif, ketahanan pasangan berlaku pada $P$ tepat ketika berlaku pada semua rusuk $P$.
+*Bukti.* Pelanggaran berarti ada $t$ dengan $(a_i-tb_i)\cdot u<0$ dan $(a_k-tb_k)\cdot u>0$. Irisan dua setengah ruang terbuka yang tak kosong pada ruang afin berdimensi minimal 2 tidak terbatas, sehingga mengenai batas muka itu. Ulangi sampai dimensi 1. $\square$
+
+**Proposisi 3 ($m$ alternatif).** Jika $i$ dapat menjadi yang terbaik pada $P$, hal itu sudah terjadi pada muka berdimensi paling besar $m-1$. Buktinya sama, dengan $m$ setengah ruang.
+
+**Akibat 4 (bobot ordinal).** Informasi $w_1\ge\dots\ge w_n\ge0$ tetap linear setelah dikuadratkan. Kerucutnya dibangkitkan oleh $e_1+\dots+e_j$, sehingga ketahanan pasangan pada TOPSIS baku diputuskan secara eksak dalam $O(n^2)$ dengan memeriksa pasangan pembangkit. Hal serupa berlaku untuk batas nisbah $w_j\ge c\,w_k$ selama pembangkit kerucutnya sedikit.
+
+### B. Hanya teruji secara komputasi
+
+- Reduksi Teorema 1 cocok pada 1.308 dari 1.308 instance acak eksak (sampai 8 bilangan, nilai sampai 25), 711 di antaranya berjawaban ya.
+- Proposisi 2: 1.500 pasangan acak, 3 sampai 5 kriteria, tanpa pelanggaran. Pencarian memakai sampel, bukan bukti.
+- Akibat 4: 4.000 pasangan pertama diuji silang dengan sampel, tanpa pelanggaran. Dari 60.000 pasangan, 19.498 lolos pada pembangkit saja, dan 44 di antaranya gagal pada pasangan pembangkit. Jadi titik sudut saja tidak cukup, tetapi kasusnya jarang; contoh yang dicatat memuat nilai seri pada satu pembangkit.
+- Proposisi 3 untuk $m=3$ benar-benar memerlukan bagian dalam segitiga. Contoh pada simpleks $u$ penuh: $x_1=(0.48,0.82,0.49)$, $x_2=(1,0.87,0.06)$, $x_3=(0,0.91,0.94)$. Alternatif 1 terbaik di $u=(0.2225,0.54,0.2375)$ dengan selisih $0.018$, tetapi kalah minimal $0.014$ di semua rusuk (kisi 200.001 titik per rusuk).
+- Daya putus pada bobot ordinal, data seragam acak, 20.000 pasangan per baris:
+
+| Kriteria | Dominasi eksak | Selang kedekatan terpisah | Pareto |
+| --- | --- | --- | --- |
+| 3 | 62.0% | 44.9% | 24.6% |
+| 5 | 49.4% | 29.4% | 6.3% |
+| 8 | 39.7% | 19.9% | 0.8% |
+| 10 | 35.4% | 16.5% | 0.2% |
+
+### C. Masih dugaan
+
+1. Kasus linear dengan batas kotak dan $\sum w_j=1$ dapat diputuskan dalam waktu polinomial untuk dua alternatif. Sketsa: untuk $t$ tetap, solusi optimal ditentukan pola tanda $n$ permukaan pada ruang $(t,\lambda,\mu)$, dan banyak polanya $O(n^3)$. Kasus merosot belum ditangani.
+2. Bila C.1 benar, dua konvensi bobot yang sama-sama dipakai memiliki kompleksitas berbeda: baku NP-hard, modified polinomial. Ini calon hasil utama.
+3. Untuk $m$ tidak tetap, menentukan apakah alternatif dapat menjadi yang terbaik diduga NP-hard bahkan pada bobot ordinal. Belum ada reduksi.
+4. Kasus kotak pada TOPSIS baku diduga memiliki algoritma pseudopolinomial atau skema hampiran.
+
+### Penilaian jujur
+
+- **Proposisi 2 bukan kebaruan.** Carosi dan Martein membuktikan bahwa maksimum fungsi linear ditambah satu rasio linear dicapai pada rusuk, dan menyatakan kaitannya dengan jumlah dua rasio. Proposisi 3 juga elementer. Keduanya alat, bukan kontribusi utama.
+- NP-hardness minimum hasil kali dua fungsi linear pada politop umum sudah dikenal (Matsui 1996, dirujuk Mittal dan Schulz). Nilai Teorema 1 terletak pada himpunan bobot yang paling lazim dipakai, bukan politop buatan.
+- Chen dan Xia (Desember 2026) juga mereduksi dari Subset Sum, untuk program kuadratik baku. Masalahnya berbeda, tetapi teknik serupa membuat Teorema 1 tampak ringan bila berdiri sendiri.
+- Tentang pertanyaan 4: compromise programming memakai satu titik ideal, jadi pembandingan dua alternatif linear dalam $w^p$. TOPSIS memakai dua titik acuan, jadi pembandingannya kuadratik tak tentu dalam $u$. Naskah Tarim dkk. (2026) belum terbaca, jadi ini baru penalaran dari definisi.
+- Tentang pertanyaan 5: untuk kriteria sedikit, NP-hardness tidak menghambat praktik. Nilai terapannya ada pada tabel di atas: pembandingan bersama memutuskan jauh lebih banyak pasangan daripada selang terpisah.
+
+### Usulan rencana
+
+1. Sesi lain memeriksa Teorema 1 dan mencoba menggugurkannya, termasuk untuk normalisasi vektor.
+2. Buktikan atau bantah C.1. **Titik keputusan:** bila gagal, hasil utama menjadi Teorema 1 ditambah Akibat 4.
+3. Serang C.3 dan C.4, masing-masing dibatasi dua sesi.
+4. Cocokkan definisi jarak pada PB-001, lalu nyatakan hasil untuk Fuzzy TOPSIS.
+5. Uji pada data keputusan terbit, bandingkan dengan selang UW-TOPSIS.
+6. Susun naskah. **Jalan mundur:** catatan pendek tentang algoritma eksak untuk bobot ordinal.
+
+### Sumber yang dibuka pada sesi ini
+
+- Carosi dan Martein, A sequential method for a class of pseudoconcave fractional problems: https://arpi.unipi.it/retrieve/e0d6c92c-b5e0-fcf8-e053-d805fe0aa794/CEJOR-2008-caricato-arpi.pdf
+- Mittal dan Schulz, An FPTAS for Optimizing a Class of Low-Rank Functions Over a Polytope: https://optimization-online.org/wp-content/uploads/2011/09/3152.pdf
+- Chen dan Xia, Standard Quadratic Programming Is NP-Hard with One Negative Direction: https://arxiv.org/pdf/2612.16731
+- Cambini dan D'Inverno (2024), Rank-two programs involving linear fractional functions: https://link.springer.com/content/pdf/10.1007/s10203-024-00444-2.pdf
+- He, Liu, dan Tawarmalani, Convexification techniques for fractional programs: https://arxiv.org/pdf/2310.08424
+
+### Kode
+
+- `lab/code/L-001/reduksi_subset_sum_dan_ordinal.py`: Teorema 1, Akibat 4, dan tabel daya putus.
+- `lab/code/L-001/pemeriksaan_rusuk.py`: Proposisi 2.
+- `lab/code/L-001/tiga_alternatif.py`: pencarian contoh untuk Proposisi 3.
+
 ## Belum Terbuka
 
 - Naskah lengkap Liern dan Pérez-Gladish (2022), karena halaman yang terbuka hanya memuat abstrak.
@@ -109,4 +201,4 @@ Kompleksitas untuk himpunan bobot polihedral umum terhadap $w_j^2$ dan untuk jar
 
 ## Langkah Berikutnya
 
-Gagasan ini belum gugur dan tetap ditahan pada tahap Penguji. Periksa ulang kedua sketsa bukti, lengkapi konstruksi dengan titik ideal dari data, lalu baca naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022), lalu jawab pertanyaan 6.
+Gagasan ini belum gugur dan tetap ditahan pada tahap Penguji. Periksa ulang Teorema 1 dan reduksi Independent Set, buktikan atau bantah dugaan C.1, lengkapi konstruksi banyak alternatif dengan titik ideal dari data, lalu baca naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022), lalu jawab pertanyaan 6.

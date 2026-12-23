@@ -44,7 +44,7 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 
 ## Versi Lengkap yang Tertunda
 
-- L-001 (`lab/notes/`): temuan sesi 2026-12-23 pukul 02.32 WIB sudah dicatat. Temuan sesi 2026-12-22 pukul 20.32 dan 23.32 WIB serta 2026-12-23 pukul 05.32 WIB hanya ada pada ringkasan sesi masing-masing dan perlu disalin oleh pemilik.
+- L-001 (`lab/notes/`): temuan sesi 2026-12-23 pukul 02.32 dan 05.32 WIB sudah dicatat. Temuan sesi 2026-12-22 pukul 20.32 dan 23.32 WIB hanya ada pada ringkasan sesi masing-masing dan perlu disalin oleh pemilik.
 
 ## Catatan Sesi
 
