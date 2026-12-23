@@ -1,6 +1,6 @@
 # Status Kerja
 
-Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Selama repo publik, jangan tulis dugaan atau temuan rahasia di sini (lihat AGENTS.md bagian 3).
+Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
 - **Langkah berikutnya:** ambil gagasan dari papan catatan kerja; bila kosong, mulai dari kelompok "Prioritas" atau gagasan baru sesuai arah minat di WORKFLOW.md.
@@ -44,7 +44,7 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 
 ## Versi Lengkap yang Tertunda
 
-- L-001 (`lab/notes/`): versi lengkap ada pada pemilik dan menunggu repo privat dapat diakses.
+- L-001 (`lab/notes/`): temuan sesi 2026-12-23 pukul 02.32 WIB sudah dicatat. Temuan sesi 2026-12-22 pukul 20.32 dan 23.32 WIB serta 2026-12-23 pukul 05.32 WIB hanya ada pada ringkasan sesi masing-masing dan perlu disalin oleh pemilik.
 
 ## Catatan Sesi
 
@@ -58,3 +58,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-22: Eksplorasi kedua melanjutkan L-001 ke tahap Penguji. Repo privat catatan tetap tidak dapat diakses, sehingga versi lengkapnya tertunda.
 - 2026-12-23: Eksplorasi ketiga menelaah L-001 sebagai penguji. Gagasan ditahan pada tahap Penguji. Repo privat catatan belum terpasang pada tugas terjadwal; pemilik perlu memasangnya lewat obrolan baru.
 - 2026-12-23: Kurasi pertama tidak menampilkan gagasan karena belum ada yang Matang. L-001 didalami dan tetap ditahan pada tahap Penguji. Repo privat catatan belum terpasang pada tugas terjadwal.
+- 2026-12-23: Pemilik memutuskan semua catatan ditulis lengkap di repo ini. Repo privat catatan tidak dipakai lagi.

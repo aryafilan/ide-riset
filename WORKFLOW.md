@@ -4,8 +4,8 @@ Ada dua kegiatan yang dipisahkan. **Eksplorasi** mematangkan gagasan di catatan 
 
 ## Tempat Catatan
 
-- Catatan kerja berada di repo privat `aryafilan/ide-riset-lab`: `BOARD.md` (papan status), `notes/L-001-slug.md` (satu berkas per gagasan), dan `LOG.md` (catatan sesi).
-- Bila repo itu belum tersedia atau ternyata tidak privat, catatan sementara ditulis di `lab/` pada repo ini. Isinya hanya masalah, literatur terbit, dan pertanyaan. Dugaan, rumus, bukti, dan hasil uji disampaikan lewat ringkasan sesi.
+- Catatan kerja berada di `lab/` pada repo ini: `BOARD.md` (papan status), `notes/L-001-slug.md` (satu berkas per gagasan), `LOG.md` (catatan sesi), dan `code/L-001/` (kode uji).
+- Catatan ditulis lengkap, termasuk dugaan, rumus, bukti, hasil uji, dan kegagalan.
 
 ## Tahap Gagasan
 
@@ -61,4 +61,4 @@ Bila ragu, gagasan ditahan.
 
 ## Kurasi
 
-Dilakukan pada slot pukul 06.00 dan 18.00 WIB. Paling banyak dua gagasan tampil per slot, dan nol adalah hal biasa. Pengembangan karya lama masuk `extensions` pada `publications/catalog.json`. Gagasan baru masuk `ideas/` dengan status `ready`. Selama repo ini publik, yang ditampilkan adalah versi ringkas sesuai AGENTS.md bagian 3.
+Dilakukan pada slot pukul 06.00 dan 18.00 WIB. Paling banyak dua gagasan tampil per slot, dan nol adalah hal biasa. Pengembangan karya lama masuk `extensions` pada `publications/catalog.json`. Gagasan baru masuk `ideas/` dengan status `ready`. Yang ditampilkan adalah versi lengkap sesuai AGENTS.md bagian 3.

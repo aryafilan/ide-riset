@@ -17,18 +17,15 @@ Berlaku untuk semua agent yang bekerja di `aryafilan/ide-riset`. Pemilik: aryafi
 - `basis` menyatakan dasar isi catatan: `naskah` (naskah dibaca), `abstrak`, atau `judul`. Jangan menulis hasil atau rumus yang tidak terbaca pada sumber.
 - `s1_record` menghubungkan karya ke skripsi di `ide-riset-s1`. Baca arah yang sudah ada di sana supaya tidak diulang. Arah di sini harus naik tingkat, bukan salinan.
 
-## 3. Kerahasiaan
+## 3. Keterbukaan
 
-Periksa visibilitas repo sebelum menulis arah atau ide: `gh api repos/aryafilan/ide-riset --jq .visibility`.
+Atas keputusan pemilik pada 2026-12-23, semua isi riset ditulis lengkap di repo ini walaupun repo ini publik. Ini mencakup dugaan persis, rumus, bukti, hasil uji, kode, dan kegagalan. Arah dan ide baru memakai `detail_level` `lengkap`.
 
-- **Publik:** tulis versi `ringkas`. Masalah, celah dari literatur terbit, dan jenis target hasil boleh dicantumkan. **Jangan** menulis dugaan persis, rumus baru, hasil komputasi baru, atau strategi pembuktian. Sampaikan bagian itu kepada pemilik lewat ringkasan sesi, dan catat pada STATUS.md bahwa versi lengkapnya tertunda, tanpa isinya.
-- **Privat:** tulis versi `lengkap`.
-
-Riwayat Git menyimpan isi yang sudah dihapus. Karena itu, jangan pernah menulis bagian rahasia selama repo masih publik. Jangan mengubah visibilitas repo; itu keputusan pemilik. Jangan memuat data pribadi, naskah pihak lain, atau kredensial.
+Jangan mengubah visibilitas repo; itu keputusan pemilik. Jangan memuat data pribadi, naskah pihak lain, atau kredensial. Dugaan kekeliruan pada karya terbit dilaporkan kepada pemilik lebih dahulu.
 
 Label `S3` pada `labels` menandai riset doktoral. Entrinya hanya memuat masalah dan tujuan. Jangan menyalin teorema, contoh penyangkal, hasil eksperimen, atau tautan dari repo privatnya. Isinya hanya diubah atas permintaan pemilik.
 
-Catatan kerja yang memuat dugaan, bukti, atau hasil uji disimpan di repo privat `aryafilan/ide-riset-lab`, bukan di sini. Berkas yang tidak ditautkan dari situs tetap dapat dibaca publik.
+Catatan kerja disimpan di `lab/`. Bedakan selalu yang terbukti, yang hanya teruji secara komputasi, dan yang masih dugaan.
 
 ## 4. Prosedur
 

@@ -34,7 +34,7 @@ Berbeda dengan `ide-riset-s1`, arah di sini tidak boleh ditulis langsung dari ga
 
 ## Bukti Awal
 
-Uji dugaan dengan komputasi kecil sebelum mencatat arah. Cari contoh penyangkal secara aktif, termasuk kasus batas. Periksa pula rumus pada karya lama bila dijadikan landasan. Bila ditemukan kekeliruan pada karya terbit, **jangan tulis di repo publik**; laporkan kepada pemilik.
+Uji dugaan dengan komputasi kecil sebelum mencatat arah. Cari contoh penyangkal secara aktif, termasuk kasus batas. Periksa pula rumus pada karya lama bila dijadikan landasan. Bila ditemukan kekeliruan pada karya terbit, **jangan langsung ditulis di repo**; laporkan dahulu kepada pemilik.
 
 ## Isi Arah Pengembangan
 
@@ -43,7 +43,7 @@ Uji dugaan dengan komputasi kecil sebelum mencatat arah. Cari contoh penyangkal 
 | `proposal` | Pertanyaan utama dan bagaimana arah ini melampaui karya asal |
 | `literature` | Tinjauan singkat 100 sampai 200 kata yang menyatukan temuan, bukan daftar ringkasan. Setiap klaim harus berasal dari artikel pada `nearest_works` |
 | `contributions` | Dua sampai empat butir: utama, minimum, dan tambahan bila ada |
-| `plan` | Empat sampai tujuh tahap berurutan. Sebut metode, keluaran, dan titik keputusan. Pada repo publik, tulis jenis metodenya saja tanpa gagasan kunci pembuktian |
+| `plan` | Empat sampai tujuh tahap berurutan. Sebut metode, keluaran, dan titik keputusan. Sertakan gagasan kunci pembuktiannya |
 | `gap` | Celah menurut literatur yang diperiksa |
 | `importance` | Arti hasilnya bagi teori dan, bila wajar, bagi penerapan |
 | `target_result` | Bentuk hasil yang membuat artikel layak dikirim |
