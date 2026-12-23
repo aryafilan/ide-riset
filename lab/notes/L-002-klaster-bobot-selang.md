@@ -2,8 +2,8 @@
 
 - **Asal:** PB-028 (segmentasi citra dengan pohon merentang minimum)
 - **Bidang:** optimasi pada graf, algoritma, graf fuzzy
-- **Tahap:** Rencana, menunggu Penguji
-- **Sesi:** 2026-12-23 pukul 20.32 WIB
+- **Tahap:** Penguji (telaah pertama selesai; Teorema 7 masih perlu ditelaah sesi lain)
+- **Sesi:** 2026-12-23 pukul 20.32 WIB; 2026-12-23 pukul 23.32 WIB (penguji)
 
 ## Masalah
 
@@ -31,6 +31,17 @@ Klaster tidak memerlukan pohon merentang minimum secara lengkap. Banyak sisi di 
 - [Computing the largest bond of a graph](https://arxiv.org/pdf/1910.01071): ikatan (bond) terbesar NP-lengkap, tetapi FPT terhadap ukuran solusi.
 - [Björklund dan Husfeldt (2014), Shortest Two Disjoint Paths in Polynomial Time](https://lup.lub.lu.se/record/5152872): algoritma Monte Carlo polinomial.
 
+Dibuka pada sesi 23.32:
+
+- [Huang dan Ribeiro, Hierarchical Clustering Given Confidence Intervals of Metric Distances](https://arxiv.org/pdf/1610.04274): pendekatan aksiomatik untuk dendrogram dari selang jarak. Single linkage pada batas atas dan batas bawah digabungkan. Kepastian keanggotaan pada $k$ tetap, kompleksitas, dan kueri tidak dibahas. Ini pendahulu terdekat untuk Teorema 1 dan 2 dan wajib dirujuk.
+- [Erlebach, Hoffmann, dan Kammer (2014)](https://www.cs.le.ac.uk/people/te17/papers/mfcs2014.pdf), dibaca ulang: $d\cdot OPT+d$ untuk himpunan termurah, $d\cdot OPT+1$ untuk multipotongan pada pohon, dan $2\cdot OPT$ untuk basis matroid. Klaster dan flat tidak dibahas.
+- [Diwan dkk. (STACS 2026), versi prosiding](https://drops.dagstuhl.de/storage/00lipics/lipics-vol364-stacs2026/html/LIPIcs.STACS.2026.32/LIPIcs.STACS.2026.32.html): sertifikat basis; flat sebagai objek yang dipastikan tidak ditemukan pada bagian yang terbaca.
+- [Dürr, Merino, Soto, dan Verschae, Set Selection with Uncertain Weights: Non-Adaptive Queries and Thresholds](https://arxiv.org/html/2404.17214v1): kueri tak adaptif dan ambang per elemen. Flat dan klaster tidak ditemukan pada bagian yang terbaca.
+- [Peng, Sohler, dan Xu (ESA 2026)](https://drops.dagstuhl.de/storage/00lipics/lipics-vol388-esa2026/LIPIcs.ESA.2026.86/LIPIcs.ESA.2026.86.pdf): biaya single linkage secara sublinear dengan bobot yang diketahui.
+- [Computing the Largest Bond and the Maximum Connected Cut of a Graph](https://arxiv.org/pdf/2007.04513): ikatan terbesar tidak dapat dihampiri dengan faktor konstan kecuali P = NP. Partisi terhubung menjadi lebih dari dua bagian tidak dibahas.
+
+Artikel Cicalese dan Laber tentang rasio fungsi berbiaya belum berhasil dibuka secara lengkap.
+
 Sebagian besar halaman panjang di atas hanya terbaca sebagian.
 
 ## Celah
@@ -46,13 +57,13 @@ $G=(V,E)$ graf terhubung (boleh bersisi ganda), $|V|=n$. Bobot sejati $w_e\in(l_
 
 Hanya ada paling banyak $2|E|+1$ minor $H_\tau$ yang berbeda. Lambang $c(\cdot)$ menyatakan banyak komponen.
 
-## Teorema 1 (struktur). Terbukti, menunggu telaah
+## Teorema 1 (struktur). Terbukti, lolos telaah sesi 23.32
 
 *Partisi $P$ menjadi $k$ bagian adalah hasil single linkage untuk suatu bobot yang diizinkan jika dan hanya jika ada $\tau$ sehingga $P$ adalah partisi $H_\tau$ menjadi $k$ bagian terhubung.*
 
 **Bukti.** Bila $P$ hasil $k$-klaster untuk $w$, setiap bagian terhubung oleh sisi berbobot kurang dari bobot sisi silang teringan. Pilih $\tau$ di antara keduanya. Sisi silang memenuhi $u_e>w_e>\tau$, sehingga tidak ada sisi $M_\tau$ yang terpotong. Setiap bagian terhubung oleh sisi dengan $l_e<w_e<\tau$. Sebaliknya, untuk $P$ yang terhubung pada $H_\tau$, beri bobot di bawah $\tau$ pada sisi $A_\tau$ di dalam bagian dan bobot di atas $\tau$ pada semua sisi silang. Hal ini boleh karena sisi silang bukan anggota $M_\tau$. Sisi lain bebas. Algoritma Kruskal menghasilkan $P$ tepat saat tersisa $k$ komponen. $\square$
 
-## Teorema 2 (pasangan). Terbukti, menunggu telaah
+## Teorema 2 (pasangan). Terbukti, lolos telaah sesi 23.32
 
 - *$u,v$ mungkin seklaster jika dan hanya jika ada $\tau$ dengan $c(A_\tau)\le k\le |V(H_\tau)|-d_{H_\tau}(u,v)$.*
 - *$u,v$ mungkin terpisah jika dan hanya jika ada $\tau$ sehingga $u,v$ berbeda titik pada $H_\tau$ dan $c(A_\tau)+[u,v\text{ sekomponen pada }A_\tau]\le k\le|V(H_\tau)|$.*
@@ -63,7 +74,7 @@ Akibatnya status pasti, mungkin, dan mustahil untuk semua pasangan dapat dihitun
 
 **Bobot fuzzy.** Potongan-$\alpha$ selang fuzzy tersarang, sehingga derajat kemungkinan "seklaster" adalah $\alpha$ terbesar yang masih memenuhi Teorema 2. Derajat keperluannya adalah satu dikurangi derajat kemungkinan "terpisah". Pencarian dilakukan pada nilai $\alpha$ tempat urutan ujung selang berubah.
 
-## Teorema 3 (himpunan). Terbukti, menunggu telaah
+## Teorema 3 (himpunan). Terbukti, lolos telaah sesi 23.32
 
 *Memutuskan apakah himpunan $T\subseteq V$ mungkin berada dalam satu klaster adalah NP-lengkap, walaupun semua selang identik. Masalah ini FPT terhadap $|T|$ dan terhadap $n-k$.*
 
@@ -71,7 +82,7 @@ Akibatnya status pasti, mungkin, dan mustahil untuk semua pasangan dapat dihitun
 
 Memisahkan semua anggota $T$ secara berpasangan tetap mudah. Dua syarat "$u_1,v_1$ seklaster" dan "$u_2,v_2$ seklaster" pada klaster berbeda setara dengan dua lintasan saling lepas titik dengan panjang total minimum pada $H_\tau$. Björklund dan Husfeldt memberi algoritma acak polinomial untuk masalah itu.
 
-## Teorema 4 (radius pemisahan). Terbukti, menunggu telaah
+## Teorema 4 (radius pemisahan). Terbukti, lolos telaah sesi 23.32
 
 Misalkan $l_e=w_e-\rho$, $u_e=w_e+\rho$, dan $w_{(1)}<\dots<w_{(n-1)}$ bobot sisi pohon merentang minimum. *Untuk $2\le k\le n-1$ dan pasangan seklaster dengan jarak minimaks $b(u,v)$, gangguan terkecil yang dapat memisahkannya adalah*
 $$\rho^*(u,v)=\tfrac12\bigl(w_{(n-k+1)}-b(u,v)\bigr).$$
@@ -80,11 +91,11 @@ $$\rho^*(u,v)=\tfrac12\bigl(w_{(n-k+1)}-b(u,v)\bigr).$$
 
 Radius untuk menyatukan pasangan dihitung dengan pencarian biner dan Teorema 2. Radius untuk menyatukan himpunan NP-sukar.
 
-## Teorema 5 (sertifikat luring). Terbukti, menunggu telaah
+## Teorema 5 (sertifikat luring). Terbukti, lolos telaah sesi 23.32
 
 *Bila bobot sejati diketahui, himpunan kueri terkecil yang memastikan partisinya dapat dihitung dalam waktu polinomial.* Partisi $P$ pasti jika dan hanya jika ada $\tau$ sehingga setiap sisi silang berbatas bawah kini $\ge\tau$ dan setiap bagian terhubung oleh sisi berbatas atas kini $\le\tau$. Untuk $\tau$ tetap, semua sisi silang dengan $l_e<\tau$ wajib dikueri. Di dalam bagian dicari pohon merentang minimum dengan biaya $0$ bila $u_e\le\tau$, biaya $1$ bila $w_e\le\tau<u_e$, dan tak hingga selain itu. Cukup dicoba $\tau$ dari ujung selang dan bobot.
 
-## Teorema 6 (kueri pada ambang tetap). Terbukti, menunggu telaah
+## Teorema 6 (kueri pada ambang tetap). Terbukti, lolos telaah sesi 23.32
 
 Pada versi ambang, $\tau$ diketahui dan klasternya adalah komponen $\{e:w_e<\tau\}$. Misalkan $\beta(G)$ ukuran ikatan terbesar, yaitu potongan dengan kedua sisi terhubung. *Untuk kelas semua instance pada $G$ dengan biaya kueri satuan, rasio kompetitif terbaik adalah tepat*
 $$\beta(G)\ \text{(deterministik)},\qquad \frac{\beta(G)+1}{2}\ \text{(acak)}.$$
@@ -97,15 +108,76 @@ Untuk versi acak, kueri sisi dalam urutan acak dan lewati sisi yang ujungnya sud
 
 **Hubungan dengan teorema terbit.** Untuk biaya *sembarang* dan fungsi "graf terhubung", minterm adalah pohon merentang dan maksterm adalah ikatan. Hasil Cicalese dan Laber langsung memberi rasio $\max\{n-1,\beta\}$. Teorema 6 berbeda karena biayanya satuan, yang dipastikan adalah partisi, dan versi acaknya tajam. Penguji perlu menilai apakah perbedaan ini cukup. Teorema 6 sendirian kemungkinan **tidak** cukup untuk satu artikel.
 
-## Dugaan Utama Q.1 (kueri pada $k$ tetap). Dugaan
+## Dugaan Q.1 (kueri pada $k$ tetap). Gugur pada sesi 23.32
 
-Pada $k$ tetap, ambangnya tidak diketahui dan harus ditemukan. Misalkan $\beta^\circ(G)$ banyak sisi terbanyak di antara dua himpunan titik $S,S'$ yang saling lepas, masing-masing terhubung, dan $S\cup S'\ne V$.
+Dugaan semula: untuk setiap graf terhubung $G$ dan setiap $k$ ada algoritma deterministik berasio paling besar $\max\{2,\beta^\circ(G)\}$, dengan $\beta^\circ(G)$ banyak sisi terbanyak di antara dua himpunan titik terhubung yang saling lepas dan tidak menutup $V$.
 
-*Untuk setiap graf terhubung $G$ dan setiap $k$, ada algoritma deterministik dengan rasio kompetitif paling besar $\max\{2,\beta^\circ(G)\}$.*
+**Contoh penyangkal.** Ambil tiga titik $s,s',z$, sebanyak $\beta$ sisi paralel $s$–$s'$ berselang $(0,2)$, satu sisi $f=s'z$ berselang $(1,3)$, dan $k=2$. Di sini $\beta^\circ=\beta$, tetapi rasionya $\beta+1$.
 
-**Batas bawah $\beta^\circ$ terbukti (menunggu telaah).** Sisi di dalam $S$ dan $S'$ berbobot $0$, sisi di antara keduanya berselang $(0,2)$, dan sisi lain berbobot $1$. Titik pada $V\setminus(S\cup S')$ berjumlah $q\ge1$ dan masing-masing menjadi klaster tersendiri, dan ambil $k=q+1$. Lawan menjawab di atas $1$ sampai sisi terakhir. Sertifikatnya satu sisi. Batas bawah $2$ sudah muncul pada pohon.
+- Selama $f$ belum dikueri, lawan menjawab setiap sisi paralel dengan $1.9$.
+- Bila $f$ dikueri saat masih ada sisi paralel yang belum dikueri, lawan menjawab $1.5$. Sisi paralel sisanya dijawab $1.9$, kecuali yang terakhir, yaitu $0.5$. Sertifikatnya satu sisi, karena $0.5<l_f=1$.
+- Bila semua sisi paralel sudah dikueri, lawan menjawab $f=2.5$. Sertifikatnya $\{f\}$, karena $2.5$ melebihi semua batas atas sisi paralel.
 
-**Mengapa sulit.** Argumen himpunan saksi langsung hanya memberi himpunan berukuran $\beta+|F|$. Ambil $\tau$ terbesar dengan $c(\{l<\tau\})\ge k$. Bila $c(\{l<\tau\})=k$ dan belum pasti, ada ikatan $B$ di dalam satu komponen. Sertifikat yang menghindari $B$ harus memakai ambang di atas $\tau$, sehingga ia memuat sisi silang dengan $l_e=\tau$, tetapi sisi yang mana bergantung pada sertifikatnya. Kasus $c(\{l<\tau\})>k$ belum digarap.
+Pada kedua cabang algoritma memakai $\beta+1$ kueri, sedangkan sertifikatnya berukuran $1$. Uji sesi 20.32 melewatkannya karena kisi $1/2$ hanya memberi satu nilai di dalam $(1,2)$, padahal lawan memerlukan dua.
+
+## Teorema 7 (kueri pada $k$ tetap, rasio tepat). Terbukti, menunggu telaah sesi lain
+
+**Parameter.** Untuk $2\le k\le n-1$, misalkan $\beta_k(G)$ banyak sisi terbanyak di antara dua bagian pada suatu partisi $V$ menjadi $k+1$ bagian terhubung.
+
+*Untuk setiap graf terhubung $G$ dan $2\le k\le n-1$, rasio kompetitif deterministik terbaik untuk memastikan $k$-klaster, atas semua instance pada $G$ dengan biaya satuan, adalah tepat $\beta_k(G)+1$. Algoritmanya berjalan dalam waktu polinomial dan tidak perlu mengetahui $\beta_k(G)$.*
+
+**Bentuk matroid.** Misalkan $N$ matroid tanpa loop dan $1\le r\le \mathrm{rank}(N)-1$. Yang dipastikan adalah flat $P^*$ yang direntang $r$ elemen pertama algoritma Kruskal. Rasio terbaiknya tepat $\beta_r(N)+1$ dengan
+$$\beta_r(N)=\max\{|F'\setminus F|: F\subset F'\text{ flat},\ \mathrm{rank}\,F=r-1,\ \mathrm{rank}\,F'=r\}.$$
+Kasus graf adalah $r=n-k$: flat berperingkat $n-k-1$ sama dengan partisi menjadi $k+1$ bagian terhubung. Elemen dengan bobot pasti ikut dihitung di sini, tetapi buktinya hanya memakai elemen tak pasti, sehingga batas per instance dapat lebih kecil.
+
+### Batas bawah
+
+Ambil $F\subset F'$ yang mencapai $\beta_r$ dan $f\notin F'$, yang ada karena $r<\mathrm{rank}(N)$. Elemen $F$ berbobot $0$, elemen $F'\setminus F$ berselang $(0,2)$, elemen $f$ berselang $(1,3)$, dan elemen lain berbobot $10$. Hasilnya $F'$ bila elemen teringan pada $(F'\setminus F)\cup\{f\}$ berada di $F'$, dan $\mathrm{cl}(F\cup f)\ne F'$ bila elemen itu $f$. Lawan di atas berlaku tanpa perubahan. $\square$
+
+### Lema P1 (uji kepastian)
+
+Pada suatu keadaan dengan batas kini $l,u$ (elemen terkueri memiliki $l=u=w$), misalkan $a$ bobot elemen ke-$r$ Kruskal menurut $u$ dan $b$ bobot elemen ke-$(r+1)$ menurut $l$. Seri dipecah menurut indeks. *Hasilnya pasti jika dan hanya jika $a<b$, atau $a=b$ dari dua elemen berbeda.*
+
+**Bukti.** Menurut Teorema 5, hasil pasti jika dan hanya jika ada $\tau$ dengan $\mathrm{rank}\{u<\tau\}\ge r\ge\mathrm{rank}\{l<\tau\}$. Karena $\{u<\tau\}\subseteq\{l<\tau\}$, kedua himpunan itu merentang flat yang sama. Syarat pertama berarti $\tau>a$ dan syarat kedua berarti $\tau\le b$, dengan penyesuaian pada nilai seri. $\square$
+
+Selama belum pasti, $b\le a$, dan $b=a$ hanya bila keduanya berasal dari satu elemen $e^*$ yang bobotnya sudah diketahui.
+
+### Algoritma
+
+Pada setiap putaran, selama hasil belum pasti:
+
+1. $C$ = flat berperingkat $r-1$ dari $r-1$ elemen pertama Kruskal menurut $u$. $A$ = elemen yang mendahului elemen ke-$(r+1)$ Kruskal menurut $l$, sehingga $\mathrm{rank}\,A=r$ dan $l\le b$ pada $A$.
+2. Pilih hiperbidang $H$ dari $\mathrm{cl}(A)$ yang memuat $A\cap C$. Hiperbidang ini ada karena $\mathrm{rank}(A\cap C)\le r-1$. Tetapkan $B=A\setminus H$.
+3. Bila $B$ termuat dalam satu flat $C'=\mathrm{cl}(C\cup e)$ berperingkat $r$, pilih $f\notin C'$ dengan $l_f\le b$. Elemen ini ada karena $\{l\le b\}$ berperingkat sedikitnya $r+1$.
+4. Kueri $B$, dan $f$ bila ada serta belum diketahui.
+
+Pada graf, $C$ adalah $k+1$ komponen pertama menurut batas atas, $\mathrm{cl}(A)$ adalah $k$ komponen menurut batas bawah, $B$ adalah ikatan di dalam satu komponen itu, dan $f$ adalah sisi dari pasangan kelas $C$ yang lain.
+
+**Sifat elemen yang dikueri.** $B\ne\varnothing$ karena $A$ merentang $\mathrm{cl}(A)$. Setiap $e\in B\cup\{f\}$ berada di luar $C$, sehingga $l_e\le b\le a\le u_e$. Elemen $B$ pasti belum dikueri, sebab $l_e=u_e$ memaksa $e=e^*$, sedangkan $e^*\notin A$. Dengan $F=H$ dan $F'=\mathrm{cl}(A)$ diperoleh $|B|\le\beta_r$. Jadi satu putaran memakai paling banyak $\beta_r+1$ kueri.
+
+### Batas atas
+
+Misalkan $Q$ sertifikat terkecil, $\tau^*$ ambangnya yang generik, dan $P^*$ hasilnya. Tulis $Q=Q_d\cup Q_s$, dengan $Q_d=Q\cap P^*$ (elemen dalam) dan $Q_s=Q\setminus P^*$ (elemen silang). Setiap elemen silang dengan batas bawah awal kurang dari $\tau^*$ berada di $Q_s$.
+
+**Lema P2 (elemen dalam).** *Banyak elemen $e\in P^*$ yang tidak berada pada $\mathrm{cl}(M)$, dengan $M$ himpunan elemen berbatas atas awal kurang dari $\tau^*$, paling banyak $\beta_r|Q_d|$.* Setelah $Q$ dikueri, $P^*$ direntang oleh elemen berbatas atas kurang dari $\tau^*$. Lengkapi basis $M$ menjadi basis $P^*$ dengan himpunan $T\subseteq Q_d$. Setiap $e$ yang dimaksud mempunyai sirkuit fundamental yang memuat suatu $t\in T$. Jadi $e$ berada di luar hiperbidang $P^*$ yang direntang basis tanpa $t$. Untuk setiap $t$ ada paling banyak $\beta_r$ elemen seperti itu. $\square$
+
+Karena $b$ tidak turun dan $a$ tidak naik, letak $\tau^*$ hanya dapat berpindah dari kasus tengah ke salah satu dari dua kasus lain, lalu menetap.
+
+- **Tengah, $b<\tau^*<a$.** Semua elemen yang dikueri memenuhi $l<\tau^*<u$ dan berada di luar $C\supseteq\mathrm{cl}(M)$. Elemen silangnya berada di $Q_s$ dan elemen dalamnya dihitung oleh Lema P2.
+- **Rendah, $\tau^*<b$ (atau $\tau^*<w_{e^*}$ bila $a=b$).** Elemen yang berbatas bawah kini kurang dari $\tau^*$ termuat di $A$, dan peringkat $A$ adalah $r$, sehingga $P^*=\mathrm{cl}(A)$. Seluruh $B$ adalah elemen dalam di luar $C\supseteq\mathrm{cl}(M)$, sehingga dihitung oleh Lema P2. Elemen berbobot kurang dari $\tau^*$ yang merentang $P^*$ semuanya berada di $A$, dan salah satunya di luar $H$, yaitu di $B$. Elemen itu belum dikueri dan $u\ge a>\tau^*$, sehingga ia anggota $Q_d$. Jadi setiap putaran memuat anggota baru $Q_d$, dan paling banyak satu kueri, yaitu $f$, tidak dihitung oleh Lema P2 atau $Q_s$.
+- **Tinggi, $\tau^*>a$ (atau $\tau^*>w_{e^*}$ bila $a=b$).** Elemen $C$ pasti ringan, sehingga $C\subset P^*$. Semua elemen di luar $P^*$ dengan $l\le b$ berada di $Q_s$ bila belum dikueri. Bila $B$ tidak termuat dalam satu flat $C'$, sebagian $B$ berada di luar $P^*$. Bila $B\subseteq C'\ne P^*$, seluruh $B$ berada di luar $P^*$. Bila $C'=P^*$, maka $f\notin P^*$. Kasus terakhir tidak terjadi bila $f=e^*$, sebab $e^*$ pasti ringan dan berada di $P^*$. Jadi setiap putaran memuat anggota baru $Q_s$, dengan biaya paling banyak $\beta_r+1$.
+
+**Penjumlahan.** Bila $\tau^*$ tidak pernah masuk kasus tinggi, banyak kueri paling besar $|Q_s|+\beta_r|Q_d|+|Q_d|$. Bila masuk kasus tinggi, misalkan $Q_s^1$ anggota $Q_s$ yang dikueri sebelumnya dan $Q_s^2$ sesudahnya. Banyak kueri paling besar $|Q_s^1|+\beta_r|Q_d|+(\beta_r+1)|Q_s^2|$. Keduanya tidak melebihi $(\beta_r+1)|Q|$. $\square$
+
+### Akibat
+
+- $\beta_k(G)=1$ jika dan hanya jika panjang siklus terpendek $G$ (sisi paralel dihitung sebagai siklus sepanjang $2$) sedikitnya $n-k+2$. Hanya pada kasus itu rasionya $2$. Pohon dan siklus termasuk. Bagian ini **tidak baru**: matroidnya menjadi seragam setelah dipotong pada peringkat $n-k+1$, dan rasio 2 mengikuti hasil Erlebach, Hoffmann, dan Kammer.
+- Untuk ruang vektor lengkap atas $\mathbb F_q$ tanpa vektor nol, $\beta_r=q^r-q^{r-1}$. Untuk geometri proyektif, $\beta_r=q^{r-1}$.
+- Untuk himpunan sisi, rasio basis matroid paling besar 2 pada semua matroid. Untuk partisi, rasionya bergantung pada struktur matroidnya dan dapat sebesar apa pun.
+
+### Rasio pada $OPT$ besar. Hanya teruji secara komputasi
+
+Batas bawah di atas memakai $OPT=1$. Pada $m$ berkas saling lepas berukuran $\beta$ dengan selang $(0,2)$ dan $m$ sisi berselang $(1,3)$, permainan eksak memberi rasio $\beta+1$ untuk $(m,\beta)\in\{(1,1),(2,1),(3,1),(2,2)\}$, dengan selisih kueri terhadap $\beta\,OPT$ sebesar $m$. **Dugaan Q.2:** rasio $\beta+1$ tetap tercapai pada $OPT=m$ untuk setiap $m$ dan $\beta$, dan banyak kueri terbaik pada $G$ paling besar $\beta_k\,OPT+\min\{n-k,k-1\}$.
 
 ## Hasil Uji
 
@@ -117,8 +189,13 @@ Pada $k$ tetap, ambangnya tidak diketahui dan harus ditemukan. Misalkan $\beta^\
 | `permainan_kueri.py 1 3000 4` | Rasio minimaks eksak untuk $k$ tetap | Rasio di bawah $\beta$ muncul untuk $\beta\ge4$, sehingga $\beta$ diganti $\beta^\circ$ |
 | `cari_penyangkal.py` | Batas $\max\{2,\beta\}$, 4 atau 5 sisi tak pasti, $\beta\in\{2,3\}$ | 106869 kasus, tidak ada contoh penyangkal |
 | `uji_beta_terbatas.py` | Dugaan Q.1 pada graf dengan $\beta^\circ<\beta$, termasuk $K_4$ | 169882 kasus, tidak ada contoh penyangkal; nilai 2 dan 3 tercapai |
+| `minimaks_halus.c`, mode `lawan` | Contoh penyangkal Q.1 untuk $\beta=1,\dots,5$ | Rasio eksak $\beta+1$ bila tiap sel memuat 2 atau 3 nilai; hanya $2$ bila memuat 1 nilai |
+| `minimaks_halus.c`, mode `acak` | Batas $\beta_k+1$; $n\le6$, 4 sampai 7 sisi tak pasti, 2 nilai per sel | sekitar 3.2 juta kasus termasuk yang trivial, 0 pelanggaran; nilai 2, 3, dan 4 tercapai untuk $\beta_k=1,2,3$ |
+| `pembanding_minimaks.py` (langsung dari definisi) | Kebenaran `minimaks_halus.c` | 400 instance kecil (47 tak trivial), 0 perbedaan |
+| `algoritma_ikatan.py` | Algoritma Teorema 7 pada graf, $n\le7$, bobot acak dan lawan acak; klaim pada tiga kasus ikut diperiksa per putaran | 464447 instance tak trivial, 0 pelanggaran; $\beta_k+1$ tercapai untuk $\beta_k\le7$ |
+| `algoritma_matroid.py` | Teorema 7 pada matroid biner dan potongannya, paling banyak 10 elemen | 540274 instance tak trivial, 0 pelanggaran; $\beta_r+1$ tercapai untuk $\beta_r\le7$ |
 
-Batas uji Q.1: $n\le5$, paling banyak 5 sisi tak pasti, ujung selang bulat pada $[0,3]$, dan nilai kueri kelipatan $1/2$. Kisi ini membatasi lawan, sehingga rasio sejatinya dapat lebih besar. Kasus dihitung dengan pengulangan. Pencarian dibatasi waktu, sehingga banyak kasus dapat berbeda bila dijalankan ulang.
+Tiga baris terkait Q.1 di atas berasal dari sesi 20.32 dan tidak sah sebagai dukungan, karena kisinya terlalu kasar. Batas uji lama Q.1: $n\le5$, paling banyak 5 sisi tak pasti, ujung selang bulat pada $[0,3]$, dan nilai kueri kelipatan $1/2$. Kisi ini membatasi lawan, sehingga rasio sejatinya dapat lebih besar. Kasus dihitung dengan pengulangan. Pencarian dibatasi waktu, sehingga banyak kasus dapat berbeda bila dijalankan ulang.
 
 ## Hal yang Gagal
 
@@ -127,29 +204,42 @@ Batas uji Q.1: $n\le5$, paling banyak 5 sisi tak pasti, ujung selang bulat pada 
 - Percobaan pohon dengan lima sisi tak pasti tidak menghasilkan kasus karena pembangkitnya dibatasi $n\le5$.
 - Galat pencuplikan urutan acak semula tampak melampaui $(\beta+1)/2$. Perhitungan eksak menunjukkan tidak ada pelanggaran.
 
+- Dugaan Q.1 **gugur**; lihat contoh penyangkalnya. Pelajarannya: uji lawan pada selang memerlukan sedikitnya dua nilai per sel.
+- Rumus uji kepastian yang pertama memakai $a\le b$ tanpa syarat. Rumus itu salah bila $a$ dan $b$ berasal dari satu elemen yang sudah diketahui. Kasus $a=b$ yang sama sempat terlewat pada algoritma dan tertangkap oleh pernyataan uji.
+- Himpunan $B\cup\{f\}$ bukan himpunan saksi pada kasus tengah. Bukti berbasis himpunan saksi biasa gagal di sini, sehingga dipakai penghitungan global Lema P2.
+
 ## Kemungkinan Kontribusi
 
-- **Utama:** rasio kompetitif yang tepat untuk memastikan $k$-klaster (Q.1), dengan parameter graf $\beta^\circ$, sebagai lawan dari rasio 2 untuk pohon merentang minimum.
+- **Utama:** Teorema 7, yaitu rasio tepat $\beta_r+1$ untuk memastikan flat Kruskal pada setiap matroid, dengan klaster single linkage sebagai kasus graf. Hasil ini kontras dengan rasio 2 untuk basis.
 - **Minimum:** Teorema 1 sampai 6, yaitu struktur partisi, batas polinomial dan NP-lengkap, serta rasio tajam pada ambang tetap.
 - **Tambahan:** derajat kemungkinan dan keperluan keanggotaan klaster pada graf fuzzy, serta uji pada segmentasi citra.
 
 ## Rencana
 
-1. Telaah ulang Teorema 1 sampai 6 dan cari pendahulu dengan istilah lain (*threshold clustering*, *percolation certificate*, *matroid closure query*). **Keputusan:** bila Teorema 1 sampai 3 sudah terbit, tekanan dipindah ke Q.1.
-2. Buktikan Q.1 untuk pohon dan siklus. Pada kedua kelas itu partisi setara dengan pilihan sisi terberat, sehingga matroid seragam seharusnya memberi rasio 2.
-3. Buktikan batas $O(\beta^\circ)$ untuk graf umum, lalu ketatkan. Gagasannya: gabungkan ikatan $B$ dengan pasangan saksi untuk ambang, dan bebankan kueri ambang pada sisi silang sertifikat. **Keputusan:** bila $O(\beta^\circ)$ gagal, batasi pada kaktus atau graf dengan siklomatik blok terbatas.
-4. Perluas ke algoritma acak. Dugaan awalnya $\max\{3/2,(\beta^\circ+1)/2\}$; belum diuji.
-5. Selidiki jarak metrik. Bila titik berada pada ruang berdimensi penggandaan $d$, periksa apakah pertidaksamaan segitiga membuat rasionya bergantung pada $d$ saja.
+1. Sesi lain menelaah bukti Teorema 7 baris demi baris, terutama kasus rendah dan penjumlahan akhir. **Keputusan:** bila ada celah yang tidak dapat ditutup, batas atas diturunkan menjadi $2\beta_k$ atau dibatasi pada kelas graf tertentu.
+2. Baca Cicalese dan Laber secara lengkap serta cari pendahulu dengan istilah *flat*, *span*, *truncation*, dan *cocircuit*.
+3. Buktikan atau patahkan Dugaan Q.2 (rasio pada $OPT$ besar dan suku tambahan $\min\{n-k,k-1\}$).
+4. Selidiki versi acak. Dugaan lama $\max\{3/2,(\beta^\circ+1)/2\}$ harus dirumuskan ulang memakai $\beta_k$. Langkah pertamanya menghitung nilai permainan acak pada contoh penyangkal Q.1.
+5. Tentukan kompleksitas menghitung $\beta_k(G)$ dan batasnya pada graf citra. Pada graf planar sederhana, periksa apakah $\beta_k$ tetap besar akibat pengerutan daerah.
 6. Uji algoritma pada graf citra dan data klaster baku. Pembandingnya algoritma pohon merentang minimum berasio 2 yang berhenti begitu partisi pasti, dengan anggaran kueri sama. Kasus kekalahan dilaporkan.
 7. Susun naskah.
 
-**Jalan mundur:** bila Q.1 terpatahkan, contoh penyangkalnya menunjukkan parameter yang benar. Bila tidak terselesaikan, Teorema 1 sampai 6 ditulis bersama perlakuan fuzzy.
+**Jalan mundur:** bila Teorema 7 bercelah, versi ambang tetap (Teorema 6), batas bawah $\beta_k+1$, dan Teorema 1 sampai 5 ditulis bersama perlakuan fuzzy.
 
 ## Risiko
 
-- Teorema 2 dan 3 mudah setelah Teorema 1. Penelaah dapat menganggapnya ringan bila Q.1 tidak terbukti.
+- Teorema 2 dan 3 mudah setelah Teorema 1. Penelaah dapat menganggapnya ringan bila Teorema 7 tidak bertahan.
+- Nilai $\beta_k$ dapat besar pada graf padat, sehingga jaminan kasus terburuk lemah untuk data nyata. Batas per instance dan uji pada citra perlu menjawab hal ini.
+- Biaya kueri tak seragam belum dicakup.
 - Pendahulu pada bidang evaluasi fungsi Boolean mungkin mencakup lebih banyak daripada yang terbaca.
+
+## Hasil Telaah Sesi 23.32
+
+- Titik (a): Teorema 6 tidak mengikuti rasio ekstremal Cicalese dan Laber, sebab rasio itu untuk biaya sembarang dan bernilai $\max\{n-1,\beta\}$. Namun batas bawah Teorema 6 sederhana, sehingga teorema itu diposisikan sebagai pendukung.
+- Titik (b): kisi yang lebih halus mematahkan Q.1.
+- Titik (c): kasus $c(\{l<\tau\})>k$ hanya muncul akibat nilai seri dan hilang setelah seri dipecah menurut indeks.
+- Gagasan **tidak gugur**. Pernyataan utamanya diganti Teorema 7, yang lebih kuat dan berlaku pada setiap matroid. Karena teorema itu baru disusun pada sesi ini, tahapnya belum dapat dinaikkan ke Matang.
 
 ## Langkah Berikutnya
 
-Sesi lain berperan sebagai penguji. Titik serang yang disarankan: (a) apakah Teorema 6 mengikuti Cicalese dan Laber bila biaya diatur satuan; (b) Q.1 dengan kisi nilai yang lebih halus dan enam sisi tak pasti; (c) kasus $c(\{l<\tau\})>k$.
+Sesi lain menelaah Teorema 7. Titik serang yang disarankan: (a) klaim bahwa $\tau^*$ hanya berpindah satu kali; (b) kasus rendah, yaitu apakah $f$ satu-satunya kueri yang tidak terhitung; (c) kasus $a=b$; (d) apakah hasilnya mengikuti kerangka himpunan termurah atau hasil pada matroid terpotong. Bila lolos, periksa gerbang kematangan pada kurasi.

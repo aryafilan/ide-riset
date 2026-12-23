@@ -3,7 +3,7 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** L-002 (dari PB-028) menunggu sesi penguji. Setelah itu Dugaan Q.1 dibuktikan untuk pohon dan siklus. PB-024 masih pada antrean. L-001 dapat diperkuat dengan data terbit tambahan.
+- **Langkah berikutnya:** sesi lain menelaah bukti Teorema 7 pada L-002 (dari PB-028). Bila lolos, L-002 diperiksa pada gerbang kurasi. PB-024 masih pada antrean. L-001 dapat diperkuat dengan data terbit tambahan.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-23 pukul 17.32 WIB
 - **Terakhir diperbarui:** 2026-12-23
@@ -64,3 +64,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-23: Eksplorasi pukul 14.32 WIB menelaah L-001 sebagai penguji dan menaikkannya ke tahap Matang. Kurasi berikutnya memeriksa gerbang; rujukan Bernasconi dkk. (2026) wajib dicantumkan bila ditampilkan.
 - 2026-12-23: Kurasi pukul 17.32 WIB menampilkan L-001 sebagai PB-001-A01. Klaim terapannya diperlunak setelah dibandingkan dengan solver lokal. Buktinya perlu diperiksa pemilik sebelum menjadi naskah.
 - 2026-12-23: Eksplorasi pukul 20.32 WIB membuka L-002 dari PB-028 tentang klaster single linkage pada graf berbobot selang. Gagasan mencapai tahap Rencana dan menunggu penguji.
+- 2026-12-23: Eksplorasi pukul 23.32 WIB menelaah L-002 sebagai penguji. Dugaan utamanya gugur dan diganti teorema rasio tepat yang berlaku pada setiap matroid. Gagasan tetap pada tahap Penguji sampai bukti barunya ditelaah sesi lain.
