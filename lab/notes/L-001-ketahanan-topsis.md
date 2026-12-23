@@ -2,7 +2,7 @@
 
 - **Asal:** PB-001
 - **Bidang:** optimasi, fuzzy
-- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB, 2026-12-23 pukul 02.32 WIB (penguji), 2026-12-23 pukul 05.32 WIB
+- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB, 2026-12-23 pukul 02.32 WIB (penguji), 2026-12-23 pukul 05.32 WIB, 2026-12-23 pukul 08.32 WIB
 
 ## Masalah
 
@@ -75,7 +75,7 @@ Akibatnya masalah dua alternatif NP-hard. Hal yang sama berlaku untuk memutuskan
 
 **Banyak alternatif.** Reduksi dari Independent Set berukuran $k$. Tetapkan $w_0=1/2$, $0\le w_j\le a=1/(2k)$, dan $A$ bernilai $1/2$ pada semua kriteria. Satu alternatif memaksa $\sum_{j\ge1} w_j^2\ge ka^2$, sehingga tepat $k$ bobot bernilai $a$ dan sisanya nol. Untuk tiap sisi $ij$, satu alternatif memaksa $w_i^2+w_j^2\le a^2$. Maka $A$ dapat menjadi yang terbaik tepat ketika ada himpunan bebas berukuran $k$. Masalah ini NP-hard kuat.
 
-Konstruksi itu memakai titik ideal yang tetap. Bila titik ideal diambil dari data, nilai $w_0$ perlu diperkecil dan alternatif pembentuk titik ideal perlu ditambahkan. Penyesuaian ini belum ditulis lengkap.
+Konstruksi itu memakai titik ideal yang tetap. Bila titik ideal diambil dari data, nilai $w_0$ perlu diperkecil dan alternatif pembentuk titik ideal perlu ditambahkan. Penyesuaian ini ditulis pada Teorema 6 sesi 08.32 WIB.
 
 **Kasus mudah.** Dengan jarak Manhattan dan normalisasi min-max, $C$ linear terhadap bobot sehingga masalahnya menjadi program linear. Bila kisaran bobot berlaku sebelum normalisasi, himpunan $w_j^2$ berbentuk kotak, sedangkan perbandingannya hanya bergantung pada empat bentuk linear. Masalah dua alternatif itu diduga polinomial; buktinya belum ditulis.
 
@@ -120,7 +120,7 @@ $$(a_i\cdot u)(b_k\cdot u)\ge(a_k\cdot u)(b_i\cdot u),\quad a_{ij}=x_{ij}^2,\ b_
 
 ### A. Terbukti pada sesi ini (belum ditelaah sesi lain)
 
-**Teorema 1.** Untuk TOPSIS baku dengan normalisasi min-maks dan $W=\{l\le w\le h,\ \sum w_j=1\}$, memutuskan apakah ada $w\in W$ dengan $C_k(w)\ge C_i(w)$ adalah NP-hard. Jadi memeriksa ketahanan pasangan adalah coNP-hard, walaupun hanya dua alternatif dibandingkan.
+**Teorema 1.** Untuk TOPSIS baku dengan normalisasi min-maks dan $W=\{l\le w\le h,\ \sum w_j=1\}$, memutuskan apakah ada $w\in W$ dengan $C_k(w)\ge C_i(w)$ adalah NP-hard. Jadi memeriksa ketahanan pasangan adalah coNP-hard, walaupun hanya dua alternatif dibandingkan. *(Kesimpulan coNP-hard memerlukan Lema celah pada sesi 08.32 WIB.)*
 
 *Bukti.* Reduksi dari SUBSET SUM dengan bilangan positif $s_1,\dots,s_n$ dan target $T$. Buang $s_j>T$; bila sisanya berjumlah kurang dari $T$, jawabannya tidak. Misalkan $\mu=\min s_j$, jadi $\mu\le T$.
 1. Ambil $w_0=\tfrac12$ (batas bawah sama dengan batas atas) dan $0\le w_j\le h_j=s_j/(2T)$. Akibatnya $\sum_{j\ge1}w_j=\tfrac12$.
@@ -191,6 +191,118 @@ Catatan: reduksi ini memberi kesulitan lemah. Untuk normalisasi vektor, reduksi 
 - `lab/code/L-001/pemeriksaan_rusuk.py`: Proposisi 2.
 - `lab/code/L-001/tiga_alternatif.py`: pencarian contoh untuk Proposisi 3.
 
+## Temuan Sesi 2026-12-23 Pukul 08.32 WIB
+
+Sesi ini memeriksa ulang Teorema 1 dan reduksi Independent Set, lalu menyerang dugaan C.1. Notasi mengikuti sesi 05.32 WIB. Tulis $C'=a\cdot u/((a+b)\cdot u)$. Nilai ini naik tegas terhadap $C$, jadi urutannya sama. Penyebutnya minimal $\tfrac12\sum_j u_j$ karena $x^2+(1-x)^2\ge\tfrac12$.
+
+### Ringkasan peta kompleksitas (dua alternatif)
+
+| Himpunan bobot | TOPSIS baku, $u_j=w_j^2$ | Modified TOPSIS, $u_j=w_j$ |
+| --- | --- | --- |
+| Kotak, sebelum dinormalkan | polinomial (Teorema 8) | polinomial (Teorema 8) |
+| Kotak dengan $\sum_j w_j=1$ | NP-hard (Teorema 1) | polinomial (Teorema 5) |
+| Politop umum | NP-hard (dari Teorema 1) | NP-hard (Teorema 7) |
+
+Jadi pada TOPSIS baku, sumber kesulitannya ialah syarat jumlah satu yang digabung dengan kisaran bobot, bukan rasio itu sendiri. Kisaran yang sama menjadi mudah bila ditetapkan sebelum normalisasi.
+
+### A. Koreksi terhadap catatan sebelumnya
+
+**Teorema 1, ketaksamaan tegas.** Bukti lama memutuskan $C_k\ge C_i$. Ketahanan pasangan ("$C_i\ge C_k$ untuk semua $w$") dilanggar oleh $C_k>C_i$, sehingga kesimpulan coNP-hard belum mengikuti. Perbaikannya memakai celah.
+
+*Lema celah.* Pada konstruksi Teorema 1, bila tidak ada subhimpunan berjumlah $T$, maka $\sum_{j\ge1}w_j^2/h_j\le\tfrac12-\tfrac1{4T}$.
+*Bukti.* Fungsi itu konveks, jadi maksimumnya di titik sudut, dan paling banyak satu koordinat $r$ berada di dalam selangnya. Karena data bulat, $w_r=q/(2T)$ dengan $1\le q\le s_r-1$. Selisihnya terhadap $\tfrac12$ ialah $w_r(1-w_r/h_r)=\frac{1}{2T}\cdot\frac{q(s_r-q)}{s_r}\ge\frac{1}{2T}\cdot\frac{s_r-1}{s_r}\ge\frac1{4T}$. $\square$
+
+Ambil ambang $\tfrac12-\tfrac1{8T}$, yaitu $c_0=-\frac{\mu}{T}\left(1-\frac1{4T}\right)$. Jawaban ya memberi $C_k>C_i$, sedangkan jawaban tidak memberi $C_k<C_i$ untuk semua $w$. Kedua versi, tegas dan tidak tegas, kini NP-hard.
+
+**Teorema 6 (Independent Set, titik ideal dari data).** Untuk TOPSIS baku dengan normalisasi min-maks dan $W=\{l\le w\le h,\sum_j w_j=1\}$, memutuskan apakah suatu alternatif dapat berada di peringkat pertama (boleh seri) adalah NP-hard kuat, bahkan bila semua skor berada pada $\{0,\tfrac12,1\}$.
+
+*Bukti.* Diberikan graf dengan $n$ titik dan $2\le k\le n$. Pakai $k$ kriteria salinan dengan bobot tetap $\alpha=1/(2k)$, dan satu kriteria per titik dengan $0\le w_j\le\alpha$. Jadi $\sum_{j}w_j=\tfrac12$ pada kriteria titik. Alternatifnya:
+- $A$: semua skor $\tfrac12$, sehingga $C_A=\tfrac12$.
+- $F$: 1 pada salinan, 0 pada titik. $C_F\le\tfrac12$ tepat ketika $\sum_j w_j^2\ge k\alpha^2$. Padahal $\sum_j w_j^2\le\alpha\sum_j w_j=k\alpha^2$, jadi tepat $k$ bobot titik bernilai $\alpha$ dan sisanya nol.
+- $S_{ij}$ untuk tiap sisi: 1 pada $i,j$, 0 pada satu salinan, $\tfrac12$ pada yang lain. $C_{S_{ij}}\le\tfrac12$ tepat ketika $w_i^2+w_j^2\le\alpha^2$.
+- $D_j$ untuk tiap titik: 1 pada $j$, 0 pada yang lain. $C_{D_j}\le\tfrac12$ selalu berlaku karena $w_j^2\le\alpha^2\le k\alpha^2$.
+
+Setiap kolom memuat nilai 0 dan 1, sehingga titik ideal dan anti-ideal berasal dari data. $A$ dapat menjadi yang pertama tepat ketika ada himpunan bebas berukuran $k$. Semua bilangan berukuran polinomial. $\square$
+
+### B. Terbukti pada sesi ini (belum ditelaah sesi lain)
+
+**Teorema 5 (menjawab C.1 dan C.2).** Untuk modified TOPSIS dengan $P=\{l\le u\le h,\sum_j u_j=1\}$, memutuskan apakah ada $u\in P$ dengan $C_k(u)>C_i(u)$ dapat dilakukan dengan memeriksa $O(n^4)$ rusuk $P$. Hal yang sama berlaku untuk $\ge$.
+
+*Bukti.* Misalkan $q_j=(a_{kj},b_{kj},a_{ij},b_{ij})$ dan $Q\subset\mathbb{R}^4$ bayangan $P$ oleh $u\mapsto\sum_j u_jq_j$.
+1. Perbandingan hanya bergantung pada titik di $Q$. Proposisi 2 pada $Q$ menyatakan bahwa pelanggaran, bila ada, sudah terjadi pada suatu rusuk $Q$.
+2. Muka $P$ yang memaksimumkan $\sum_j(y\cdot q_j)u_j$ ditentukan oleh satu ambang $\lambda$: $u_j=h_j$ bila $y\cdot q_j>\lambda$ dan $u_j=l_j$ bila $y\cdot q_j<\lambda$.
+3. Andaikan $q_j$ berposisi umum. Rusuk $Q$ berasal dari $y$ generik dengan $y\cdot q_r=y\cdot q_s=\lambda$ untuk tepat satu pasangan $r,s$. Koordinat lain mengikuti tanda $y\cdot(q_j-q_r)$, dengan $y$ pada ruang berdimensi 3 yang tegak lurus $q_r-q_s$.
+4. Susunan $n-2$ bidang melalui titik asal di $\mathbb{R}^3$ memiliki $O(n^2)$ daerah. Dengan $\binom n2$ pasangan, calon rusuknya $O(n^4)$. Pada tiap rusuk, syaratnya berupa pertidaksamaan kuadrat satu peubah.
+5. Bila $q_j$ tidak berposisi umum, geser datanya secara simbolik sebesar $\delta\to0^+$. Pelanggaran di $u_0$ juga melanggar versi $C'_k-\eta>C'_i$ untuk suatu $\eta>0$, yang berbentuk sama dengan $a_k$ diganti $a_k-\eta(a_k+b_k)$. Calon rusuk berhingga, jadi ada satu calon rusuk yang melanggar untuk $\delta$ sekecil apa pun. Limitnya memberi $C'_k\ge C'_i+\eta>C'_i$ pada rusuk itu. Versi $\ge$ diperoleh dari $C'_k+\eta>C'_i$ dengan $\eta\to0^+$. $\square$
+
+**Teorema 7.** Untuk modified TOPSIS dengan politop bobot umum, masalah yang sama (versi $\ge$) adalah NP-hard. *Bukti.* Matsui membuktikan bahwa memutuskan $\min z_1z_2\le K$ pada politop NP-hard, dengan $z_1,z_2>0$.
+1. Tulis $p=\sum_j x_{kj}u_j$, $\rho=\sum_j x_{kj}^2u_j$, dan $q,\sigma$ serupa untuk $i$. Karena $\sum_j u_j=1$, $f=(a_k\cdot u)(b_i\cdot u)-(a_i\cdot u)(b_k\cdot u)=\rho(1-2q)-\sigma(1-2p)$.
+2. Pakai kriteria berskor $x_k\in\{0,\tfrac12,1\}$ dan $x_i\in\{0,1\}$. Maka $\sigma=q$. Tetapkan $\rho=0.3$ lewat kendala linear. Hasilnya $f=0.3-q(1.6-2p)$.
+3. Titipkan peubah politop Matsui, setelah diperkecil, pada kriteria berskor $(0,0)$. Tetapkan $q=\eta z_1$ dan $1.6-2p=\zeta z_2$, dengan $\eta\zeta K=0.3$. Maka $f\ge0$ tepat ketika $z_1z_2\le K$.
+4. Pada konstruksi Matsui, $z_1$ dan $z_2$ sama-sama berpusat di $2\pi^{4n}$ dengan $\pi$ bilangan bulat besar pada bukti itu, dan $K=4\pi^{8n}$. Pilih $\zeta$ supaya $p\approx0.45$, sehingga $q\approx0.43$ dan semua massa kriteria taknegatif.
+
+Butir 4 memakai uraian bukti Matsui yang terbaca lewat ringkasan halaman. Batas nisbah $z_1$ dan $z_2$ harus dicek langsung pada naskahnya. Sampai itu selesai, Teorema 7 berstatus **sketsa**. $\square$
+
+**Teorema 8 (kotak tanpa syarat jumlah).** Bila $u$ berada pada kotak dan sedikitnya satu $l_j>0$, cukup diperiksa $O(n^3)$ rusuk kotak. Buktinya sama: satu koordinat $r$ bebas dengan $y\cdot q_r=0$, dan sisanya mengikuti tanda $y\cdot q_j$. Untuk TOPSIS baku dengan kisaran sebelum normalisasi, $u_j=w_j^2$ berada pada $[l_j^2,h_j^2]$. Ini menuntaskan bagian "Kasus mudah" pada sesi 02.32 WIB.
+
+### C. Hanya teruji secara komputasi
+
+- Lema celah: 976 instance bulat (717 ya, 259 tidak), sampai 8 bilangan bernilai sampai 20, semua titik sudut, aritmetika eksak. Tidak ada pelanggaran.
+- Teorema 6: 500 graf acak, 3 sampai 7 titik (322 ya, 178 tidak), aritmetika eksak. Semua cocok. Titik tak biner diuji dengan sampel.
+- Teorema 5: 930 soal dengan 5 sampai 9 kriteria dibandingkan dengan seluruh rusuk $P$. Tidak ada perbedaan, tetapi sebagian besar jawabannya ya. Karena itu 460 soal lain (5 sampai 8 kriteria) diuji pada jarak $10^{-6}$ di bawah dan di atas margin kritis. Tidak ada jawaban salah.
+- Teorema 8: 320 soal dengan 5 sampai 8 kriteria, uji margin kritis yang sama. Tidak ada jawaban salah.
+- Untuk 20 kriteria, satu soal Teorema 5 memerlukan 15.223 calon rusuk dari sekitar $5\times10^7$ kombinasi, dalam 1 detik.
+- Identitas pada Teorema 7 cocok pada 1.000 nilai acak. Penanaman lengkapnya belum diuji.
+
+Uji Teorema 5 dan 8 memakai float64 dan data acak. Kasus merosot belum diuji.
+
+### D. Penilaian penguji
+
+1. **Teorema 8 langsung mengikuti teorema terbit.** Hladík, Černý, dan Rada membuktikan bahwa program kuadratik berkendala kotak dengan rank tetap dapat diselesaikan dalam waktu polinomial, termasuk matriks tak tentu. Di sini $f$ berfaktor rank 2 tanpa suku linear, jadi batas mereka $O(n^3)$ kali biaya program linear.
+2. **Teorema 5 kemungkinan juga mengikutinya.** Syarat $\sum_j u_j=1$ dapat diganti penalti $-K(\sum_j u_j-1)^2$ dengan $K$ besar, yang hanya menambah rank tetap. Rincian besar $K$ belum ditulis. Artikel itu tidak membahas kendala kesamaan. Teknik proyeksinya juga dikenal dari Onn dan Rothblum. Kelebihan Teorema 5 hanya algoritma yang lebih langsung.
+3. Akibatnya C.2 benar, tetapi separuh polinomialnya bukan kebaruan metode. Yang tersisa ialah peta kompleksitasnya, Teorema 1, dan Teorema 6.
+4. Artikel "A robust TOPSIS method" pada daftar sumber menghitung indeks kemenangan berpasangan TOPSIS lewat 100.000 sampel Monte Carlo pada bobot berkendala linear. Ini pembanding terapan yang tepat: sampel tidak memberi jaminan bahwa indeks 100% berarti dominasi.
+5. Syarat gerbang 3 baru terpenuhi sebagian dan syarat 6 masih meragukan. Gagasan **ditahan**.
+
+### E. Jawaban untuk daftar pertanyaan
+
+- **Pertanyaan 6.** PB-001 memakai TOPSIS baku: normalisasi min-maks, skor tegas $q_{ij}$ dari fungsi keanggotaan, $v_{ij}=w_jq_{ij}$, dan jarak Euclid. Jadi yang berlaku ialah kolom "TOPSIS baku", dan jarak antarbilangan fuzzy tidak dipakai. Karena $\max_i q_{ij}$ dapat kurang dari 1, setiap kolom perlu diskala ulang. Bobotnya sama, yaitu $1/3$, dan pengaruh bobot dinyatakan di luar cakupan.
+- **Pertanyaan 2.** Dua alternatif memberi kesulitan lemah, sedangkan banyak alternatif memberi kesulitan kuat pada TOPSIS baku.
+
+### F. Masih dugaan
+
+1. C.4: hampiran aditif $\varepsilon$ untuk $C_k-C_i$ pada TOPSIS baku dapat dihitung dalam waktu polinomial terhadap $n$ dan $1/\varepsilon$. Sketsa: bobot dibulatkan ke kisi, lalu program dinamis mencatat jumlah bobot dan empat jumlah kuadrat. Kuncinya $\|w\|\ge1/\sqrt n$, sehingga $C$ berubah sedikit saat dibulatkan. Pembulatan yang tetap memenuhi batas dan jumlah satu belum dirinci.
+2. Modified TOPSIS dengan $m$ sebagai bagian masukan: untuk nilai $t$ tetap, syaratnya berupa program linear, jadi masalahnya program linear dengan satu parameter pada matriks kendala. Boveroux dkk. membuktikan bentuk umumnya NP-complete, tetapi kasus kotak di sini terbuka.
+3. C.3 (bobot ordinal, $m$ tidak tetap) belum disentuh.
+
+### Langkah berikutnya
+
+1. Sesi lain menelaah Lema celah, Teorema 5, dan Teorema 6, serta menulis argumen penalti pada butir D.2. **Titik keputusan:** bila penalti berlaku, nyatakan Teorema 5 sebagai akibat.
+2. Buktikan F.1. Skema hampiran berjaminan untuk TOPSIS baku ialah calon kontribusi algoritma yang paling kuat.
+3. Coba F.2 paling lama satu sesi.
+4. Bandingkan dengan Monte Carlo pada data terbit: berapa pasangan berindeks 100% yang ternyata bukan dominasi.
+5. **Batas berhenti:** bila F.1 dan butir 4 tidak memberi hasil dalam dua sesi, gagasan digugurkan atau diturunkan menjadi catatan pendek.
+
+### Sumber yang dibuka pada sesi ini
+
+Sebagian besar dibaca lewat ringkasan halaman, bukan naskah penuh.
+
+- Hladík, Černý, dan Rada, A new polynomially solvable class of quadratic optimization problems with box constraints: https://arxiv.org/pdf/1911.10877
+- Onn dan Rothblum, Convex Combinatorial Optimization: https://arxiv.org/pdf/math/0309083
+- Matsui, NP-hardness of linear multiplicative programming and related problems: https://www-new.keisu.t.u-tokyo.ac.jp/data/1995/METR95-13.pdf
+- Pardalos dan Vavasis, Quadratic programming with one negative eigenvalue is NP-hard (abstrak): https://link.springer.com/article/10.1007/BF00120662
+- Boveroux dkk. (2026), versi repositori: https://orbi.uliege.be/bitstream/2268/345171/1/manuscript.pdf
+- A robust TOPSIS method for decision making problems with hierarchical and non-monotonic criteria: https://www.iris.unict.it/retrieve/6fe73695-c230-486f-accc-e0e37ce405a4/A%20robust%20TOPSIS%20method%20for%20decision%20making%20problems%20with%20hierarchical%20and%20non-monotonic%20criteria.pdf
+- Deng, Yeh, dan Willis (2000), Inter-company comparison using modified TOPSIS with objective weights: https://reformship.github.io/pages/1capacity/1model/11evaluation/Inter-company%20comparison%20using%20modified%20TOPSIS%20with%20objective%20weights.pdf
+- Llamazares (2019), Using interval weights in MADM problems (abstrak): https://www.sciencedirect.com/science/article/abs/pii/S0360835219304267
+- Naskah PB-001: https://ejurnal.undana.ac.id/index.php/JD/article/download/30625/10771/
+
+### Kode
+
+- `lab/code/L-001/reduksi_diperbaiki.py`: Lema celah, Teorema 6, dan identitas Teorema 7.
+- `lab/code/L-001/kotak_linear_eksak.py` dan `uji_ambang_kritis.py`: Teorema 5.
+- `lab/code/L-001/kotak_tanpa_jumlah.py`: Teorema 8.
+
 ## Belum Terbuka
 
 - Naskah lengkap Liern dan Pérez-Gladish (2022), karena halaman yang terbuka hanya memuat abstrak.
@@ -201,4 +313,4 @@ Catatan: reduksi ini memberi kesulitan lemah. Untuk normalisasi vektor, reduksi 
 
 ## Langkah Berikutnya
 
-Gagasan ini belum gugur dan tetap ditahan pada tahap Penguji. Periksa ulang Teorema 1 dan reduksi Independent Set, buktikan atau bantah dugaan C.1, lengkapi konstruksi banyak alternatif dengan titik ideal dari data, lalu baca naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022), lalu jawab pertanyaan 6.
+Gagasan ini belum gugur dan tetap ditahan pada tahap Penguji. Ikuti "Langkah berikutnya" pada temuan sesi 08.32 WIB. Naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022) masih perlu dibaca.

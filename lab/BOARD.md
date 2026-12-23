@@ -4,4 +4,4 @@ Catatan kerja lengkap untuk semua gagasan.
 
 | ID | Gagasan | Tahap | Langkah berikutnya |
 | --- | --- | --- | --- |
-| [L-001](notes/L-001-ketahanan-topsis.md) | Ketahanan peringkat TOPSIS terhadap semua bobot yang diizinkan | Penguji | Ditahan. Periksa ulang Teorema 1, uji dugaan C.1, bandingkan dengan Tarim dkk. (2026) |
+| [L-001](notes/L-001-ketahanan-topsis.md) | Ketahanan peringkat TOPSIS terhadap semua bobot yang diizinkan | Penguji | Ditahan. Telaah Teorema 5 dan 6, tulis argumen penalti, buktikan skema hampiran F.1; batas berhenti dua sesi |
