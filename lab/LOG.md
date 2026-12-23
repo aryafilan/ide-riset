@@ -7,3 +7,4 @@
 - 2026-12-23: Temuan lengkap sesi 02.32 WIB dan kode ujinya dipindahkan ke `lab/` atas keputusan pemilik.
 - 2026-12-23: Temuan lengkap sesi 05.32 WIB dan kode ujinya dipindahkan ke `lab/` atas keputusan pemilik.
 - 2026-12-23, 08.32 WIB, eksplorasi: L-001 tetap pada tahap Penguji. Celah pada Teorema 1 dan reduksi Independent Set diperbaiki. Dugaan C.1 dan C.2 terbukti (menunggu telaah), tetapi bagian polinomialnya sebagian besar mengikuti Hladík dkk. Sembilan sumber dibuka dan empat berkas kode ditambahkan.
+- 2026-12-23, 11.32 WIB, eksplorasi: L-001 tetap pada tahap Penguji. Lema celah, Teorema 5, dan Teorema 6 lolos telaah, tetapi sisi polinomial Teorema 5 dinyatakan sebagai akibat Hladík dkk. Dugaan F.1 terbukti (menunggu telaah), disertai batas bawah dan batas atas hampiran untuk banyak alternatif. Algoritma bersertifikat dan pembanding Monte Carlo ditambahkan. Sembilan sumber dibuka.

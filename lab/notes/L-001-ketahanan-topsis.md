@@ -2,7 +2,7 @@
 
 - **Asal:** PB-001
 - **Bidang:** optimasi, fuzzy
-- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB, 2026-12-23 pukul 02.32 WIB (penguji), 2026-12-23 pukul 05.32 WIB, 2026-12-23 pukul 08.32 WIB
+- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB, 2026-12-23 pukul 02.32 WIB (penguji), 2026-12-23 pukul 05.32 WIB, 2026-12-23 pukul 08.32 WIB, 2026-12-23 pukul 11.32 WIB
 
 ## Masalah
 
@@ -303,6 +303,146 @@ Sebagian besar dibaca lewat ringkasan halaman, bukan naskah penuh.
 - `lab/code/L-001/kotak_linear_eksak.py` dan `uji_ambang_kritis.py`: Teorema 5.
 - `lab/code/L-001/kotak_tanpa_jumlah.py`: Teorema 8.
 
+## Temuan Sesi 2026-12-23 Pukul 11.32 WIB
+
+Sesi ini menelaah bukti sesi 08.32 WIB, lalu mengerjakan dugaan F.1. Notasi: $A_l(w)=\sum_j w_j^2x_{lj}^2$, $B_l(w)=\sum_j w_j^2(1-x_{lj})^2$, $C_l=\sqrt{A_l}/(\sqrt{A_l}+\sqrt{B_l})$, dan $m$ banyaknya alternatif. "Galat aditif $\varepsilon$" berarti membedakan dua keadaan: ada $w\in W$ dengan $C_i(w)\ge C_l(w)$ untuk semua $l$, atau untuk setiap $w\in W$ ada $l$ dengan $C_l(w)>C_i(w)+\varepsilon$. Di antara keduanya, jawaban apa pun diterima.
+
+### Ringkasan peta hampiran (apakah alternatif $i$ dapat menjadi yang terbaik)
+
+| Himpunan bobot | $m$ tetap | $m$ bagian dari masukan |
+| --- | --- | --- |
+| Linear dalam $u$: modified TOPSIS pada politop, bobot ordinal, kotak sebelum normalisasi | $O(1/\varepsilon)$ program linear | $O(1/\varepsilon)$ program linear (Proposisi 9) |
+| TOPSIS baku, kotak dengan $\sum_j w_j=1$ | polinomial dalam $n$ dan $1/\varepsilon$ (Teorema 11) | tidak ada $f(1/\varepsilon)\,N^{o(1/\varepsilon)}$ bila ETH benar (Teorema 10); ada $(n/\varepsilon)^{O(\log m/\varepsilon^2)}$ (Teorema 12) |
+
+$N$ ialah ukuran masukan. Syarat jumlah satu bersama kisaran bobot tetap menjadi sumber kesulitan, juga setelah jawaban hampiran diperbolehkan.
+
+### A. Hasil telaah bukti sesi 08.32 WIB
+
+- **Lema celah, Teorema 5, dan Teorema 6** diperiksa langkah demi langkah dan tidak ditemukan kesalahan. Pada Teorema 5, $Q$ berdimensi kurang dari 4 hanya untuk $n\le4$ atau data merosot; yang pertama cukup dicacah, yang kedua tercakup oleh penggeseran data.
+- **Argumen penalti (butir D.2) berlaku.** Misalkan $L$ konstanta Lipschitz $f$ pada kotak terhadap norma satu. Titik kotak dengan $\sum_ju_j=1+\tau$ dapat digeser ke $P$ dengan perubahan $|\tau|$ dalam norma satu. Jadi
+$$\max_P f\le\max_{\text{kotak}}\Big(f-K\big(\textstyle\sum_ju_j-1\big)^2\Big)\le\max_P f+\frac{L^2}{4K}.$$
+  Optimum program kuadratik berdata rasional bernilai rasional dengan panjang bit polinomial. Karena itu $\max_Pf>0$ berarti $\max_Pf\ge2^{-p}$ untuk suatu $p$ polinomial, dan $K$ sepanjang bit polinomial cukup untuk membedakan $\max_Pf>0$ dari $\max_Pf\le0$. Kelas Hladík dkk. memuat suku linear, dan rank objektifnya tetap.
+- **Keputusan:** sisi polinomial Teorema 5 dinyatakan sebagai akibat teorema Hladík dkk., bukan hasil baru. Yang tersisa darinya hanya algoritma rusuk yang lebih langsung.
+
+### B. Terbukti pada sesi ini (belum ditelaah sesi lain)
+
+**Lema dasar.** Misalkan $\tau\in[0,1]$ dan $L_l^\tau(w)=(1-\tau)^2A_l-\tau^2B_l$.
+1. $C_l\ge\tau$ tepat ketika $L_l^\tau\ge0$.
+2. Bila $L_l^\tau\ge-e$, maka $C_l\ge\tau-\sqrt e/\|w\|$. Bila $L_l^\tau\le e$, maka $C_l\le\tau+\sqrt e/\|w\|$.
+3. $|C_l(w)-C_l(w')|\le\|w-w'\|/\|w'\|$.
+
+*Bukti.* Butir 1 langsung. Untuk butir 2, $(1-\tau)\sqrt{A_l}+\sqrt e\ge\tau\sqrt{B_l}$, jadi $\sqrt{A_l}-\tau(\sqrt{A_l}+\sqrt{B_l})\ge-\sqrt e$. Bagi dengan $\sqrt{A_l}+\sqrt{B_l}\ge\|w\|$, yang benar menurut ketaksamaan segitiga. Arah lainnya serupa. Untuk butir 3, tulis $C=S/(S+R)$. Selisihnya $|S(R'-R)+R(S-S')|/((S+R)(S'+R'))\le\max(|S-S'|,|R-R'|)/(S'+R')$. $\square$
+
+**Proposisi 9 (kasus linear, $m$ sebarang).** Bila $u$ berada pada politop $P\not\ni0$, masalah galat aditif $\varepsilon$ selesai dengan $O(1/\varepsilon)$ program linear.
+*Bukti.* Untuk setiap $\tau$ pada kisi berjarak $\varepsilon$, periksa $L_i^\tau\ge0$ dan $L_l^{\tau+\varepsilon}\le0$ untuk $l\ne i$. Semuanya linear dalam $u$. Bila $i$ terbaik di $u^*$, nilai kisi tepat di bawah $C_i(u^*)$ memberi program yang layak. Sebaliknya, setiap solusi memenuhi $C_l\le\tau+\varepsilon\le C_i+\varepsilon$. $\square$
+Untuk bobot ordinal, hasil ini menjawab versi hampiran dari C.3. Versi eksaknya tetap terbuka.
+
+**Teorema 10 (batas bawah).** Pada TOPSIS baku dengan $W=\{l\le w\le h,\sum_jw_j=1\}$ dan $m$ bagian dari masukan, masalah galat aditif $\varepsilon=1/(80k)$ memuat Independent Set berukuran $k$. Akibatnya:
+- tidak ada algoritma polinomial dalam ukuran masukan dan $1/\varepsilon$, kecuali P = NP;
+- tidak ada algoritma $f(1/\varepsilon)N^{O(1)}$, kecuali FPT = W[1];
+- tidak ada algoritma $f(1/\varepsilon)N^{o(1/\varepsilon)}$ bila ETH benar.
+
+*Bukti.* Pakai konstruksi Teorema 6, dengan $\alpha=1/(2k)$ dan $p_j=w_j/\alpha\in[0,1]$, sehingga $\sum_jp_j=k$. Himpunan bebas berukuran $k$ memberi $w$ dengan $A$ terbaik. Sebaliknya, andaikan ada $w$ dengan $C_l(w)\le\tfrac12+\varepsilon$ untuk semua $l$.
+1. Berlaku $C_l-\tfrac12=\dfrac{A_l-B_l}{2(\sqrt{A_l}+\sqrt{B_l})^2}$ dan $(\sqrt{A_l}+\sqrt{B_l})^2\le2(A_l+B_l)\le2\|w\|^2\le4k\alpha^2$. Jadi $A_l-B_l\le8k\alpha^2\varepsilon=\alpha^2/10$.
+2. Untuk $F$: $k-\sum_jp_j^2\le\tfrac1{10}$, yaitu $\sum_jp_j(1-p_j)\le\tfrac1{10}$. Karena $\min(p,1-p)\le2p(1-p)$, total jarak $p$ ke bilangan bulat terdekat paling besar $\tfrac15$.
+3. Misalkan $I=\{j:p_j\ge\tfrac12\}$. Maka $\big||I|-k\big|\le\tfrac15$, sehingga $|I|=k$.
+4. Bila ada sisi $ij$ di dalam $I$, maka $p_i+p_j\ge2-\tfrac15$, sehingga $p_i^2+p_j^2\ge1.62$. Padahal $S_{ij}$ memaksa $p_i^2+p_j^2\le1.1$. Jadi $I$ bebas.
+
+Butir kedua dan ketiga pada akibat mengikuti kesulitan baku Independent Set berparameter $k$, karena ukuran instance polinomial dan $1/\varepsilon=80k$. $\square$
+
+**Teorema 11 (menjawab F.1).** Untuk TOPSIS baku pada $W$ dan $m$ tetap, masalah galat aditif $\varepsilon$ selesai dalam waktu polinomial terhadap $n$ dan $1/\varepsilon$. Vektor bobot saksinya ikut diperoleh.
+
+*Bukti.* Karena $\sum_jw_j=1$, berlaku $\|w\|\ge1/\sqrt n$. Ambil $\eta=\theta=c\,\varepsilon^2/n^2$ dengan $c$ konstanta kecil.
+1. *Kisi.* Misalkan $G_j=\{l_j+\eta q\}\cap[l_j,h_j]$ ditambah $h_j$. Setiap $w^*\in W$ memiliki $w'\in\prod G_j$ yang tiap koordinatnya berjarak paling besar $\eta$. Akibatnya $|\sum_jw'_j-1|\le n\eta$ dan setiap $L_l^\tau$ berubah paling besar $2n\eta$.
+2. *Program dinamis.* Untuk tiap $\tau$ pada kisi berjarak $\varepsilon$, proses kriteria satu per satu. Keadaannya ialah jumlah bobot dan nilai $L_i^\tau$, $L_l^{\tau+\varepsilon}$, masing-masing dibulatkan ke kelipatan $\theta$. Galat kumulatifnya $n\theta$ per besaran. Banyak keadaan $(O(1/\theta))^{m+1}$.
+3. *Perbaikan.* Terima keadaan akhir dengan jumlah bobot dan tanda $L$ benar sampai galat $e=O(n\eta+n\theta)$. Vektornya digeser searah ke $W$, yang mungkin karena $\sum l\le1\le\sum h$. Pergeserannya $O(e)$ dalam norma satu.
+4. *Galat.* Menurut Lema dasar, galat akhirnya $O(\sqrt{en}+e\sqrt n)=O(\sqrt c\,\varepsilon)$. Pilih $c$ cukup kecil dan sesuaikan skala $\varepsilon$. $\square$
+
+Bersama Teorema 1, ini berarti kasus dua alternatif sulit secara eksak tetapi mudah dihampiri. Pangkat pada bukti ini besar, jadi teorema ini hasil teori. Algoritma praktisnya ada pada bagian C.
+
+**Lema 12a (pembulatan).** Misalkan tiap koordinat berada pada tali busur antara $(\alpha_j,\alpha_j^2)$ dan $(\beta_j,\beta_j^2)$ dengan $\alpha_j\le\beta_j\le\delta\rho$, yaitu $w_j=\alpha_j+X_j(\beta_j-\alpha_j)$ dan $u_j=\alpha_j^2+X_j(\beta_j^2-\alpha_j^2)$. Ada $\hat w$ dengan $\sum_j\hat w_j=\sum_jw_j$ tepat, $\alpha\le\hat w\le\beta$, dan untuk semua $2m$ bentuk $\sum_ja_ju_j$ dengan $a_j\in[0,1]$, selisih akarnya terhadap $\sum_ja_j\hat w_j^2$ paling besar $\delta\rho(\sqrt{3\ln(4m)+3}+1)$.
+
+*Bukti.* Selama ada dua nilai $X_i,X_j$ tak bulat, geser keduanya berlawanan arah sehingga $\sum_jw_j$ tetap, sampai salah satunya bulat. Peluang kedua arah dipilih supaya harapannya tetap. Ini pembulatan bergantung baku untuk satu kendala ransel. Hasil kali pasangan yang digeser tidak naik dalam harapan, sehingga $E\prod_{S}X_j\le\prod_{S}E X_j$, juga untuk $1-X_j$. Jadi batas Chernoff atas dan bawah berlaku untuk suku pada $[0,\delta^2\rho^2]$. Dengan rataan $\mu$ dan $s^2=3\delta^2\rho^2(\ln(4m)+1)$, simpangannya paling besar $s\sqrt\mu+s^2$ ke atas dan $s\sqrt\mu$ ke bawah, sehingga akarnya bergeser paling besar $s$. Paling banyak satu $X_j$ tetap tak bulat. Mengganti $u_j$-nya dengan $\hat w_j^2$ mengubah jumlah paling besar $\delta^2\rho^2$. Peluang gagal totalnya kurang dari 1, jadi $\hat w$ yang baik ada. $\square$
+
+**Teorema 12 (batas atas).** Untuk TOPSIS baku pada $W$ dan $m$ sebarang, masalah galat aditif $\varepsilon$ selesai dengan $(n/\varepsilon)^{O(\log m/\varepsilon^2)}$ program konveks, masing-masing berukuran polinomial.
+
+*Bukti.* Ambil $\delta=\varepsilon/\sqrt{\ln(4m)+1}$.
+1. *Tebakan.* Tebak $\tau$ pada kisi $\varepsilon$, $\rho$ berupa pangkat 2 dengan $\rho\le\|w^*\|\le2\rho$, dan himpunan $S=\{j:w^*_j>\delta\rho\}$. Karena $\|w^*\|\le2\rho$, berlaku $|S|\le4/\delta^2$. Untuk $j\in S$, tebak sel selebar $\varepsilon\delta\rho$ yang memuat $w_j^*$; ada $O(1/(\varepsilon\delta))$ sel.
+2. *Relaksasi.* Cari $(w,u)$ dengan $\sum_jw_j=1$, $w_j$ pada sel atau pada $[l_j,\min(h_j,\delta\rho)]$, $w_j^2\le u_j\le$ tali busur, $\rho^2\le\sum_ju_j\le4\rho^2$, $L_i^\tau(u)\ge0$, dan $L_l^{\tau+\varepsilon}(u)\le0$. Ini konveks, dan $w^*$ layak untuk tebakan yang benar. Jadi bila semua relaksasi tak layak, $i$ pasti tidak pernah terbaik.
+3. *Pembulatan.* Titik $(w_j,u_j)$ di bawah tali busur terletak pada tali busur lain yang berpangkal di $l_j$. Terapkan Lema 12a pada koordinat kecil. Untuk $j\in S$, pakai $\hat w_j=w_j$; galat totalnya paling besar $|S|(\varepsilon\delta\rho)^2/4\le\varepsilon^2\rho^2$.
+4. *Galat.* Tiap $\sqrt{A_l}$ dan $\sqrt{B_l}$ berubah $O(\varepsilon\rho)$, sedangkan $\sqrt{A_l}+\sqrt{B_l}\ge\sqrt{\sum_ju_j}\ge\rho$. Jadi tiap $C_l$ berubah $O(\varepsilon)$. Sesuaikan skala $\varepsilon$. $\square$
+
+Kelayakan program konveks dihitung sampai toleransi kecil, yang diserap ke dalam $\varepsilon$.
+
+**Proposisi 13 (kapan masalahnya mudah).** Misalkan $h_j-l_j\le\kappa/n$ untuk semua $j$. Bila relaksasi tali busur tanpa tebakan layak pada suatu $\tau$, ada $w\in W$ yang memenuhi semua syarat $C_i\ge\tau$ dan $C_l\le\tau$ sampai galat $\tfrac{\kappa}{2}\sqrt{(m+1)/n}$.
+*Bukti.* Menurut Shapley–Folkman pada $\mathbb R^{m+1}$ (jumlah bobot dan $m$ bentuk $L$), ada solusi dengan paling banyak $m+1$ koordinat yang tidak pada kurva $u=w^2$. Ganti $u_j$ dengan $w_j^2$; tiap penggantian mengubah $L$ paling besar $(h_j-l_j)^2/4$. Lalu pakai Lema dasar dengan $\|w\|\ge1/\sqrt n$. $\square$
+Maknanya: bila tidak ada kriteria yang bobotnya dapat mendominasi, kesulitan masalah memudar ketika kriterianya banyak. Untuk $n\le10$ batas ini terlalu longgar untuk dipakai langsung.
+
+### C. Algoritma praktis dan uji komputasi
+
+`sertifikat_pasangan.c` memutuskan satu pasangan lewat cabang-dan-batas. Batasnya berasal dari dual dengan dua pengali $(y,\lambda)$. Pengali apa pun memberi batas yang sah, sehingga penolakan suatu cabang dapat diperiksa ulang dalam $O(n)$. Keluarannya salah satu dari dua: bobot saksi dengan $C_k>C_i$ yang diperiksa langsung, atau sertifikat $C_k\le C_i+10^{-3}$ untuk semua bobot.
+
+Data: skor seragam acak, bobot pada $[(1-r)/n,(1+r)/n]$, 1.000 pasangan per baris, dan pasangan diurutkan supaya $i$ unggul pada bobot sama. "MC lolos palsu" berarti 100.000 langkah *hit-and-run* tidak menemukan pelanggaran padahal ada saksi dengan selisih lebih dari $5\times10^{-4}$.
+
+| $n$ | $r$ | dilanggar | bersertifikat | MC lolos palsu | bagian palsu dari yang lolos MC |
+| --- | --- | --- | --- | --- | --- |
+| 4 | 0.2 | 390 | 610 | 10 | 1.6% |
+| 6 | 0.2 | 443 | 557 | 28 | 4.8% |
+| 10 | 0.2 | 621 | 379 | 90 | 19.2% |
+| 20 | 0.2 | 830 | 170 | 230 | 57.5% |
+| 6 | 0.5 | 776 | 224 | 17 | 7.1% |
+| 10 | 0.5 | 927 | 73 | 35 | 32.4% |
+
+- Semua pasangan pada $n\in\{3,4,5,6,8,10,20,40\}$ dan $r\in\{0.2,0.5,1\}$ terputuskan. Simpulnya paling banyak 665, dan mediannya paling besar 3.
+- Tidak ada pasangan bersertifikat yang dibantah oleh sampel, kecuali satu pada $n=3$, $r=0.5$ dengan ambang $5\times10^{-4}$. Selisihnya di bawah toleransi $10^{-3}$, jadi sesuai dengan arti sertifikat.
+- Teorema 10: 119 graf dengan 3 sampai 7 titik (43 ya, 76 tidak). Celah terkecil yang ditemukan pencarian lokal ialah 5.24 kali $1/(80k)$. Pencarian lokal hanya memberi batas atas bagi celah sebenarnya.
+- Lema 12a: $m\in\{2,20,200\}$, $n\in\{50,200,800\}$, 30 ulangan. Jumlah bobot tetap sampai $10^{-15}$. Galat $C$ paling besar $0.16\,\delta\sqrt{\ln(2m)+1}$.
+
+Batas uji: datanya acak, bukan data keputusan terbit. Langkah *hit-and-run* saling bergantung, sehingga sampel efektif pada $n$ besar lebih sedikit dari 100.000. Perhitungan memakai float64 tanpa pembulatan terarah. Instance sulit dari Subset Sum belum diuji. Program dinamis Teorema 11 dan skema Teorema 12 belum diimplementasikan.
+
+### D. Penilaian jujur
+
+1. F.1 terjawab dan hasilnya melebihi dugaan semula. Batas berhenti dari sesi 08.32 WIB tidak tercapai, jadi gagasan **dilanjutkan**.
+2. Teknik Teorema 12 tidak baru: menebak koordinat besar, lalu membulatkan koordinat kecil. Deligkas dkk. memberi skema kuasipolinomial untuk sistem polinomial pada selubung konveks. Pada bagian yang terbaca, galatnya mutlak terhadap besar koefisien. Di sini $\|w\|^2$ dapat sekecil $1/n$, dan batas kotak serta jumlah satu harus dipenuhi tepat. Karena itu Teorema 12 tidak langsung mengikuti teorema mereka, tetapi penelaah wajar akan menanyakannya.
+3. Teorema 11 memakai program dinamis baku. Nilainya terletak pada pemisahan yang tajam terhadap Teorema 10.
+4. Proposisi 13 adalah pemakaian langsung Shapley–Folkman, sejalan dengan batas Udell dan Boyd.
+5. Kekuatan artikel kini ada pada tiga hal: peta kesulitan yang lengkap sampai tingkat hampiran, batas bawah $1/\varepsilon$ yang berhadapan dengan batas atas $\log m/\varepsilon^2$, dan algoritma bersertifikat yang memperlihatkan kelemahan sampel Monte Carlo.
+6. Syarat gerbang 1, 4, dan 5 terpenuhi. Syarat 2, 3, dan 6 menunggu sesi penguji karena hasil inti baru muncul sekarang. Gagasan **belum Matang**.
+
+### E. Masih terbuka
+
+1. Celah pangkat antara $1/\varepsilon$ dan $\log m/\varepsilon^2$.
+2. Versi eksak C.3 dan F.2.
+3. Status Teorema 7 masih sketsa.
+
+### Langkah berikutnya
+
+1. **Sesi penguji (wajib sesi lain).** Coba gugurkan Teorema 10, 11, 12, dan Lema 12a. Titik rawan: batas Chernoff ke bawah pada Lema 12a, perbaikan jumlah pada Teorema 11, dan apakah Teorema 12 mengikuti hasil program kuadratik dengan sedikit kendala atau hasil Deligkas dkk.
+2. Pencarian ulang dengan istilah lain: *additive approximation*, *resource allocation with nonconvex separable constraints*, *quadratic feasibility, few constraints*, *robust ranking*, *weight space*.
+3. Uji algoritma pada minimal tiga data keputusan terbit, termasuk data PB-001, dan pada instance Subset Sum. Bandingkan dengan Monte Carlo dan solver global.
+4. **Titik keputusan:** bila butir 1 dan 2 lolos, gagasan dapat dinaikkan menjadi Matang. **Jalan mundur:** Teorema 1, 6, 10, dan 11 dengan algoritma bersertifikat untuk dua alternatif.
+
+### Sumber yang dibuka pada sesi ini
+
+Dibaca lewat ringkasan halaman, bukan naskah penuh.
+
+- Deligkas dkk., Approximating the Existential Theory of the Reals: https://arxiv.org/pdf/1810.01393.pdf
+- Dependent randomized rounding for clustering and partition systems with knapsack constraints: https://arxiv.org/pdf/1709.06995
+- Hladík, Černý, dan Rada (dibuka ulang, suku linear termuat): https://arxiv.org/pdf/1911.10877
+- Udell dan Boyd, batas celah dual untuk masalah separabel: https://www-leland.stanford.edu/~boyd/papers/db.pdf
+- An Approximate Shapley-Folkman Theorem: https://arxiv.org/pdf/1712.08559
+- Stable Bounds on the Duality Gap of Separable Nonconvex Optimization Problems (abstrak): https://pubsonline.informs.org/doi/10.1287/moor.2022.1291
+- Hochbaum, A nonlinear Knapsack problem (skema hampiran hanya untuk objektif konkaf): https://hochbaum.ieor.berkeley.edu/html/pub/nonlin-knapsack.pdf
+- Catatan kuliah MIT 6.890, batas bawah Independent Set di bawah ETH: https://ocw.mit.edu/courses/6-890-algorithmic-lower-bounds-fun-with-hardness-proofs-fall-2014/9e33e6db99205dce7216547e44fddde7_MIT6_890F14_Lec14.pdf
+- A Survey on Approximation in Parameterized Complexity (kaitan W[1] dan skema hampiran efisien): https://arxiv.org/pdf/2006.04411
+
+Dua pencarian dengan istilah TOPSIS, bobot selang, kompleksitas, dan optimasi global tidak memunculkan artikel yang mendahului. Hasil pencarian ini belum diperiksa satu per satu.
+
+### Kode
+
+- `lab/code/L-001/sertifikat_pasangan.c`: algoritma bersertifikat dan pembanding Monte Carlo.
+- `lab/code/L-001/celah_banyak_alternatif.py`: Teorema 10 dan Lema 12a.
+
 ## Belum Terbuka
 
 - Naskah lengkap Liern dan Pérez-Gladish (2022), karena halaman yang terbuka hanya memuat abstrak.
@@ -313,4 +453,4 @@ Sebagian besar dibaca lewat ringkasan halaman, bukan naskah penuh.
 
 ## Langkah Berikutnya
 
-Gagasan ini belum gugur dan tetap ditahan pada tahap Penguji. Ikuti "Langkah berikutnya" pada temuan sesi 08.32 WIB. Naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022) masih perlu dibaca.
+Gagasan ini berada pada tahap Penguji. Ikuti "Langkah berikutnya" pada temuan sesi 11.32 WIB. Naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022) masih perlu dibaca.
