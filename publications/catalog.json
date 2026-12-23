@@ -475,8 +475,84 @@
         }
       ],
       "s1_record": null,
-      "extensions": [],
-      "updated": "2026-12-22"
+      "extensions": [
+        {
+          "id": "PB-028-A01",
+          "title": "Kepastian dan Rasio Kueri Klaster Single Linkage pada Graf dengan Bobot Selang",
+          "proposal": "Karya asal memakai pohon merentang minimum untuk memisahkan daerah pada citra. Pemotongan $k-1$ sisi terberat pohon itu menghasilkan $k$ klaster, yang dikenal sebagai single linkage. Arah ini mengangkat keadaan ketika bobot sisi $w_e$ hanya diketahui berada pada selang $(l_e,u_e)$. Ada dua pertanyaan. Pertama, titik mana yang pasti, mungkin, atau mustahil seklaster? Kedua, bila bobot sejati dapat diukur sisi demi sisi, berapa pengukuran yang diperlukan untuk memastikan partisinya? Pembandingnya adalah $OPT$, yaitu ukuran himpunan pengukuran terkecil yang cukup seandainya bobot sejati sudah diketahui. Yang dipastikan adalah partisi titik, bukan pohonnya. Banyak sisi di dalam klaster karena itu tidak perlu diukur. Hasil utamanya dirumuskan pada matroid, sehingga klaster graf menjadi salah satu kasusnya.",
+          "importance": "Untuk memastikan pohon merentang minimum, rasio kueri deterministik $2$ selalu dapat dicapai pada graf apa pun. Untuk partisinya, rasio terbaik ternyata bergantung pada struktur graf dan dapat sebesar apa pun. Perbedaan ini menjelaskan bahwa memastikan suatu himpunan dan memastikan rentangannya adalah dua masalah yang berlainan. Bagi penerapan, hasilnya berguna ketika mengukur satu jarak itu mahal, sedangkan taksiran kasarnya murah.",
+          "literature": "Masalah optimasi dengan bobot selang umumnya bertanya tentang sisi atau basis. Kasperski dan Zieliński menentukan elemen matroid yang mungkin atau pasti optimal, termasuk untuk bobot fuzzy. Erlebach, Hoffmann, dan Kammer menunjukkan bahwa basis berbobot minimum dapat dipastikan dengan rasio $2$. Diwan dkk. menghitung sertifikat basis termurah dalam waktu polinomial, sedangkan Merino dan Soto mencari himpunan kueri termurah yang ditetapkan sekaligus di awal. Pada keempatnya, objek yang dipastikan adalah himpunan elemen. Dari sisi klaster, Huang dan Ribeiro menggabungkan single linkage pada batas atas dan batas bawah jarak untuk memperoleh dendrogram, tetapi tidak membahas banyak kueri. Penelitian klaster aktif membatasi banyak kueri bila klasternya terpisah tegas, tanpa membandingkannya dengan sertifikat terkecil. Hasil tentang fungsi Boolean berbiaya memberi rasio lewat minterm dan maksterm terbesar, tetapi untuk biaya sembarang dan keluaran berupa satu nilai. Kedua kelompok ini belum bertemu pada pertanyaan yang sama, yaitu seberapa mahal memastikan partisi titik.",
+          "contributions": [
+            "Utama: rasio kueri yang tepat. Untuk graf terhubung $G$ dengan $n$ titik dan $2\\le k\\le n-1$, misalkan $\\beta_k(G)$ banyak sisi terbanyak di antara dua bagian pada suatu partisi titik menjadi $k+1$ bagian terhubung. Rasio deterministik terbaik untuk memastikan $k$ klaster adalah tepat $\\beta_k(G)+1$. Algoritmanya polinomial dan tidak perlu mengetahui $\\beta_k(G)$. Hasil yang sama berlaku pada setiap matroid tanpa loop $N$ untuk flat yang direntang $r$ elemen pertama algoritma Kruskal, dengan $1\\le r<\\mathrm{rank}(N)$.",
+            "Utama: batas yang peka terhadap $OPT$. Algoritma itu memakai paling banyak $OPT+\\beta_k\\min\\{OPT,n-k\\}$ kueri. Jadi rasionya mendekati $1$ bila $OPT$ jauh lebih besar daripada $(n-k)\\beta_k$. Batas ini tercapai pada suatu keluarga lintasan bersisi ganda. Menghitung $\\beta_k$ sendiri NP-sukar.",
+            "Tambahan: derajat kemungkinan dan keperluan dua titik berada dalam satu klaster pada graf berbobot fuzzy, dihitung lewat potongan-$\\alpha$, serta uji pada segmentasi citra.",
+            "Minimum: karakterisasi semua partisi yang mungkin, penentuan status setiap pasangan titik dalam waktu polinomial, bukti NP-lengkap untuk himpunan titik, dan batas bawah $\\beta_k+1$."
+          ],
+          "plan": [
+            "Tulis ulang karakterisasi partisi. Untuk ambang $\\tau$, kerutkan sisi dengan $u_e<\\tau$ dan pertahankan sisi dengan $l_e<\\tau$. Partisi menjadi $k$ bagian mungkin terjadi tepat bila, untuk suatu $\\tau$, setiap bagiannya terhubung pada graf hasil kerutan itu. Status pasangan titik lalu mengikuti jarak pada graf tersebut, sedangkan status himpunan titik menjadi masalah pohon Steiner.",
+            "Rapikan bukti rasio dalam bahasa matroid. Batas bawahnya memakai $\\beta_k$ sisi berselang $(0,2)$ dan satu sisi berselang $(1,3)$. Batas atasnya memakai uji kepastian $a<b$, dengan $a$ bobot elemen ke-$r$ menurut batas atas dan $b$ bobot elemen ke-$(r+1)$ menurut batas bawah. Setiap putaran mengueri satu ikatan dan paling banyak satu sisi lain. Sisi di dalam klaster dihitung lewat sirkuit fundamental, dan sisi silang selalu berada pada sertifikat.",
+            "Baca lengkap artikel Cicalese dan Laber tentang rasio fungsi berbiaya, serta bagian akhir artikel Merino dan Soto. Titik keputusan: bila salah satunya sudah mencakup kepastian flat, alihkan kontribusi utama ke batas $OPT+\\beta_k\\min\\{OPT,n-k\\}$ dan ketajamannya.",
+            "Selidiki algoritma acak. Mulailah dengan menghitung nilai permainan pada contoh batas bawah, lalu cari rumus dalam $\\beta_k$. Batasi upaya ini; bila gagal, nyatakan sebagai masalah terbuka.",
+            "Cari batas per instance yang dapat dihitung, karena $\\beta_k$ NP-sukar dan dapat besar pada graf padat. Calon pertamanya adalah ukuran ikatan yang benar-benar dipilih algoritma.",
+            "Uji pada citra dan data klaster baku. Pembandingnya algoritma pohon merentang minimum yang berhenti begitu partisi pasti, dan heuristik yang hanya mengueri sisi penentu $a$ dan $b$. Semua metode memakai uji berhenti yang sama. Laporkan juga kasus ketika heuristik menang.",
+            "Susun naskah. Jalan mundur: tulis karakterisasi partisi, batas bawah, versi ambang tetap, dan perlakuan fuzzy sebagai satu artikel."
+          ],
+          "gap": "Pada artikel yang diperiksa, bobot selang dikaitkan dengan kepastian sisi atau basis. Kepastian partisi titik hasil single linkage belum dibahas, baik kompleksitasnya maupun rasio kuerinya. Rasio $2$ untuk basis tidak dapat dialihkan, karena sertifikat partisi dapat jauh lebih kecil. Bila semua sisi di dalam klaster pasti lebih ringan daripada semua sisi silang, sertifikat partisinya kosong, sedangkan sertifikat pohonnya dapat sebesar apa pun.",
+          "nearest_works": [
+            {
+              "title": "Query-Competitive Algorithms for Cheapest Set Problems under Uncertainty (Erlebach, Hoffmann, dan Kammer, 2014)",
+              "url": "https://www.cs.le.ac.uk/people/te17/papers/mfcs2014.pdf",
+              "difference": "Memastikan himpunan termurah, termasuk basis matroid dengan rasio $2$. Arah ini memastikan rentangannya, yang sertifikatnya dapat jauh lebih kecil dan rasionya bergantung pada struktur."
+            },
+            {
+              "title": "Optimal Verification of a Minimum-Weight Basis in an Uncertainty Matroid (Diwan dkk., 2026)",
+              "url": "https://arxiv.org/html/2512.17116v1",
+              "difference": "Sertifikat termurah untuk basis dalam waktu polinomial. Flat dan klaster tidak ditemukan pada bagian yang terbaca."
+            },
+            {
+              "title": "The Minimum Cost Query Problem on Matroids with Uncertainty Areas (Merino dan Soto, 2019)",
+              "url": "https://ar5iv.labs.arxiv.org/html/1904.11668",
+              "difference": "Himpunan kueri termurah yang ditetapkan sekaligus agar suatu basis pasti optimal. Kueri bertahap untuk partisi titik tidak ditemukan pada bagian yang terbaca."
+            },
+            {
+              "title": "Hierarchical Clustering Given Confidence Intervals of Metric Distances (Huang dan Ribeiro)",
+              "url": "https://arxiv.org/pdf/1610.04274",
+              "difference": "Dendrogram aksiomatik dari selang jarak. Kepastian keanggotaan pada $k$ tetap, kompleksitas, dan kueri tidak dibahas."
+            },
+            {
+              "title": "Some Methods for Evaluating the Optimality of Elements in Matroids with Ill-Known Weights (Kasperski dan Zieliński)",
+              "url": "https://cs.pwr.edu.pl/zielinski/publications/papers/fss08.pdf",
+              "difference": "Keoptimalan satu elemen pada bobot selang dan fuzzy. Keanggotaan bersama titik dalam klaster tidak dibahas."
+            },
+            {
+              "title": "Active Clustering: Robust and Efficient Hierarchical Clustering using Adaptively Selected Similarities",
+              "url": "https://arxiv.org/pdf/1102.3887",
+              "difference": "Batas banyak kueri bila klaster terpisah tegas. Selang bobot dan perbandingan dengan sertifikat terkecil tidak dibahas."
+            },
+            {
+              "title": "Competitive Boolean Function Evaluation: Beyond Monotonicity, and the Symmetric Case",
+              "url": "https://ar5iv.labs.arxiv.org/html/1006.4136",
+              "difference": "Rasio untuk fungsi Boolean dengan biaya sembarang. Arah ini memakai biaya satuan dan keluaran berupa partisi."
+            },
+            {
+              "title": "Computing the Largest Bond and the Maximum Connected Cut of a Graph",
+              "url": "https://arxiv.org/abs/2007.04513",
+              "difference": "Kesukaran ikatan terbesar, yang dipakai untuk membuktikan bahwa $\\beta_k$ sukar dihitung. Kueri dan klaster tidak dibahas."
+            }
+          ],
+          "target_result": "Rasio tepat $\\beta_k+1$, batas atas $OPT+\\beta_k\\min\\{OPT,n-k\\}$ beserta keluarga yang mencapainya, dan peta kompleksitas untuk kepastian pasangan serta himpunan titik. Status saat ini: semuanya sudah memiliki bukti tertulis yang telah ditelaah ulang, dan perlu diperiksa pemilik sebelum menjadi naskah. Hasil berikut hanya bersifat komputasi. Batas atas itu tidak dilanggar pada lebih dari satu juta instance kecil graf dan matroid. Pada citra sintetis $9\\times9$ dan data $24$ titik ($k=3$, $120$ ulangan untuk tiap pengaturan), rata-rata kueri algoritma ini adalah $2.5$ sampai $22.3$. Heuristik dua sisi memerlukan $3.2$ sampai $30.3$, dan algoritma pohon merentang minimum $16.8$ sampai $92.6$. Heuristik dua sisi menang pada $6\\%$ sampai $45\\%$ kasus, tetapi tidak memiliki jaminan: pada lintasan dengan $m$ sisi dan $\\beta_k=1$, heuristik itu dapat memakai $m$ kueri padahal $OPT=1$.",
+          "risk": "Nilai $\\beta_k$ dapat besar pada graf padat, sehingga jaminan kasus terburuknya lemah untuk data nyata. Uji komputasinya baru memakai data sintetis kecil. Naskah lengkap Cicalese dan Laber belum terbaca, sehingga kedekatannya dengan arah ini baru dinilai lewat artikel yang mengutip hasilnya. Biaya kueri yang tidak seragam belum dicakup. Karakterisasi partisi dan status pasangan titik tergolong mudah, sehingga nilai artikel bertumpu pada teorema rasio. Bila teorema itu ternyata sudah tercakup karya lain, versi ambang tetap, hasil kesukaran, dan perlakuan fuzzy masih dapat ditulis sebagai artikel yang lebih sederhana.",
+          "venues": [],
+          "detail_level": "lengkap",
+          "checked": "2026-12-24",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-24",
+          "updated": "2026-12-24"
+        }
+      ],
+      "updated": "2026-12-24"
     },
     {
       "id": "PB-029",

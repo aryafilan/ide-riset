@@ -2,8 +2,8 @@
 
 - **Asal:** PB-028 (segmentasi citra dengan pohon merentang minimum)
 - **Bidang:** optimasi pada graf, algoritma, graf fuzzy
-- **Tahap:** Matang (Teorema 7 lolos telaah sesi lain; Teorema 8, 9, dan Proposisi 10 baru dan menunggu telaah)
-- **Sesi:** 2026-12-23 pukul 20.32 WIB; 2026-12-23 pukul 23.32 WIB (penguji); 2026-12-24 pukul 02.32 WIB (penguji kedua)
+- **Tahap:** Tampil sebagai PB-028-A01 (Teorema 1 sampai 9 dan Proposisi 10 lolos telaah; Proposisi 11 baru)
+- **Sesi:** 2026-12-23 pukul 20.32 WIB; 2026-12-23 pukul 23.32 WIB (penguji); 2026-12-24 pukul 02.32 WIB (penguji kedua); 2026-12-24 pukul 05.32 WIB (kurasi)
 
 ## Masalah
 
@@ -194,7 +194,7 @@ Dugaan Q.2 semula terdiri atas dua bagian. Bagian pertama, yaitu rasio $\beta+1$
 
 **Contoh penyangkal bagian kedua.** Ambil lintasan $0,1,2,3$ dengan $n=4$ dan $k=2$. Pasangan $01$ dan $12$ masing-masing dihubungkan dua sisi berselang $(0,2)$, dan pasangan $23$ dihubungkan dua sisi berselang $(1,3)$. Di sini $\beta_2=2$ dan $\min\{n-k,k-1\}=1$. Permainan eksak memberi selisih kueri terhadap $\beta\,OPT$ sebesar $2$. Teorema 9 memberi strategi lawannya untuk $OPT=2$: enam kueri, sedangkan batas itu hanya membolehkan lima.
 
-## Teorema 8 (batas atas yang peka terhadap $OPT$). Terbukti, menunggu telaah sesi lain
+## Teorema 8 (batas atas yang peka terhadap $OPT$). Terbukti, lolos telaah sesi 2026-12-24 pukul 05.32
 
 *Algoritma Teorema 7 memakai paling banyak*
 $$OPT+\beta_r(N)\cdot\min\{OPT,\,r\}$$
@@ -209,7 +209,7 @@ $$OPT+\beta_r(N)\cdot\min\{OPT,\,r\}$$
 
 Untuk matroid seragam $\beta_r=1$, sehingga batasnya $OPT+\min\{OPT,r\}$. Bentuk ini sejalan dengan batas $OPT+k$ yang sudah dikenal untuk nilai ke-$k$. Bagian yang baru adalah faktor struktur $\beta_r$. Bila $OPT$ jauh lebih besar daripada $r\beta_r$, rasionya mendekati $1$.
 
-## Teorema 9 (ketajaman). Terbukti, menunggu telaah sesi lain
+## Teorema 9 (ketajaman). Terbukti, lolos telaah sesi 2026-12-24 pukul 05.32
 
 *Untuk setiap $r,\beta,p\ge1$, ambil lintasan dengan $r$ berkas yang masing-masing berisi $\beta$ sisi sejajar berselang $(0,2)$, disambung $p$ sisi tunggal berselang $(1,3)$. Jadi $n=r+p+1$, $k=p+1$, $n-k=r$, dan $\beta_k=\beta$. Lawan dapat memaksa setiap algoritma deterministik mengueri semua $r\beta+p$ sisi, dengan $OPT\in\{r,p\}$.*
 
@@ -225,7 +225,7 @@ Untuk matroid seragam $\beta_r=1$, sehingga batasnya $OPT+\min\{OPT,r\}$. Bentuk
 
 **Akibat.** Untuk $p=r=m$ rasionya tepat $\beta+1$ dengan $OPT=m$. Jadi rasio $\beta_k+1$ bukan gejala pada $OPT=1$ saja. Untuk $p\ge r$, akhir pertama memberi tepat $OPT+\beta r$, sama dengan batas Teorema 8. Untuk $p>r$, akhir kedua memakai lebih banyak kueri daripada batas itu, sehingga algoritma Teorema 7 tidak pernah sampai ke sana. Strategi yang sama berlaku bila sisi tunggal dibuat sejajar ($k=2$) dengan $p\le\beta$, dan inilah yang menggugurkan suku $\min\{n-k,k-1\}$.
 
-## Proposisi 10 (kesukaran menghitung $\beta_k$). Terbukti, menunggu telaah sesi lain
+## Proposisi 10 (kesukaran menghitung $\beta_k$). Terbukti, lolos telaah sesi 2026-12-24 pukul 05.32
 
 *Untuk setiap $k\ge2$ tetap, menghitung $\beta_k(G)$ NP-sukar, termasuk pada graf planar bipartit, dan tidak dapat dihampiri dengan faktor konstan kecuali P = NP.*
 
@@ -277,7 +277,7 @@ Tiga baris terkait Q.1 di atas berasal dari sesi 20.32 dan tidak sah sebagai duk
 
 ## Rencana
 
-1. Telaah Teorema 8, Teorema 9, dan Proposisi 10 pada sesi lain. **Keputusan:** bila Teorema 8 bercelah, naskah tetap berdiri di atas Teorema 7.
+1. Telaah Teorema 8, Teorema 9, dan Proposisi 10 pada sesi lain. Selesai pada sesi 2026-12-24 pukul 05.32.
 2. Baca Cicalese dan Laber serta artikel biaya kueri pada matroid secara lengkap. **Keputusan:** bila salah satunya memuat kepastian flat, kontribusi digeser ke Teorema 8 dan 9.
 3. Rapikan pembuktian dalam bahasa matroid, lalu turunkan kasus graf dan bobot fuzzy sebagai akibat.
 4. Selidiki versi acak. Dugaan lama $\max\{3/2,(\beta^\circ+1)/2\}$ harus dirumuskan ulang memakai $\beta_k$. Langkah pertamanya menghitung nilai permainan acak pada contoh penyangkal Q.1.
@@ -313,8 +313,73 @@ Bukti Teorema 7 ditelaah baris demi baris oleh sesi yang tidak menyusunnya.
 
 **Penilaian terhadap gerbang.** Gagasan sudah melewati tiga sesi, dan teorema utamanya ditelaah oleh sesi yang berbeda dari penyusunnya. Contoh $\beta_k$ yang besar pada graf padat membatasi nilai terapannya, tetapi hasil matroidnya berdiri sendiri. Tahapnya dinaikkan ke **Matang**. Kurasi perlu menimbang dua sumber yang belum terbaca.
 
+## Hasil Telaah dan Kurasi Sesi 2026-12-24 Pukul 05.32
+
+Sesi ini tidak menyusun hasil yang ditelaah.
+
+- **Teorema 7** dibaca ulang secara mandiri dan tetap benar. Pada kasus tinggi, bila $f$ sudah diketahui, maka $w_f=l_f\le b\le a\le u_f=w_f$, sehingga $f=e^*$. Ini membenarkan pernyataan bahwa hanya $e^*$ yang perlu dikecualikan.
+- **Teorema 8** benar. Lema 8a hanya memerlukan $x\notin F'$, yang ada karena $i<\mathrm{rank}(N)$. Kasus tinggi tidak pernah didahului kasus rendah: $b$ tidak turun, sehingga $\tau^*<b$ menetap.
+- **Teorema 9** benar. Selama satu berkas dan satu sisi tunggal belum habis, berkas itu masih dapat bernilai dekat $0$ atau $1.9$, sedangkan sisi tunggal dapat kurang dari $1.9$. Jadi hasilnya belum pasti. Minimalitas sertifikat juga diperiksa: pada akhir pertama perlu $\tau\ge1.9$, sehingga semua $p$ sisi silang wajib dikueri; pada akhir kedua setiap berkas berbatas atas awal $2$ sehingga memerlukan sedikitnya satu kueri.
+- **Proposisi 10** benar. Daun yang tidak menjadi bagian tunggal harus sebagian dengan tetangganya, sehingga tidak menambah sisi di antara dua bagian.
+
+### Sumber yang dibuka
+
+- [Merino dan Soto, The minimum cost query problem on matroids with uncertainty areas](https://ar5iv.labs.arxiv.org/html/1904.11668): yang dipastikan adalah basis, dengan himpunan kueri yang ditetapkan sekaligus. Flat, klaster, dan pemotongan matroid tidak ditemukan pada sekitar $40\%$ naskah yang terbaca (sampai Akibat 3.15).
+- [Query strategies for priced information, revisited](https://arxiv.org/pdf/2010.11381): biaya harapan untuk fungsi Boolean. Matroid, keterhubungan, dan partisi tidak dibahas.
+- [Competitive evaluation of threshold functions in the priced information model (Cicalese dan Milanič, 2011)](https://ideas.repec.org/a/spr/annopr/v188y2011i1p111-13210.1007-s10479-009-0622-4.html), abstrak: fungsi ambang dengan rasio ekstremal, bukan partisi.
+- [k-Clustering with Comparison and Distance Oracles](https://par.nsf.gov/biblio/10616188-clustering-comparison-distance-oracles), abstrak: hampiran $k$-center, $k$-median, dan $k$-means. Single linkage dan sertifikat tidak dibahas.
+- Naskah Cicalese dan Laber (SODA 2006) tetap tidak dapat dibuka. Salindia Cicalese yang ditemukan tidak memuat teoremanya.
+
+Pencarian ulang dengan istilah *explorable uncertainty clustering*, *threshold graph components*, *maximum spacing verification*, dan *possible/necessary cluster membership* tidak menemukan pendahulu.
+
+### Uji pembanding pertama
+
+`banding_mst.py`, benih 2 dan 3, masing-masing 60 ulangan, $k=3$. Selang memuat bobot sejati dengan lebar acak sampai nilai "lebar". Semua metode berhenti dengan uji Lema P1. Angka adalah rata-rata kueri kedua benih.
+
+| Data | Lebar | $OPT$ | Teorema 7 | Dua sisi | Titik tengah | Pohon merentang minimum | Acak | Teorema 7 kalah dari dua sisi |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Citra $9\times9$, 3 daerah | 5 | 1.9 | 2.9 | 3.6 | 4.0 | 50.7 | 76.2 | 19/120 |
+| Citra $9\times9$, 3 daerah | 20 | 3.2 | 5.4 | 6.2 | 7.6 | 92.6 | 79.4 | 39/120 |
+| Citra $9\times9$, derau besar | 5 | 1.8 | 2.5 | 3.2 | 3.6 | 19.2 | 81.2 | 7/120 |
+| Citra $9\times9$, derau besar | 20 | 3.5 | 4.8 | 9.0 | 13.3 | 53.0 | 98.5 | 15/120 |
+| Titik $n=24$, terpisah | 5 | 3.1 | 6.2 | 11.2 | 17.3 | 35.3 | 166.7 | 34/120 |
+| Titik $n=24$, terpisah | 20 | 8.4 | 22.3 | 30.3 | 41.5 | 65.1 | 194.3 | 54/120 |
+| Titik $n=24$, tumpang-tindih | 5 | 2.1 | 3.2 | 5.0 | 7.7 | 16.8 | 168.7 | 17/120 |
+| Titik $n=24$, tumpang-tindih | 20 | 5.8 | 10.2 | 21.8 | 32.7 | 43.1 | 207.5 | 24/120 |
+
+Pembanding pohon merentang minimum memproses sisi menurut batas bawah tanpa mengutamakan letak potongan, sehingga selisihnya sebagian berasal dari urutan itu. Pesaing yang adil adalah heuristik dua sisi. Datanya sintetis dan kecil, dan uji statistik belum dilakukan.
+
+### Proposisi 11 (heuristik dua sisi tidak berjaminan). Terbukti, menunggu telaah sesi lain
+
+Heuristik dua sisi hanya mengueri elemen penentu $a$ dan $b$. *Untuk setiap $m\ge2$ ada instance pada lintasan dengan $m$ sisi dan $k=n-1$, sehingga $\beta_k=1$ dan $OPT=1$, tetapi heuristik itu memakai $m$ kueri. Algoritma Teorema 7 memakai paling banyak $2$ kueri.*
+
+**Bukti.** Sisi pertama berselang $(0,10)$. Sisi ke-$i$ berselang $(1+i\varepsilon,3+i\varepsilon)$ untuk $2\le i\le m$. Di sini $r=1$, sehingga $a$ adalah batas atas terkecil dan $b$ batas bawah terkecil kedua. Sisi pertama tidak pernah menjadi penentu selama ada sisi lain yang belum dikueri: batas atasnya terbesar dan batas bawahnya terkecil. Jawab sisi lain dengan nilai yang menurun di dekat $2.9$. Heuristik mengueri semua $m-1$ sisi itu, lalu masih memerlukan sisi pertama. Sisi pertama dijawab $0.5$, yang lebih kecil daripada semua batas bawah lain. Jadi sertifikatnya satu sisi. $\square$
+
+### Hasil uji tambahan
+
+| Kode | Yang diperiksa | Hasil |
+| --- | --- | --- |
+| `algoritma_ikatan.py`, benih 91 dan 92 | Teorema 8 pada graf | 142878 instance tak trivial, 0 pelanggaran |
+| `algoritma_matroid.py`, benih 93 | Teorema 8 pada matroid | 89386 instance tak trivial, 0 pelanggaran |
+| `lawan_teorema9.py 7 200` | Teorema 9 | 32920 urutan, 0 pelanggaran |
+| `lawan_dua_sisi.py`, benih 1 dan 2 | Apakah heuristik dua sisi memenuhi $(\beta_k+1)OPT$ | **Tidak**: 11762 pelanggaran pada 699153 instance |
+| `keluarga_dua_sisi.py` | Proposisi 11, $m=2,\dots,12$ | sesuai; Teorema 7 memakai 2 kueri |
+
+**Hal yang gagal.** Versi pertama heuristik dua sisi macet ketika $a=b$ berasal dari sisi yang sudah diketahui. Diberi cadangan, yaitu satu sisi lain yang selangnya memuat $a$.
+
+### Penilaian gerbang
+
+1. Tiga sesi sebelumnya, dua di antaranya sesi penguji: terpenuhi.
+2. Celah bertahan setelah pencarian ulang: terpenuhi, dengan catatan naskah Cicalese dan Laber belum terbaca. Rasio ekstremalnya diketahui dari artikel yang mengutipnya, dan rasio itu untuk biaya sembarang.
+3. Teorema utama tidak terpatahkan dan tidak langsung mengikuti teorema terbit: terpenuhi.
+4. Kontribusi minimum: terpenuhi (Teorema 1 sampai 6 dan batas bawah).
+5. Langkah pertama jelas: terpenuhi.
+6. Kelayakan artikel: terpenuhi untuk hasil matroidnya. Nilai terapannya masih perlu data baku.
+
 ## Langkah Berikutnya
 
-1. Kurasi memeriksa keenam syarat gerbang. Bila ditampilkan, Teorema 8, 9, dan Proposisi 10 disebut belum ditelaah sesi lain, kecuali telaahnya sudah dilakukan.
-2. Titik serang untuk Teorema 8: Lema 8a dan klaim bahwa kasus tinggi tidak pernah didahului kasus rendah. Untuk Teorema 9: apakah hasil benar-benar belum pasti sebelum kueri terakhir.
-3. Nilai permainan acak pada keluarga Teorema 9 dengan $r=p=1$.
+1. Baca naskah lengkap Cicalese dan Laber serta sisa naskah Merino dan Soto.
+2. Hitung nilai permainan acak pada keluarga Teorema 9 dengan $r=p=1$.
+3. Cari batas per instance yang dapat dihitung. Calon: ukuran ikatan terbesar yang benar-benar dipilih algoritma.
+4. Periksa apakah gabungan heuristik dua sisi dan algoritma Teorema 7 dapat mempertahankan jaminan sambil mengurangi kekalahan pada tabel di atas.
+5. Ulangi uji pembanding pada citra dan data klaster baku, disertai uji statistik.
