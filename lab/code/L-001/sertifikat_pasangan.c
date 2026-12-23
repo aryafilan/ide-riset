@@ -15,9 +15,16 @@
 #ifndef NODEMAX
 #define NODEMAX 200000
 #endif
+/* -DSKALA: tiap kriteria berskala sk[j] (normalisasi vektor: (maks-min)/norma kolom, <=1) */
+#ifdef SKALA
+static double sk[N];
+#define Q(j) (sk[j]*sk[j])
+#else
+#define Q(j) 1.0
+#endif
 static int n; static double xk[N],xi[N]; static long nodes; static double wv[N];
 static double U(){return (rand()+0.5)/((double)RAND_MAX+1);}
-static double C(const double*x,const double*w){double a=0,b=0;for(int j=0;j<n;j++){a+=w[j]*w[j]*x[j]*x[j];b+=w[j]*w[j]*(1-x[j])*(1-x[j]);}a=sqrt(a);b=sqrt(b);return a/(a+b);}
+static double C(const double*x,const double*w){double a=0,b=0;for(int j=0;j<n;j++){a+=Q(j)*w[j]*w[j]*x[j]*x[j];b+=Q(j)*w[j]*w[j]*(1-x[j])*(1-x[j]);}a=sqrt(a);b=sqrt(b);return a/(a+b);}
 static double VT=1e-12; /* ambang pelanggaran; argumen ketiga, harus < EPS */
 static int viol(const double*w){return C(xk,w)>C(xi,w)+VT;}
 /* D(lambda) untuk koefisien c; w pencapainya */
@@ -39,7 +46,7 @@ static int solve(const double*l0,const double*h0,double t1,double t2,int dep){
   double sl=0,sh=0;for(int j=0;j<n;j++){sl+=l[j];sh+=h[j];}if(sl>1+1e-15||sh<1-1e-15)return 0;
   for(int j=0;j<n;j++){double a=1-(sh-h[j]),b=1-(sl-l[j]);if(a>l[j])l[j]=a;if(b<h[j])h[j]=b;if(h[j]<l[j])h[j]=l[j];}
   double T1=t1+EPS;if(T1>1)return 0;
-  for(int j=0;j<n;j++){al[j]=(1-T1)*(1-T1)*xk[j]*xk[j]-T1*T1*(1-xk[j])*(1-xk[j]);be[j]=t2*t2*(1-xi[j])*(1-xi[j])-(1-t2)*(1-t2)*xi[j]*xi[j];}
+  for(int j=0;j<n;j++){al[j]=Q(j)*((1-T1)*(1-T1)*xk[j]*xk[j]-T1*T1*(1-xk[j])*(1-xk[j]));be[j]=Q(j)*(t2*t2*(1-xi[j])*(1-xi[j])-(1-t2)*(1-t2)*xi[j]*xi[j]);}
   double a=0,b=1,best=1e9,bc[N]={0},bw[N]={0};const double g=0.6180339887498949;double y1=b-g*(b-a),y2=a+g*(b-a),f1,f2;
   #define EV(y,f) coef(y,c);f=minlam(c,l,h,w);if(viol(w)){double s=0;for(int j=0;j<n;j++)s+=w[j];if(fabs(s-1)<1e-9){memcpy(wv,w,sizeof w);return 1;}}if(f<best){best=f;memcpy(bc,c,sizeof c);memcpy(bw,w,sizeof w);}if(best<-TOL)return 0;
   EV(0.0,f1) EV(1.0,f1) EV(y1,f1) EV(y2,f2)

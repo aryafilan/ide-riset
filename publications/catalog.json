@@ -36,8 +36,88 @@
         }
       ],
       "s1_record": null,
-      "extensions": [],
-      "updated": "2026-12-22"
+      "extensions": [
+        {
+          "id": "PB-001-A01",
+          "title": "Kompleksitas dan Sertifikat Ketahanan Peringkat TOPSIS terhadap Seluruh Kisaran Bobot",
+          "proposal": "Karya asal menyamakan semua bobot kriteria dan menyatakan pengaruh bobot berada di luar cakupan. Arah ini mengangkat bobot menjadi pusat masalah. Himpunan bobotnya $W=\\{w: l_j\\le w_j\\le h_j,\\ \\sum_j w_j=1\\}$. Skor $x_{ij}\\in[0,1]$ boleh berasal dari fungsi keanggotaan fuzzy, dan kedekatannya $C_i(w)=\\sqrt{A_i}/(\\sqrt{A_i}+\\sqrt{B_i})$ dengan $A_i=\\sum_j w_j^2x_{ij}^2$ dan $B_i=\\sum_j w_j^2(1-x_{ij})^2$. Ada dua pertanyaan. Pertama, apakah $C_i(w)\\ge C_k(w)$ untuk semua $w\\in W$? Kedua, adakah $w\\in W$ yang membuat alternatif $i$ menjadi yang terbaik? Sasarannya ialah peta lengkap: kapan jawabannya mudah dihitung, kapan sulit, seberapa baik jawabannya dapat dihampiri, dan bagaimana ketahanan suatu pasangan dapat dibuktikan.",
+          "importance": "Peringkat TOPSIS sering diuji dengan mencoba banyak bobot. Uji seperti itu dapat menemukan pembalikan, tetapi tidak dapat membuktikan bahwa pembalikan tidak ada. Arah ini menjelaskan mengapa bukti semacam itu sulit pada umumnya, lalu menyediakan algoritma yang memberikannya untuk dua alternatif. Bagi teori, hasilnya menunjukkan bahwa sumber kesulitan TOPSIS baku ialah gabungan kisaran bobot dan syarat jumlah satu, bukan rasionya sendiri.",
+          "literature": "Ketahanan bobot pada TOPSIS selama ini diperiksa dengan sampel, kisi, atau solver numerik. Corrente dan Tasiou menaksir peluang menang antarpasangan dari 100.000 sampel bobot, sedangkan Gaona dkk. mencacah bobot pada kisi. Keduanya tidak memberi kepastian untuk bobot di luar titik yang diperiksa. Pada TOPSIS tanpa bobot tetap, bobot menjadi peubah dengan batas bawah dan atas. Dengan jarak Manhattan masalahnya linear, sedangkan dengan jarak Euclid dipakai solver lokal tanpa pembahasan optimum global. Hezam memberi sertifikat ketahanan terhadap perubahan data untuk agregasi aditif, dan menyatakan bahwa TOPSIS memerlukan telaah tersendiri. Dari sisi kompleksitas, Baumeister dkk. mengkaji pemenang yang mungkin bila bobot pemilih tidak pasti, tetapi pada aturan pemungutan suara. Dua hasil optimasi menjadi alat sekaligus batas kebaruan. Hladík dkk. menyelesaikan program kuadratik berperingkat tetap pada kotak dalam waktu polinomial. Bernasconi dkk. menghampiri keluarga polinomial pada politop dalam waktu kuasipolinomial, dengan galat yang bergantung pada jangkauan polinomialnya.",
+          "contributions": [
+            "Utama: peta kompleksitas. Untuk TOPSIS baku pada $W$, memeriksa ketahanan satu pasangan bersifat coNP-hard. Memutuskan apakah suatu alternatif dapat menjadi yang terbaik bersifat NP-hard kuat, bahkan bila semua skor berada pada $\\{0,\\tfrac12,1\\}$. Bila kisaran ditetapkan sebelum bobot dinormalkan, masalah dua alternatif menjadi polinomial sebagai akibat teorema Hladík dkk.",
+            "Utama: batas hampiran dengan galat aditif $\\varepsilon$ pada kedekatan. Untuk banyak alternatif $m$ yang tetap, ada algoritma polinomial terhadap $n$ dan $1/\\varepsilon$. Bila $m$ bagian dari masukan berukuran $N$, tidak ada algoritma $f(1/\\varepsilon)N^{o(1/\\varepsilon)}$ jika hipotesis waktu eksponensial (ETH) benar. Batas atasnya $(n/\\varepsilon)^{O(\\log m/\\varepsilon^2)}$ program konveks.",
+            "Tambahan: algoritma cabang-dan-batas untuk satu pasangan. Keluarannya bobot saksi yang membalik urutan, atau sertifikat bahwa $C_k\\le C_i+\\varepsilon$ untuk semua $w\\in W$.",
+            "Minimum: kedua hasil kesulitan, batas bawah hampiran, dan algoritma bersertifikat untuk dua alternatif."
+          ],
+          "plan": [
+            "Tulis ulang bukti dua alternatif. Gagasan kuncinya: tetapkan $C_i=\\tfrac12$ dan $h_j=s_j/(2T)$, sehingga $\\sum_j w_j^2/h_j\\le\\tfrac12$ dengan kesamaan tepat ketika setiap $w_j\\in\\{0,h_j\\}$. Itu tepat masalah Subset Sum dengan bilangan $s_j$ dan target $T$. Celah sebesar $1/(4T)$ menangani ketaksamaan tegas.",
+            "Tulis ulang bukti banyak alternatif lewat reduksi dari himpunan bebas berukuran $k$. Satu alternatif memaksa tepat $k$ bobot bernilai penuh, dan satu alternatif per sisi melarang kedua ujungnya terpilih. Reduksi ini tahan terhadap galat $\\varepsilon=1/(80k)$, sehingga batas bawah hampiran ikut diperoleh.",
+            "Rapikan hasil hampiran. Untuk $m$ tetap, pakai program dinamis pada kisi bobot. Untuk $m$ sebarang, tebak skala $\\|w\\|$ dan bobot yang besar, lalu bulatkan bobot kecil dengan jumlah yang tetap satu. Titik keputusan: bila penelaah menilai batas atas ini terlalu dekat dengan Bernasconi dkk., sajikan sebagai akibat yang memerlukan penyesuaian skala.",
+            "Coba persempit jarak antara pangkat $1/\\varepsilon$ dan $\\log m/\\varepsilon^2$. Batasi upaya ini; bila gagal, nyatakan sebagai masalah terbuka.",
+            "Perkuat algoritma bersertifikat dengan pembulatan terarah. Bandingkan dengan solver lokal banyak titik awal, solver global, dan sampel Monte Carlo pada sedikitnya tiga data keputusan terbit, termasuk kasus ketika algoritma ini kalah cepat.",
+            "Terapkan pada skor Fuzzy TOPSIS dari karya asal untuk melihat apakah bentuk fungsi keanggotaan mengubah kisaran bobot yang aman, lalu susun naskah. Jalan mundur: artikel pendek tentang hasil kesulitan dan algoritma dua alternatif."
+          ],
+          "gap": "Pada artikel yang diperiksa, ketahanan peringkat TOPSIS untuk seluruh kisaran bobot belum dibahas dengan jaminan eksak, dan kompleksitas komputasinya belum ditentukan. Yang tersedia ialah sampel, kisi bobot, solver numerik tanpa jaminan optimum global, atau sertifikat untuk agregasi aditif.",
+          "nearest_works": [
+            {
+              "title": "Endogenous Reliability Calculus of Objective-Weighted MCDM: Differential Sensitivity and Certified Rank Robustness (Hezam, 2026)",
+              "url": "https://informatica.vu.lt/journal/INFORMATICA/article/1433/file/pdf",
+              "difference": "Sertifikat ketahanan terhadap gangguan data untuk agregasi aditif. TOPSIS dinyatakan memerlukan telaah tersendiri, dan kompleksitas tidak dibahas."
+            },
+            {
+              "title": "A robust TOPSIS method for decision making problems with hierarchical and non-monotonic criteria (Corrente dan Tasiou, 2023)",
+              "url": "https://www.iris.unict.it/retrieve/6fe73695-c230-486f-accc-e0e37ce405a4/A%20robust%20TOPSIS%20method%20for%20decision%20making%20problems%20with%20hierarchical%20and%20non-monotonic%20criteria.pdf",
+              "difference": "Peluang menang antarpasangan ditaksir dengan sampel bobot. Arah ini memberi bukti untuk semua bobot."
+            },
+            {
+              "title": "An integrated TOPSIS framework with Full-Range Weight Sensitivity Analysis for robust decision analysis (Gaona, Guisasola, dan Baeza, 2025)",
+              "url": "https://www.sciencedirect.com/science/article/pii/S2772662225000980",
+              "difference": "Semua bobot pada kisi diskret dicacah. Bobot di antara titik kisi tidak dijamin."
+            },
+            {
+              "title": "Determining the underlying role of corporate sustainability criteria in a ranking problem using UW-TOPSIS (López-García, Liern, dan Pérez-Gladish, 2023)",
+              "url": "https://link.springer.com/article/10.1007/s10479-023-05543-8",
+              "difference": "Selang kedekatan dihitung untuk tiap alternatif, dan jarak Manhattan membuat masalahnya linear. Arah ini membandingkan alternatif pada bobot yang sama dengan jarak Euclid."
+            },
+            {
+              "title": "A multi-criteria decision support system to evaluate the effectiveness of training courses on citizens' employability (2024)",
+              "url": "https://arxiv.org/pdf/2412.01351",
+              "difference": "Memakai jarak Euclid dan batas bobot dengan solver lokal. Optimum global dan kelas kompleksitas tidak dibahas."
+            },
+            {
+              "title": "The Possible Winner Problem with Uncertain Weights (Baumeister dkk., 2012)",
+              "url": "https://comsoc-community.org/archive/comsoc-2012/proceedings/paper_12.pdf",
+              "difference": "Kompleksitas pemenang yang mungkin untuk aturan pemungutan suara dengan bobot pemilih tidak pasti. Peringkat berbasis jarak ke titik ideal tidak dibahas."
+            },
+            {
+              "title": "A new polynomially solvable class of quadratic optimization problems with box constraints (Hladík, Černý, dan Rada)",
+              "url": "https://arxiv.org/pdf/1911.10877",
+              "difference": "Menghasilkan sisi polinomial pada peta dua alternatif, sehingga sisi itu dinyatakan sebagai akibat. Kasus sulit dengan kisaran bobot dan jumlah satu berada di luar kelasnya."
+            },
+            {
+              "title": "A Unifying Framework for Quasi-Polynomial Optimization of Fixed-degree Polynomials (Bernasconi dkk., 2026)",
+              "url": "https://arxiv.org/pdf/2607.25693",
+              "difference": "Tekniknya dekat dengan batas atas hampiran di sini. Galatnya aditif terhadap jangkauan polinomial, sedangkan pada TOPSIS $\\|w\\|^2$ dapat sekecil $1/n$, sehingga galatnya harus mengikuti skala bobot."
+            },
+            {
+              "title": "Approximating the Existential Theory of the Reals (Deligkas dkk.)",
+              "url": "https://arxiv.org/pdf/1810.01393.pdf",
+              "difference": "Skema kuasipolinomial untuk sistem polinomial pada selubung konveks. Batas kotak, jumlah satu yang tepat, dan skala bobot TOPSIS tidak ditangani secara langsung."
+            }
+          ],
+          "target_result": "Peta kompleksitas dan hampiran yang lengkap untuk dua alternatif, $m$ tetap, dan $m$ sebarang, disertai algoritma bersertifikat. Status saat ini: hasil kesulitan dan hampiran sudah memiliki bukti tertulis yang telah ditelaah ulang, dan perlu diperiksa pemilik sebelum menjadi naskah. Hasil berikut hanya bersifat komputasi. Pada data acak dengan 3 sampai 40 kriteria, setiap pasangan terputuskan dengan paling banyak 665 simpul. Pada satu data terbit (4 alternatif, 10 kriteria), dari 84 soal pasangan diperoleh 37 pembalikan dan 47 sertifikat dengan $\\varepsilon=10^{-3}$. Sampel 100.000 bobot melewatkan 5 dari 37 pembalikan itu, sedangkan satu kali solver lokal menemukan semuanya. Pada data acak dengan batas bobot beragam yang lebar, solver lokal melewatkan 3 dari 3.089 pembalikan.",
+          "risk": "Setiap teorema berkedalaman sedang, sehingga nilai artikel bertumpu pada kelengkapan petanya. Untuk dua alternatif, solver lokal hampir selalu menemukan pembalikan. Karena itu keunggulan algoritma bersertifikat ialah bukti ketahanan, bukan kemampuan menemukan pembalikan. Pada soal buatan dari Subset Sum, banyak simpulnya tumbuh cepat bila $\\varepsilon$ sangat kecil. Implementasinya masih memakai bilangan titik kambang tanpa pembulatan terarah. Bila batas atas hampiran dinilai kurang baru, hasil kesulitan, batas bawah, dan algoritma dua alternatif tetap dapat berdiri sebagai artikel pendek.",
+          "venues": [],
+          "detail_level": "lengkap",
+          "checked": "2026-12-23",
+          "origin": "agent",
+          "status": "open",
+          "idea_id": null,
+          "created": "2026-12-23",
+          "updated": "2026-12-23"
+        }
+      ],
+      "updated": "2026-12-23"
     },
     {
       "id": "PB-007",

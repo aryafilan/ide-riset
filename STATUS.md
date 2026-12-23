@@ -3,9 +3,9 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** kurasi pukul 18.00 WIB memeriksa L-001 (tahap Matang) terhadap gerbang. Eksplorasi berikutnya dapat membuka benih baru sesuai arah minat, atau ambil gagasan dari papan catatan kerja; bila kosong, mulai dari kelompok "Prioritas" atau gagasan baru sesuai arah minat di WORKFLOW.md.
+- **Langkah berikutnya:** papan tidak memuat gagasan yang belum tampil. Eksplorasi berikutnya membuka benih baru sesuai arah minat di WORKFLOW.md, atau mengambil PB-028 dan PB-024 dari antrean. L-001 dapat diperkuat dengan data terbit tambahan.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
-- **Kurasi terakhir:** 2026-12-23 pukul 05.47 WIB
+- **Kurasi terakhir:** 2026-12-23 pukul 17.32 WIB
 - **Terakhir diperbarui:** 2026-12-23
 
 ## Antrean
@@ -14,7 +14,7 @@ Butir disusun agar karya yang bertopik dekat ditelaah bersama. Tinjauan literatu
 
 ### Prioritas: sesuai arah minat
 
-- [ ] PB-001: Fuzzy TOPSIS Ranking Stability under Membership-Function Variations across Alternative-Closeness Scenarios
+- [x] PB-001: Fuzzy TOPSIS Ranking Stability under Membership-Function Variations across Alternative-Closeness Scenarios
 - [ ] PB-028: Segmentasi Citra dengan Graf Pohon Merentang Minimum
 - [ ] PB-024: On the Domination Number and Chromatic Number of Flake Graph
 
@@ -62,3 +62,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-23: Eksplorasi pukul 08.32 WIB mendalami L-001. Dua bukti diperbaiki dan peta kompleksitas dua alternatif tersusun. Gagasan tetap ditahan karena sebagian hasilnya mengikuti teorema terbit.
 - 2026-12-23: Eksplorasi pukul 11.32 WIB menjawab dugaan skema hampiran pada L-001 dan menambahkan algoritma bersertifikat. Gagasan tetap pada tahap Penguji sampai sesi lain menelaah hasil barunya.
 - 2026-12-23: Eksplorasi pukul 14.32 WIB menelaah L-001 sebagai penguji dan menaikkannya ke tahap Matang. Kurasi berikutnya memeriksa gerbang; rujukan Bernasconi dkk. (2026) wajib dicantumkan bila ditampilkan.
+- 2026-12-23: Kurasi pukul 17.32 WIB menampilkan L-001 sebagai PB-001-A01. Klaim terapannya diperlunak setelah dibandingkan dengan solver lokal. Buktinya perlu diperiksa pemilik sebelum menjadi naskah.

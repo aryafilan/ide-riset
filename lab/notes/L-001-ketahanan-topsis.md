@@ -2,7 +2,7 @@
 
 - **Asal:** PB-001
 - **Bidang:** optimasi, fuzzy
-- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB, 2026-12-23 pukul 02.32 WIB (penguji), 2026-12-23 pukul 05.32 WIB, 2026-12-23 pukul 08.32 WIB, 2026-12-23 pukul 11.32 WIB, 2026-12-23 pukul 14.32 WIB (penguji)
+- **Sesi:** 2026-12-22 pukul 20.32 WIB, 2026-12-22 pukul 23.32 WIB, 2026-12-23 pukul 02.32 WIB (penguji), 2026-12-23 pukul 05.32 WIB, 2026-12-23 pukul 08.32 WIB, 2026-12-23 pukul 11.32 WIB, 2026-12-23 pukul 14.32 WIB (penguji), 2026-12-23 pukul 17.32 WIB (kurasi)
 
 ## Masalah
 
@@ -557,6 +557,100 @@ Berkas `sertifikat_pasangan.c` kini menerima `-DEPS` dan `-DNODEMAX` saat kompil
 
 - `lab/code/L-001/sertifikat_subsetsum.c`: algoritma bersertifikat pada instance Teorema 1.
 
+## Temuan Sesi 2026-12-23 Pukul 17.32 WIB (Kurasi)
+
+### A. Pencarian ulang
+
+Istilah yang belum dipakai sebelumnya: *possible/necessary winner uncertain weights*, *certified rank robustness*, *quadratic fractional box*, *separable quadratic knapsack*, dan *TOPSIS NP-hard*. Tidak ditemukan artikel yang mendahului. Yang perlu dicatat:
+
+- **Hezam (2026), Informatica.** Judulnya memuat *certified rank robustness*, tetapi sertifikatnya untuk gangguan data pada agregasi aditif. Artikel itu menyatakan TOPSIS dan VIKOR memerlukan telaah tersendiri. Ini menguatkan celah, dan wajib dirujuk.
+- **Baumeister dkk. (2012).** Pemenang yang mungkin dengan bobot pemilih tidak pasti, termasuk kisaran bobot dan batas total bobot. Ini analog terdekat dari sisi kompleksitas, dan wajib dirujuk.
+- **Locatelli, Piccialli, dan Sudoso (2026).** Solver global untuk rasio kuadratik pada kotak. Dapat menjadi pembanding komputasi. Syarat jumlah satu tidak termuat.
+- **Bernasconi dkk. (2026)** juga menyebut jarak antara $1/\varepsilon^2$ pada batas atas dan $1/\varepsilon$ pada batas bawah sebagai masalah terbuka. Celah pangkat pada L-001 sejenis. Batas bawah kuasipolinomial Braverman dkk. yang dikutip di sana patut dicoba untuk menambah faktor $\log$ pada Teorema 10. **Masih gagasan, belum diperiksa.**
+
+### B. Pembanding solver lokal (hanya teruji secara komputasi)
+
+Keberatan yang belum dijawab: apakah Monte Carlo pembanding yang terlalu lemah? Jawabannya **ya** untuk dua alternatif. SLSQP dimulai dari titik tengah. Kegagalan berarti ada saksi, tetapi SLSQP tidak mencapai selisih $5\times10^{-4}$.
+
+Batas seragam $(1\pm r)/n$, 400 pasangan per baris (`pembanding_lokal.py`):
+
+| $n$ | $r$ | langgar | bersertifikat | dilewatkan MC | dilewatkan SLSQP |
+| --- | --- | --- | --- | --- | --- |
+| 4 | 0.2 | 121 | 279 | 2 | 0 |
+| 6 | 0.2 | 207 | 193 | 9 | 0 |
+| 10 | 0.2 | 244 | 156 | 36 | 0 |
+| 20 | 0.2 | 315 | 85 | 87 | 0 |
+| 6 | 0.5 | 317 | 83 | 3 | 0 |
+| 10 | 0.5 | 371 | 29 | 28 | 0 |
+| 20 | 0.5 | 397 | 3 | 17 | 0 |
+| 6 | 1.0 | 363 | 37 | 3 | 0 |
+| 10 | 1.0 | 392 | 8 | 4 | 0 |
+
+Batas beragam, 1.000 pasangan per baris (`pembanding_lokal_beragam.py`):
+
+| $n$ | lebar maks | langgar | bersertifikat | dilewatkan MC | SLSQP, 1 awal | SLSQP, 10 awal |
+| --- | --- | --- | --- | --- | --- | --- |
+| 4 | 1 | 314 | 686 | 3 | 0 | 0 |
+| 6 | 1 | 403 | 597 | 11 | 0 | 0 |
+| 10 | 1 | 591 | 409 | 33 | 0 | 0 |
+| 4 | 3 | 539 | 461 | 2 | 1 | 1 |
+| 6 | 3 | 719 | 281 | 10 | 1 | 0 |
+| 10 | 3 | 861 | 139 | 27 | 1 | 0 |
+| 20 | 3 | 970 | 30 | 25 | 0 | 0 |
+
+Tidak ada sertifikat yang dibantah SLSQP dengan selisih di atas $10^{-3}$.
+
+**Akibat bagi naskah.** Klaim "algoritma bersertifikat memperlihatkan kelemahan Monte Carlo" harus diperlunak. Untuk menemukan pembalikan pada dua alternatif, satu kali SLSQP hampir selalu cukup. Nilai algoritma ini ialah bukti bahwa pembalikan tidak ada.
+
+**Banyak alternatif** (`contoh_sulit_lokal.py`). Pada instance Teorema 6 dari graf acak yang memiliki himpunan bebas berukuran $k$, 40 graf per baris, SLSQP mencari bobot yang membuat $A$ terbaik:
+
+| titik, $k$ | gagal, 1 awal | gagal, 10 awal |
+| --- | --- | --- |
+| 8, 3 | 36 | 15 |
+| 12, 4 | 40 | 36 |
+| 16, 5 | 40 | 39 |
+
+Jadi kesulitan untuk banyak alternatif terlihat pada instance buatan yang kecil. Data keputusan nyata belum diuji untuk pertanyaan ini.
+
+### C. Uji pertama pada data terbit
+
+Data: Tabel 1 Gaona, Guisasola, dan Baeza (2025), 4 alternatif dan 10 kriteria, bobot pada $[(1-r)/10,(1+r)/10]$ dengan $r\in\{0.1,0.2,0.3,0.5,0.7,0.9,1\}$, normalisasi min-maks dan vektor (`data_terbit.py`). Angka disalin dari halaman artikel lewat ringkasan dan perlu dicocokkan dengan PDF.
+
+- Dari 84 soal pasangan: 37 pembalikan dan 47 sertifikat ($\varepsilon=10^{-3}$), paling banyak 19 simpul.
+- Monte Carlo 100.000 langkah melewatkan 5 dari 37 pembalikan. SLSQP menemukan semuanya.
+- A2/O-D di atas BARD bersertifikat untuk semua $r$. A2/O-S di atas UCT sudah dapat dibalik pada $r=0.1$.
+- Urutan A2/O-D di atas A2/O-S bertahan sampai $r=0.5$ pada min-maks dan $r=0.7$ pada normalisasi vektor.
+
+Normalisasi vektor setara dengan mengalikan kriteria $j$ dengan $s_j=(\max_i x_{ij}-\min_i x_{ij})/\|x_{\cdot j}\|$. Kompilasi dengan `-DSKALA`; keluaran bawaan `sertifikat_pasangan.c` tetap sama.
+
+### D. Telaah ulang bukti
+
+Teorema 1, Lema celah, Teorema 6, 10, 11, 12, dan Lema dasar dibaca ulang. Tidak ditemukan kesalahan. Bukti ini belum diperiksa oleh pemilik.
+
+### E. Keputusan gerbang
+
+| Syarat | Keputusan |
+| --- | --- |
+| 1. Tiga sesi, termasuk penguji | terpenuhi |
+| 2. Celah bertahan | terpenuhi, diperkuat oleh Hezam (2026) |
+| 3. Belum terpatahkan dan tidak langsung mengikuti teorema terbit | terpenuhi untuk Teorema 1, 6, 10, dan 11; Teorema 12 ditulis dengan catatan kedekatannya |
+| 4. Kontribusi minimum | terpenuhi |
+| 5. Langkah pertama jelas | terpenuhi |
+| 6. Layak menjadi artikel | terpenuhi dengan bingkai peta kompleksitas; klaim terapan diperlunak sesuai bagian B |
+
+**Tampil sebagai PB-001-A01.** Teorema 7 tidak dicantumkan karena masih sketsa.
+
+### Sumber yang dibuka pada sesi ini
+
+Dibaca lewat ringkasan halaman.
+
+- Hezam (2026): https://informatica.vu.lt/journal/INFORMATICA/article/1433/file/pdf
+- Baumeister dkk. (2012): https://comsoc-community.org/archive/comsoc-2012/proceedings/paper_12.pdf
+- Locatelli, Piccialli, dan Sudoso (2026): https://arxiv.org/html/2610.04755
+- Shachnai, Shavitt, dan Wiese (2025), pemungutan suara spasial dengan posisi pemilih tidak pasti: https://www.arxiv.org/pdf/2505.12451
+- Baumeister dan Rothe (2011), dikotomi Possible Winner; tidak menyangkut bobot: https://arxiv.org/abs/1108.4436
+- Dibuka ulang: López-García dkk. (2023), Hladík dkk., Bernasconi dkk., Corrente dan Tasiou (2023), Gaona dkk. (2025), dan artikel kursus pelatihan (2024).
+
 ## Belum Terbuka
 
 - Naskah lengkap Liern dan Pérez-Gladish (2022), karena halaman yang terbuka hanya memuat abstrak.
@@ -567,4 +661,9 @@ Berkas `sertifikat_pasangan.c` kini menerima `-DEPS` dan `-DNODEMAX` saat kompil
 
 ## Langkah Berikutnya
 
-Gagasan ini berada pada tahap Matang dan menunggu sesi kurasi. Sambil menunggu, uji algoritma bersertifikat pada minimal tiga data keputusan terbit. Data UCI untuk PB-001 perlu disediakan pemilik karena situsnya tidak terjangkau. Naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022) masih perlu dibaca.
+Gagasan ini sudah tampil sebagai PB-001-A01. Pekerjaan yang masih berguna:
+
+1. Cocokkan Tabel 1 Gaona dkk. dengan PDF, lalu tambah minimal dua data terbit lagi. Data UCI untuk PB-001 perlu disediakan pemilik.
+2. Uji pertanyaan "dapat menjadi yang terbaik" untuk banyak alternatif pada data nyata.
+3. Coba tajamkan Teorema 10 dengan batas bawah Braverman dkk., paling lama satu sesi.
+4. Baca naskah lengkap Tarim dkk. (2026) serta Liern dan Pérez-Gladish (2022).
