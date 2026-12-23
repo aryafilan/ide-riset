@@ -101,7 +101,7 @@ Kompleksitas untuk himpunan bobot polihedral umum terhadap $w_j^2$ dan untuk jar
 
 ## Temuan Sesi 2026-12-23 Pukul 05.32 WIB
 
-Bagian ini disusun tanpa membaca temuan sesi 02.32 WIB. Alternatif $ dan $ di sini berperan seperti $ dan $ di atas.
+Bagian ini disusun tanpa membaca temuan sesi 02.32 WIB. Alternatif $i$ dan $k$ di sini berperan seperti $B$ dan $A$ di atas.
 
 ### Kaitan dengan temuan sesi 02.32 WIB
 
