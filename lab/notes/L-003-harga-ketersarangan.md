@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru, dipicu oleh PB-024 (bilangan dominasi dan bilangan kromatik); bukan pengembangan graf flake
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Penguji (Teorema 1 sampai 9, Lema D, Lema T, dan argumen tentang kerangka Lin dkk. lolos telaah; Teorema 9' tentang $f_3=\alpha_3$ menunggu telaah; tertahan pula oleh keputusan pemilik tentang naskah Lin dkk.)
-- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8); 2026-12-24 pukul 14.32 WIB (penguji Teorema 6 sampai 8); 2026-12-24 pukul 17.32 WIB (penyusun Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 20.32 WIB (penguji Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 23.32 WIB (penyusun Teorema 9' dan percobaan $f_4$)
+- **Tahap:** Penguji (Teorema 1 sampai 9, Teorema 9', Lema D, Lema T, dan argumen tentang kerangka Lin dkk. lolos telaah; hanya tertahan oleh keputusan pemilik tentang naskah Lin dkk.)
+- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8); 2026-12-24 pukul 14.32 WIB (penguji Teorema 6 sampai 8); 2026-12-24 pukul 17.32 WIB (penyusun Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 20.32 WIB (penguji Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 23.32 WIB (penyusun Teorema 9' dan percobaan $f_4$); 2026-12-25 pukul 02.32 WIB (penguji Teorema 9', uji eksploratif Q.1a)
 
 ## Masalah
 
@@ -144,7 +144,7 @@ Artinya nilai $3/2$ yang tepat untuk pohon tak berbobot tidak berlaku pada graf 
 | $m$ | $f_m$ (LP; batas bawah numerik) | sertifikat eksak (angka $m\le8$ dari sesi 11.32 WIB, belum tersimpan) | bintang $s_m$ | $\rho_m$ |
 | --- | --- | --- | --- | --- |
 | 2 | 1.33333 (tepat) | 1.33333 | 1.33333 | 1.61803 |
-| 3 | 1.42369 (terbukti: $f_3=\alpha_3\approx1.4236875638$; Teorema 9', menunggu telaah) | 1.42368756 | 1.42105 | 1.83929 |
+| 3 | 1.42369 (terbukti: $f_3=\alpha_3\approx1.4236875638$; Teorema 9', lolos telaah) | 1.42368756 | 1.42105 | 1.83929 |
 | 4 | 1.4766465213 (maksimum lokal tegas rumus basis; global belum terbukti) | 1.47664 | 1.46286 | 1.92756 |
 | 5 | 1.51354 | 1.51353 | 1.48739 | 1.96595 |
 | 6 | 1.53986 | 1.53985 | 1.50353 | 1.98358 |
@@ -293,6 +293,42 @@ Titik kritis rumus itu dihitung pada 400 angka: $f_4^{\rm lok}=1.476646521334131
 
 **Langkah berikutnya untuk sesi lain:** telaah Teorema 9' (ketiga skrip dan keluarannya). Bila lolos, $f_2=4/3$ dan $f_3=\alpha_3$ menjadi dua nilai tepat yang terbukti. Untuk $m=4$ cukup sertifikat batas bawah dan, bila perlu, batas atas numerik; pembuktian $f_4$ tidak sepadan.
 
+## Hasil Telaah Penguji (2026-12-25, 02.32 WIB)
+
+Sesi ini tidak menyusun Teorema 9'.
+
+**Pengulangan.** Ketiga skrip dijalankan ulang dengan hasil yang sama: `bukti_kotak_f3.py` (47 syarat identik nol, 64 positif; $\partial_{11}g_f>0$ dan $\det\nabla^2g_f>0$; titik kritis di $R$; 4 detik), `bukti_dual_f3.py` (22 pengali dual, nilai dual dalam $\mathbb Q(t)$ memenuhi kubik; 2 detik), dan `batas_atas_luar_kotak_f3.py` ($13\,165$ segitiga, 396 lewat $R$, 39 lewat lema, 4 pembulatan tak layak; 64 detik).
+
+**Pemeriksaan lewat jalur lain (`telaah_f3_mandiri.py`).**
+
+- Langkah (K) diperiksa ulang **tanpa LP ringkas**, langsung pada syarat asli Teorema 6: $x_1(S)\ge0$, kemonotonan $x_{j+1}(S)\ge x_j(S)$, syarat ongkos, dan syarat pasangan $x_t(S)+x_t(T)\ge1$ untuk semua $S\le T$ dengan $S\cup T\supseteq\{t,\dots,m\}$ (termasuk $S=T$). Kotak $R$ dipetakan ke $u,v\ge0$ lewat $c_1=(\ell+hu)/(1+u)$, dan suatu pecahan dianggap taknegatif bila semua koefisien pembilang dan penyebutnya setanda, dengan pembagian kotak bila perlu. Ke-91 syarat lolos. Ini memastikan bahwa (K) tidak bergantung pada kesetaraan LP ringkas dengan Teorema 6.
+- Rumus $\Phi^{\rm r}$ pada kisi rasional $401\times401$ di $R$ paling besar $1.42368755329<\alpha_3$ (uji, bukan bukti).
+- Bobot tipe dari `bukti_dual_f3.py`, dibulatkan ke 16 angka, dimasukkan ke LP **penuh** (bukan ringkas) dengan $c^*$: nilai minimumnya $1.4236875637822672$, sesuai $\alpha_3$.
+
+**Butir yang diminta penyusun.** (i) `bern_min` mengembalikan $\min(\cdot,0)$ bila ada koefisien yang tidak muncul; ini aman. (ii) Kebenaran basis tidak dipercaya, karena kelayakan diperiksa langsung, kini juga lewat jalur kedua. (iii) Pada skrip pembagi, `dalam_R` memakai $v_1/v_0$ dan $v_2/v_0$ dengan $v_0>0$, sesuai normalisasi $c_1=1$. Karena syaratnya linear dalam koordinat simpleks, segitiga dengan ketiga titik sudut di $R$ seluruhnya berada di $R$. (iv) Pada (H), $R$ cembung, $g$ konveks tegas, serta $g$ dan gradiennya nol di $c^*\in R$, sehingga $g\ge0$ pada $R$. Untuk batas atas cukup $\Phi_3\le\Phi^{\rm r}$, jadi keoptimalan basis tidak diperlukan.
+
+**Putusan.** Teorema 9' lolos: $f_3=\alpha_3$ terbukti dengan bantuan komputer. Bersama $f_2=4/3$, ini memberi dua nilai tepat pertama barisan $f_m$. Secara matematis tidak ada keberatan penguji yang terbuka. L-003 tetap pada tahap Penguji hanya karena syarat naskah Lin dkk., yang menjadi keputusan pemilik.
+
+### Strategi berkeadaan untuk Q.1a (uji eksploratif, 2026-12-25)
+
+Pertanyaannya: adakah strategi pecahan dengan konstanta di bawah 2 untuk semua $m$? Sesi sebelumnya menunjukkan bahwa strategi yang hanya melihat jumlah bobot taraf mendatang tidak turun jauh di bawah 2. Sesi ini mencoba strategi yang **mengingat susunan** taraf.
+
+*Model.* Bobot taraf dibuat geometrik dengan faktor $q$ (taraf terbaru berbobot terbesar, menurut waktu logaritmik). Tipe titik dibaca sebagai barisan bit menurut taraf. Strategi menetapkan nilai $p(s)\in[0,1]$ menurut keadaan otomaton $s$ yang dibaca dari bit-bit itu, dengan syarat antisimetri $p(\bar s)=1-p(s)$ sehingga syarat pasangan terpenuhi. Kemonotonan dijaga dengan maksimum berjalan. Lawan terburuk untuk satu tipe dihitung dengan iterasi nilai pada keadaan × maksimum berjalan (kisi $K=60$ sampai $100$), lalu $p$ dioptimalkan dengan bidang potong. Keadaan otomaton yang dicoba: jendela $k$ bit terakhir, jendela bit ditambah kepadatan lama, dan beberapa rata-rata bergerak eksponensial dengan laju berbeda.
+
+*Hasil (heuristik).* Nilai UB adalah rasio terburuk dalam model dengan bobot geometrik $q$. Kolom $q\cdot$UB adalah perkiraan kasar setelah koreksi diskretisasi bobot taraf; koreksi ini belum diturunkan dengan ketat.
+
+| keadaan | $q$ | UB | $q\cdot$UB |
+| --- | --- | --- | --- |
+| jendela 11 bit, tanpa pemadatan | 1.3 | 1.720 | 2.236 |
+| satu EMA | 1.1 | 2.071 | 2.278 |
+| dua EMA (laju 1 dan 8) | 1.1 | 1.827 | 2.010 |
+| dua EMA (laju 1 dan 8) | 1.07 | 1.856 | 1.986 |
+| tiga EMA | 1.1 | 1.834 | 2.017 |
+
+Celah antara batas bawah dan atas bidang potong sekitar $0.013$ pada setiap baris. UB naik ketika $q\to1$, sedangkan $q\cdot$UB berkisar di sekitar 2. Strategi berkeadaan jelas lebih baik daripada strategi satu rata-rata (yang memberi nilai di atas 2), tetapi **tidak ada bukti, bahkan bukti numerik yang meyakinkan**, bahwa konstanta di bawah 2 tercapai. Data ini sejalan dengan dugaan bahwa $\lim f_m=2$, tetapi juga belum menyingkirkan limit sedikit di bawah 2.
+
+*Arti bagi rencana.* Langkah 2 sudah memakai dua sesi tanpa kemajuan terbukti. Sesuai titik keputusannya, naskah sebaiknya hanya memuat selang $1.5988\le\lim f_m\le2$ dan nilai kecil $f_2,f_3$ serta batas bawah untuk $m\le10$, dengan Q.1 dan Q.1a sebagai pertanyaan terbuka. Kode: `lab/code/L-003/strategi_berkeadaan/` (kompilasi `gcc -O3 -fopenmp -shared -fPIC da.c -o da.so`, lalu misalnya `python3 em.py 1.07 280 60 1:301:9 8:31:7`).
+
 ## Uji Komputasi
 
 Kode berada di `lab/code/L-003/`.
@@ -327,8 +363,8 @@ Kode berada di `lab/code/L-003/`.
 ## Rencana
 
 1. Baca Lin dkk. (2010) lewat naskah dari pemilik. Periksa apakah kerangka augmentasinya berlaku untuk urutan sisi yang diketahui dan apakah memberi konstanta $\rho_m$. **Titik keputusan:** bila Teorema 1 mengikuti langsung, bobot artikel berpindah ke versi pecahan dan kesukaran, dan Teorema 1 ditulis sebagai akibat.
-2. Tentukan $\lim f_m$. Jalur batas bawah: keluarga tipe yang serupa-diri pada skala geometrik, mengikuti pola dukungan untuk $m=5,6$, dengan $y$ hanya pada pasangan titik yang jumlah nilainya tepat 1. Jalur batas atas: strategi $p_t(A)+p_t(A^c)=1$ yang monoton pada himpunan taraf mendatang. **Titik keputusan:** bila setelah dua sesi belum ada kemajuan, laporkan selang dan nilai kecil saja.
-3. Tentukan nilai tepat $f_3$ secara simbolik dari dukungan LP (lima tipe). *Sesi 17.32 WIB:* bentuk aljabar teruji dan selang terbukti (Teorema 9). *Sesi 23.32 WIB:* $f_3=\alpha_3$ terbukti berbantuan komputer (Teorema 9', menunggu telaah). Untuk $m=4$ basisnya rasional tetapi nilainya tidak dikenali sebagai aljabar berderajat kecil; langkah ini berhenti di $m=3$.
+2. Tentukan $\lim f_m$. Jalur batas bawah: keluarga tipe yang serupa-diri pada skala geometrik, mengikuti pola dukungan untuk $m=5,6$, dengan $y$ hanya pada pasangan titik yang jumlah nilainya tepat 1. Jalur batas atas: strategi $p_t(A)+p_t(A^c)=1$ yang monoton pada himpunan taraf mendatang. **Titik keputusan:** bila setelah dua sesi belum ada kemajuan, laporkan selang dan nilai kecil saja. *Sesi 02.32 WIB (25 Desember):* titik keputusan ini tercapai; lihat Strategi berkeadaan.
+3. Tentukan nilai tepat $f_3$ secara simbolik dari dukungan LP (lima tipe). *Sesi 02.32 WIB (25 Desember):* Teorema 9' lolos telaah. *Sesi 17.32 WIB:* bentuk aljabar teruji dan selang terbukti (Teorema 9). *Sesi 23.32 WIB:* $f_3=\alpha_3$ terbukti berbantuan komputer (Teorema 9', menunggu telaah). Untuk $m=4$ basisnya rasional tetapi nilainya tidak dikenali sebagai aljabar berderajat kecil; langkah ini berhenti di $m=3$.
 4. Tentukan harga hipergraf seragam-$r$ (Q.2) bila pola untuk $r=3$ terlihat.
 5. Susun algoritma eksak untuk treewidth terbatas dan $m$ tetap.
 6. Uji pada graf fuzzy nyata: rantai terjamin, aturan mayoritas, pencocokan maksimal, dan selimut per taraf.

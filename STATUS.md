@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** L-003 (selimut titik tersarang pada graf fuzzy) kini memuat bukti berbantuan komputer bahwa $f_3=\alpha_3$ (Teorema 9'), yang perlu ditelaah sesi lain. Hasil lainnya sudah lolos telaah. Gagasan ini masih tertahan pada tahap Penguji karena syarat membaca naskah Lin dkk.; bila pemilik menerima sumber kedua (Arutyunova dan Röglin, 2022) dan Teorema 9' lolos, L-003 dapat naik ke Matang. Untuk $m=4$ cukup sertifikat batas bawah. L-001 dan L-002 sudah tampil (PB-001-A01 dan PB-028-A01) dan masih dapat diperkuat.
+- **Langkah berikutnya:** L-003 (selimut titik tersarang pada graf fuzzy) sudah lolos telaah matematis seluruhnya, termasuk $f_3=lpha_3$ (Teorema 9'). Satu-satunya penahan adalah keputusan pemilik apakah sumber kedua (Arutyunova dan Röglin, 2022) cukup menggantikan naskah Lin dkk.; bila ya, kurasi berikutnya dapat menilai gerbang. Pencarian strategi di bawah 2 untuk versi pecahan (Q.1a) dihentikan sesuai titik keputusan rencana. Bila L-003 masih tertahan, sesi berikutnya sebaiknya memperkuat L-001 atau L-002, atau membuka benih baru sesuai arah minat. L-001 dan L-002 sudah tampil (PB-001-A01 dan PB-028-A01).
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-24 pukul 17.32 WIB
-- **Terakhir diperbarui:** 2026-12-24
+- **Terakhir diperbarui:** 2026-12-25
 
 ## Antrean
 
@@ -75,3 +75,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-24: Kurasi pukul 17.32 WIB tidak menampilkan gagasan karena L-003 belum Matang. Eksplorasi pada sesi yang sama menyusun argumen tentang kerangka Lin dkk. dan Teorema 9 tentang $f_3$; keduanya menunggu telaah.
 - 2026-12-24: Eksplorasi pukul 20.32 WIB menelaah Teorema 9 dan argumen Lin dkk. pada L-003; keduanya lolos dan batas atas dirapatkan menjadi $f_3\le1.4238$. Untuk $m=2$ konstanta Teorema 1 ternyata sudah mengikuti argumen umum, sehingga kebaruannya dimulai pada $m\ge3$. L-003 tetap pada tahap Penguji sampai pemilik memutuskan soal naskah Lin dkk.
 - 2026-12-24: Eksplorasi pukul 23.32 WIB membuktikan $f_3=\alpha_3$ pada L-003 dengan bantuan komputer (menunggu telaah). Untuk $m=4$ nilai lokalnya tidak dikenali sebagai aljabar berderajat kecil. L-003 tetap pada tahap Penguji.
+- 2026-12-25: Eksplorasi pukul 02.32 WIB menelaah Teorema 9' pada L-003; hasilnya lolos, sehingga $f_3=\alpha_3$ terbukti dengan bantuan komputer. Uji strategi berkeadaan tidak menunjukkan konstanta pecahan di bawah 2. L-003 tetap pada tahap Penguji sampai pemilik memutuskan soal naskah Lin dkk.
