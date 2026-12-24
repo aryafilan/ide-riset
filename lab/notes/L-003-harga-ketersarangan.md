@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru, dipicu oleh PB-024 (bilangan dominasi dan bilangan kromatik); bukan pengembangan graf flake
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Penguji (Teorema 1 sampai 9, Lema D, Lema T, dan argumen tentang kerangka Lin dkk. lolos telaah; tertahan hanya oleh keputusan pemilik tentang naskah Lin dkk.)
-- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8); 2026-12-24 pukul 14.32 WIB (penguji Teorema 6 sampai 8); 2026-12-24 pukul 17.32 WIB (penyusun Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 20.32 WIB (penguji Teorema 9 dan argumen Lin dkk.)
+- **Tahap:** Penguji (Teorema 1 sampai 9, Lema D, Lema T, dan argumen tentang kerangka Lin dkk. lolos telaah; Teorema 9' tentang $f_3=\alpha_3$ menunggu telaah; tertahan pula oleh keputusan pemilik tentang naskah Lin dkk.)
+- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8); 2026-12-24 pukul 14.32 WIB (penguji Teorema 6 sampai 8); 2026-12-24 pukul 17.32 WIB (penyusun Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 20.32 WIB (penguji Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 23.32 WIB (penyusun Teorema 9' dan percobaan $f_4$)
 
 ## Masalah
 
@@ -144,8 +144,8 @@ Artinya nilai $3/2$ yang tepat untuk pohon tak berbobot tidak berlaku pada graf 
 | $m$ | $f_m$ (LP; batas bawah numerik) | sertifikat eksak (angka $m\le8$ dari sesi 11.32 WIB, belum tersimpan) | bintang $s_m$ | $\rho_m$ |
 | --- | --- | --- | --- | --- |
 | 2 | 1.33333 (tepat) | 1.33333 | 1.33333 | 1.61803 |
-| 3 | 1.42369 (teruji: $\alpha_3\approx1.4236875638$; Teorema 9) | 1.42368756 | 1.42105 | 1.83929 |
-| 4 | 1.47665 | 1.47664 | 1.46286 | 1.92756 |
+| 3 | 1.42369 (terbukti: $f_3=\alpha_3\approx1.4236875638$; Teorema 9', menunggu telaah) | 1.42368756 | 1.42105 | 1.83929 |
+| 4 | 1.4766465213 (maksimum lokal tegas rumus basis; global belum terbukti) | 1.47664 | 1.46286 | 1.92756 |
 | 5 | 1.51354 | 1.51353 | 1.48739 | 1.96595 |
 | 6 | 1.53986 | 1.53985 | 1.50353 | 1.98358 |
 | 7 | 1.55933 | 1.55931 | 1.51496 | 1.99196 |
@@ -258,6 +258,41 @@ Bukti tambahan dari pencarian ulang: Baligács (2026) mengutip Lin dkk. (2010), 
 
 **Putusan.** Teorema 9 lolos dalam bentuk yang dirapatkan: $1.4236875610\le f_3\le1.4238$ terbukti (batas atas berbantuan komputer), dan $f_3=\alpha_3$ teruji secara komputasi. Argumen A lolos dengan koreksi untuk $m=2$. Secara matematis tidak ada lagi keberatan penguji yang terbuka. Satu-satunya penahan adalah syarat dari sesi 14.32 WIB bahwa naskah Lin dkk. dibaca, yang kini menjadi keputusan pemilik.
 
+## Sesi 2026-12-24 pukul 23.32 WIB (penyusun)
+
+Sesi ini tidak menelaah ulang hasil lama. Isinya dua hal baru yang perlu ditelaah sesi lain.
+
+### Teorema 9' ($f_3=\alpha_3$, berbantuan komputer)
+
+$f_3=\alpha_3$, dengan $\alpha_3\approx1.4236875637822677$ akar real terbesar dari $128185f^3-254309f^2+90732f+16384$. Polinomial itu tak tereduksi atas $\mathbb Q$, dan akar lainnya $-0.1301$ dan $0.6903$.
+
+Normalkan $c=(1,c_1,c_2)$ dan tulis
+$$\Phi^{\rm r}(c)=\frac{(1+c_1+c_2)^2(c_1^2+c_1c_2+2c_1+c_2)}{c_1^4+2c_1^3c_2+3c_1^3+2c_1^2c_2^2+5c_1^2c_2+4c_1^2+c_1c_2^3+4c_1c_2^2+5c_1c_2+2c_1+c_2^3+c_2^2+c_2},$$
+yaitu rumus Teorema 9 dalam normalisasi ini. Kotak $R$: $c_1\in[1.4,2]$, $c_2\in[1.5,2.1]$.
+
+*Batas bawah (`bukti_dual_f3.py`).* Titik kritisnya $c^*=(1,t,(40+9t-8t^2)/18)$ dengan $t\approx1.69448$ akar positif $8t^3+5t^2-22t-16$ (tak tereduksi). Dual LP Teorema 6 di $c^*$ diselesaikan secara eksak dalam $\mathbb Q(t)$. Kelayakan dual diperiksa dengan tanda eksak setiap unsur $\mathbb Q(t)$ lewat selang rasional selebar $10^{-30}$ untuk $t$. Nilai dualnya $-\tfrac{27964}{128185}t^2+\tfrac{129397}{256370}t+\tfrac{153157}{128185}$, dan unsur ini tepat memenuhi kubik di atas. Jadi $f_3\ge\Phi_3(c^*)\ge\alpha_3$. Bobot tipe pada dukungan: $\emptyset\approx0.3172$, $\{2\}\approx0.1306$, $\{1,2\}\approx0.0599$, $\{3\}\approx0.2688$, $\{1,3\}\approx0.0485$. Ini menggantikan sertifikat desimal $1.4236875610$.
+
+*Batas atas pada $R$ (`bukti_kotak_f3.py`).* Dua langkah.
+
+- **(K) Kelayakan basis.** Penyelesaian basis $x(c)$ dari `basis_simbolik_f3.py` adalah fungsi rasional dalam $(c_1,c_2)$. Ada 111 syarat: $x\ge0$, baris LP ringkas, dan syarat ongkos $\sum_jc_jx_j(S)\le\Phi^{\rm r}(c)\,c(S)$. Sebanyak 47 syarat identik nol. Sisanya 64 berupa pecahan polinomial yang penyebutnya dibuktikan positif tegas dan pembilangnya taknegatif pada $R$ lewat koefisien Bernstein rasional eksak (dengan pembagian kotak bila perlu). Jadi $\Phi_3(c)\le\Phi^{\rm r}(c)$ pada $R$.
+- **(H) Maksimum.** Tulis $g_f=f\cdot\mathrm{penyebut}-\mathrm{pembilang}$. Untuk semua $f\in[1.4236875637,1.4236875639]$ dan $c\in R$, koefisien Bernstein memberi $\partial_{11}g_f>0$ dan $\det\nabla^2g_f>0$, sehingga $g_f$ konveks tegas. Pada $f=\alpha_3$, $g$ dan gradiennya nol di $c^*$ (diperiksa secara eksak dalam $\mathbb Q(t)$), dan $c^*\in R$. Jadi $g\ge0$ pada $R$, yaitu $\Phi^{\rm r}\le\alpha_3$. Selang $[1.4236875637,1.4236875639]$ memuat tepat satu akar kubik, dan tidak ada akar yang lebih besar (barisan Sturm).
+
+*Batas atas di luar $R$ (`batas_atas_luar_kotak_f3.py`).* Pembagian segitiga yang sama dengan `batas_atas_f3.py`, dengan $U=1.4236875<\alpha_3$. Segitiga yang ketiga titik sudutnya berada dalam $R$ (syarat linear dalam koordinat simpleks, sehingga seluruh segitiga ada dalam $R$) diterima lewat langkah di atas. Hasilnya $13\,165$ segitiga: 396 lewat $R$, 39 lewat Lema D dan T, dan 4 pembulatan tak layak yang kemudian dibagi lagi. Waktu jalan sekitar satu menit. Keluarannya `hasil_luar_kotak_f3.txt`.
+
+Bersama-sama: $\Phi_3\le\alpha_3$ pada seluruh simpleks, jadi $f_3\le\alpha_3$. ∎
+
+*Pemeriksaan bebas.* `cek_acak_kotak.py` membandingkan LP dengan $\Phi^{\rm r}$ pada 1500 titik acak di $R$. Keduanya sama pada semua titik (selisih paling besar $10^{-15}$), dan $\alpha_3-\Phi^{\rm r}\ge6\times10^{-7}$ pada sampel itu.
+
+*Yang perlu diperiksa penguji.* (i) `bern_min` menganggap koefisien yang tidak muncul bernilai nol, yang aman untuk batas bawah. (ii) Penyelesaian basis memakai `sympy.solve` dengan satu penyelesaian tunggal. Langkah (K) memeriksa kelayakan secara langsung, sehingga kebenaran basis tidak perlu dipercaya. (iii) Kotak $R$ dinyatakan dalam rasio $c_2/c_1$ dan $c_3/c_1$ pada skrip pembagi, sesuai normalisasi $c_1=1$. (iv) Kesinambungan $\Phi_3$ tidak dipakai, karena setiap segitiga ditangani secara utuh.
+
+### Percobaan $m=4$ (`basis_f4.py`, `kritis_f4.py`)
+
+Pendakian L-BFGS-B dari 12 titik awal mencapai $1.4766465213341$ di $c\approx(1,0.8081,0.7685,0.8171)$. Bobot taraf hampir seragam, berbeda dengan $m=3$. Dukungan tipe pada optimum: $\emptyset,\{3\},\{1,3\},\{2,3\},\{4\},\{1,4\},\{2,4\}$. Pola ini sama dengan pola $m=5,6$ yang tercatat: satu sisi memuat taraf $m-1$ dengan himpunan bagian sejati $\{1,\dots,m-2\}$, sisi lain memuat taraf $m$, dan tidak ada tipe yang memuat kedua taraf teratas. Basisnya tunggal (80 peubah, rank 80), dan penyelesaian simbolik memberi rumus rasional $\Phi_4$ berderajat 6 per 6 setelah faktor $(1+c_1+c_2+c_3)$, tersimpan di `rumus_phi4.txt`.
+
+Titik kritis rumus itu dihitung pada 400 angka: $f_4^{\rm lok}=1.47664652133413112012267704872\dots$, dan ketiga nilai eigen Hesse negatif ($-0.18,-0.037,-0.36$), jadi maksimum lokal tegas. PSLQ tidak menemukan polinomial minimal berderajat sampai 12 dengan koefisien sampai $10^{12}$, dan hasil berderajat 14 yang muncul berkoefisien $10^{37}$ sehingga palsu. **Teruji:** $f_4\ge1.4766465213$ (nilai LP; sertifikat eksak belum dibuat). **Dugaan:** $f_4=f_4^{\rm lok}$, aljabar berderajat tinggi. Jadi tidak ada rumus tertutup kecil yang terlihat, dan Rencana langkah 3 sebaiknya berhenti di $m=3$.
+
+**Langkah berikutnya untuk sesi lain:** telaah Teorema 9' (ketiga skrip dan keluarannya). Bila lolos, $f_2=4/3$ dan $f_3=\alpha_3$ menjadi dua nilai tepat yang terbukti. Untuk $m=4$ cukup sertifikat batas bawah dan, bila perlu, batas atas numerik; pembuktian $f_4$ tidak sepadan.
+
 ## Uji Komputasi
 
 Kode berada di `lab/code/L-003/`.
@@ -293,13 +328,13 @@ Kode berada di `lab/code/L-003/`.
 
 1. Baca Lin dkk. (2010) lewat naskah dari pemilik. Periksa apakah kerangka augmentasinya berlaku untuk urutan sisi yang diketahui dan apakah memberi konstanta $\rho_m$. **Titik keputusan:** bila Teorema 1 mengikuti langsung, bobot artikel berpindah ke versi pecahan dan kesukaran, dan Teorema 1 ditulis sebagai akibat.
 2. Tentukan $\lim f_m$. Jalur batas bawah: keluarga tipe yang serupa-diri pada skala geometrik, mengikuti pola dukungan untuk $m=5,6$, dengan $y$ hanya pada pasangan titik yang jumlah nilainya tepat 1. Jalur batas atas: strategi $p_t(A)+p_t(A^c)=1$ yang monoton pada himpunan taraf mendatang. **Titik keputusan:** bila setelah dua sesi belum ada kemajuan, laporkan selang dan nilai kecil saja.
-3. Tentukan nilai tepat $f_3$ secara simbolik dari dukungan LP (lima tipe). *Sesi 17.32 WIB:* bentuk aljabar teruji dan selang terbukti (Teorema 9); tinggal analisis lokal basis.
+3. Tentukan nilai tepat $f_3$ secara simbolik dari dukungan LP (lima tipe). *Sesi 17.32 WIB:* bentuk aljabar teruji dan selang terbukti (Teorema 9). *Sesi 23.32 WIB:* $f_3=\alpha_3$ terbukti berbantuan komputer (Teorema 9', menunggu telaah). Untuk $m=4$ basisnya rasional tetapi nilainya tidak dikenali sebagai aljabar berderajat kecil; langkah ini berhenti di $m=3$.
 4. Tentukan harga hipergraf seragam-$r$ (Q.2) bila pola untuk $r=3$ terlihat.
 5. Susun algoritma eksak untuk treewidth terbatas dan $m$ tetap.
 6. Uji pada graf fuzzy nyata: rantai terjamin, aturan mayoritas, pencocokan maksimal, dan selimut per taraf.
 7. Tulis naskah.
 
-**Kontribusi minimum:** Teorema 1 dan 2 (menutup selang $[3/2,2]$), algoritma bipartit, serta reduksi tipe dan batas bawah pecahan (Teorema 6 dan 8). Untuk $m=2$ rantai acak terbukti lebih baik daripada rantai pasti, yaitu $4/3$ lawan $\varphi$; untuk $m\ge3$ batas atas $f_m$ di bawah $\rho_m$ belum dibuktikan. **Jalan mundur:** bila versi pecahan dan hipergraf buntu, artikel memuat rasio tepat, kesukaran, dan algoritma treewidth.
+**Kontribusi minimum:** Teorema 1 dan 2 (untuk $m\ge3$) (menutup selang $[3/2,2]$), algoritma bipartit, serta reduksi tipe dan batas bawah pecahan (Teorema 6 dan 8). Untuk $m=2$ rantai acak terbukti lebih baik daripada rantai pasti, yaitu $4/3$ lawan $\varphi$; untuk $m\ge3$ batas atas $f_m$ di bawah $\rho_m$ belum dibuktikan. **Jalan mundur:** bila versi pecahan dan hipergraf buntu, artikel memuat rasio tepat, kesukaran, dan algoritma treewidth.
 
 ## Risiko
 
@@ -309,6 +344,7 @@ Kode berada di `lab/code/L-003/`.
 
 ## Hal yang Gagal
 
+- PSLQ untuk nilai $f_4$ lokal tidak menemukan polinomial berderajat kecil (sampai 12, koefisien $10^{12}$). Upaya pertama dengan 400 angka gagal karena `findroot` diberi matriks, bukan tupel.
 - Pembagian segitiga pertama untuk batas atas $f_3$ tidak pernah selesai. Di dekat titik sudut simpleks, syarat $c(S)=0$ pada dua tepi yang bertemu memaksa nilai nol yang saling bertentangan, sehingga tidak ada satu rantai pun yang layak untuk segitiga sekecil apa pun. Masalah ini diselesaikan dengan Lema D dan Lema T.
 - Basis Groebner untuk titik kritis $\Phi_3$ terlalu lambat (lebih dari dua menit). Titik kritis dicari secara numerik pada 80 angka, lalu dikenali dan diperiksa secara eksak.
 - Dugaan bahwa bintang terburuk untuk versi pecahan gugur (Q.1).

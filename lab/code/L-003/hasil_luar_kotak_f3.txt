@@ -1,0 +1,3 @@
+lewat kotak R 396
+alpha'= 22779/16000 1.4236875 segitiga lolos 13165 lewat lema 39 pembulatan tak layak 4
+TERBUKTI: Phi_3(c) <= alpha' < alpha_3 di luar R; bersama bukti_kotak_f3.py: f_3 <= alpha_3
