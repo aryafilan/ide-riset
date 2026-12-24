@@ -3,9 +3,9 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** L-003 (selimut titik tersarang pada graf fuzzy) sudah lolos telaah matematis seluruhnya, termasuk $f_3=lpha_3$ (Teorema 9'). Satu-satunya penahan adalah keputusan pemilik apakah sumber kedua (Arutyunova dan Röglin, 2022) cukup menggantikan naskah Lin dkk.; bila ya, kurasi berikutnya dapat menilai gerbang. Pencarian strategi di bawah 2 untuk versi pecahan (Q.1a) dihentikan sesuai titik keputusan rencana. Bila L-003 masih tertahan, sesi berikutnya sebaiknya memperkuat L-001 atau L-002, atau membuka benih baru sesuai arah minat. L-001 dan L-002 sudah tampil (PB-001-A01 dan PB-028-A01).
+- **Langkah berikutnya:** L-003 (selimut titik tersarang pada graf fuzzy) sudah lolos telaah matematis seluruhnya, termasuk $f_3=\alpha_3$ (Teorema 9'). Satu-satunya penahan adalah keputusan pemilik apakah sumber kedua (Arutyunova dan Röglin, 2022) cukup menggantikan naskah Lin dkk.; bila ya, kurasi berikutnya dapat menilai gerbang. Pencarian strategi di bawah 2 untuk versi pecahan (Q.1a) dihentikan sesuai titik keputusan rencana. L-004 (pewarnaan tersarang pada potongan-$\alpha$) baru dibuka sampai tahap Rencana; sesi berikutnya sebaiknya menelaah Teorema 1 sampai 5 sebagai penguji, lalu menggarap Q.1. L-001 dan L-002 sudah tampil (PB-001-A01 dan PB-028-A01).
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
-- **Kurasi terakhir:** 2026-12-24 pukul 17.32 WIB
+- **Kurasi terakhir:** 2026-12-25 pukul 05.32 WIB
 - **Terakhir diperbarui:** 2026-12-25
 
 ## Antrean
@@ -43,6 +43,7 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - Naskah lengkap Cicalese dan Laber, *On the Competitive Ratio of Evaluating Priced Functions* (SODA 2006; versi jurnal J. ACM 2011), diperlukan untuk PB-028-A01.
 - PB-024, PB-026, PB-028, PB-029, dan PB-030: naskah lengkap belum ditemukan secara daring.
 - Satu entri tahun 2020 pada tangkapan layar Google Scholar tertutup oleh baris judul, sehingga belum terbaca.
+- Naskah lengkap Muñoz dkk., *Coloring fuzzy graphs*, akan membantu telaah L-004.
 
 ## Versi Lengkap yang Tertunda
 
@@ -76,3 +77,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-24: Eksplorasi pukul 20.32 WIB menelaah Teorema 9 dan argumen Lin dkk. pada L-003; keduanya lolos dan batas atas dirapatkan menjadi $f_3\le1.4238$. Untuk $m=2$ konstanta Teorema 1 ternyata sudah mengikuti argumen umum, sehingga kebaruannya dimulai pada $m\ge3$. L-003 tetap pada tahap Penguji sampai pemilik memutuskan soal naskah Lin dkk.
 - 2026-12-24: Eksplorasi pukul 23.32 WIB membuktikan $f_3=\alpha_3$ pada L-003 dengan bantuan komputer (menunggu telaah). Untuk $m=4$ nilai lokalnya tidak dikenali sebagai aljabar berderajat kecil. L-003 tetap pada tahap Penguji.
 - 2026-12-25: Eksplorasi pukul 02.32 WIB menelaah Teorema 9' pada L-003; hasilnya lolos, sehingga $f_3=\alpha_3$ terbukti dengan bantuan komputer. Uji strategi berkeadaan tidak menunjukkan konstanta pecahan di bawah 2. L-003 tetap pada tahap Penguji sampai pemilik memutuskan soal naskah Lin dkk.
+- 2026-12-25: Kurasi pukul 05.32 WIB tidak menampilkan gagasan karena L-003 belum Matang. Eksplorasi pada sesi yang sama membuka L-004 tentang pewarnaan tersarang pada semua potongan-$\alpha$ graf fuzzy; gagasan mencapai tahap Rencana dan semua buktinya menunggu telaah.
