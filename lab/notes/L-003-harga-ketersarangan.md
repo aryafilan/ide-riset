@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru, dipicu oleh PB-024 (bilangan dominasi dan bilangan kromatik); bukan pengembangan graf flake
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Penguji (Teorema 1 sampai 8 lolos telaah; ditahan sampai Lin dkk. (2010) terbaca)
-- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8); 2026-12-24 pukul 14.32 WIB (penguji Teorema 6 sampai 8)
+- **Tahap:** Penguji (Teorema 1 sampai 8 lolos telaah; argumen bahwa Teorema 1 tidak mengikuti kerangka Lin dkk. menunggu telaah; Teorema 9 menunggu telaah)
+- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8); 2026-12-24 pukul 14.32 WIB (penguji Teorema 6 sampai 8); 2026-12-24 pukul 17.32 WIB (penyusun Teorema 9 dan argumen Lin dkk.)
 
 ## Masalah
 
@@ -32,6 +32,8 @@ Dalam bahasa algoritma, ini sama dengan selimut titik inkremental dengan urutan 
 - [McAulay, The Incremental Constraint of k-Server (tesis, Waterloo, 2012)](https://core.ac.uk/download/144145742.pdf) (dibaca sebagian besar lewat ringkasan alat baca): **pendahulu penting**. Bagian 4.3 membahas selimut titik inkremental dengan urutan sisi diketahui dan ukuran yang sama, yaitu maksimum rasio atas semua langkah. Batas bawahnya $3/2$ (menurut tesis itu, batas sebelumnya $7/6$ dari Sharp) dan batas atasnya 2. Bobot titik, banyaknya taraf, dan nilai tepat tidak dibahas pada bagian yang terbaca.
 - [Bernstein, Disser, Groß, General Bounds for Incremental Maximization (2017/2018)](https://arxiv.org/pdf/1705.10253) (dibaca lewat alat baca): menyebut bahwa kerangka Lin dkk. berlaku untuk setiap masalah minimisasi yang memiliki subrutin augmentasi, termasuk masalah selimut. Selimut titik tidak disebut.
 - [The Power of Amortized Recourse for Online Graph Problems](https://arxiv.org/pdf/2206.01077): selimut titik daring dengan pembatalan keputusan. Urutan yang diketahui tanpa pembatalan tidak dibahas.
+
+- [Arutyunova dan Röglin, The Price of Hierarchical Clustering (ESA 2022)](https://arxiv.org/pdf/2205.01417) (dibaca lewat alat baca): memuat pernyataan teorema umum Lin dkk. Sifat sarang-$(\gamma,\delta)$: untuk solusi $C$ dan $D$ ada $C'$ yang serasi dengan $C$ dan $\mathrm{cost}(C')\le\gamma\,\mathrm{cost}(C)+\delta\,\mathrm{cost}(D)$. Algoritmanya memakai ambang ongkos geometrik $(2\gamma)^{t-i}$ dan memberi jaminan $4\gamma\delta$. Selimut titik tidak disebut.
 
 **Belum terbaca:** [Lin dkk., A General Approach for Incremental Approximation and Hierarchical Clustering](https://epubs.siam.org/doi/abs/10.1137/070698257) (halaman jurnal tidak terbuka). Abstrak seminar salah satu penulisnya hanya menyebut $k$-vertex cover sebagai kemungkinan perluasan. Ini rujukan wajib bagi penguji.
 
@@ -142,7 +144,7 @@ Artinya nilai $3/2$ yang tepat untuk pohon tak berbobot tidak berlaku pada graf 
 | $m$ | $f_m$ (LP; batas bawah numerik) | sertifikat eksak (angka $m\le8$ dari sesi 11.32 WIB, belum tersimpan) | bintang $s_m$ | $\rho_m$ |
 | --- | --- | --- | --- | --- |
 | 2 | 1.33333 (tepat) | 1.33333 | 1.33333 | 1.61803 |
-| 3 | 1.42369 | 1.42368 | 1.42105 | 1.83929 |
+| 3 | 1.42369 (teruji: $\alpha_3\approx1.4236875638$; Teorema 9) | 1.42368756 | 1.42105 | 1.83929 |
 | 4 | 1.47665 | 1.47664 | 1.46286 | 1.92756 |
 | 5 | 1.51354 | 1.51353 | 1.48739 | 1.96595 |
 | 6 | 1.53986 | 1.53985 | 1.50353 | 1.98358 |
@@ -172,6 +174,56 @@ Sesi ini tidak menyusun Teorema 6 sampai 8.
 - **Teorema 8:** logika dualitas lemahnya benar. Untuk rantai monoton tulis $x_t=\sum_{i\le t}\delta_i$ dengan $\delta_i\ge0$. Syarat $\sum_{e\ni v,\,t(e)\ge i}y_e\le w_vC_i$ untuk semua $i$ tepat menjamin $\sum_{e\ni v}y_ex_{t(e)}(v)\le w_v\sum_jc_jx_j(v)$. Kode menghitung taraf sisi sebagai indeks terkecil $t$ dengan $\{t,\dots,m-1\}\subseteq S\cup T$, sesuai definisi. **Kelemahan:** angka lama tidak dapat diulang (lihat revisi di atas). Kini angka itu diganti oleh sertifikat tersimpan dengan pemeriksa terpisah.
 - **Kebaruan, pencarian ulang:** Baligács (2026) menyatakan versi bulat pada hutan tak berbobot masih terbuka dan menduga nilainya $3/2$. Ini tidak bertentangan dengan Teorema 2, karena bintang pada Teorema 2 berbobot dan versi tak berbobotnya memakai graf bipartit lengkap, bukan pohon. Bernstein dkk. (2017/2018) menyebut bahwa kerangka Lin dkk. (2010) berlaku untuk setiap masalah minimisasi yang memiliki subrutin augmentasi dan memberi batas baru untuk **masalah selimut**. Lema 2 adalah lema augmentasi semacam itu. **Risiko utama:** Teorema 1 mungkin langsung mengikuti kerangka Lin dkk. bila kerangka itu berlaku untuk urutan sisi yang diketahui dan memberi konstanta yang bergantung pada banyak taraf. Halaman jurnal, halaman Bohrium, dan katalog MaRDI tidak memuat isi artikelnya. Gagasan **ditahan pada tahap Penguji** sampai artikel itu terbaca.
 
+## Sesi 2026-12-24 pukul 17.32 WIB (penyusun)
+
+Sesi ini tidak menelaah ulang Teorema 1 sampai 8. Isinya dua hal baru yang perlu ditelaah sesi lain.
+
+### A. Apakah Teorema 1 mengikuti kerangka Lin dkk. (2010)?
+
+Naskah Lin dkk. tetap tidak terbaca (SIAM dan ACM DL menolak akses, dblp memasang tembok verifikasi). Pernyataan teorema umumnya terbaca pada Arutyunova dan Röglin (2022): sifat sarang-$(\gamma,\delta)$ dengan $\mathrm{cost}(C')\le\gamma\,\mathrm{cost}(C)+\delta\,\mathrm{cost}(D)$, ambang geometrik, dan jaminan $4\gamma\delta$.
+
+**Argumen bahwa Teorema 1 tidak mengikutinya.**
+
+1. Selimut titik memenuhi sifat sarang-$(1,1)$: gabungan solusi lama dengan selimut minimum taraf baru. Kerangka itu lalu memberi $4$, lebih lemah daripada $2$ dari pencocokan maksimal.
+2. Bila banyak taraf dan semua $\tau_j$ diketahui, argumen yang hanya memakai sifat sarang-$(1,1)$ paling baik setara dengan permainan tawaran luring, yaitu $\beta_m\to4$. Ini tidak dapat diperbaiki secara umum: himpunan dominasi juga bersifat sarang-$(1,1)$, dan Teorema 5 menunjukkan harganya tepat $\beta_m$. Jadi tidak ada penalaran yang hanya bertumpu pada sifat sarang dapat menghasilkan $\rho_m<2$.
+3. Teorema 1 memakai sifat yang lebih kuat. Lema 2 membatasi $w(X\cup C)$ oleh $\tau(H)+\tau(G)$, bukan oleh $w(X)+\tau(G)$. Ongkos solusi lama tidak menumpuk karena sifat S diwariskan. Inilah sebabnya konstanta turun dari $\beta_m$ ke $\rho_m$, misalnya $\beta_3=2$ lawan $\rho_3\approx1.839$.
+
+**Batas klaim.** Argumen ini hanya mengenai teorema umum yang terbaca lewat sumber kedua. Naskah asli mungkin memuat catatan khusus tentang selimut titik. Abstrak seminar yang terbaca sebelumnya hanya menyebut $k$-vertex cover sebagai kemungkinan perluasan. Pemilik perlu memutuskan apakah sumber kedua ini cukup, atau naskah asli tetap wajib.
+
+### B. Teorema 9 (nilai $f_3$)
+
+Misalkan $\alpha_3\approx1.4236875638$ akar real terbesar dari
+$$128185f^3-254309f^2+90732f+16384=0.$$
+**Yang terbukti:** $1.4236875610\le f_3\le1.424$. **Yang teruji secara komputasi:** $f_3=\alpha_3$.
+
+*Batas bawah (terbukti).* Sertifikat rasional `sert_m3_optimum.json` dibuat dengan `PRESISI=10^{12}` dan diperiksa oleh `periksa_sertifikat.py`. Dukungannya hanya lima tipe, yaitu $\emptyset,\{2\},\{1,2\},\{3\},\{1,3\}$ (taraf diberi indeks $1,2,3$), dengan bobot taraf $c\approx(0.2228,0.3776,0.3996)$.
+
+*Bentuk tertutup (teruji secara komputasi).* Di sekitar optimum, basis LP Teorema 6 tetap. Dengan menyelesaikan persamaan basis itu secara simbolik diperoleh
+$$\Phi_3(c)=\frac{(c_1+c_2+c_3)^2\,(2c_1c_2+c_1c_3+c_2^2+c_2c_3)}{2c_1^3c_2+c_1^3c_3+4c_1^2c_2^2+5c_1^2c_2c_3+c_1^2c_3^2+3c_1c_2^3+5c_1c_2^2c_3+4c_1c_2c_3^2+c_1c_3^3+c_2^4+2c_2^3c_3+2c_2^2c_3^2+c_2c_3^3}.$$
+Rumus ini cocok dengan LP sampai $16$ angka pada titik optimum. Titik kritisnya memenuhi $t=c_2/c_1$ dengan $8t^3+5t^2-22t-16=0$ dan $c_3/c_1=(40+9t-8t^2)/18$. Kedua gradien nol diperiksa secara eksak dalam $\mathbb{Q}(t)$, dan resultan memberi polinomial kubik di atas untuk nilai fungsinya. Uji beda hingga menunjukkan maksimum yang mulus, bukan titik patah. Yang belum terbukti adalah bahwa basis itu tetap optimal pada seluruh lingkungan dan bahwa maksimum ini global; 30 titik awal Nelder–Mead semuanya sampai pada nilai yang sama.
+
+*Batas atas (terbukti, berbantuan komputer).* Dua lema menangani tepi simpleks bobot taraf, tempat satu rantai tidak cukup.
+
+**Lema D (taraf ringan).** Untuk $m$ sembarang, bila $c_k\le\varepsilon c_j$ untuk semua $j\ne k$, maka $\Phi_m(c)\le\Phi_{m-1}(c^{(-k)})+\varepsilon$, dengan $c^{(-k)}$ adalah $c$ tanpa taraf $k$.
+
+*Bukti.* Ambil rantai optimum $x'$ untuk $m-1$ taraf pada tipe $S'=S\setminus\{k\}$, dipotong di 1 (pemotongan mempertahankan semua syarat). Tetapkan $x_j(S)=x'_j(S')$ untuk $j\ne k$. Untuk $k<m$ tetapkan $x_k=x'_{k+1}$; untuk $k=m$ tetapkan $x_m(S)=\max\{x'_{m-1}(S'),[m\in S]\}$. Rantainya monoton. Syarat pasangan pada taraf $t$ berlaku karena $S\cup T\supseteq\{t,\dots,m\}$ mengakibatkan $S'\cup T'\supseteq\{t,\dots,m\}\setminus\{k\}$, dan untuk $t=m=k$ salah satu tipe memuat $m$. Suku tambahan $c_kx_k(S)$ paling besar $c_k$, dan hanya positif bila $S'\ne\emptyset$ atau $k\in S$. Bila $S'\neq\emptyset$, suku itu paling besar $\varepsilon\,c^{(-k)}(S')$. Bila $S'=\emptyset$ dan $k\in S$, ia paling besar $c_k=c(S)$. Karena $\Phi_{m-1}\ge1$, ketaksamaannya berlaku. ∎
+
+**Lema T (taraf dominan), $m=3$.** Bila $c_k\ge\delta\,(c_1+c_2+c_3)$, maka $\Phi_3(c)\le\max\{4/3,\,1/\delta\}$.
+
+*Bukti.* Untuk $k=1$: $x_1(S)=[1\in S]$, dan untuk $j=2,3$, $x_j(S)=1$ bila $1\in S$ dan $x_j(S)=x'_j(S)$ bila tidak, dengan $x'$ rantai optimum dua taraf pada taraf $2,3$; nilainya paling besar $f_2=4/3$. Untuk $k=2$: $x_1=x_2=[2\in S]$ dan $x_3=[2\in S\text{ atau }3\in S]$. Untuk $k=3$: $x_j=[3\in S]$ untuk semua $j$. Pada setiap kasus, tipe yang memuat $k$ berongkos paling besar $c_1+c_2+c_3\le c(S)/\delta$, dan tipe lain berongkos nol atau sudah terbatasi. ∎
+
+Dengan $\varepsilon=9/100$ dan $\delta=71/100$, kedua lema memberi paling besar $1.4234<\alpha_3$. Sisa simpleks dibagi segitiga secara adaptif oleh `batas_atas_f3.py`. Untuk setiap segitiga, satu LP mencari rantai yang meminimumkan rasio serentak pada ketiga titik sudutnya. Rantai itu dibulatkan ke atas ke kelipatan $2^{-34}$ dan kelayakannya diperiksa ulang dengan pecahan eksak. Syarat $\sum_jc_jx_j(S)\le U\,c(S)$ linear dalam $c$, sehingga pemeriksaan pada titik sudut berlaku untuk seluruh segitiga. Segitiga yang diterima, termasuk yang lewat lema, menutup seluruh simpleks tertutup beserta tepinya.
+
+Hasil: dengan $U=1.425$ cukup $12\,607$ segitiga, dan dengan $U=1.424$ cukup $41\,575$ segitiga (39 di antaranya lewat lema). Keluarannya tersimpan pada `hasil_batas_atas_f3_1425.txt` dan `hasil_batas_atas_f3_1424.txt`. Jadi $f_3\le1.424$ terbukti, dengan catatan bahwa kode pembagi segitiga belum ditelaah. Selisih dengan batas bawah sekitar $3\times10^{-4}$. Untuk $U=1.4237$ banyaknya segitiga tumbuh kira-kira berbanding terbalik dengan selisih, sehingga perlu sekitar satu jam komputasi.
+
+**Arti hasil.** Nilai $f_3$ kini diketahui sampai sekitar lima angka, dan bentuk aljabarnya teruji. Bersama $f_2=4/3$, ini memberi dua nilai tepat pertama barisan $f_m$. Lema D dan Lema T juga berlaku sebagai alat umum untuk memeriksa $f_m$ secara terbukti pada $m$ kecil.
+
+**Langkah berikutnya untuk sesi lain:**
+
+- Telaah argumen A dan Teorema 9, termasuk kedua lema.
+- Coba buktikan bahwa basis tersebut optimal pada lingkungan titik kritis. Bila berhasil, batas atas dapat dirapatkan sampai tepat $\alpha_3$ dengan menggabungkan analisis lokal dan pembagian segitiga di luar lingkungan itu.
+- Ulangi untuk $m=4$ guna melihat apakah $f_4$ juga aljabar berderajat kecil. Polanya mungkin menunjukkan rumus umum.
+
 ## Uji Komputasi
 
 Kode berada di `lab/code/L-003/`.
@@ -189,11 +241,14 @@ Kode berada di `lab/code/L-003/`.
 - `dukungan_tipe.py`: susunan tipe berbobot positif pada optimum. Untuk $m=5$ dan $m=6$ (dengan $c$ terbaik yang ditemukan) muncul pola yang rapi. Sisi kiri memuat $\{m-2\}$ atau $\{m-3,m-2\}\cup B$. Sisi kanan memuat $\{m-1\}\cup B$. Di sini $B$ berjalan atas semua himpunan bagian sejati dari $\{0,\dots,m-4\}$ (taraf diberi indeks $0,\dots,m-1$). Tidak ada tipe yang memuat kedua taraf teratas. Pola ini menjadi bahan untuk keluarga serupa-diri pada rencana langkah 2. Pola ini baru teramati pada dua nilai $m$.
 - Tipe yang dibatasi pada selang $[a,b]$ jauh lebih lemah: untuk $m=6$ hanya $1.42105$, sama dengan bintang. Jadi lawan terburuk memerlukan tipe yang tidak berupa selang.
 - `strategi_ukuran.c`: strategi pecahan yang hanya bergantung pada bagian bobot taraf mendatang, $x_u=\max_{s\ge u}\varphi(\nu_s(S))$, diuji terhadap lawan pada model taraf malar. Ambang $1/2$ memberi $1.997$, sesuai nilai 2 yang diketahui. Fungsi $\varphi$ linear memberi $5.6$. Pencarian acak atas $\varphi$ sepotong-sepotong (4 dan 8 simpul) hanya turun ke $1.96$ sampai $1.99$ pada kisi kasar. Ini mendukung sketsa pada Hal yang Gagal: strategi semacam ini tidak dapat jauh di bawah 2. Kisinya kasar, jadi ini bukan bukti.
+- `basis_simbolik_f3.py`, `periksa_eksak_f3.py` (sesi 17.32 WIB): fungsi rasional $\Phi_3$ dari basis optimum, pemeriksaan eksak titik kritis, dan resultan yang memberi polinomial $f_3$.
+- `batas_atas_f3.py` (sesi 17.32 WIB): batas atas $f_3$ terbukti lewat pembagian segitiga, dengan keluaran `hasil_batas_atas_f3_*.txt`. Lema D dan T dipakai di dekat tepi simpleks.
+- `sert_m3_optimum.json` (sesi 17.32 WIB): sertifikat batas bawah $f_3\ge1.4236875610$.
 - `aturan_mayoritas.py`: 20 ribu graf umum acak ($n\le7$, $m\le5$) tanpa pelanggaran Teorema 7. Rasio terbesar $1.9997$.
 
 ## Dugaan dan Pertanyaan Terbuka
 
-- **Q.1 (pecahan).** Dugaan awal bahwa bintang selalu terburuk **gugur** sejak $m=3$, kini dengan sertifikat eksak. Berapa $\lim f_m$? Yang terbukti hanya $1.6002\le\lim f_m\le2$. Data untuk $m\le12$ cocok dengan dua pola yang bertentangan: $f_m\approx1.70-0.98/m$ dan $1/(2-f_m)\approx1+0.66\ln m$. Pola kedua berarti limitnya 2. Keduanya hanya pencocokan angka.
+- **Q.1 (pecahan).** Dugaan awal bahwa bintang selalu terburuk **gugur** sejak $m=3$, kini dengan sertifikat eksak. Berapa $\lim f_m$? Yang terbukti hanya $1.5988\le\lim f_m\le2$ (Teorema 8, revisi 14.32 WIB). Data untuk $m\le12$ cocok dengan dua pola yang bertentangan: $f_m\approx1.70-0.98/m$ dan $1/(2-f_m)\approx1+0.66\ln m$. Pola kedua berarti limitnya 2. Keduanya hanya pencocokan angka.
 - **Q.1a.** Apakah ada strategi pecahan dengan konstanta di bawah 2 untuk semua $m$? Bila tidak, mengetahui seluruh urutan sisi tidak menurunkan rasio asimtotik, termasuk bagi rantai acak.
 - **Q.2 (hipergraf).** Untuk himpunan pemukul pada hipergraf seragam-$r$, harga paling besar $\min\{r,\beta_m\}$. Untuk jumlah berbobot, faktor $r$ juga diperoleh dari aturan ambang (Teorema 7). Berapa nilai tepatnya bila $3\le r<m$?
 - **Q.3 (tak berbobot).** Apakah Teorema 4 tetap berlaku pada graf bipartit tak berbobot, dan apakah kesukarannya kuat?
@@ -203,7 +258,7 @@ Kode berada di `lab/code/L-003/`.
 
 1. Baca Lin dkk. (2010) lewat naskah dari pemilik. Periksa apakah kerangka augmentasinya berlaku untuk urutan sisi yang diketahui dan apakah memberi konstanta $\rho_m$. **Titik keputusan:** bila Teorema 1 mengikuti langsung, bobot artikel berpindah ke versi pecahan dan kesukaran, dan Teorema 1 ditulis sebagai akibat.
 2. Tentukan $\lim f_m$. Jalur batas bawah: keluarga tipe yang serupa-diri pada skala geometrik, mengikuti pola dukungan untuk $m=5,6$, dengan $y$ hanya pada pasangan titik yang jumlah nilainya tepat 1. Jalur batas atas: strategi $p_t(A)+p_t(A^c)=1$ yang monoton pada himpunan taraf mendatang. **Titik keputusan:** bila setelah dua sesi belum ada kemajuan, laporkan selang dan nilai kecil saja.
-3. Tentukan nilai tepat $f_3$ secara simbolik dari dukungan LP (lima tipe).
+3. Tentukan nilai tepat $f_3$ secara simbolik dari dukungan LP (lima tipe). *Sesi 17.32 WIB:* bentuk aljabar teruji dan selang terbukti (Teorema 9); tinggal analisis lokal basis.
 4. Tentukan harga hipergraf seragam-$r$ (Q.2) bila pola untuk $r=3$ terlihat.
 5. Susun algoritma eksak untuk treewidth terbatas dan $m$ tetap.
 6. Uji pada graf fuzzy nyata: rantai terjamin, aturan mayoritas, pencocokan maksimal, dan selimut per taraf.
@@ -219,6 +274,8 @@ Kode berada di `lab/code/L-003/`.
 
 ## Hal yang Gagal
 
+- Pembagian segitiga pertama untuk batas atas $f_3$ tidak pernah selesai. Di dekat titik sudut simpleks, syarat $c(S)=0$ pada dua tepi yang bertemu memaksa nilai nol yang saling bertentangan, sehingga tidak ada satu rantai pun yang layak untuk segitiga sekecil apa pun. Masalah ini diselesaikan dengan Lema D dan Lema T.
+- Basis Groebner untuk titik kritis $\Phi_3$ terlalu lambat (lebih dari dua menit). Titik kritis dicari secara numerik pada 80 angka, lalu dikenali dan diperiksa secara eksak.
 - Dugaan bahwa bintang terburuk untuk versi pecahan gugur (Q.1).
 - Reduksi pertama Teorema 4 hanya menambah satu bilangan $B$ pada Partition. Reduksi itu salah karena bilangan tambahan sendiri sudah memenuhi target. Versi di atas memakai dua bilangan tambahan.
 - `ide-riset-s1` tidak dapat diakses, sehingga arah skripsi terkait belum diperiksa.

@@ -3,9 +3,9 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** L-003 (selimut titik tersarang pada graf fuzzy) berada pada tahap Penguji. Teorema 1 sampai 8 lolos telaah, tetapi gagasan ditahan sampai Lin dkk. (2010) terbaca karena kerangka augmentasinya mungkin sudah memuat Teorema 1. Sambil menunggu, kerjakan limit harga pecahan. L-001 dan L-002 sudah tampil (PB-001-A01 dan PB-028-A01) dan masih dapat diperkuat dengan data terbit, rasio acak, dan uji data baku.
+- **Langkah berikutnya:** L-003 (selimut titik tersarang pada graf fuzzy) berada pada tahap Penguji. Sesi berikutnya menelaah argumen bahwa Teorema 1 tidak mengikuti kerangka Lin dkk. (dibaca lewat sumber kedua) dan Teorema 9 tentang $f_3$. Bila keduanya lolos dan pemilik menerima sumber kedua, L-003 dapat naik ke Matang. L-001 dan L-002 sudah tampil (PB-001-A01 dan PB-028-A01) dan masih dapat diperkuat dengan data terbit, rasio acak, dan uji data baku.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
-- **Kurasi terakhir:** 2026-12-24 pukul 05.32 WIB
+- **Kurasi terakhir:** 2026-12-24 pukul 17.32 WIB
 - **Terakhir diperbarui:** 2026-12-24
 
 ## Antrean
@@ -39,7 +39,7 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 
 ## Perlu Bahan dari Pemilik
 
-- Naskah lengkap Lin, Nagarajan, Rajaraman, dan Williamson, *A General Approach for Incremental Approximation and Hierarchical Clustering* (SIAM J. Comput. 2010; SODA 2006), diperlukan untuk L-003.
+- Naskah lengkap Lin, Nagarajan, Rajaraman, dan Williamson, *A General Approach for Incremental Approximation and Hierarchical Clustering* (SIAM J. Comput. 2010; SODA 2006), diperlukan untuk L-003. Teorema umumnya sudah terbaca lewat Arutyunova dan Röglin (2022). Pemilik perlu memutuskan apakah itu cukup.
 - Naskah lengkap Cicalese dan Laber, *On the Competitive Ratio of Evaluating Priced Functions* (SODA 2006; versi jurnal J. ACM 2011), diperlukan untuk PB-028-A01.
 - PB-024, PB-026, PB-028, PB-029, dan PB-030: naskah lengkap belum ditemukan secara daring.
 - Satu entri tahun 2020 pada tangkapan layar Google Scholar tertutup oleh baris judul, sehingga belum terbaca.
@@ -72,3 +72,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-24: Eksplorasi pukul 08.32 WIB membuka L-003 tentang selimut titik yang tersarang pada semua potongan-$\alpha$ graf fuzzy. Gagasan mencapai tahap Rencana dan menunggu penguji. PB-024 selesai ditelaah tanpa arah langsung.
 - 2026-12-24: Eksplorasi pukul 11.32 WIB menelaah L-003 sebagai penguji. Teorema 1 sampai 5 lolos dan pendahulu penting ditemukan. Tiga teorema baru untuk versi pecahan ditambahkan dan menunggu telaah sesi lain.
 - 2026-12-24: Eksplorasi pukul 14.32 WIB menelaah Teorema 6 sampai 8 pada L-003; ketiganya lolos. Angka sertifikat diganti dengan versi tersimpan yang dapat diperiksa ulang. Gagasan ditahan pada tahap Penguji sampai Lin dkk. (2010) terbaca.
+- 2026-12-24: Kurasi pukul 17.32 WIB tidak menampilkan gagasan karena L-003 belum Matang. Eksplorasi pada sesi yang sama menyusun argumen tentang kerangka Lin dkk. dan Teorema 9 tentang $f_3$; keduanya menunggu telaah.

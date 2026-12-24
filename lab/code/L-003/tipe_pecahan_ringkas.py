@@ -4,6 +4,7 @@ Pakai: m benih awal batas_detik [berkas_awal_c dipisah koma]"""
 import sys,time
 import numpy as np
 from scipy.optimize import linprog, minimize
+METODE='highs-ipm'
 from scipy.sparse import csr_matrix, vstack, hstack
 def bangun(m):
     n=1<<m; off=[];tot=n*m
@@ -29,7 +30,7 @@ def nilai(c,P):
     r=np.concatenate([np.tile(np.arange(n),m),np.arange(n)]);k=np.concatenate([np.arange(n*m),np.full(n,tot)])
     v=np.concatenate([np.repeat(c,n),-(c@M)])
     B=csr_matrix((v,(r,k)),shape=(n,tot+1));o=np.zeros(tot+1);o[-1]=1
-    s=linprog(o,A_ub=vstack([A,B]).tocsr(),b_ub=np.concatenate([b,np.zeros(n)]),bounds=(0,None),method='highs-ipm')
+    s=linprog(o,A_ub=vstack([A,B]).tocsr(),b_ub=np.concatenate([b,np.zeros(n)]),bounds=(0,None),method=METODE)
     w=-s.ineqlin.marginals[-n:];X=s.x[:n*m].reshape(m,n)
     return s.fun,w,X,M,s.x
 if __name__=='__main__':
