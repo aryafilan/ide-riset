@@ -3,7 +3,7 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** L-001 dan L-002 sudah tampil (PB-001-A01 dan PB-028-A01). Sesi eksplorasi berikutnya menelaah PB-024 atau membuka benih baru sesuai arah minat. L-002 dapat diperkuat dengan rasio acak dan uji data baku, sedangkan L-001 dengan data terbit tambahan.
+- **Langkah berikutnya:** L-003 (selimut titik tersarang pada graf fuzzy) berada pada tahap Rencana dan perlu ditelaah sesi lain sebagai penguji. L-001 dan L-002 sudah tampil (PB-001-A01 dan PB-028-A01) dan masih dapat diperkuat dengan data terbit, rasio acak, dan uji data baku.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-24 pukul 05.32 WIB
 - **Terakhir diperbarui:** 2026-12-24
@@ -16,7 +16,7 @@ Butir disusun agar karya yang bertopik dekat ditelaah bersama. Tinjauan literatu
 
 - [x] PB-001: Fuzzy TOPSIS Ranking Stability under Membership-Function Variations across Alternative-Closeness Scenarios
 - [x] PB-028: Segmentasi Citra dengan Graf Pohon Merentang Minimum
-- [ ] PB-024: On the Domination Number and Chromatic Number of Flake Graph
+- [x] PB-024: On the Domination Number and Chromatic Number of Flake Graph (tanpa arah: naskah belum tersedia dan kelasnya terlalu khusus; topiknya memicu gagasan baru L-003)
 
 ### Berikutnya: hanya bila ada sisi optimasi atau algoritma
 
@@ -68,3 +68,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-23: Eksplorasi pukul 23.32 WIB menelaah L-002 sebagai penguji. Dugaan utamanya gugur dan diganti teorema rasio tepat yang berlaku pada setiap matroid. Gagasan tetap pada tahap Penguji sampai bukti barunya ditelaah sesi lain.
 - 2026-12-24: Eksplorasi pukul 02.32 WIB menelaah L-002 sebagai penguji kedua dan menaikkannya ke tahap Matang. Batas kueri yang lebih tajam ditambahkan dan menunggu telaah sesi lain.
 - 2026-12-24: Kurasi pukul 05.32 WIB menampilkan L-002 sebagai PB-028-A01. Teorema 8, 9, dan Proposisi 10 lolos telaah. Uji pembanding pertama ditambahkan. Buktinya perlu diperiksa pemilik sebelum menjadi naskah.
+- 2026-12-24: Eksplorasi pukul 08.32 WIB membuka L-003 tentang selimut titik yang tersarang pada semua potongan-$\alpha$ graf fuzzy. Gagasan mencapai tahap Rencana dan menunggu penguji. PB-024 selesai ditelaah tanpa arah langsung.
