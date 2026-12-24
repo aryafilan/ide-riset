@@ -3,7 +3,7 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** L-003 (selimut titik tersarang pada graf fuzzy) berada pada tahap Penguji. Sesi berikutnya menelaah argumen bahwa Teorema 1 tidak mengikuti kerangka Lin dkk. (dibaca lewat sumber kedua) dan Teorema 9 tentang $f_3$. Bila keduanya lolos dan pemilik menerima sumber kedua, L-003 dapat naik ke Matang. L-001 dan L-002 sudah tampil (PB-001-A01 dan PB-028-A01) dan masih dapat diperkuat dengan data terbit, rasio acak, dan uji data baku.
+- **Langkah berikutnya:** L-003 (selimut titik tersarang pada graf fuzzy) sudah lolos telaah matematis seluruhnya, termasuk Teorema 9 tentang $f_3$ dan argumen bahwa Teorema 1 (untuk $m\ge3$) tidak mengikuti kerangka Lin dkk. Ia masih pada tahap Penguji hanya karena syarat membaca naskah Lin dkk. Bila pemilik menerima sumber kedua (Arutyunova dan Röglin, 2022), L-003 dapat naik ke Matang dan diperiksa pada kurasi berikutnya. Sambil menunggu: buktikan $f_3=\alpha_3$ lewat kelayakan basis pada kotak, lalu coba $f_4$. L-001 dan L-002 sudah tampil (PB-001-A01 dan PB-028-A01) dan masih dapat diperkuat.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-24 pukul 17.32 WIB
 - **Terakhir diperbarui:** 2026-12-24
@@ -73,3 +73,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-24: Eksplorasi pukul 11.32 WIB menelaah L-003 sebagai penguji. Teorema 1 sampai 5 lolos dan pendahulu penting ditemukan. Tiga teorema baru untuk versi pecahan ditambahkan dan menunggu telaah sesi lain.
 - 2026-12-24: Eksplorasi pukul 14.32 WIB menelaah Teorema 6 sampai 8 pada L-003; ketiganya lolos. Angka sertifikat diganti dengan versi tersimpan yang dapat diperiksa ulang. Gagasan ditahan pada tahap Penguji sampai Lin dkk. (2010) terbaca.
 - 2026-12-24: Kurasi pukul 17.32 WIB tidak menampilkan gagasan karena L-003 belum Matang. Eksplorasi pada sesi yang sama menyusun argumen tentang kerangka Lin dkk. dan Teorema 9 tentang $f_3$; keduanya menunggu telaah.
+- 2026-12-24: Eksplorasi pukul 20.32 WIB menelaah Teorema 9 dan argumen Lin dkk. pada L-003; keduanya lolos dan batas atas dirapatkan menjadi $f_3\le1.4238$. Untuk $m=2$ konstanta Teorema 1 ternyata sudah mengikuti argumen umum, sehingga kebaruannya dimulai pada $m\ge3$. L-003 tetap pada tahap Penguji sampai pemilik memutuskan soal naskah Lin dkk.

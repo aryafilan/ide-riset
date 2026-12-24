@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru, dipicu oleh PB-024 (bilangan dominasi dan bilangan kromatik); bukan pengembangan graf flake
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Penguji (Teorema 1 sampai 8 lolos telaah; argumen bahwa Teorema 1 tidak mengikuti kerangka Lin dkk. menunggu telaah; Teorema 9 menunggu telaah)
-- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8); 2026-12-24 pukul 14.32 WIB (penguji Teorema 6 sampai 8); 2026-12-24 pukul 17.32 WIB (penyusun Teorema 9 dan argumen Lin dkk.)
+- **Tahap:** Penguji (Teorema 1 sampai 9, Lema D, Lema T, dan argumen tentang kerangka Lin dkk. lolos telaah; tertahan hanya oleh keputusan pemilik tentang naskah Lin dkk.)
+- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8); 2026-12-24 pukul 14.32 WIB (penguji Teorema 6 sampai 8); 2026-12-24 pukul 17.32 WIB (penyusun Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 20.32 WIB (penguji Teorema 9 dan argumen Lin dkk.)
 
 ## Masalah
 
@@ -194,7 +194,7 @@ Naskah Lin dkk. tetap tidak terbaca (SIAM dan ACM DL menolak akses, dblp memasan
 
 Misalkan $\alpha_3\approx1.4236875638$ akar real terbesar dari
 $$128185f^3-254309f^2+90732f+16384=0.$$
-**Yang terbukti:** $1.4236875610\le f_3\le1.424$. **Yang teruji secara komputasi:** $f_3=\alpha_3$.
+**Yang terbukti:** $1.4236875610\le f_3\le1.424$ (dirapatkan menjadi $1.4238$ pada sesi 20.32 WIB). **Yang teruji secara komputasi:** $f_3=\alpha_3$.
 
 *Batas bawah (terbukti).* Sertifikat rasional `sert_m3_optimum.json` dibuat dengan `PRESISI=10^{12}` dan diperiksa oleh `periksa_sertifikat.py`. Dukungannya hanya lima tipe, yaitu $\emptyset,\{2\},\{1,2\},\{3\},\{1,3\}$ (taraf diberi indeks $1,2,3$), dengan bobot taraf $c\approx(0.2228,0.3776,0.3996)$.
 
@@ -224,6 +224,40 @@ Hasil: dengan $U=1.425$ cukup $12\,607$ segitiga, dan dengan $U=1.424$ cukup $41
 - Coba buktikan bahwa basis tersebut optimal pada lingkungan titik kritis. Bila berhasil, batas atas dapat dirapatkan sampai tepat $\alpha_3$ dengan menggabungkan analisis lokal dan pembagian segitiga di luar lingkungan itu.
 - Ulangi untuk $m=4$ guna melihat apakah $f_4$ juga aljabar berderajat kecil. Polanya mungkin menunjukkan rumus umum.
 
+## Hasil Telaah Penguji (2026-12-24, 20.32 WIB)
+
+Sesi ini tidak menyusun Teorema 9 maupun argumen A.
+
+**Argumen A (kerangka Lin dkk.).** Lolos, dengan dua koreksi.
+
+1. Untuk $m=2$ berlaku $\beta_2=\varphi=\rho_2$. Jadi kasus dua taraf dari Teorema 1 **memang** mengikuti argumen yang hanya memakai sifat sarang-$(1,1)$ dan nilai $\tau_j$: pilih $C_2$ sejak awal atau $C_1$ lalu $C_1\cup C_2$. Kebaruan Teorema 1 dimulai pada $m\ge3$, misalnya $\rho_3\approx1.839<\beta_3=2$. Naskah harus menyatakannya demikian.
+2. Butir 2 adalah pernyataan tentang **jenis argumen**, bukan teorema. Isinya benar: himpunan dominasi memenuhi hipotesis abstrak yang sama (gabungan solusi lama dengan solusi minimum taraf baru tetap sah, dengan ongkos paling besar jumlah keduanya), dan Teorema 5 menunjukkan harganya tepat $\beta_m$. Jadi setiap jaminan yang diturunkan hanya dari hipotesis itu paling baik $\beta_m$. Ini cukup untuk menunjukkan bahwa Teorema 1 tidak mengikuti teorema umum Lin dkk., tetapi belum menutup kemungkinan bahwa naskah asli memuat catatan khusus tentang selimut titik.
+
+Bukti tambahan dari pencarian ulang: Baligács (2026) mengutip Lin dkk. (2010), tetapi hanya untuk $k$-median dan $k$-MST, dan menulis bahwa selimut titik pecahan tampaknya belum pernah dikaji dari sudut inkremental. Artikel itu juga menyebut hasil pencocokan inkremental Hassin–Rubinstein ($\sqrt2$) dan Matuschke–Skutella–Soto ($\ln4$, acak) serta menyatakan keduanya tampaknya tidak dapat dipindahkan ke selimut titik. Ini sejalan dengan celah L-003, walaupun bukan bukti bahwa Lin dkk. tidak membahas selimut titik.
+
+**Lema D.** Benar. Diperiksa: kemonotonan pada kasus $k<m$ ($x_{k-1}=x'_{k-1}\le x'_{k+1}=x_k$) dan $k=m$; syarat pasangan pada $t\ne k$, $t=k<m$, dan $t=k=m$; serta kasus $S'=\emptyset$. Pada kasus terakhir, bila $c_k>0$ maka semua $c_j>0$, sehingga syarat ongkos memaksa $x'_j(\emptyset)=0$ dan suku tambahan hanya muncul untuk $k=m\in S$, dengan ongkos $c_k=c(S)$. Bila $c_k=0$, suku tambahan nol. Lema juga berlaku bila sebagian $c_j$ nol (misalnya di titik sudut simpleks), karena $\sup_c\Phi_2(c)=f_2=4/3$ mencakup $c$ dengan koordinat nol.
+
+**Lema T.** Benar pada ketiga kasus. Pada $k=1$, tipe tanpa taraf 1 memakai rantai dua taraf, sehingga ongkosnya paling besar $\tfrac43c(S)$; tipe yang memuat taraf 1 berongkos $c_1+c_2+c_3\le c_1/\delta$. Pada $k=2$, tipe yang memuat taraf 3 tetapi tidak taraf 2 berongkos $c_3\le c(S)$.
+
+**Kode `batas_atas_f3.py`.** Lolos telaah.
+
+- LP ringkas (`tipe_pecahan_ringkas.bangun`) memuat $p_t(A)$ yang monoton dengan $p_t(A)+p_t(A^c)\ge1$ dan $x_t(S)\ge p_t(S\cap\{t,\dots\})$. Kelayakan pada bentuk ini mengakibatkan syarat pasangan Teorema 6: bila $S\cup T\supseteq\{t,\dots,m\}$, maka $T\cap\{t,\dots\}\supseteq A^c$ untuk $A=S\cap\{t,\dots\}$, sehingga $x_t(S)+x_t(T)\ge p_t(A)+p_t(A^c)\ge1$. Untuk batas atas, arah ini saja yang diperlukan.
+- `layak` memeriksa semua baris kendala dengan pecahan eksak, dan `lolos` memeriksa syarat ongkos pada ketiga titik sudut dengan pecahan eksak. Kelinearan dalam $c$ membuat pemeriksaan titik sudut berlaku untuk seluruh segitiga.
+- Syarat lema pada `tertangani` berbentuk linear dengan $k$ yang sama di ketiga titik sudut, sehingga berlaku di seluruh segitiga. Pemeriksaan `assert` cocok dengan nilai $4/3+9/100$ dan $1/\delta$.
+- Pembagian titik tengah menjadi empat segitiga menutup simpleks.
+
+**Pengulangan.** Sertifikat batas bawah diperiksa ulang: $1.4236875610003$. Batas $U=1.425$ diulang dan memberi tepat $12\,607$ segitiga (39 lewat lema, 4 pembulatan tak layak) dalam 81 detik. Batas $U=1.424$ juga diulang dan memberi tepat $41\,575$ segitiga (39 lewat lema, 4 pembulatan tak layak). Sampel acak 4000 titik $c$ memberi maksimum LP $1.42366$ di dekat $c\approx(0.222,0.375,0.403)$, sejalan dengan $\alpha_3$.
+
+**Bentuk tertutup.** Rumus rasional $\Phi_3$ cocok dengan LP (selisih di bawah $10^{-9}$) pada semua 200 titik acak di sekitar optimum dengan simpangan $0.01$ dan $0.03$, pada $96\%$ titik dengan simpangan $0.06$, dan hanya pada $49\%$ titik dengan simpangan $0.2$. Jadi basis itu tetap optimal pada lingkungan berjari-jari sekitar $0.03$ (teruji, belum terbukti).
+
+**Jalan menuju $f_3=\alpha_3$ terbukti.** Untuk batas atas hanya diperlukan kelayakan primal, bukan keoptimalan basis. Bila penyelesaian basis $x(c)$ (fungsi rasional dalam $c$, dihasilkan `basis_simbolik_f3.py`) terbukti layak pada suatu kotak $R$ di sekitar titik kritis, maka $\Phi_3(c)\le\Phi^{\rm rumus}_3(c)\le\alpha_3$ pada $R$, asalkan titik kritis itu maksimum tunggal rumus pada $R$. Di luar $R$ cukup pembagian segitiga dengan $U=\alpha_3$ karena di sana $\Phi_3$ menjauh dari $\alpha_3$. Kedua pemeriksaan pada $R$ berupa ketaksamaan polinomial pada kotak, yang dapat dibuktikan dengan aritmetika selang eksak.
+
+*Uji awal jalan itu (`kotak_basis_f3.py`).* Dengan normalisasi $c=(1,c_1,c_2)$ dan titik kritis $(c_1^*,c_2^*)\approx(1.6945,1.7934)$, penyelesaian basis $x(c)$ tetap layak primal pada semua $11\times11$ titik kisi kotak $c_1\in c_1^*[0.8,1.2]$, $c_2\in c_2^*[0.8,1.2]$, tetapi tidak pada kotak $\pm30\%$. Jadi kotak $R$ yang cukup besar tampaknya tersedia (teruji pada kisi, belum terbukti). Sisa pekerjaannya dua ketaksamaan polinomial pada $R$: kelayakan setiap kendala tak aktif, dan $\alpha_3\cdot\mathrm{penyebut}-\mathrm{pembilang}\ge0$. Ketaksamaan kedua bernilai nol di titik kritis, sehingga aritmetika selang biasa tidak cukup di dekatnya; perlu uraian kuadrat di sekitar titik kritis atau sertifikat jumlah kuadrat.
+
+**Batas atas yang dirapatkan.** Dengan $U=1.4238$ pembagian segitiga selesai dengan $118\,615$ segitiga (39 lewat lema, 4 pembulatan tak layak) dalam sekitar 35 menit. Keluarannya `hasil_batas_atas_f3_14238.txt`. Jadi kini $1.4236875610\le f_3\le1.4238$, dengan selisih sekitar $1.1\times10^{-4}$.
+
+**Putusan.** Teorema 9 lolos dalam bentuk yang dirapatkan: $1.4236875610\le f_3\le1.4238$ terbukti (batas atas berbantuan komputer), dan $f_3=\alpha_3$ teruji secara komputasi. Argumen A lolos dengan koreksi untuk $m=2$. Secara matematis tidak ada lagi keberatan penguji yang terbuka. Satu-satunya penahan adalah syarat dari sesi 14.32 WIB bahwa naskah Lin dkk. dibaca, yang kini menjadi keputusan pemilik.
+
 ## Uji Komputasi
 
 Kode berada di `lab/code/L-003/`.
@@ -244,6 +278,7 @@ Kode berada di `lab/code/L-003/`.
 - `basis_simbolik_f3.py`, `periksa_eksak_f3.py` (sesi 17.32 WIB): fungsi rasional $\Phi_3$ dari basis optimum, pemeriksaan eksak titik kritis, dan resultan yang memberi polinomial $f_3$.
 - `batas_atas_f3.py` (sesi 17.32 WIB): batas atas $f_3$ terbukti lewat pembagian segitiga, dengan keluaran `hasil_batas_atas_f3_*.txt`. Lema D dan T dipakai di dekat tepi simpleks.
 - `sert_m3_optimum.json` (sesi 17.32 WIB): sertifikat batas bawah $f_3\ge1.4236875610$.
+- Sesi 20.32 WIB: pengulangan `batas_atas_f3.py` untuk $U=1.425$ (12\,607 segitiga, sama dengan sesi sebelumnya), pengulangan sertifikat $f_3$, sampel acak 4000 titik $c$, dan uji wilayah berlakunya rumus $\Phi_3$ (skrip `sampel_f3.py`, `wilayah_rumus_f3.py`, `kotak_basis_f3.py`).
 - `aturan_mayoritas.py`: 20 ribu graf umum acak ($n\le7$, $m\le5$) tanpa pelanggaran Teorema 7. Rasio terbesar $1.9997$.
 
 ## Dugaan dan Pertanyaan Terbuka

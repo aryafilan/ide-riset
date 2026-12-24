@@ -1,0 +1,2 @@
+alpha'= 7119/5000 1.4238 segitiga lolos 118615 lewat lema 39 pembulatan tak layak 4
+TERBUKTI: Phi_3(c) <= alpha' untuk semua c>=0, jadi f_3 <= alpha'
