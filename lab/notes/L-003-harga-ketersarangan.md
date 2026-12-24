@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru, dipicu oleh PB-024 (bilangan dominasi dan bilangan kromatik); bukan pengembangan graf flake
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Rencana (Teorema 1 sampai 5 terbukti oleh penyusunnya dan menunggu penguji)
-- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun)
+- **Tahap:** Penguji (Teorema 1 sampai 5 lolos telaah pertama; Teorema 6 sampai 8 baru disusun dan menunggu telaah sesi lain)
+- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8)
 
 ## Masalah
 
@@ -29,9 +29,12 @@ Dalam bahasa algoritma, ini sama dengan selimut titik inkremental dengan urutan 
 - [Fuzzy covering problem of fuzzy graphs](https://pmc.ncbi.nlm.nih.gov/articles/PMC8012023/) (sebagian terbaca): selimut didefinisikan lewat fungsi kesamaan. Pada bagian yang terbaca tidak ada potongan-$\alpha$ atau jaminan hampiran.
 - [Max-min fuzzy relational equalities as a generalization of the vertex cover problem](https://arxiv.org/pdf/2309.12185) (sebagian terbaca): optimum global satu fungsi tujuan, bukan mutu serentak per taraf.
 
+- [McAulay, The Incremental Constraint of k-Server (tesis, Waterloo, 2012)](https://core.ac.uk/download/144145742.pdf) (dibaca sebagian besar lewat ringkasan alat baca): **pendahulu penting**. Bagian 4.3 membahas selimut titik inkremental dengan urutan sisi diketahui dan ukuran yang sama, yaitu maksimum rasio atas semua langkah. Batas bawahnya $3/2$ (menurut tesis itu, batas sebelumnya $7/6$ dari Sharp) dan batas atasnya 2. Bobot titik, banyaknya taraf, dan nilai tepat tidak dibahas pada bagian yang terbaca.
+- [The Power of Amortized Recourse for Online Graph Problems](https://arxiv.org/pdf/2206.01077): selimut titik daring dengan pembatalan keputusan. Urutan yang diketahui tanpa pembatalan tidak dibahas.
+
 **Belum terbaca:** [Lin dkk., A General Approach for Incremental Approximation and Hierarchical Clustering](https://epubs.siam.org/doi/abs/10.1137/070698257) (halaman jurnal tidak terbuka). Abstrak seminar salah satu penulisnya hanya menyebut $k$-vertex cover sebagai kemungkinan perluasan. Ini rujukan wajib bagi penguji.
 
-**Celah.** Pada artikel yang diperiksa, rasio tepat selimut titik bulat yang tersarang pada graf umum sebagai fungsi banyaknya taraf belum dibahas. Kajian selimut pada graf fuzzy yang dibuka juga tidak memberi jaminan mutu serentak pada semua potongan-$\alpha$.
+**Celah.** Pada tesis McAulay, rasio untuk graf umum hanya diketahui berada di antara $3/2$ dan 2. Teorema 1 dan 2 menutup selang itu: supremumnya tepat 2, dan untuk $m$ taraf tepat $\rho_m$. Pada artikel yang diperiksa, rasio tepat selimut titik bulat yang tersarang pada graf umum sebagai fungsi banyaknya taraf belum dibahas. Kajian selimut pada graf fuzzy yang dibuka juga tidak memberi jaminan mutu serentak pada semua potongan-$\alpha$.
 
 ## Hasil
 
@@ -86,6 +89,74 @@ Untuk himpunan dominasi, potongan yang lebih jarang memerlukan himpunan lebih be
 
 Teorema ini hampir langsung mengikuti argumen tawaran yang dikenal. Perannya hanya pembanding: selimut titik berhenti di 2, sedangkan dominasi mencapai 4.
 
+### Versi pecahan dan acak
+
+Bagian ini disusun pada sesi pukul 11.32 WIB. Tulis $f_m$ untuk supremum harga ketersarangan **pecahan** pada graf bipartit berbobot dengan $m$ taraf. Rantainya $x_1\le\dots\le x_m$, dan $x_j$ adalah selimut pecahan $G_j$.
+
+**Pecahan sama dengan acak.** Ambil $\theta$ seragam pada $[0,1]$. Pilih titik kiri bila $x_j\ge\theta$ dan titik kanan bila $x_j\ge1-\theta$. Hasilnya selimut, tetap tersarang, dan nilai harapan bobotnya $w\cdot x_j$. Jadi $f_m$ juga merupakan harga terbaik bila rantai boleh dipilih acak dan yang diukur adalah $\mathbb E\,w(D_j)/\tau_j$.
+
+**Dualitas.** Untuk satu graf bipartit, harga pecahannya sama dengan $\max_{c\ge0}\ \min_{\text{rantai}}\sum_j c_jw(D_j)\big/\sum_j c_j\tau_j$ menurut dualitas program linear. Minimum di dalamnya dicapai oleh rantai bulat menurut pembulatan di atas.
+
+### Teorema 6 (reduksi ke graf tipe berhingga)
+
+Untuk $c\ge0$ dan $S\subseteq[m]$, tulis $c(S)=\sum_{j\in S}c_j$. Misalkan $\Phi_m(c)$ nilai terkecil $F$ yang memiliki $x_j(S)\ge0$, naik terhadap $j$, sehingga
+
+- $\sum_j c_jx_j(S)\le F\,c(S)$ untuk setiap $S\subseteq[m]$;
+- $x_t(S)+x_t(T)\ge1$ bila $S\cup T\supseteq\{t,\dots,m\}$.
+
+Maka $f_m=\sup_c\Phi_m(c)$. Jadi $f_m$ ditentukan oleh program linear dengan $2^m$ tipe titik, berapa pun besar grafnya.
+
+*Bukti.* Batas atas: pilih selimut minimum $C_j$ untuk setiap $G_j$, lalu beri titik $v$ tipe $S(v)=\{j:v\in C_j\}$. Sisi $uv$ yang hadir pada taraf $t$ diselimuti oleh $C_t,\dots,C_m$, sehingga $S(u)\cup S(v)\supseteq\{t,\dots,m\}$. Jadi $x_j(S(v))$ adalah rantai pecahan yang sah. Ongkosnya $\sum_vw_v\sum_jc_jx_j(S(v))\le F\sum_vw_vc(S(v))=F\sum_jc_j\tau_j$.
+
+Batas bawah: dual program linear memberi bobot $w_S\ge0$ dengan $\sum_Sw_Sc(S)=1$, sedangkan $\sum_Sw_S\sum_jc_jx_j(S)\ge\Phi_m(c)$ untuk setiap $x$ yang memenuhi syarat kedua. Buat graf bipartit dengan satu salinan semua tipe pada tiap sisi bipartisi. Sambungkan $S$ dan $T$ pada taraf $t$ terkecil dengan $S\cup T\supseteq\{t,\dots,m\}$. Himpunan $\{S:j\in S\}$ pada kedua sisi menyelimuti $G_j$, sehingga $\sum_jc_j\tau_j\le2$. Rata-rata kedua salinan dari suatu rantai pecahan memenuhi syarat kedua, sehingga ongkosnya minimal $2\Phi_m(c)$. ∎
+
+**Akibat.** $f_2=4/3$. Batas bawahnya dari bintang. Untuk batas atas, normalkan $\tau_2=c_1+c_2=1$ dan tulis $a=\tau_1$, $q=c_2$. Memakai $C_2$ sejak awal berongkos 1. Memakai $C_1$ lalu $C_1\cup C_2$ berongkos paling besar $a+q$. Pembandingnya $a+q-aq$. Bila $a+q\ge1$, pembanding itu $1-(1-a)(1-q)\ge3/4$. Bila $a+q=s<1$, rasionya paling besar $1/(1-s/4)<4/3$. ∎
+
+### Teorema 7 (aturan mayoritas)
+
+Untuk setiap graf berbobot, tidak harus bipartit, dan setiap $c>0$, ada rantai dengan $\sum_jc_jw(D_j)\le2\sum_jc_j\tau_j$. Aturannya eksplisit: $v\in D_j$ bila ada $i\le j$ sehingga $v$ berada pada $C_i,\dots,C_m$ dengan bobot $c$ minimal setengah dari $c_i+\dots+c_m$.
+
+*Bukti.* Rantainya tersarang menurut definisi. Sisi $uv$ pada $G_i$ diselimuti oleh setiap $C_k$ dengan $k\ge i$, sehingga salah satu ujungnya mendapat minimal setengah bobot dan masuk $D_i$. Untuk titik $v$ yang pertama kali masuk pada taraf $i$, ongkosnya $w_v(c_i+\dots+c_m)\le2w_vc(S(v)\cap\{i,\dots,m\})\le2w_vc(S(v))$. Jumlahkan atas $v$. ∎
+
+**Akibat.**
+
+- Menurut dualitas, untuk setiap graf ada rantai **acak** dengan $\mathbb E\,w(D_j)\le2\tau_j$ pada semua taraf.
+- Bila $C_j$ diganti solusi program linear $z^{(j)}$ dan keanggotaan diganti rata-ratanya, aturan yang sama berjalan dalam waktu polinomial pada graf umum. Faktor 2 itu berlaku terhadap optimum pecahan.
+- Pada hipergraf dengan sisi berukuran paling besar $r$, ambang $1/r$ memberi faktor $r$.
+
+Faktor 2 pada graf umum sudah dapat dicapai serentak lewat pencocokan maksimal. Nilai Teorema 7 terletak pada aturannya yang sederhana, bukan pada konstantanya.
+
+### Teorema 8 (batas bawah pecahan, berbantuan komputer)
+
+$f_{10}\ge1.6002$ dan $f_9\ge1.5913$. Keduanya melebihi $e/(e-1)\approx1.58198$.
+
+*Bukti.* `sertifikat_pecahan.py` menghasilkan bobot tipe $w$, bobot taraf $c$, dan dual $y\ge0$ pada sisi graf tipe, semuanya bilangan rasional. Skrip itu memeriksa dengan aritmetika eksak bahwa $\sum_{e\ni v,\,t(e)\ge i}y_e\le w_v(c_i+\dots+c_m)$ untuk semua $v$ dan $i$. Dualitas lemah lalu memberi $\sum_jc_jw\cdot x_j\ge\sum_ey_e$ untuk setiap rantai pecahan. ∎
+
+Artinya nilai $3/2$ yang tepat untuk pohon tak berbobot tidak berlaku pada graf bipartit umum. Bintang berbobot saja sudah melampauinya karena nilainya menuju $e/(e-1)$. Graf tipe melampaui bintang juga.
+
+| $m$ | $f_m$ (LP; batas bawah numerik) | sertifikat eksak | bintang $s_m$ | $\rho_m$ |
+| --- | --- | --- | --- | --- |
+| 2 | 1.33333 (tepat) | 1.33333 | 1.33333 | 1.61803 |
+| 3 | 1.42369 | 1.42368 | 1.42105 | 1.83929 |
+| 4 | 1.47665 | 1.47664 | 1.46286 | 1.92756 |
+| 5 | 1.51354 | 1.51353 | 1.48739 | 1.96595 |
+| 6 | 1.53986 | 1.53985 | 1.50353 | 1.98358 |
+| 7 | 1.55933 | 1.55931 | 1.51496 | 1.99196 |
+| 8 | 1.57780 | 1.57703 | 1.52348 | 1.99603 |
+| 9 | 1.59191 | 1.59133 | 1.53008 | 1.99803 |
+| 10 | 1.60250 | 1.60022 | 1.53534 | 1.99902 |
+| 12 | 1.62119 | belum | 1.54320 | 1.99976 |
+
+Untuk $c$ tetap, LP memberi nilai tepat. Maksimum atas $c$ dicari dengan pendakian bergradien dari beberapa titik awal dan fungsinya mempunyai maksimum lokal, sehingga angka untuk $m\ge3$ adalah batas bawah numerik dan bukan nilai yang terbukti optimal.
+
+## Hasil Telaah Penguji (2026-12-24, 11.32 WIB)
+
+- **Lema 1, Lema 2, Teorema 1:** benar. Tiap langkah diperiksa ulang, termasuk kesalinglepasan $N_G(A_1)$ dan $N_G(A_2)\setminus C$, serta kasus $i=1$.
+- **Teorema 2:** benar. Identitas $\rho_m-1=1-\rho_m^{-m}$ mengikuti $\sum_{k\le m}\rho_m^{-k}=1$. Versi tak berbobot juga berlaku bila sisi datang satu per satu, sebab langkah tambahan hanya menambah syarat.
+- **Teorema 3, 4, 5:** benar. Dua syarat pada Teorema 4 memang bertemu tepat pada $e=A/3$.
+- **Kebaruan:** ditemukan tesis McAulay (2012) yang belum tercatat. Tesis itu tidak menggugurkan gagasan, melainkan memperkuatnya, karena selang $[3/2,2]$ di sana kini tertutup. Rujukan ini wajib dicantumkan.
+- **Kelemahan yang tersisa:** Lin dkk. (2010) belum terbaca karena halamannya menolak akses. Bukti Teorema 1 pendek, sehingga bobot artikel bergantung pada versi pecahan.
+
 ## Uji Komputasi
 
 Kode berada di `lab/code/L-003/`.
@@ -95,25 +166,30 @@ Kode berada di `lab/code/L-003/`.
 - `uji_bintang_dan_reduksi.py`: graf bipartit lengkap untuk $m\le8$ mendekati $\rho_m$ dari bawah. Rumus reduksi Teorema 4 cocok pada 3000 instance.
 - `permainan_tawaran.py`: $\beta_1,\dots,\beta_6\approx1,\ 1.618,\ 2,\ 2.247,\ 2.414,\ 2.532$. Nilai ini cocok dengan $1+2\cos(2\pi/(m+3))$, tetapi rumus itu gagal pada $m=7$: pencarian menemukan $2.627$, sedangkan rumus memberi $2.618$.
 - `harga_pecahan.py`: versi pecahan pada graf bipartit.
+- `tipe_pecahan.py`, `tipe_pecahan_gradien.py`: LP pada Teorema 6 untuk $m\le7$. Untuk $m=3$ hasilnya $1.42369$, sejalan dengan pencarian langsung $1.42366$ pada graf $3+3$ titik.
+- `tipe_pecahan_ringkas.py`: bentuk setara dengan jauh lebih sedikit kendala, untuk $m\le12$. Nilainya cocok dengan versi pertama pada $m=3,4,5$; pada $m=6$ titik awal yang lebih banyak menaikkannya dari $1.53959$ ke $1.53986$.
+- `sertifikat_pecahan.py`: sertifikat rasional untuk Teorema 8.
+- `aturan_mayoritas.py`: 20 ribu graf umum acak ($n\le7$, $m\le5$) tanpa pelanggaran Teorema 7. Rasio terbesar $1.9997$.
 
 ## Dugaan dan Pertanyaan Terbuka
 
-- **Q.1 (pecahan).** Pada bintang, nilai pecahan terburuk yang cocok dengan hitungan adalah $s_m=1/(1-(1-1/m)^m)$. Untuk $m=2$, turunan manual memberi $4/3$. Dugaan awal bahwa bintang selalu terburuk **gugur** secara numerik: pada $3+3$ titik dan $m=3$ ditemukan $1.42366>s_3=1.42105$. Nilai tepatnya terbuka. Batas atas sementara adalah $\rho_m$ pada graf bipartit.
-- **Q.2 (hipergraf).** Untuk himpunan pemukul pada hipergraf seragam-$r$, harga paling besar $\min\{r,\beta_m\}$. Berapa nilai tepatnya bila $3\le r<m$?
+- **Q.1 (pecahan).** Dugaan awal bahwa bintang selalu terburuk **gugur** sejak $m=3$, kini dengan sertifikat eksak. Berapa $\lim f_m$? Yang terbukti hanya $1.6002\le\lim f_m\le2$. Data untuk $m\le12$ cocok dengan dua pola yang bertentangan: $f_m\approx1.70-0.98/m$ dan $1/(2-f_m)\approx1+0.66\ln m$. Pola kedua berarti limitnya 2. Keduanya hanya pencocokan angka.
+- **Q.1a.** Apakah ada strategi pecahan dengan konstanta di bawah 2 untuk semua $m$? Bila tidak, mengetahui seluruh urutan sisi tidak menurunkan rasio asimtotik, termasuk bagi rantai acak.
+- **Q.2 (hipergraf).** Untuk himpunan pemukul pada hipergraf seragam-$r$, harga paling besar $\min\{r,\beta_m\}$. Untuk jumlah berbobot, faktor $r$ juga diperoleh dari aturan ambang (Teorema 7). Berapa nilai tepatnya bila $3\le r<m$?
 - **Q.3 (tak berbobot).** Apakah Teorema 4 tetap berlaku pada graf bipartit tak berbobot, dan apakah kesukarannya kuat?
 - **Q.4 (pewarnaan).** Pewarnaan tersarang meminta kelas warna graf padat memperhalus kelas warna graf jarang. Sketsa pada kisi $K_a\times K_b$ menunjukkan harga dua taraf dapat tumbuh seperti $\sqrt{\chi}$. Belum dibuktikan.
 
 ## Rencana
 
-1. Penguji memeriksa Lema 1, Lema 2, Teorema 1, dan Teorema 4, lalu mencari pendahulu, terutama Lin dkk. (2010) dan rujukan lanjutannya.
-2. Perluas ke bobot yang berbeda per taraf atau ke fungsi submodular, atau tunjukkan kegagalannya.
-3. Tentukan harga hipergraf seragam-$r$ (Q.2). **Titik keputusan:** bila $r=3$ dan $m=4$ tidak memperlihatkan pola, batasi artikel pada graf.
-4. Kerjakan versi pecahan (Q.1) dengan LP dan dualnya.
-5. Susun algoritma eksak untuk treewidth terbatas dan $m$ tetap, beserta skema hampirannya.
-6. Uji pada graf fuzzy nyata: bandingkan rantai terjamin, pencocokan maksimal, dan selimut per taraf.
+1. Sesi lain memeriksa Teorema 6, 7, dan 8 serta mencoba membaca Lin dkk. (2010).
+2. Tentukan $\lim f_m$. Jalur batas bawah: keluarga tipe yang serupa-diri pada skala geometrik, dengan $y$ hanya pada pasangan titik yang jumlah nilainya tepat 1. Jalur batas atas: strategi $p_t(A)+p_t(A^c)=1$ yang monoton pada himpunan taraf mendatang. **Titik keputusan:** bila setelah dua sesi belum ada kemajuan, laporkan selang dan nilai kecil saja.
+3. Tentukan nilai tepat $f_3$ secara simbolik dari dukungan LP (lima tipe).
+4. Tentukan harga hipergraf seragam-$r$ (Q.2) bila pola untuk $r=3$ terlihat.
+5. Susun algoritma eksak untuk treewidth terbatas dan $m$ tetap.
+6. Uji pada graf fuzzy nyata: rantai terjamin, aturan mayoritas, pencocokan maksimal, dan selimut per taraf.
 7. Tulis naskah.
 
-**Kontribusi minimum:** Teorema 1 dan 2 beserta algoritma bipartit. **Jalan mundur:** bila versi pecahan dan hipergraf buntu, artikel memuat rasio tepat, kesukaran, dan algoritma treewidth.
+**Kontribusi minimum:** Teorema 1 dan 2 (menutup selang $[3/2,2]$), algoritma bipartit, serta reduksi tipe dan batas bawah pecahan (Teorema 6 dan 8). Untuk $m=2$ rantai acak terbukti lebih baik daripada rantai pasti, yaitu $4/3$ lawan $\varphi$; untuk $m\ge3$ batas atas $f_m$ di bawah $\rho_m$ belum dibuktikan. **Jalan mundur:** bila versi pecahan dan hipergraf buntu, artikel memuat rasio tepat, kesukaran, dan algoritma treewidth.
 
 ## Risiko
 
@@ -126,3 +202,6 @@ Kode berada di `lab/code/L-003/`.
 - Dugaan bahwa bintang terburuk untuk versi pecahan gugur (Q.1).
 - Reduksi pertama Teorema 4 hanya menambah satu bilangan $B$ pada Partition. Reduksi itu salah karena bilangan tambahan sendiri sudah memenuhi target. Versi di atas memakai dua bilangan tambahan.
 - `ide-riset-s1` tidak dapat diakses, sehingga arah skripsi terkait belum diperiksa.
+- Fungsi ambang yang diperhalus tidak memperbaiki aturan mayoritas. Bila $x=\varphi(u)$ dengan $u$ bagian bobot $c$ pada taraf mendatang dan $\varphi(u)+\varphi(1-u)=1$, maka untuk taraf yang sangat halus konstanta terburuknya $\varphi(1)+\int_0^1\varphi(u)u^{-2}\,du$. Nilai terkecilnya tepat 2, dicapai oleh ambang $1/2$. Strategi yang lebih baik harus melihat susunan taraf, bukan hanya jumlah bobotnya. Perhitungan ini sketsa dan belum ditelaah.
+- Memilih selimut taraf mendatang secara acak dengan titik ganti geometrik juga tidak turun di bawah 2: batas dari Lema 2 menjadi $2\sinh(L)/L\ge2$ untuk panjang jeda $L$.
+- Sertifikat pertama memberi angka terlalu rendah karena tipe kosong, yaitu titik yang tidak pernah berada pada selimut minimum, terbuang. Setelah dimasukkan, angkanya cocok dengan LP.
