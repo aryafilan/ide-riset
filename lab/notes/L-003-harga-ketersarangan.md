@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru, dipicu oleh PB-024 (bilangan dominasi dan bilangan kromatik); bukan pengembangan graf flake
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Penguji (Teorema 1 sampai 5 lolos telaah pertama; Teorema 6 sampai 8 baru disusun dan menunggu telaah sesi lain)
-- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8)
+- **Tahap:** Penguji (Teorema 1 sampai 8 lolos telaah; ditahan sampai Lin dkk. (2010) terbaca)
+- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8); 2026-12-24 pukul 14.32 WIB (penguji Teorema 6 sampai 8)
 
 ## Masalah
 
@@ -30,6 +30,7 @@ Dalam bahasa algoritma, ini sama dengan selimut titik inkremental dengan urutan 
 - [Max-min fuzzy relational equalities as a generalization of the vertex cover problem](https://arxiv.org/pdf/2309.12185) (sebagian terbaca): optimum global satu fungsi tujuan, bukan mutu serentak per taraf.
 
 - [McAulay, The Incremental Constraint of k-Server (tesis, Waterloo, 2012)](https://core.ac.uk/download/144145742.pdf) (dibaca sebagian besar lewat ringkasan alat baca): **pendahulu penting**. Bagian 4.3 membahas selimut titik inkremental dengan urutan sisi diketahui dan ukuran yang sama, yaitu maksimum rasio atas semua langkah. Batas bawahnya $3/2$ (menurut tesis itu, batas sebelumnya $7/6$ dari Sharp) dan batas atasnya 2. Bobot titik, banyaknya taraf, dan nilai tepat tidak dibahas pada bagian yang terbaca.
+- [Bernstein, Disser, Groß, General Bounds for Incremental Maximization (2017/2018)](https://arxiv.org/pdf/1705.10253) (dibaca lewat alat baca): menyebut bahwa kerangka Lin dkk. berlaku untuk setiap masalah minimisasi yang memiliki subrutin augmentasi, termasuk masalah selimut. Selimut titik tidak disebut.
 - [The Power of Amortized Recourse for Online Graph Problems](https://arxiv.org/pdf/2206.01077): selimut titik daring dengan pembatalan keputusan. Urutan yang diketahui tanpa pembatalan tidak dibahas.
 
 **Belum terbaca:** [Lin dkk., A General Approach for Incremental Approximation and Hierarchical Clustering](https://epubs.siam.org/doi/abs/10.1137/070698257) (halaman jurnal tidak terbuka). Abstrak seminar salah satu penulisnya hanya menyebut $k$-vertex cover sebagai kemungkinan perluasan. Ini rujukan wajib bagi penguji.
@@ -128,13 +129,17 @@ Faktor 2 pada graf umum sudah dapat dicapai serentak lewat pencocokan maksimal. 
 
 ### Teorema 8 (batas bawah pecahan, berbantuan komputer)
 
-$f_{10}\ge1.6002$ dan $f_9\ge1.5913$. Keduanya melebihi $e/(e-1)\approx1.58198$.
+$f_9\ge1.5838$ dan $f_{10}\ge1.5988$. Keduanya melebihi $e/(e-1)\approx1.58198$. Untuk $f_9$ cukup dipakai bobot taraf seragam $c_j=1$.
+
+*Revisi 14.32 WIB.* Versi sebelumnya menulis $f_{10}\ge1.6002$ dan $f_9\ge1.5913$. Vektor $c$ untuk angka itu tidak disimpan, sehingga angkanya tidak dapat diulang dan tidak dipakai lagi. Angka baru di atas berasal dari sertifikat yang tersimpan dan diperiksa ulang oleh pemeriksa terpisah.
 
 *Bukti.* `sertifikat_pecahan.py` menghasilkan bobot tipe $w$, bobot taraf $c$, dan dual $y\ge0$ pada sisi graf tipe, semuanya bilangan rasional. Skrip itu memeriksa dengan aritmetika eksak bahwa $\sum_{e\ni v,\,t(e)\ge i}y_e\le w_v(c_i+\dots+c_m)$ untuk semua $v$ dan $i$. Dualitas lemah lalu memberi $\sum_jc_jw\cdot x_j\ge\sum_ey_e$ untuk setiap rantai pecahan. ∎
 
+Sertifikat tersimpan di `lab/code/L-003/`: `sert_m9_seragam.json` ($1.58382$), `sert_m10_seragam.json` ($1.59502$), dan `sert_m10_terbaik.json` ($1.59881$, dari $c$ yang tercantum pada Uji Komputasi). Berkas `periksa_sertifikat.py` memeriksanya dengan aritmetika pecahan tanpa memakai LP. Ia menghitung ulang taraf setiap sisi dari tipe kedua ujungnya, memeriksa $y\ge0$ dan syarat dual, lalu menghitung rasionya.
+
 Artinya nilai $3/2$ yang tepat untuk pohon tak berbobot tidak berlaku pada graf bipartit umum. Bintang berbobot saja sudah melampauinya karena nilainya menuju $e/(e-1)$. Graf tipe melampaui bintang juga.
 
-| $m$ | $f_m$ (LP; batas bawah numerik) | sertifikat eksak | bintang $s_m$ | $\rho_m$ |
+| $m$ | $f_m$ (LP; batas bawah numerik) | sertifikat eksak (angka $m\le8$ dari sesi 11.32 WIB, belum tersimpan) | bintang $s_m$ | $\rho_m$ |
 | --- | --- | --- | --- | --- |
 | 2 | 1.33333 (tepat) | 1.33333 | 1.33333 | 1.61803 |
 | 3 | 1.42369 | 1.42368 | 1.42105 | 1.83929 |
@@ -143,8 +148,8 @@ Artinya nilai $3/2$ yang tepat untuk pohon tak berbobot tidak berlaku pada graf 
 | 6 | 1.53986 | 1.53985 | 1.50353 | 1.98358 |
 | 7 | 1.55933 | 1.55931 | 1.51496 | 1.99196 |
 | 8 | 1.57780 | 1.57703 | 1.52348 | 1.99603 |
-| 9 | 1.59191 | 1.59133 | 1.53008 | 1.99803 |
-| 10 | 1.60250 | 1.60022 | 1.53534 | 1.99902 |
+| 9 | 1.59191 | 1.58382 (c seragam) | 1.53008 | 1.99803 |
+| 10 | 1.60321 | 1.59881 | 1.53534 | 1.99902 |
 | 12 | 1.62119 | belum | 1.54320 | 1.99976 |
 
 Untuk $c$ tetap, LP memberi nilai tepat. Maksimum atas $c$ dicari dengan pendakian bergradien dari beberapa titik awal dan fungsinya mempunyai maksimum lokal, sehingga angka untuk $m\ge3$ adalah batas bawah numerik dan bukan nilai yang terbukti optimal.
@@ -156,6 +161,16 @@ Untuk $c$ tetap, LP memberi nilai tepat. Maksimum atas $c$ dicari dengan pendaki
 - **Teorema 3, 4, 5:** benar. Dua syarat pada Teorema 4 memang bertemu tepat pada $e=A/3$.
 - **Kebaruan:** ditemukan tesis McAulay (2012) yang belum tercatat. Tesis itu tidak menggugurkan gagasan, melainkan memperkuatnya, karena selang $[3/2,2]$ di sana kini tertutup. Rujukan ini wajib dicantumkan.
 - **Kelemahan yang tersisa:** Lin dkk. (2010) belum terbaca karena halamannya menolak akses. Bukti Teorema 1 pendek, sehingga bobot artikel bergantung pada versi pecahan.
+
+## Hasil Telaah Penguji (2026-12-24, 14.32 WIB)
+
+Sesi ini tidak menyusun Teorema 6 sampai 8.
+
+- **Teorema 6:** benar. Bentuk dual untuk satu graf diperiksa: $\min_x\max_j w\cdot x_j/\tau_j\le F$ tepat bila $\min_x\sum_jc_jw\cdot x_j\le F\sum_jc_j\tau_j$ untuk setiap $c\ge0$, menurut teorema minimaks pada politop rantai. Pada batas atas, syarat pasangan program tipe juga berlaku bila $S=T$, sehingga program itu lebih ketat daripada yang dibutuhkan graf. Arah ketaksamaannya tetap benar. Pada batas bawah, kedua sisi $(S_{\rm kiri},T_{\rm kanan})$ dan $(T_{\rm kiri},S_{\rm kanan})$ hadir pada taraf yang sama, sehingga rata-rata kedua salinan memenuhi syarat pasangan. **Perlu satu kalimat tambahan:** taraf dengan $\tau_j=0$ selalu berupa awalan. Pada taraf itu rantai dapat diganti dengan himpunan semua titik berbobot nol, lalu digabung dengan rantai semula pada taraf berikutnya, tanpa menambah ongkos. Dengan begitu rata-rata berbobot tetap menjadi batas bawah maksimum rasio.
+- **Akibat $f_2=4/3$:** benar. Pada kasus $a+q\ge1$, $(1-a)(1-q)\le\bigl((2-a-q)/2\bigr)^2\le1/4$. Pada kasus $s<1$, $aq\le s^2/4$.
+- **Teorema 7:** benar, termasuk bila sebagian $c_j$ nol. Versi LP dan versi hipergraf juga benar. **Catatan:** akibat pertama (rantai acak dengan faktor 2) lebih lemah daripada hasil yang sudah dikenal. Pencocokan maksimal yang diperluas secara serakah atau dual serakah berbobot sudah memberi rantai **pasti** dengan faktor 2. Akibat itu sebaiknya tidak ditonjolkan.
+- **Teorema 8:** logika dualitas lemahnya benar. Untuk rantai monoton tulis $x_t=\sum_{i\le t}\delta_i$ dengan $\delta_i\ge0$. Syarat $\sum_{e\ni v,\,t(e)\ge i}y_e\le w_vC_i$ untuk semua $i$ tepat menjamin $\sum_{e\ni v}y_ex_{t(e)}(v)\le w_v\sum_jc_jx_j(v)$. Kode menghitung taraf sisi sebagai indeks terkecil $t$ dengan $\{t,\dots,m-1\}\subseteq S\cup T$, sesuai definisi. **Kelemahan:** angka lama tidak dapat diulang (lihat revisi di atas). Kini angka itu diganti oleh sertifikat tersimpan dengan pemeriksa terpisah.
+- **Kebaruan, pencarian ulang:** Baligács (2026) menyatakan versi bulat pada hutan tak berbobot masih terbuka dan menduga nilainya $3/2$. Ini tidak bertentangan dengan Teorema 2, karena bintang pada Teorema 2 berbobot dan versi tak berbobotnya memakai graf bipartit lengkap, bukan pohon. Bernstein dkk. (2017/2018) menyebut bahwa kerangka Lin dkk. (2010) berlaku untuk setiap masalah minimisasi yang memiliki subrutin augmentasi dan memberi batas baru untuk **masalah selimut**. Lema 2 adalah lema augmentasi semacam itu. **Risiko utama:** Teorema 1 mungkin langsung mengikuti kerangka Lin dkk. bila kerangka itu berlaku untuk urutan sisi yang diketahui dan memberi konstanta yang bergantung pada banyak taraf. Halaman jurnal, halaman Bohrium, dan katalog MaRDI tidak memuat isi artikelnya. Gagasan **ditahan pada tahap Penguji** sampai artikel itu terbaca.
 
 ## Uji Komputasi
 
@@ -169,6 +184,11 @@ Kode berada di `lab/code/L-003/`.
 - `tipe_pecahan.py`, `tipe_pecahan_gradien.py`: LP pada Teorema 6 untuk $m\le7$. Untuk $m=3$ hasilnya $1.42369$, sejalan dengan pencarian langsung $1.42366$ pada graf $3+3$ titik.
 - `tipe_pecahan_ringkas.py`: bentuk setara dengan jauh lebih sedikit kendala, untuk $m\le12$. Nilainya cocok dengan versi pertama pada $m=3,4,5$; pada $m=6$ titik awal yang lebih banyak menaikkannya dari $1.53959$ ke $1.53986$.
 - `sertifikat_pecahan.py`: sertifikat rasional untuk Teorema 8.
+- `sertifikat_pecahan.py` kini menyimpan sertifikat bila diberi nama berkas kedua. Ketelitian pembulatan diatur dengan variabel lingkungan `PRESISI`, bawaannya $10^6$. Sertifikat `sert_m10_terbaik.json` dibuat dengan `PRESISI=1000000000` dan $c=(0.138,0.1197,0.0966,0.1034,0.0756,0.0975,0.0915,0.0848,0.0557,0.1373)$. Nilai LP untuk $c$ itu $1.60321$, lebih tinggi daripada $1.60250$ pada tabel. Selisih dengan sertifikat ($1.59881$) muncul karena bobot tipe diambil dari pengali titik interior yang tidak eksak.
+- LP Teorema 6 dengan $c$ seragam: $1,\ 4/3,\ 1.40625,\ 1.47465,\ 1.50261,\ 1.53235,\ 1.55599,\ 1.57007,\ 1.58385,\ 1.59511$ untuk $m=1,\dots,10$.
+- `dukungan_tipe.py`: susunan tipe berbobot positif pada optimum. Untuk $m=5$ dan $m=6$ (dengan $c$ terbaik yang ditemukan) muncul pola yang rapi. Sisi kiri memuat $\{m-2\}$ atau $\{m-3,m-2\}\cup B$. Sisi kanan memuat $\{m-1\}\cup B$. Di sini $B$ berjalan atas semua himpunan bagian sejati dari $\{0,\dots,m-4\}$ (taraf diberi indeks $0,\dots,m-1$). Tidak ada tipe yang memuat kedua taraf teratas. Pola ini menjadi bahan untuk keluarga serupa-diri pada rencana langkah 2. Pola ini baru teramati pada dua nilai $m$.
+- Tipe yang dibatasi pada selang $[a,b]$ jauh lebih lemah: untuk $m=6$ hanya $1.42105$, sama dengan bintang. Jadi lawan terburuk memerlukan tipe yang tidak berupa selang.
+- `strategi_ukuran.c`: strategi pecahan yang hanya bergantung pada bagian bobot taraf mendatang, $x_u=\max_{s\ge u}\varphi(\nu_s(S))$, diuji terhadap lawan pada model taraf malar. Ambang $1/2$ memberi $1.997$, sesuai nilai 2 yang diketahui. Fungsi $\varphi$ linear memberi $5.6$. Pencarian acak atas $\varphi$ sepotong-sepotong (4 dan 8 simpul) hanya turun ke $1.96$ sampai $1.99$ pada kisi kasar. Ini mendukung sketsa pada Hal yang Gagal: strategi semacam ini tidak dapat jauh di bawah 2. Kisinya kasar, jadi ini bukan bukti.
 - `aturan_mayoritas.py`: 20 ribu graf umum acak ($n\le7$, $m\le5$) tanpa pelanggaran Teorema 7. Rasio terbesar $1.9997$.
 
 ## Dugaan dan Pertanyaan Terbuka
@@ -181,8 +201,8 @@ Kode berada di `lab/code/L-003/`.
 
 ## Rencana
 
-1. Sesi lain memeriksa Teorema 6, 7, dan 8 serta mencoba membaca Lin dkk. (2010).
-2. Tentukan $\lim f_m$. Jalur batas bawah: keluarga tipe yang serupa-diri pada skala geometrik, dengan $y$ hanya pada pasangan titik yang jumlah nilainya tepat 1. Jalur batas atas: strategi $p_t(A)+p_t(A^c)=1$ yang monoton pada himpunan taraf mendatang. **Titik keputusan:** bila setelah dua sesi belum ada kemajuan, laporkan selang dan nilai kecil saja.
+1. Baca Lin dkk. (2010) lewat naskah dari pemilik. Periksa apakah kerangka augmentasinya berlaku untuk urutan sisi yang diketahui dan apakah memberi konstanta $\rho_m$. **Titik keputusan:** bila Teorema 1 mengikuti langsung, bobot artikel berpindah ke versi pecahan dan kesukaran, dan Teorema 1 ditulis sebagai akibat.
+2. Tentukan $\lim f_m$. Jalur batas bawah: keluarga tipe yang serupa-diri pada skala geometrik, mengikuti pola dukungan untuk $m=5,6$, dengan $y$ hanya pada pasangan titik yang jumlah nilainya tepat 1. Jalur batas atas: strategi $p_t(A)+p_t(A^c)=1$ yang monoton pada himpunan taraf mendatang. **Titik keputusan:** bila setelah dua sesi belum ada kemajuan, laporkan selang dan nilai kecil saja.
 3. Tentukan nilai tepat $f_3$ secara simbolik dari dukungan LP (lima tipe).
 4. Tentukan harga hipergraf seragam-$r$ (Q.2) bila pola untuk $r=3$ terlihat.
 5. Susun algoritma eksak untuk treewidth terbatas dan $m$ tetap.
@@ -204,4 +224,6 @@ Kode berada di `lab/code/L-003/`.
 - `ide-riset-s1` tidak dapat diakses, sehingga arah skripsi terkait belum diperiksa.
 - Fungsi ambang yang diperhalus tidak memperbaiki aturan mayoritas. Bila $x=\varphi(u)$ dengan $u$ bagian bobot $c$ pada taraf mendatang dan $\varphi(u)+\varphi(1-u)=1$, maka untuk taraf yang sangat halus konstanta terburuknya $\varphi(1)+\int_0^1\varphi(u)u^{-2}\,du$. Nilai terkecilnya tepat 2, dicapai oleh ambang $1/2$. Strategi yang lebih baik harus melihat susunan taraf, bukan hanya jumlah bobotnya. Perhitungan ini sketsa dan belum ditelaah.
 - Memilih selimut taraf mendatang secara acak dengan titik ganti geometrik juga tidak turun di bawah 2: batas dari Lema 2 menjadi $2\sinh(L)/L\ge2$ untuk panjang jeda $L$.
+- Angka sertifikat sesi 11.32 WIB tidak dapat diulang karena vektor $c$ tidak disimpan. Kini setiap sertifikat disimpan sebagai berkas.
+- Halaman Lin dkk. (2010) di SIAM, Bohrium (tembok verifikasi), dan MaRDI (hanya katalog) tidak memuat isi. Tesis MIT Unda Surawski yang mungkin meringkasnya gagal dibuka.
 - Sertifikat pertama memberi angka terlalu rendah karena tipe kosong, yaitu titik yang tidak pernah berada pada selimut minimum, terbuang. Setelah dimasukkan, angkanya cocok dengan LP.

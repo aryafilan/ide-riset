@@ -11,8 +11,9 @@ from scipy.sparse import csr_matrix
 from tipe_pecahan_ringkas import bangun,nilai
 c=np.array(list(map(float,sys.argv[1].split(','))));m=len(c)
 F,w,X,M,_=nilai(c,bangun(m))
-T=[S for S in range(1<<m) if w[S]>1e-7]
-D=10**6; cq=[Q(round(x*D),D) for x in c]; wq=[Q(round(w[S]*D),D) for S in T]
+import os; D=int(os.environ.get("PRESISI","1000000"))
+T=[S for S in range(1<<m) if w[S]>1e-7*(1000000/D)]
+cq=[Q(round(x*D),D) for x in c]; wq=[Q(round(w[S]*D),D) for S in T]
 T=[S for S,x in zip(T,wq) if x>0]; wq=[x for x in wq if x>0]
 CC=[sum(cq[i:]) for i in range(m)]
 E=[]
@@ -36,3 +37,9 @@ atas=sum(y)/g; bawah=2*sum(cq[j]*sum(x for S,x in zip(T,wq) if S>>j&1) for j in 
 r=atas/bawah
 print('m',m,'LP',round(F,6),'tipe',N,'sisi dual terpakai',sum(v>0 for v in y),'BATAS BAWAH EKSAK',float(r),
  '> 1.58198 (e/(e-1)=1.581976...):',r>Q(158198,100000))
+if len(sys.argv)>2:   # simpan sertifikat untuk diperiksa ulang secara mandiri (periksa_sertifikat.py)
+    import json
+    from math import lcm
+    data=dict(m=m,c=[str(x) for x in cq],tipe=T,w=[str(x) for x in wq],
+              sisi=[[a,b,t,str(v/g)] for (a,b,t),v in zip(E,y) if v])
+    json.dump(data,open(sys.argv[2],'w'))
