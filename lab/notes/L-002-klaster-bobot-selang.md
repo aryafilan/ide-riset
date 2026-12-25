@@ -383,3 +383,24 @@ Heuristik dua sisi hanya mengueri elemen penentu $a$ dan $b$. *Untuk setiap $m\g
 3. Cari batas per instance yang dapat dihitung. Calon: ukuran ikatan terbesar yang benar-benar dipilih algoritma.
 4. Periksa apakah gabungan heuristik dua sisi dan algoritma Teorema 7 dapat mempertahankan jaminan sambil mengurangi kekalahan pada tabel di atas.
 5. Ulangi uji pembanding pada citra dan data klaster baku, disertai uji statistik.
+
+## Pembacaan Cicalese dan Laber (2011), 2026-12-25
+
+Naskah lengkap (J. ACM 58(3), [doi:10.1145/1970392.1970393](https://doi.org/10.1145/1970392.1970393)) diberikan pemilik. Yang dibaca: Bagian 1, 2.1, 4.1, sebagian 4.2 sampai 4.5, dan 6. Matroid, pohon merentang, dan klaster tidak ditemukan pada pencarian kata di seluruh naskah.
+
+**Hasil mereka yang berlaku di sini.** Teorema 4.6 tidak terbatas pada fungsi Boolean. Untuk setiap fungsi $f$ yang nilai variabelnya dapat dipilih saling bebas, rasio untuk biaya *sembarang* paling besar $\mathrm{PROOF}(f)$, yaitu ukuran sertifikat minimal terbesar. Fungsi "partisi $k$ klaster" termasuk di dalamnya. Lema 4.1 lebih kuat: rasionya paling besar nilai terbesar, atas semua keadaan, dari program linear
+$$\min\sum_e s(e)\quad\text{dengan}\quad \sum_{e\in Q}s(e)\ge1\ \text{untuk setiap sertifikat minimal }Q,\qquad s\ge0.$$
+
+**Teorema 4.6 tidak memberi Teorema 7 (terbukti).** Ambil lintasan dengan satu sisi berselang $(0,2)$ dan $p$ sisi berselang $(1,3)$, serta $k=p+1$. Bila semua sisi jenis kedua berbobot $2.5$, himpunan $p$ sisi itu adalah sertifikat minimal. Jadi $\mathrm{PROOF}\ge p$, sedangkan $\beta_k+1=2$.
+
+**Lema 4.1 mungkin memberi Teorema 7 (hanya teruji secara komputasi).** Pada $4063$ instance acak kecil ($n\le6$, paling banyak 8 sisi), nilai LP tidak pernah melebihi $\beta_k+1$. Pada $3563$ di antaranya diuji pula himpunan pemukul *bulat*: selalu ada himpunan berukuran paling besar $\beta_k+1$ yang mengenai semua sertifikat yang ditemukan. Sertifikat dikumpulkan dari realisasi yang disampel, jadi angka itu batas bawah bagi nilai sebenarnya. Yang diuji hanya keadaan awal, belum keadaan setelah sebagian sisi dikueri. Tidak adanya pelanggaran adalah dukungan, bukan bukti. Kode: `lp_cicalese_laber.py` dan `lp_cicalese_laber_lawan.py`.
+
+**Dugaan Q.3 (himpunan saksi).** Pada setiap keadaan yang belum pasti ada himpunan $W$ dengan $|W|\le\beta_r(N)+1$ yang mengenai setiap sertifikat. Bila benar:
+
+1. Lema 4.1 langsung memberi rasio $\beta_r+1$ untuk biaya kueri *sembarang*, bukan hanya satuan. Batas bawah Teorema 7 tetap berlaku, sehingga rasionya tepat.
+2. Bukti batas atas Teorema 7 menjadi jauh lebih pendek, tetapi kebaruannya bergeser: yang baru adalah parameter $\beta_r$, keberadaan $W$, dan batas bawahnya, bukan cara menghitung rasionya.
+3. Teorema 8 (batas peka $OPT$) tidak mengikuti cara ini dan tetap menjadi kontribusi tersendiri.
+
+**Yang sudah diketahui tentang $W=B\cup\{f\}$ dari algoritma Teorema 7 (sketsa, perlu ditelaah).** Untuk sertifikat berambang $\tau\le b$ atau $\tau\ge a$, himpunan ini selalu kena. Pada kasus tengah $b<\tau<a$, sertifikat dapat menghindarinya: seluruh $W$ dapat berada di dalam klaster dan terentang oleh elemen lain. Jadi $W$ harus dipilih lebih cermat, dan inilah inti pembuktian Q.3.
+
+**Langkah berikutnya:** buktikan atau patahkan Q.3. Mulailah dengan mendaftar semua $W$ minimum pada instance kecil yang gagal untuk $B\cup\{f\}$.

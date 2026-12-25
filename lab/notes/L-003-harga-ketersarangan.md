@@ -2,7 +2,7 @@
 
 - **Asal:** gagasan baru, dipicu oleh PB-024 (bilangan dominasi dan bilangan kromatik); bukan pengembangan graf flake
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Penguji (Teorema 1 sampai 9, Teorema 9', Lema D, Lema T, dan argumen tentang kerangka Lin dkk. lolos telaah; hanya tertahan oleh keputusan pemilik tentang naskah Lin dkk.)
+- **Tahap:** Matang (semua hasil lolos telaah; naskah lengkap Lin dkk. sudah dibaca pada 2026-12-25; menunggu penilaian gerbang pada kurasi)
 - **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8); 2026-12-24 pukul 14.32 WIB (penguji Teorema 6 sampai 8); 2026-12-24 pukul 17.32 WIB (penyusun Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 20.32 WIB (penguji Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 23.32 WIB (penyusun Teorema 9' dan percobaan $f_4$); 2026-12-25 pukul 02.32 WIB (penguji Teorema 9', uji eksploratif Q.1a)
 
 ## Masalah
@@ -35,7 +35,7 @@ Dalam bahasa algoritma, ini sama dengan selimut titik inkremental dengan urutan 
 
 - [Arutyunova dan Röglin, The Price of Hierarchical Clustering (ESA 2022)](https://arxiv.org/pdf/2205.01417) (dibaca lewat alat baca): memuat pernyataan teorema umum Lin dkk. Sifat sarang-$(\gamma,\delta)$: untuk solusi $C$ dan $D$ ada $C'$ yang serasi dengan $C$ dan $\mathrm{cost}(C')\le\gamma\,\mathrm{cost}(C)+\delta\,\mathrm{cost}(D)$. Algoritmanya memakai ambang ongkos geometrik $(2\gamma)^{t-i}$ dan memberi jaminan $4\gamma\delta$. Selimut titik tidak disebut.
 
-**Belum terbaca:** [Lin dkk., A General Approach for Incremental Approximation and Hierarchical Clustering](https://epubs.siam.org/doi/abs/10.1137/070698257) (halaman jurnal tidak terbuka). Abstrak seminar salah satu penulisnya hanya menyebut $k$-vertex cover sebagai kemungkinan perluasan. Ini rujukan wajib bagi penguji.
+- [Lin, Nagarajan, Rajaraman, Williamson, A General Approach for Incremental Approximation and Hierarchical Clustering (SIAM J. Comput. 39(8), 2010)](https://doi.org/10.1137/070698257) (naskah lengkap dari pemilik; Bagian 1, 2, 3.4, dan 6 dibaca): lihat bagian "Pembacaan Lin dkk."
 
 **Celah.** Pada tesis McAulay, rasio untuk graf umum hanya diketahui berada di antara $3/2$ dan 2. Teorema 1 dan 2 menutup selang itu: supremumnya tepat 2, dan untuk $m$ taraf tepat $\rho_m$. Pada artikel yang diperiksa, rasio tepat selimut titik bulat yang tersarang pada graf umum sebagai fungsi banyaknya taraf belum dibahas. Kajian selimut pada graf fuzzy yang dibuka juga tidak memberi jaminan mutu serentak pada semua potongan-$\alpha$.
 
@@ -328,6 +328,17 @@ Pertanyaannya: adakah strategi pecahan dengan konstanta di bawah 2 untuk semua $
 Celah antara batas bawah dan atas bidang potong sekitar $0.013$ pada setiap baris. UB naik ketika $q\to1$, sedangkan $q\cdot$UB berkisar di sekitar 2. Strategi berkeadaan jelas lebih baik daripada strategi satu rata-rata (yang memberi nilai di atas 2), tetapi **tidak ada bukti, bahkan bukti numerik yang meyakinkan**, bahwa konstanta di bawah 2 tercapai. Data ini sejalan dengan dugaan bahwa $\lim f_m=2$, tetapi juga belum menyingkirkan limit sedikit di bawah 2.
 
 *Arti bagi rencana.* Langkah 2 sudah memakai dua sesi tanpa kemajuan terbukti. Sesuai titik keputusannya, naskah sebaiknya hanya memuat selang $1.5988\le\lim f_m\le2$ dan nilai kecil $f_2,f_3$ serta batas bawah untuk $m\le10$, dengan Q.1 dan Q.1a sebagai pertanyaan terbuka. Kode: `lab/code/L-003/strategi_berkeadaan/` (kompilasi `gcc -O3 -fopenmp -shared -fPIC da.c -o da.so`, lalu misalnya `python3 em.py 1.07 280 60 1:301:9 8:31:7`).
+
+## Pembacaan Lin dkk. (2010), 2026-12-25
+
+Naskah lengkap diberikan pemilik. Yang dibaca: pendahuluan, kerangka umum (Bagian 2), masalah selimut (Bagian 3.4), dan penutup (Bagian 6).
+
+- **Kerangkanya memang mencakup masalah ini.** Dengan manfaat $\mathrm{ben}(D)=\max\{j: D\text{ menyelimuti }G_j\}$, selimut titik tersarang memenuhi augmentasi-$(1,1)$, seperti Lema 3.17 mereka untuk selimut himpunan. Teorema 2.3 lalu memberi rasio $4$ (deterministik) dan $e$ (acak).
+- **Contoh selimut titik mereka berbeda.** Teorema 3.19 membahas *incremental $k$-vertex cover*: graf tetap, manfaatnya banyak sisi terselimuti, dan sisi mana yang diselimuti boleh dipilih. Di sini urutan sisinya ditetapkan oleh derajat keanggotaan. Rasio mereka $4$, atau $8$ dalam waktu polinomial.
+- **Catatan penutup yang wajib dikutip.** Bagian 6 menyebut bahwa cara primal-dual baku memberi rasio 2 untuk selimut titik tak berbobot, lebih baik daripada kerangka umum mereka. Jadi batas atas 2 **bukan** hal baru. Mereka juga menyatakan bahwa rasio terbaik untuk setiap masalah yang dibahas belum diketahui.
+- **Tidak ditemukan** pada bagian yang dibaca: ketergantungan pada banyak taraf, konstanta $\rho_m$, sifat S, atau contoh yang menunjukkan bahwa 2 tajam. Pencarian kata *vertex cover* pada seluruh naskah hanya menemukan tempat-tempat di atas.
+
+**Kesimpulan.** Argumen A bertahan: Teorema 1 (untuk $m\ge3$) dan Teorema 2 tidak mengikuti kerangka itu. Syarat sesi 14.32 WIB terpenuhi. Pada naskah, batas 2 harus dirujuk ke cara primal-dual, dan yang diklaim baru adalah nilai tepat $\rho_m$, ketajaman 2, dan versi pecahan. Tahap naik ke Matang. Kurasi berikutnya tetap perlu mencari ulang pendahulu dan menilai keenam syarat gerbang.
 
 ## Uji Komputasi
 

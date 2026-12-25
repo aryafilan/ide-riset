@@ -27,7 +27,12 @@ Semua dibaca lewat alat baca halaman, bukan naskah penuh baris demi baris.
 - [Coloring Chains for Compression with Uncertain Priors (2017)](https://arxiv.org/pdf/1707.03132): rantai himpunan sebagai titik graf; objeknya lain.
 - [A Resolution of the de Bruijn–Erdős Consecutive-Gap Problem (2026)](https://arxiv.org/pdf/2609.07196): pembagian lingkaran bertahap; kemungkinan alat untuk Q.1, bukan pendahulu.
 
-**Tidak terbaca:** Muñoz dkk., *Coloring fuzzy graphs* (ResearchGate menolak). Ini rujukan dasar pewarnaan graf fuzzy dan wajib dibaca penguji.
+- [Muñoz, Ortuño, Ramírez, Yáñez, Coloring Fuzzy Graphs (Omega 33(3), 2005)](https://doi.org/10.1016/j.omega.2004.04.006) (naskah lengkap dari pemilik; Bagian 1, 2, dan 4 dibaca, Bagian 3 sebagian): rujukan dasar. Bilangan kromatik fuzzy dibentuk dari $\chi_\alpha$ setiap potongan, dan setiap potongan boleh diwarnai dengan algoritma apa pun secara terpisah. Keserasian antarpotongan tidak disyaratkan. Pendekatan kedua, pewarnaan-$(d,f)$, memakai satu pewarnaan dengan jarak warna.
+- [Lin dkk., A General Approach for Incremental Approximation and Hierarchical Clustering (2010)](https://doi.org/10.1137/070698257) (naskah lengkap dari pemilik; Bagian 1, 2, 3.4, dan 6 dibaca): kerangka rantai solusi pada poset, termasuk urutan penghalusan untuk klaster. Pewarnaan tidak dibahas pada bagian yang dibaca.
+
+**Contoh motivasi dari Muñoz dkk.** Pada Tabel 1 mereka (lampu lalu lintas), pewarnaan taraf $l$ adalah $\{AB,AD\},\{CB,CD\},\{DB\}$, sedangkan taraf $m$ adalah $\{AB,CB,DB\},\{CD\},\{AD\}$. Kelas $\{CB,CD\}$ pada taraf yang lebih padat terbelah pada taraf yang lebih jarang. Jadi pewarnaan pada contoh asalnya sendiri tidak tersarang.
+
+**Kaitan dengan kerangka Lin dkk.** Pewarnaan tersarang adalah rantai pada poset penghalusan, dengan manfaat berupa taraf tertinggi yang terwarnai sah. Bila pewarnaan memiliki augmentasi-$(\gamma,\delta)$ dengan konstanta tetap, harganya paling besar $4\gamma\delta$. Teorema 1 (sudah pada $m=2$) menunjukkan harganya tak terbatas. Jadi sifat augmentasi itu tidak berlaku untuk pewarnaan. Ini cara yang baik untuk menempatkan hasilnya pada literatur.
 
 **Celah.** Pada artikel yang diperiksa, pewarnaan semua potongan yang saling memperhalus, beserta batas rasionya, belum dibahas.
 
@@ -113,7 +118,7 @@ Kode di `lab/code/L-004/`; `pip install python-sat` diperlukan untuk dua skrip S
 
 ## Rencana
 
-1. Telaah Teorema 1 sampai 5 pada sesi lain. Baca Muñoz dkk. dan cari pendahulu dengan istilah *consistent*, *refining*, *filtration*, serta *incremental clique cover*.
+1. Telaah Teorema 1 sampai 5 pada sesi lain. Cari pendahulu dengan istilah *consistent*, *refining*, *filtration*, serta *incremental clique cover*.
 2. Q.1: buktikan $c^*<2$. Jalur: ganti pembagian dua serentak dengan pembagian bertahap, lalu buktikan syarat pasangan cukup untuk semua klaster bertingkat (integralitas aliran). **Titik keputusan:** bila kecukupan gagal pada instance lebih besar, laporkan selang dan nilai kecil.
 3. Q.2: cari keluarga selang yang harganya tak terbatas, atau skema konstan. **Titik keputusan:** dua sesi tanpa kemajuan berarti batas $O(\log)$ dipertahankan.
 4. Rapatkan konstanta Teorema 1 untuk $m=3$ dengan menyisipkan $t$ seperti Teorema 2.

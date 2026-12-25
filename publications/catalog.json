@@ -491,7 +491,7 @@
           "plan": [
             "Tulis ulang karakterisasi partisi. Untuk ambang $\\tau$, kerutkan sisi dengan $u_e<\\tau$ dan pertahankan sisi dengan $l_e<\\tau$. Partisi menjadi $k$ bagian mungkin terjadi tepat bila, untuk suatu $\\tau$, setiap bagiannya terhubung pada graf hasil kerutan itu. Status pasangan titik lalu mengikuti jarak pada graf tersebut, sedangkan status himpunan titik menjadi masalah pohon Steiner.",
             "Rapikan bukti rasio dalam bahasa matroid. Batas bawahnya memakai $\\beta_k$ sisi berselang $(0,2)$ dan satu sisi berselang $(1,3)$. Batas atasnya memakai uji kepastian $a<b$, dengan $a$ bobot elemen ke-$r$ menurut batas atas dan $b$ bobot elemen ke-$(r+1)$ menurut batas bawah. Setiap putaran mengueri satu ikatan dan paling banyak satu sisi lain. Sisi di dalam klaster dihitung lewat sirkuit fundamental, dan sisi silang selalu berada pada sertifikat.",
-            "Baca lengkap artikel Cicalese dan Laber tentang rasio fungsi berbiaya, serta bagian akhir artikel Merino dan Soto. Titik keputusan: bila salah satunya sudah mencakup kepastian flat, alihkan kontribusi utama ke batas $OPT+\\beta_k\\min\\{OPT,n-k\\}$ dan ketajamannya.",
+            "Buktikan atau patahkan dugaan himpunan saksi: pada setiap keadaan yang belum pasti ada paling banyak $\\beta_k+1$ sisi yang mengenai semua sertifikat. Dugaan ini bertahan pada $3563$ instance acak kecil. Bila benar, kerangka Cicalese dan Laber memberi rasio tepat $\\beta_k+1$ untuk biaya kueri sembarang. Baca juga bagian akhir artikel Merino dan Soto. Titik keputusan: bila salah satu karya itu sudah mencakup kepastian flat, alihkan kontribusi utama ke batas $OPT+\\beta_k\\min\\{OPT,n-k\\}$ dan ketajamannya.",
             "Selidiki algoritma acak. Mulailah dengan menghitung nilai permainan pada contoh batas bawah, lalu cari rumus dalam $\\beta_k$. Batasi upaya ini; bila gagal, nyatakan sebagai masalah terbuka.",
             "Cari batas per instance yang dapat dihitung, karena $\\beta_k$ NP-sukar dan dapat besar pada graf padat. Calon pertamanya adalah ukuran ikatan yang benar-benar dipilih algoritma.",
             "Uji pada citra dan data klaster baku. Pembandingnya algoritma pohon merentang minimum yang berhenti begitu partisi pasti, dan heuristik yang hanya mengueri sisi penentu $a$ dan $b$. Semua metode memakai uji berhenti yang sama. Laporkan juga kasus ketika heuristik menang.",
@@ -499,6 +499,11 @@
           ],
           "gap": "Pada artikel yang diperiksa, bobot selang dikaitkan dengan kepastian sisi atau basis. Kepastian partisi titik hasil single linkage belum dibahas, baik kompleksitasnya maupun rasio kuerinya. Rasio $2$ untuk basis tidak dapat dialihkan, karena sertifikat partisi dapat jauh lebih kecil. Bila semua sisi di dalam klaster pasti lebih ringan daripada semua sisi silang, sertifikat partisinya kosong, sedangkan sertifikat pohonnya dapat sebesar apa pun.",
           "nearest_works": [
+            {
+              "title": "On the Competitive Ratio of Evaluating Priced Functions (Cicalese dan Laber, 2011)",
+              "url": "https://doi.org/10.1145/1970392.1970393",
+              "difference": "Kerangka umum rasio untuk biaya sembarang lewat program linear atas sertifikat minimal, dengan batas berupa ukuran sertifikat terbesar. Klaster dan matroid tidak ditemukan pada naskahnya, dan batas umum itu dapat jauh lebih besar daripada $\\beta_k+1$."
+            },
             {
               "title": "Query-Competitive Algorithms for Cheapest Set Problems under Uncertainty (Erlebach, Hoffmann, dan Kammer, 2014)",
               "url": "https://www.cs.le.ac.uk/people/te17/papers/mfcs2014.pdf",
@@ -541,18 +546,18 @@
             }
           ],
           "target_result": "Rasio tepat $\\beta_k+1$, batas atas $OPT+\\beta_k\\min\\{OPT,n-k\\}$ beserta keluarga yang mencapainya, dan peta kompleksitas untuk kepastian pasangan serta himpunan titik. Status saat ini: semuanya sudah memiliki bukti tertulis yang telah ditelaah ulang, dan perlu diperiksa pemilik sebelum menjadi naskah. Hasil berikut hanya bersifat komputasi. Batas atas itu tidak dilanggar pada lebih dari satu juta instance kecil graf dan matroid. Pada citra sintetis $9\\times9$ dan data $24$ titik ($k=3$, $120$ ulangan untuk tiap pengaturan), rata-rata kueri algoritma ini adalah $2.5$ sampai $22.3$. Heuristik dua sisi memerlukan $3.2$ sampai $30.3$, dan algoritma pohon merentang minimum $16.8$ sampai $92.6$. Heuristik dua sisi menang pada $6\\%$ sampai $45\\%$ kasus, tetapi tidak memiliki jaminan: pada lintasan dengan $m$ sisi dan $\\beta_k=1$, heuristik itu dapat memakai $m$ kueri padahal $OPT=1$.",
-          "risk": "Nilai $\\beta_k$ dapat besar pada graf padat, sehingga jaminan kasus terburuknya lemah untuk data nyata. Uji komputasinya baru memakai data sintetis kecil. Naskah lengkap Cicalese dan Laber belum terbaca, sehingga kedekatannya dengan arah ini baru dinilai lewat artikel yang mengutip hasilnya. Biaya kueri yang tidak seragam belum dicakup. Karakterisasi partisi dan status pasangan titik tergolong mudah, sehingga nilai artikel bertumpu pada teorema rasio. Bila teorema itu ternyata sudah tercakup karya lain, versi ambang tetap, hasil kesukaran, dan perlakuan fuzzy masih dapat ditulis sebagai artikel yang lebih sederhana.",
+          "risk": "Nilai $\\beta_k$ dapat besar pada graf padat, sehingga jaminan kasus terburuknya lemah untuk data nyata. Uji komputasinya baru memakai data sintetis kecil. Kerangka program linear Cicalese dan Laber berlaku untuk fungsi apa pun. Batas umumnya, yaitu ukuran sertifikat minimal terbesar, jauh lebih lemah di sini: pada suatu keluarga lintasan nilainya tak terbatas, sedangkan $\\beta_k+1=2$. Namun nilai program linearnya sendiri mungkin sama dengan $\\beta_k+1$. Bila demikian, batas atas rasio dapat diturunkan lebih singkat dari kerangka itu, dan kebaruannya bertumpu pada parameter $\\beta_k$, batas bawahnya, serta batas yang peka terhadap $OPT$. Biaya kueri yang tidak seragam belum dicakup. Karakterisasi partisi dan status pasangan titik tergolong mudah, sehingga nilai artikel bertumpu pada teorema rasio. Bila teorema itu ternyata sudah tercakup karya lain, versi ambang tetap, hasil kesukaran, dan perlakuan fuzzy masih dapat ditulis sebagai artikel yang lebih sederhana.",
           "venues": [],
           "detail_level": "lengkap",
-          "checked": "2026-12-24",
+          "checked": "2026-12-25",
           "origin": "agent",
           "status": "open",
           "idea_id": null,
           "created": "2026-12-24",
-          "updated": "2026-12-24"
+          "updated": "2026-12-25"
         }
       ],
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     {
       "id": "PB-029",
