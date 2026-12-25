@@ -2,8 +2,8 @@
 
 - **Asal:** Q.4 pada [L-003](L-003-harga-ketersarangan.md); gagasan baru
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Matang (Teorema 1 sampai 6 lolos telaah; Teorema 7 dan 8 terbukti pada sesi 20.32 WIB dan menunggu telaah sesi lain)
-- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Teorema 6); 2026-12-25 pukul 20.32 WIB (penguji Teorema 6, penyusun Teorema 7 dan 8)
+- **Tahap:** Matang (Teorema 1 sampai 8 lolos telaah; Teorema 9 terbukti pada sesi 23.32 WIB dan menunggu telaah sesi lain)
+- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Teorema 6); 2026-12-25 pukul 20.32 WIB (penguji Teorema 6, penyusun Teorema 7 dan 8); 2026-12-25 pukul 23.32 WIB (penguji Teorema 7 dan 8, penyusun Teorema 9)
 
 ## Masalah
 
@@ -133,7 +133,7 @@ Tulis $x_i=\chi_i/\chi_{i-1}\ge1$ dengan $\chi_0=1$, sehingga $\prod x_i=N$. Amb
 
 **Yang perlu diperiksa penguji.** (i) Klaim satu sel per pasangan kelas dan riwayat. (ii) Pergantian tipe hanya terjadi tepat setelah tipe $j-1$. (iii) Kasus $\chi_1=1$, yaitu $G_1$ tanpa sisi, pada batas atas. (iv) Klik tambahan untuk $N$ sembarang.
 
-### Teorema 7 (batas profil). Terbukti pada sesi 2026-12-25 pukul 20.32, menunggu telaah
+### Teorema 7 (batas profil). Lolos telaah 2026-12-25 pukul 23.32 WIB
 
 *Misalkan $2\le n_1\le\dots\le n_m$ bilangan bulat dan $V=\prod_{i=1}^m[n_i]$. Pada $G_j$, titik $p$ dan $q$ bertetangga bila $p_i\ne q_i$ untuk semua $i\ge j$. Maka $\chi_j=n_j$. Misalkan pula untuk setiap $2\le j\le m$*
 $$\textbf{(S)}\qquad\sum_{\substack{i\ne i'\\ j-1\le i,i'\le m-1}}\frac1{n_in_{i'}}\le\frac1{n_{j-1}}.$$
@@ -162,7 +162,7 @@ Syarat (S) selalu benar untuk $m=2$ (jumlahnya kosong) dan $m=3$ (karena $n_2\ge
 
 **Kecocokan dengan skema.** Skema $m$ kelompok pada Teorema 6 dengan $s_1=Rn_1$ dan $s_i=R(\frac{n_i}{n_{i-1}}-1)$ membuat jumlah pertamanya tepat $R$ pada setiap taraf, dengan $R=n_m/\big(n_1+\sum_{j\ge2}(\frac{n_j}{n_{j-1}}-1)\big)$. Ini **sama** dengan batas bawah di atas. Selisihnya hanya jumlah kedua dan pembulatan. Untuk $m=2$ batas bawahnya $n/(a+n/a-1)$, sejalan dengan Teorema 2. Batas bawah Teorema 6 juga mengikuti Teorema 7 dengan bukti yang lebih pendek.
 
-### Teorema 8 (harga terburuk tanpa batas banyak taraf). Terbukti pada sesi 2026-12-25 pukul 20.32, menunggu telaah
+### Teorema 8 (harga terburuk tanpa batas banyak taraf). Lolos telaah 2026-12-25 pukul 23.32 WIB
 
 *Misalkan $P(N)$ supremum harga atas semua graf fuzzy dengan $\chi_m=N$ dan banyak taraf sembarang. Maka*
 $$P(N)=(1+o(1))\frac N{\ln N}.$$
@@ -188,6 +188,31 @@ Jadi harganya paling besar $(1+\delta)(1+o_\delta(1))N/\ln N$. Ambil $N\to\infty
 - Untuk $(a,m)=(2,3)$ batas bawahnya naik dari $8/7$ menjadi $2$, tetap sejalan dengan hasil SAT $9/4\le P\le3$.
 
 **Yang perlu diperiksa penguji.** (i) Kasus kedua pada Lema, terutama $i'\ne i$ dan penggunaan (S). (ii) Pemetaan satu-satu pada bagian "Banyaknya". (iii) Penjumlahan Abel memerlukan $w_j$ tidak naik dan $k_j$ tidak turun; bila $k_j<k_{j-1}$, barisan itu bukan penghalusan. (iv) Pengelompokan taraf pada batas atas dan jumlah kedua untuk taraf $l\ge q$.
+
+### Teorema 9 (rumus seragam untuk semua $m$; Dugaan 3). Terbukti pada sesi 2026-12-25 pukul 23.32, menunggu telaah
+
+*Tulis $T_m(N)=\dfrac N{1+m(N^{1/m}-1)}$. Bila $N\to\infty$, maka $P_m(N)=(1+o(1))\,T_m(N)$ seragam untuk **semua** $m\ge1$.*
+
+Teorema 6 adalah kasus $m$ tetap, dan Teorema 8 adalah limit $m/\ln N\to\infty$. Di antaranya ada peralihan pada $m\asymp\ln N$: bila $m/\ln N\to c>0$, harga terburuknya $\sim\dfrac{1}{c(e^{1/c}-1)}\cdot\dfrac N{\ln N}$.
+
+**Fakta awal.** (a) $p\mapsto p(y^{1/p}-1)$ tidak naik untuk $y>0$ dan limitnya $\ln y$. Jadi $T_m$ tidak turun terhadap $m$, $T_m\ge1$, dan $T_m\le N/(1+\ln N)$. (b) $P_m$ tidak turun terhadap $m$, karena taraf boleh diulang.
+
+*Bukti batas atas.* Tetapkan $\delta\in(0,1]$ dan kelompokkan taraf seperti pada Teorema 8 dengan ongkos faktor $1+\delta$. Sisanya $\chi_1<\dots<\chi_\mu=N$ dengan $\mu\le m$, $\chi_{j+2}>(1+\delta)\chi_j$, dan $K=K_\delta$. Bila $\mu=1$, harganya paling besar $1+\delta$. Misalkan $\mu\ge2$, $a=N^{1/\mu}$, $D=1+\mu(a-1)$, $T=N/D\le T_m(N)$, dan $\varepsilon=1/\ln N$. Karena $\mu=O_\delta(\ln N)$, ada $c_\delta>0$ dengan $a\ge1+c_\delta$. Selain itu $T\ge T_2(N)\ge\frac12\sqrt N$, jadi $\varepsilon T\to\infty$.
+
+1. *Pemotongan.* Misalkan $q\ge2$ indeks terbesar dengan $\chi_{q-1}/\chi_1\le\varepsilon T$. Pakai kelompok $1,\dots,q$ dengan $s_1\le R_q\chi_1+1$, $s_i\le R_q(x_i-1)+1$, $x_i=\chi_i/\chi_{i-1}$, dan $R_q=N/D_q$, $D_q=\chi_1+\sum_{i=2}^q(x_i-1)$. Jumlah pertama paling besar $R_q+1+K$. Jumlah kedua pada taraf $l\ge1$ paling besar $K\chi_{q-1}/\chi_l\le K\varepsilon T$. Keduanya $R_q+o_\delta(T)$. Syarat pemotongan memakai $\chi_{q-1}/\chi_1$, bukan $\chi_{q-1}$ seperti pada Teorema 8. Tanpa pembagian itu, kasus $\mu=2$ gagal.
+2. *Bila $q=\mu$.* Rata-rata aritmetika dan geometri memberi $D_q=1+\sum_{i\le\mu}(x_i-1)\ge D$ dengan $x_1=\chi_1$, jadi $R_q\le T$.
+3. *Bila $q<\mu$.* Maka $\mu\ge3$ dan $\prod_{i=2}^qx_i=\chi_q/\chi_1>\varepsilon T\ge\varepsilon a^{\mu-1}/\mu$, karena $D\le\mu a$. Banyak faktornya paling besar $\mu-2$. Menurut (a),
+$$D_q\ge(\mu-2)(az-1),\qquad z=\Big(\frac{\varepsilon a}\mu\Big)^{1/(\mu-2)}.$$
+   - $\mu\le\sqrt{\ln N}$: di sini $a\ge e^{\sqrt{\ln N}}$, jadi $\varepsilon a/\mu\to\infty$ dan $z\ge1$. Nisbah $D_q/D$ paling sedikit $(1-\frac2\mu)z-o(1)$. Untuk $\mu$ terbatas $z\to\infty$; untuk $\mu$ besar $1-\frac2\mu\to1$. Jadi $D_q\ge(1-o(1))D$.
+   - $\mu>\sqrt{\ln N}$: di sini $\ln z\ge-\frac{\ln\mu+\ln\ln N}{\mu-2}\to0$. Karena $a\ge1+c_\delta$, $\frac{az-1}{a-1}\ge1-o_\delta(1)$. Selain itu $D\sim\mu(a-1)$, karena $D\ge1+\ln N$. Jadi $D_q\ge(1-o_\delta(1))D$.
+
+Dengan demikian harganya paling besar $(1+\delta)(1+o_\delta(1))T_m(N)$, seragam terhadap $m$. Ambil $N\to\infty$, lalu $\delta\to0$. $\square$
+
+*Bukti batas bawah.* Untuk $m=1$ kedua ruas sama dengan $1$. Tetapkan $C\ge2$, tulis $e^{1/C}=1+\delta$ dan $B=4\big(\frac{1+\delta}\delta\big)^2$. Misalkan $2\le m\le C\ln N$, sehingga $a=N^{1/m}\ge1+\delta$. Misalkan $i_0$ indeks terkecil dengan $a^{i_0}\ge B$; untuk $N$ besar $i_0\le m$. Pakai Teorema 7 dengan $n_i=\lceil a^i\rceil$ untuk $i_0\le i\le m$. Syarat (S) berlaku seperti pada Teorema 8. Karena $n_i/n_{i-1}\le a+a^{-(i-1)}$, penyebutnya paling besar $1+m(a-1)+O_C(1)$: bila $i_0=1$ suku pertamanya paling besar $a+1$, dan bila $i_0>1$ maka $a<B$ sehingga suku pertamanya $O_C(1)$. Karena $1+m(a-1)\ge1+\ln N$, diperoleh $P_m(N)\ge(1-o_C(1))T_m(N)$. Untuk $m>C\ln N$ pakai (b) dengan $m'=\lfloor C\ln N\rfloor$. Hasilnya paling sedikit $(1-o_C(1))\frac{1}{C(e^{1/C}-1)}\cdot\frac N{\ln N}$, sedangkan $T_m\le N/(1+\ln N)$. Ambil $N\to\infty$, lalu $C\to\infty$. $\square$
+
+**Uji (`seragam_m.py seragam`).** Batas bawah Teorema 7 dibagi $T_m$ paling sedikit $0.999$ untuk semua $m\le\ln N$ yang dicoba pada $N=10^{12},10^{24},10^{48},10^{96}$. Skema terpotong pada 300 profil acak per pasangan $(N,m)$ memberi nisbah terhadap $T_m$ paling besar $1.31,\ 1.17,\ 1.10,\ 1.06$ untuk keempat $N$ itu; yang terburuk selalu pada $m$ sekitar $\ln N$. Nisbah turun menuju $1$ sesuai teorema, tetapi lambat. Pencuplikan ini bukan bukti batas atas.
+
+**Yang perlu diperiksa penguji.** (i) Pemakaian (a) dengan banyak faktor $q-1\le\mu-2$. (ii) Keseragaman pada batas kedua kasus $\mu$. (iii) Jumlah kedua untuk $l<q$ dan pembulatan $s_i$. (iv) Pemilihan $i_0$ bila $a$ sedikit di bawah $B$.
 
 ## Uji Komputasi
 
@@ -255,6 +280,25 @@ Hitungan pada kasus semua $x_i\ge T$ juga diperiksa: jumlah kedua paling besar $
 - [Batch Coloring of Graphs](https://arxiv.org/pdf/1610.02997): titik datang per kelompok dan warnanya tidak boleh diubah; yang dibandingkan hanya banyak warna akhir. Bukan pendahulu.
 Celah bertahan pada artikel yang diperiksa. Bukti Teorema 7 berkerabat dengan kestabilan keluarga berpotongan (Hilton–Milner), sehingga naskah perlu menyebut kaitan itu.
 
+## Telaah Penguji Teorema 7 dan 8 (2026-12-25, 23.32 WIB)
+
+Sesi ini tidak menyusun kedua teorema. Keempat butir yang diminta diperiksa, dan keduanya **lolos**.
+
+1. *Lema, kasus kedua.* Titik $p$ pada bagian utama berbeda dari $z$ pada koordinat $m$, jadi kesamaannya memang pada suatu $i\in[l,m-1]$. Dari $p_i=z_i\ne z^{(i)}_i$ diperoleh $i'\ne i$. Jumlah pada (S) dibaca atas pasangan **terurut** $(i,i')$; naskah perlu menyebutnya. Untuk $l=m-1$ jumlah itu kosong. Itu berarti kasus kedua mustahil, karena bagian utama tak kosong.
+2. *Pemetaan satu-satu.* Benar. Leluhur $W$ pada taraf $i'-1$ sama untuk $v_Z$ dan $v_{Z'}$, sehingga warna utamanya tidak mungkin sekaligus $c$ dan bukan $c$.
+3. *Penjumlahan Abel.* Bobot $1,1/n_1,\dots,1/n_{m-1}$ tidak naik. Batasnya hanya memakai $\sum_{i\le l}N_i\le k_l$, jadi kemonotonan $k_j$ tidak diperlukan.
+4. *Pengelompokan taraf.* Awal kelompok berikutnya melebihi $1+\delta$ kali awal kelompok kini dan tidak kurang dari $\chi$ teratas kelompok kini. Jadi $\chi_{j+2}>(1+\delta)\chi_j$ benar untuk nilai teratas. Untuk $l\ge q$ jumlah kedua kosong, dan jumlah pertama paling besar $R\chi_q/\chi_l+1+K_\delta$.
+5. *Batas bawah Teorema 8.* $n_l\le2N(1+\delta)^{-(m-l)}$ memberi konstanta $\frac{2(1+\delta)}\delta$, dan syarat $B\ge4(\frac{1+\delta}\delta)^2$ tepat cukup untuk (S). Pembulatan ke atas hanya menambah $O_\delta(1)$ pada penyebut.
+
+**Uji mandiri (`seragam_m.py mandiri`).** Kode baru yang ditulis langsung dari definisi memeriksa Lema, $\sum_{i\le l}N_i\le k_l$, ketaksamaan massa, dan kesimpulan Teorema 7 pada 3010 rantai acak dari tujuh profil. Tidak ada pelanggaran. Mode `acak` lama juga diulang tanpa pelanggaran.
+
+**Pencarian ulang pendahulu** dengan *refinement price*, *threshold graphs complete linkage non-metric*, dan *simultaneous coloring of nested graphs*. Dibuka:
+
+- [Hierarchical Colorings of Cographs](https://arxiv.org/pdf/1906.10031): pewarnaan hierarkis pada satu kograf menurut kopohonnya, selalu dengan $\chi(G)$ warna. Bukan rantai graf.
+- [Arutyunova dan Röglin, The Price of Hierarchical Clustering (Algorithmica, 2025)](https://link.springer.com/article/10.1007/s00453-025-01327-7): versi jurnal dari artikel yang sudah dirujuk. Ruangnya metrik dan buktinya memakai ketaksamaan segitiga. Naskah sebaiknya merujuk versi ini.
+
+Celah bertahan pada artikel yang diperiksa.
+
 ## Kurasi 2026-12-25 pukul 17.32 WIB
 
 **Ditahan.** Syarat 6 dinilai meragukan dengan Teorema 1 lama, karena konstantanya berselisih faktor $m^{m+1}$. Teorema 6 mengatasi kelemahan itu, tetapi belum ditelaah sesi lain (syarat 1 dan 3). Pencarian ulang dengan *refining colorings*, *nested partitions into independent sets*, dan *successive refinement* tidak menemukan pendahulu. Naskah memakai nama **pewarnaan berjenjang** (*refining colorings of a graph chain*) untuk menghindari benturan dengan Cook (2015). Bila Teorema 6 lolos, gagasan layak dinilai ulang pada kurasi berikutnya.
@@ -263,19 +307,20 @@ Celah bertahan pada artikel yang diperiksa. Bukti Teorema 7 berkerabat dengan ke
 
 - **Q.1 (konstanta relasi ekuivalensi fuzzy).** Tentukan $c^*$, supremum harga atas semua relasi kesamaan max-min. Yang diketahui: $6/5\le c^*\le2$ (batas bawah berbantuan komputer). **Dugaan 1:** $c^*<2$. Sketsa: aturan pembagian de Bruijn–Erdős ($x_k=\log_2(2k-1)$) memenuhi syarat pasangan pada limit ukuran besar dengan faktor sekitar $1.094$. Perhitungan ini belum ketat, hanya memakai syarat pasangan, dan mengabaikan pembulatan. Nilai kecil jelas melampauinya karena pembulatan.
 - **Q.2 (perlukah logaritma?).** Apakah harga pada Akibat 2 atau 3 terbatas oleh konstanta? **Dugaan 2:** untuk bidang Euklides harganya $O(1)$. Belum ada bukti maupun uji.
-- **Q.3.** Terjawab secara asimtotik oleh Teorema 6 untuk $m$ tetap, dan oleh Teorema 8 (menunggu telaah) untuk $m$ sembarang. **Dugaan 3:** $P_m(N)=(1+o(1))\,N/\big(1+m(N^{1/m}-1)\big)$ seragam untuk $1\le m\le\ln N$ bila $N\to\infty$. Rumus ini memuat kedua teorema sebagai kasus ujung, tetapi belum dibuktikan maupun diuji di antaranya. Nilai eksak untuk $N$ berhingga dan $m\ge3$ juga terbuka.
+- **Q.3.** Terjawab secara asimtotik oleh Teorema 6 ($m$ tetap), Teorema 8 (tanpa batas $m$), dan Teorema 9 (seragam untuk semua $m$; menunggu telaah). Dugaan 3 dengan demikian terbukti bila Teorema 9 lolos. Nilai eksak untuk $N$ berhingga dan $m\ge3$ masih terbuka.
 - **Q.4.** Apakah harga dapat dihampiri lebih baik daripada batas umum bila $C_j$ diketahui?
+- **Q.5 (harga per profil).** Misalkan profil $(\chi_1,\dots,\chi_m)$ ditetapkan. Apakah skema $m$ kelompok terbaik selalu berada dalam faktor konstan mutlak dari harga terburuk profil itu? **Dugaan 4:** ya. Batas bawahnya memakai Teorema 7 pada subbarisan taraf; taraf lain dilengkapi klik lepas supaya $\chi_j$-nya sesuai. Uji awal (`seragam_m.py profil`, 250 profil acak per $m\le4$ dan 120 untuk $m=5$, $N\le10^{12}$) memberi nisbah batas atas terhadap batas bawah paling besar $1.007,\ 1.478,\ 1.441,\ 1.311$ untuk $m=2,3,4,5$. Kasus terburuknya berbentuk $(2,\approx2\sqrt N,N)$. Ini hanya pencuplikan acak. Pencarian terarah belum dilakukan.
 
 ## Rencana
 
 1. ~~Telaah Teorema 1 sampai 5 pada sesi lain.~~ Selesai 2026-12-25 pukul 08.32 WIB; semuanya lolos.
 2. Q.1: buktikan $c^*<2$. Jalur: ganti pembagian dua serentak dengan pembagian bertahap, lalu buktikan syarat pasangan cukup untuk semua klaster bertingkat (integralitas aliran). **Titik keputusan:** bila kecukupan gagal pada instance lebih besar, laporkan selang dan nilai kecil.
 3. Q.2: cari keluarga selang yang harganya tak terbatas, atau skema konstan. **Titik keputusan:** dua sesi tanpa kemajuan berarti batas $O(\log)$ dipertahankan.
-4. ~~Rapatkan konstanta Teorema 1.~~ Teorema 6, 2026-12-25 pukul 17.32 WIB; lolos telaah pukul 20.32 WIB. Langkah berikutnya: telaah Teorema 7 dan 8 pada sesi lain.
+4. ~~Rapatkan konstanta Teorema 1.~~ Teorema 6, 2026-12-25 pukul 17.32 WIB; lolos telaah pukul 20.32 WIB. Teorema 7 dan 8 lolos telaah pukul 23.32 WIB. Langkah berikutnya: telaah Teorema 9 pada sesi lain, lalu uji Dugaan 4 dengan pencarian terarah.
 5. Uji pada data jadwal ujian baku berbobot konflik: skema Teorema 1, serakah Teorema 5, dan pewarnaan per taraf.
 6. Tulis naskah.
 
-**Kontribusi minimum:** Teorema 6, Teorema 2, dan Teorema 5; ditambah Teorema 7 dan 8 bila lolos telaah. **Jalan mundur:** bila Q.1 dan Q.2 buntu, naskah memuat dikotomi harga berpangkat dan harga logaritmik, ditambah nilai kecil untuk relasi ekuivalensi fuzzy.
+**Kontribusi minimum:** Teorema 6, Teorema 2, dan Teorema 5; ditambah Teorema 7 dan 8 (lolos telaah), dan Teorema 9 bila lolos telaah. **Jalan mundur:** bila Q.1 dan Q.2 buntu, naskah memuat dikotomi harga berpangkat dan harga logaritmik, ditambah nilai kecil untuk relasi ekuivalensi fuzzy.
 
 ## Risiko
 

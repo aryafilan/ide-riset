@@ -2,8 +2,8 @@
 
 - **Asal:** PB-028 (segmentasi citra dengan pohon merentang minimum)
 - **Bidang:** optimasi pada graf, algoritma, graf fuzzy
-- **Tahap:** Tampil sebagai PB-028-A01 (Teorema 1 sampai 9, Proposisi 10, Teorema 12, dan Akibat 13 lolos telaah; Proposisi 11 dan 14 menunggu telaah)
-- **Sesi:** 2026-12-23 pukul 20.32 WIB; 2026-12-23 pukul 23.32 WIB (penguji); 2026-12-24 pukul 02.32 WIB (penguji kedua); 2026-12-24 pukul 05.32 WIB (kurasi); 2026-12-25 pukul 07.00 WIB (pembacaan Cicalese dan Laber); 2026-12-25 pukul 11.32 WIB (penyusun Teorema 12); 2026-12-25 pukul 14.32 WIB (penguji Teorema 12)
+- **Tahap:** Tampil sebagai PB-028-A01 (Teorema 1 sampai 9, Proposisi 10, Teorema 12, Akibat 13, dan Proposisi 14 lolos telaah; Proposisi 11 menunggu telaah)
+- **Sesi:** 2026-12-23 pukul 20.32 WIB; 2026-12-23 pukul 23.32 WIB (penguji); 2026-12-24 pukul 02.32 WIB (penguji kedua); 2026-12-24 pukul 05.32 WIB (kurasi); 2026-12-25 pukul 07.00 WIB (pembacaan Cicalese dan Laber); 2026-12-25 pukul 11.32 WIB (penyusun Teorema 12); 2026-12-25 pukul 14.32 WIB (penguji Teorema 12); 2026-12-25 pukul 23.32 WIB (penguji Proposisi 14)
 
 ## Masalah
 
@@ -509,7 +509,7 @@ Graf dengan titik $1,\dots,5$, $k=2$, $r=3$. Sisi $14$ sudah dikueri dengan bobo
 
 Pada ambang tepat setelah $34'$, klaster $P'$ pada titik $1,2,3,4$ terentang oleh $14,24,34$ tanpa menyentuh $B$. Sisi sejajar membuat satu $f$ di luar $C$ tidak menolong. Jadi aturan Teorema 12 gagal mulai $r=3$ bila tidak modular, dan batas $r\le2$ pada cakupannya tidak dapat dinaikkan dengan aturan itu. Q.3 tetap benar di sini, misalnya dengan $\{12,24,24',34\}$. Hanya $f=25$, yang berada di $C$, yang menyelamatkan $B$. Kode: `contoh_leksikografis_r3.py`.
 
-## Proposisi 14 (sertifikat yang saling lepas). Terbukti, menunggu telaah
+## Proposisi 14 (sertifikat yang saling lepas). Terbukti, lolos telaah 2026-12-25 pukul 23.32
 
 *Pada setiap matroid tanpa loop, setiap $1\le r\le\mathrm{rank}(N)-1$, dan setiap keadaan yang belum pasti:*
 
@@ -523,6 +523,8 @@ Pada ambang tepat setelah $34'$, klaster $P'$ pada titik $1,2,3,4$ terentang ole
 *Butir 2.* Misalkan $j$ sertifikat dengan $\mathrm{rank}M_j=r$. Maka $\tau_j>a\ge b$ dan $P=C'$. Himpunan $\{l\le b\}$ berperingkat $r+1$, sehingga ada $f\notin C'$ dengan $l_f\le b$. Elemen ini belum dikueri dan berada di $A_j\setminus P\subseteq Q_j$. Jadi paling banyak ada satu sertifikat jenis ini, dan ia berambang terbesar. Untuk sertifikat lain, misalkan $M$ himpunan $M_j$ yang terbesar. Peringkatnya kurang dari $r$, sehingga ada hiperbidang $H$ dari $P$ yang memuat $M$. Setiap $T_j$ harus memuat elemen $P\setminus H$. Himpunan $T_j$ saling lepas, sehingga banyaknya paling besar $|P\setminus H|\le\beta_r$.
 
 *Ketajaman.* Pada batas bawah Teorema 7, setiap elemen $F'\setminus F$ sendirian adalah sertifikat bila dijawab $0.5$, dan $\{f\}$ adalah sertifikat bila dijawab $2.5$. Semuanya saling lepas dan banyaknya $\beta_r+1$. $\square$
+
+**Telaah (2026-12-25, 23.32 WIB): lolos.** Tiga hal kecil perlu ditulis eksplisit. (i) $T_j$ dipilih di dalam $P_j$, sehingga pada butir 2 elemen $T_j$ di luar $H$ memang berada di $P\setminus H$. (ii) Elemen $f$ belum dikueri: bila sudah, $u_f=l_f\le b\le a<\tau_j$ sehingga $f\in M_j\subseteq P$, padahal $f\notin C'$. (iii) Elemen $f$ yang sama dimuat oleh semua sertifikat dengan $\mathrm{rank}M_j=r$, dan inilah alasan paling banyak ada satu; urutan ambang tidak diperlukan. Telaah ini hanya memeriksa bukti; tidak ada uji komputasi baru.
 
 **Arti.** Himpunan saksi terkecil tidak mungkin lebih kecil daripada banyak sertifikat yang saling lepas. Q.3 menyatakan batas yang sama, $\beta_r+1$, juga berlaku untuk himpunan saksi. Proposisi 14 adalah sisi dualnya yang bulat, dan berlaku tanpa syarat modular. Proposisi ini **tidak** membuktikan Q.3 maupun rasio untuk biaya sembarang.
 
@@ -560,7 +562,7 @@ Naskah Megow, Meißner, dan Skutella (versi 2015 dan 2017) tidak terbuka karena 
 
 ### Langkah berikutnya
 
-1. Telaah Proposisi 14 pada sesi lain.
+1. ~~Telaah Proposisi 14 pada sesi lain.~~ Lolos 2026-12-25 pukul 23.32 WIB.
 2. Coba bentuk pecahan untuk $r=3$ lebih dahulu, dengan butir 1 Proposisi 14 sebagai alat. Bila gagal, cari $W$ tanpa $f$ pada $r=3$, yang belum punya penyangkal.
 3. **Titik keputusan:** sesi ini adalah sesi pertama tanpa bukti pada kasus tak modular. Satu sesi lagi tanpa kemajuan berarti Q.3 ditulis sebagai pertanyaan terbuka.
 4. ~~Tambahkan Akibat 13 pada PB-028-A01.~~ Selesai pada kurasi 2026-12-25 pukul 17.32 WIB.
