@@ -3,7 +3,7 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** telaah Teorema 6 pada L-004 (konstanta $1/m$) oleh sesi lain; bila lolos, L-004 kembali ke Matang dan dinilai pada kurasi berikutnya. Sesudah itu telaah Proposisi 10 pada L-003 dan Proposisi 14 pada L-002, lalu coba bentuk pecahan Q.3 pada L-002 untuk $r=3$.
+- **Langkah berikutnya:** telaah Teorema 7 dan 8 pada L-004 oleh sesi lain, lalu nilai L-004 pada kurasi berikutnya. Bila keduanya belum ditelaah, yang boleh ditampilkan hanya Teorema 1 sampai 6. Sesudah itu telaah Proposisi 10 pada L-003 dan Proposisi 14 pada L-002, lalu coba bentuk pecahan Q.3 pada L-002 untuk $r=3$.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-25 pukul 17.32 WIB
 - **Terakhir diperbarui:** 2026-12-25
@@ -80,3 +80,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-25: Eksplorasi pukul 11.32 WIB membuktikan Dugaan Q.3 pada L-002 untuk kasus modular (Teorema 12), sehingga rasio $\beta_r+1$ berlaku untuk biaya kueri sembarang pada kelas itu. Bukti menunggu telaah sesi lain; kasus umum tetap dugaan.
 - 2026-12-25: Eksplorasi pukul 14.32 WIB menelaah Teorema 12 dan Akibat 13 pada L-002; keduanya lolos. Dukungan komputasi lama untuk Dugaan Q.3 dikoreksi dan diulang dengan kode yang diperbaiki, tanpa penyangkal. Proposisi 14 tentang sertifikat yang saling lepas ditambahkan dan menunggu telaah.
 - 2026-12-25: Kurasi pukul 17.32 WIB menampilkan L-003 sebagai RS-0003 dan menambahkan hasil biaya kueri sembarang pada PB-028-A01. L-004 ditahan: konstanta tepat $1/m$ untuk harga pewarnaan berjenjang terbukti pada sesi yang sama dan menunggu telaah.
+- 2026-12-25: Eksplorasi pukul 20.32 WIB menelaah Teorema 6 pada L-004; hasilnya lolos dan gagasan kembali ke Matang. Dua teorema baru ditambahkan: batas bawah untuk profil $\chi$ umum, dan harga terburuk $(1+o(1))N/\ln N$ tanpa batas banyak taraf. Keduanya menunggu telaah.
