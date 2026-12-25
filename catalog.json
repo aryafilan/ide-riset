@@ -111,6 +111,44 @@
       "checked": "2026-12-25",
       "created": "2026-12-25",
       "updated": "2026-12-25"
+    },
+    {
+      "id": "RS-0004",
+      "title": "Harga Pewarnaan Berjenjang pada Semua Potongan-$\\alpha$ Graf Fuzzy",
+      "slug": "harga-pewarnaan-berjenjang",
+      "path": "ideas/RS-0004-harga-pewarnaan-berjenjang.md",
+      "summary": "Pewarnaan terbaik pada tiap potongan-$\\alpha$ umumnya tidak serasi. Berapa banyak warna tambahan yang diperlukan bila pewarnaan taraf berikutnya hanya boleh memecah kelas warna yang ada?",
+      "object": "Rantai graf $G_1\\subseteq\\dots\\subseteq G_m$ dari potongan-$\\alpha$ graf fuzzy, beserta barisan pewarnaan yang saling memperhalus.",
+      "importance": "Jadwal yang dapat diperketat tanpa menggabungkan kembali slot yang sudah terpisah memerlukan pewarnaan yang serasi pada semua taraf. Ongkos keserasian itu belum dibahas pada artikel yang diperiksa.",
+      "potential": "Rumus harga terburuk $(1+o(1))N/(1+m(N^{1/m}-1))$ untuk semua banyak taraf $m$ dengan $N=\\chi_m$, rumus untuk setiap profil sampai faktor $1+1/\\chi_1$, dan harga logaritmik atau konstan pada kelas terstruktur.",
+      "contribution": "Mempertemukan pewarnaan graf fuzzy dengan kajian harga hierarki, tanpa ketaksamaan segitiga dan dengan banyak kelas sebagai ongkos.",
+      "exploration": [
+        "Konstanta tepat untuk setiap profil",
+        "Konstanta untuk relasi ekuivalensi fuzzy",
+        "Perlunya faktor logaritma pada kelas terstruktur"
+      ],
+      "related": [
+        "RS-0003"
+      ],
+      "tags": [
+        "pewarnaan graf",
+        "potongan-alfa",
+        "graf fuzzy",
+        "perhalusan partisi",
+        "algoritma hampiran"
+      ],
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "fuzzy",
+        "kombinatorika"
+      ],
+      "status": "ready",
+      "labels": [],
+      "checked": "2026-12-26",
+      "created": "2026-12-26",
+      "updated": "2026-12-26"
     }
   ]
 }

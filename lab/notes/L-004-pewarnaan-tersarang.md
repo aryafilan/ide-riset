@@ -2,8 +2,8 @@
 
 - **Asal:** Q.4 pada [L-003](L-003-harga-ketersarangan.md); gagasan baru
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Matang (Teorema 1 sampai 9 lolos telaah; Teorema 10 terbukti pada sesi 2026-12-26 pukul 02.32 WIB dan menunggu telaah sesi lain)
-- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Teorema 6); 2026-12-25 pukul 20.32 WIB (penguji Teorema 6, penyusun Teorema 7 dan 8); 2026-12-25 pukul 23.32 WIB (penguji Teorema 7 dan 8, penyusun Teorema 9); 2026-12-26 pukul 02.32 WIB (penguji Teorema 9, penyusun Teorema 10)
+- **Tahap:** Tampil sebagai [RS-0004](../../ideas/RS-0004-harga-pewarnaan-berjenjang.md) (Teorema 1 sampai 10 lolos telaah; Proposisi 11 menunggu telaah sesi lain)
+- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Teorema 6); 2026-12-25 pukul 20.32 WIB (penguji Teorema 6, penyusun Teorema 7 dan 8); 2026-12-25 pukul 23.32 WIB (penguji Teorema 7 dan 8, penyusun Teorema 9); 2026-12-26 pukul 02.32 WIB (penguji Teorema 9, penyusun Teorema 10); 2026-12-26 pukul 05.32 WIB (kurasi, penguji Teorema 10, penyusun Proposisi 11)
 
 ## Masalah
 
@@ -214,7 +214,7 @@ Dengan demikian harganya paling besar $(1+\delta)(1+o_\delta(1))T_m(N)$, seragam
 
 **Yang perlu diperiksa penguji.** (i) Pemakaian (a) dengan banyak faktor $q-1\le\mu-2$. (ii) Keseragaman pada batas kedua kasus $\mu$. (iii) Jumlah kedua untuk $l<q$ dan pembulatan $s_i$. (iv) Pemilihan $i_0$ bila $a$ sedikit di bawah $B$.
 
-### Teorema 10 (harga per profil; Dugaan 4). Terbukti pada sesi 2026-12-26 pukul 02.32, menunggu telaah
+### Teorema 10 (harga per profil; Dugaan 4). Lolos telaah 2026-12-26 pukul 05.32 WIB
 
 *Untuk profil $2\le\chi_1\le\dots\le\chi_m=N$ tulis $P(\chi)$ untuk harga terburuk di antara graf fuzzy dengan profil itu, dan*
 $$D(\chi)=\chi_1+\sum_{j=2}^m\Big(\frac{\chi_j}{\chi_{j-1}}-1\Big),\qquad \Phi(\chi)=\frac N{D(\chi)}.$$
@@ -273,6 +273,31 @@ Jadi $D_I\ge\frac{n_1}{n_1+1}D-2\omega=(1-o(1))\frac{n_1}{n_1+1}D$, dan $N/D_I\l
 - *Mode `bawah`:* ketaksamaan (d), jarak antarnilai, kenaikan $D$ paling besar $B$, dan syarat (S) setelah pembuangan diperiksa dengan bilangan pecahan eksak pada 4000 profil acak untuk setiap $\delta\in\{1,\frac12,\frac15\}$, tanpa pelanggaran. Kode memakai $B=K^2+2K$ seperti pada bukti. Ketaksamaan $U\le(1+\frac1{n_1})\Phi(n)$ pada butir 1 juga diperiksa pada 20000 profil acak.
 
 **Yang perlu diperiksa penguji.** (i) Fakta (d), terutama ketaksamaan kanan. (ii) Pelengkapan taraf yang dibuang dengan klik bersarang, termasuk taraf dengan $\chi$ sama. (iii) Pada butir 3, kasus $i^*\le p$ dan penghapusan suku $h$. (iv) Urutan limit $\Phi\to\infty$ lalu $\delta\to0$, karena $K$ bergantung pada $\delta$.
+
+### Proposisi 11 (skema bertingkat untuk $m=3$; Dugaan 5 gugur). Terbukti pada sesi 2026-12-26 pukul 05.32, menunggu telaah
+
+*Misalkan profilnya $(a,n,N)$, $0\le s<N$, dan $0\le t<n$. Selalu ada pewarnaan berjenjang dengan*
+$$k_1\le a+t,\qquad k_2\le as+t+a(n-t),\qquad k_3\le as+(N-s)\big(t+a(n-t)\big).$$
+
+*Bukti.* Pilih $s$ kelas $C_3$, sebut cepat, dan $t$ kelas $C_2$, sebut terbuka. Titik memakai kelas berikut pada taraf $1$, $2$, dan $3$.
+
+| Titik | Taraf 1 | Taraf 2 | Taraf 3 |
+| --- | --- | --- | --- |
+| pada kelas $C_3$ cepat | $C_1$ | $C_1\wedge C_3$ | $C_1\wedge C_3$ |
+| lainnya, pada kelas $C_2$ terbuka | $C_2$ | $C_2$ | $C_2\wedge C_3$ |
+| lainnya | $C_1$ | $C_1\wedge C_2$ | $C_1\wedge C_2\wedge C_3$ |
+
+Kelas $C_1$ pada taraf 1 dipakai bersama oleh baris pertama dan ketiga. Setiap kelas taraf $j$ termuat dalam satu kelas $C_i$ dengan $i\ge j$, jadi pewarnaannya sah. Setiap baris hanya memperhalus, dan baris-baris itu terpisah mulai taraf 2, jadi barisannya tersarang. Banyak kelasnya langsung terbaca. $\square$
+
+**Akibat (penyangkal Dugaan 5).** Ambil profil $(2,2q,q^2)$, $N=q^2$, dan $c=\frac{7-\sqrt{17}}4\approx0.71922$. Dengan $t\approx2cq$ dan $s\approx cq^2$, rasio ketiga taraf dibagi $q$ berturut-turut menuju $c$, $c$, dan $(1-c)(4-2c)=c$. Jadi $P\le(c+o(1))\sqrt N$. Skema kelompok terbaik memberi $(1+o(1))\sqrt N$: bila kelompok 3 dipakai, taraf 1 sudah berasio paling sedikit $q$; bila tidak, titik hanya pada kelompok 1 dan 2 dan taraf 2 berasio paling sedikit $q-O(1)$ setelah kelompok 1 dibatasi oleh $O(q)$ kelas. Batas bawah Teorema 10 adalah $\frac23\sqrt N$. Dugaan 5 menyatakan $P$ sama dengan nilai skema kelompok, jadi dugaan itu **gugur**.
+
+*Letak kesalahan pada alasan Dugaan 5.* Skema kelompok hanya memperhalus satu kali. Titik yang memakai $C_1$ lalu $C_1\wedge C_2$ menunda ongkos $C_2$ dari taraf 1, tempat ongkos itu mahal, ke taraf 2.
+
+**Rumus asimtotik skema ini.** Untuk $n=y\sqrt N$, $a$ tetap, dan harga $c\sqrt N$ dengan $c<y/a$, keseimbangan ketiga taraf memberi $(a-cy)(y-(a-1)c)=c$. Bila $\frac{ay}{y^2+a}\ge\frac ya$, skema kelompok sudah mencapai $\Phi$. Nisbah terbesar terhadap $\Phi$ menurut pencarian pada kisi $y$: $1.0858,\ 1.0893,\ 1.0833,\ 1.0764$ untuk $a=2,3,4,5$ (numerik). Sebelumnya faktornya $1+1/a$. Teorema 10 butir 3 tetap benar, tetapi untuk $m=3$ tampaknya tidak tajam.
+
+**Uji (`skema_bertingkat_m3.py`).** Skema dibangun sungguhan pada 400 kasus acak dengan $a\le3$, $n\le5$, $N\le7$; kesahan, ketersarangan, dan banyak kelasnya cocok. Untuk 11 profil kecil dengan $N\le25$, skema ini **tidak** lebih baik daripada skema kelompok. Keunggulannya baru tampak pada $N$ besar: rasio dibagi $\sqrt N$ ialah $0.7360$ pada $N=10^4$ dan $0.71938$ pada $N=10^8$.
+
+**Yang perlu diperiksa penguji.** (i) Kelas $C_1$ yang dipakai bersama pada taraf 1. (ii) Pernyataan tentang skema kelompok terbaik pada profil $(2,2q,q^2)$. (iii) Bentuk umum untuk $m\ge4$ belum ditulis.
 
 ## Uji Komputasi
 
@@ -377,6 +402,35 @@ Sesi ini tidak menyusun Teorema 9. Keempat butir yang diminta diperiksa, dan teo
 
 Celah bertahan pada artikel yang diperiksa.
 
+## Telaah Penguji Teorema 10 (2026-12-26, 05.32 WIB)
+
+Sesi ini tidak menyusun Teorema 10. Keempat butir yang diminta diperiksa, dan teoremanya **lolos**.
+
+1. *Fakta (d).* Fungsi $(1+\delta)\ln w-(w-1)$ bernilai $0$ di $w=1$ dan tidak turun pada $[1,1+\delta]$, jadi $w-1\le(1+\delta)\ln w$. Setiap faktor $x$ masuk tepat sekali, sebagai lompatan atau di dalam kelompok. Bagian di dalam kelompok pertama hanya menambah ruas kanan. Nilai teratas dua kelompok berurutan selalu berbeda.
+2. *Pelengkapan taraf.* $\chi(G_l)=\max\{n_{\text{terpilih}},\chi_l\}=\chi_l$. Klik bersarang harus hadir juga pada taraf terpilih; bilangan kromatiknya tetap karena $\chi$ tidak turun. Taraf ber-$\chi$ sama dapat menghasilkan graf yang sama, jadi diperlukan sisi lepas seperti pada penjelasan Teorema 9.
+3. *Butir 3.* Selalu $i^*\ge2$ karena $U^*\ge1$, dan $i^*\ge p$ bila $p\ge2$. Pada $i^*=p$ tidak ada kelompok mahal dan yang hilang hanya kelompok $i>i^*$. Suku $h$ pada jumlah kedua hanya muncul untuk $l<i^*$, dan pengurangan $h/n_l$ dari $s_1$ berlaku pada semua taraf, jadi penghapusannya sah. Himpunan $I$ tidak harus berurutan; melompati kelompok hanya mengurangi jumlah pertama.
+4. *Urutan limit.* Dari $\Phi\le N$, $\Phi\to\infty$ memaksa $N\to\infty$. Untuk $\delta$ tetap, $K$ tetap dan $U^*\ge\Phi(\chi)/(1+\delta)\to\infty$, jadi suku $1+K$ dan $K\varepsilon U^*$ adalah $o_\delta(U^*)$.
+
+Butir 1 dan 2 juga diperiksa: $q\ge2$ selalu mungkin karena $R_2\ge1$, dan $15\Phi+10\le25\Phi$ karena $\Phi\ge1$.
+
+**Uji mandiri (`telaah_teorema10.py`).** Kode baru membangun skema butir 3 dengan ukuran bulat pada 11974 kasus acak ($N\le10^{64}$, $m\le60$, $\delta\in\{1,\frac12,\frac15\}$), 3729 di antaranya memakai kelompok mahal. Fakta (d), batas "yang hilang", $h\le n_1U^*$, dan batas rasio tidak pernah dilanggar. Pada butir 1 nilai terbesar $4.45$ dari batas $25$. Mode `lengkap` membangun graf pelengkapan pada 34 pasangan profil dan taraf terpilih; sarang dan bilangan kromatiknya cocok.
+
+**Pencarian ulang pendahulu** dengan *colorings each refining the previous*, *consistent nested colorings alpha-cuts*, *split color classes incremental coloring*, dan *all thresholds conflict graphs*. Dibuka:
+
+- [Tesgera Tolasa dkk., Chromatic Number of Bipolar Intuitionistic Fuzzy Graphs (2026)](https://f1000research.com/articles/15-1437/v3) (sebagian): maksimum atas graf taraf; tanpa syarat penghalusan.
+- [A Study on the Chromatic Numbers of Fuzzy Graphs (2026)](https://www.sciencepg.com/article/10.11648/j.acm.20261505.12) (sebagian): pewarnaan menurut sisi kuat dan lemah; potongan tidak disebut pada bagian yang dibaca.
+- [Barba dkk., Dynamic Graph Coloring](https://arxiv.org/pdf/1708.09080.pdf): pertukaran banyak warna dan pewarnaan ulang; titik boleh pindah kelas.
+- [Double-Partition Coloring (2026)](https://arxiv.org/pdf/2610.09154): dua partisi sebagai kendala pada satu graf; bukan rantai graf.
+- [Chrobak, Jeż, dan Sgall, Incremental Frequency Allocation](https://arxiv.org/pdf/1102.3393): graf tetap, permintaan bertambah.
+- [Pewarnaan dinamis dengan heuristik acak (Algorithmica, 2021)](https://link.springer.com/article/10.1007/s00453-021-00838-3): waktu pemulihan pewarnaan setelah penambahan sisi.
+- [Arutyunova dan Röglin (2025)](https://link.springer.com/article/10.1007/s00453-025-01327-7), dibuka ulang: nilai tepat $3+2\sqrt2$ dan $4$ pada ruang metrik.
+
+Halaman DOI Muñoz dkk. dan artikel klaster paling sedikit (2109.13644) tidak dapat dibuka ulang pada sesi ini; keduanya sudah dibaca pada 2026-12-25. Celah bertahan pada artikel yang diperiksa.
+
+## Kurasi 2026-12-26 pukul 05.32 WIB
+
+**Ditampilkan sebagai RS-0004.** Penilaian keenam syarat: (1) delapan sesi, lima di antaranya memuat telaah; (2) celah bertahan setelah beberapa putaran pencarian dengan istilah berbeda; (3) rumus utama terbukti dan tidak mengikuti kerangka Lin dkk. atau harga hierarki metrik; (4) rumus $m$ taraf dan nilai dua taraf tetap bernilai bila konstanta per profil gagal; (5) langkah pertamanya menulis bukti yang sudah ada; (6) keberatan lama tentang konstanta yang longgar sudah teratasi oleh Teorema 6 sampai 10. Dugaan 5 tidak ikut ditampilkan karena gugur pada sesi ini; Proposisi 11 ditandai belum ditelaah ulang.
+
 ## Kurasi 2026-12-25 pukul 17.32 WIB
 
 **Ditahan.** Syarat 6 dinilai meragukan dengan Teorema 1 lama, karena konstantanya berselisih faktor $m^{m+1}$. Teorema 6 mengatasi kelemahan itu, tetapi belum ditelaah sesi lain (syarat 1 dan 3). Pencarian ulang dengan *refining colorings*, *nested partitions into independent sets*, dan *successive refinement* tidak menemukan pendahulu. Naskah memakai nama **pewarnaan berjenjang** (*refining colorings of a graph chain*) untuk menghindari benturan dengan Cook (2015). Bila Teorema 6 lolos, gagasan layak dinilai ulang pada kurasi berikutnya.
@@ -387,19 +441,20 @@ Celah bertahan pada artikel yang diperiksa.
 - **Q.2 (perlukah logaritma?).** Apakah harga pada Akibat 2 atau 3 terbatas oleh konstanta? **Dugaan 2:** untuk bidang Euklides harganya $O(1)$. Belum ada bukti maupun uji.
 - **Q.3.** Terjawab secara asimtotik oleh Teorema 6 ($m$ tetap), Teorema 8 (tanpa batas $m$), dan Teorema 9 (seragam untuk semua $m$; lolos telaah). Dugaan 3 dengan demikian terbukti. Nilai eksak untuk $N$ berhingga dan $m\ge3$ masih terbuka.
 - **Q.4.** Apakah harga dapat dihampiri lebih baik daripada batas umum bila $C_j$ diketahui?
-- **Q.5 (harga per profil).** Misalkan profil $(\chi_1,\dots,\chi_m)$ ditetapkan. Apakah skema $m$ kelompok terbaik selalu berada dalam faktor konstan mutlak dari harga terburuk profil itu? **Dugaan 4:** ya; terbukti oleh Teorema 10 (menunggu telaah). Catatan awalnya: batas bawahnya memakai Teorema 7 pada subbarisan taraf; taraf lain dilengkapi klik lepas supaya $\chi_j$-nya sesuai. Uji awal (`seragam_m.py profil`, 250 profil acak per $m\le4$ dan 120 untuk $m=5$, $N\le10^{12}$) memberi nisbah batas atas terhadap batas bawah paling besar $1.007,\ 1.478,\ 1.441,\ 1.311$ untuk $m=2,3,4,5$. Kasus terburuknya berbentuk $(2,\approx2\sqrt N,N)$. Ini hanya pencuplikan acak. Pencarian terarah dilakukan pada 2026-12-26 dan nisbahnya mendekati $\frac32$.
-- **Q.6 (faktor $1+1/\chi_1$).** Untuk profil $(2,2\sqrt N,N)$ batas bawahnya $\frac23\sqrt N$ dan skemanya $\sqrt N$. **Dugaan 5:** nilai skema yang benar, yaitu $P(\chi)$ sama dengan nilai skema kelompok terbaik sampai faktor $1+o(1)$. Alasannya, sebuah kelas taraf 1 yang menetapkan koordinat ke-2 baru berguna bila hampir semua $\chi_2$ nilai koordinat itu dipakai, sedangkan Teorema 7 tidak menghitung ongkos bulat ini. Belum ada bukti maupun uji.
+- **Q.5 (harga per profil).** Misalkan profil $(\chi_1,\dots,\chi_m)$ ditetapkan. Apakah skema $m$ kelompok terbaik selalu berada dalam faktor konstan mutlak dari harga terburuk profil itu? **Dugaan 4:** ya; terbukti oleh Teorema 10 (lolos telaah). Catatan awalnya: batas bawahnya memakai Teorema 7 pada subbarisan taraf; taraf lain dilengkapi klik lepas supaya $\chi_j$-nya sesuai. Uji awal (`seragam_m.py profil`, 250 profil acak per $m\le4$ dan 120 untuk $m=5$, $N\le10^{12}$) memberi nisbah batas atas terhadap batas bawah paling besar $1.007,\ 1.478,\ 1.441,\ 1.311$ untuk $m=2,3,4,5$. Kasus terburuknya berbentuk $(2,\approx2\sqrt N,N)$. Ini hanya pencuplikan acak. Pencarian terarah dilakukan pada 2026-12-26 dan nisbahnya mendekati $\frac32$.
+- **Q.6 (faktor $1+1/\chi_1$).** Untuk profil $(2,2\sqrt N,N)$ batas bawahnya $\frac23\sqrt N$ dan skemanya $\sqrt N$. **Dugaan 5 (gugur, lihat Proposisi 11):** nilai skema yang benar, yaitu $P(\chi)$ sama dengan nilai skema kelompok terbaik sampai faktor $1+o(1)$. Alasannya, sebuah kelas taraf 1 yang menetapkan koordinat ke-2 baru berguna bila hampir semua $\chi_2$ nilai koordinat itu dipakai, sedangkan Teorema 7 tidak menghitung ongkos bulat ini.
+- **Q.7 (pengganti Q.6).** Tentukan $P(2,2\sqrt N,N)/\sqrt N$, yang kini berada pada $[0.6667,0.7193]$ secara asimtotik. **Dugaan 6:** untuk $m=3$ dan $a$ tetap, skema bertingkat pada Proposisi 11 optimal secara asimtotik, sehingga nilainya $\frac{7-\sqrt{17}}4$. Alasannya hanya hitungan kasar pada konstruksi hasil kali yang menganggap setiap kelas berbentuk bintang. Belum ada bukti maupun uji.
 
 ## Rencana
 
 1. ~~Telaah Teorema 1 sampai 5 pada sesi lain.~~ Selesai 2026-12-25 pukul 08.32 WIB; semuanya lolos.
 2. Q.1: buktikan $c^*<2$. Jalur: ganti pembagian dua serentak dengan pembagian bertahap, lalu buktikan syarat pasangan cukup untuk semua klaster bertingkat (integralitas aliran). **Titik keputusan:** bila kecukupan gagal pada instance lebih besar, laporkan selang dan nilai kecil.
 3. Q.2: cari keluarga selang yang harganya tak terbatas, atau skema konstan. **Titik keputusan:** dua sesi tanpa kemajuan berarti batas $O(\log)$ dipertahankan.
-4. ~~Rapatkan konstanta Teorema 1.~~ Teorema 6, 2026-12-25 pukul 17.32 WIB; lolos telaah pukul 20.32 WIB. Teorema 7 dan 8 lolos telaah pukul 23.32 WIB. Teorema 9 lolos telaah 2026-12-26. Langkah berikutnya: telaah Teorema 10 pada sesi lain, lalu Dugaan 5.
+4. ~~Rapatkan konstanta Teorema 1.~~ Teorema 6, 2026-12-25 pukul 17.32 WIB; lolos telaah pukul 20.32 WIB. Teorema 7 dan 8 lolos telaah pukul 23.32 WIB. Teorema 9 lolos telaah 2026-12-26. Teorema 10 lolos telaah 2026-12-26 pukul 05.32 WIB dan Dugaan 5 gugur. Langkah berikutnya: telaah Proposisi 11 pada sesi lain, lalu batas bawah untuk Dugaan 6 dan bentuk umum skema bertingkat.
 5. Uji pada data jadwal ujian baku berbobot konflik: skema Teorema 1, serakah Teorema 5, dan pewarnaan per taraf.
 6. Tulis naskah.
 
-**Kontribusi minimum:** Teorema 6, Teorema 2, dan Teorema 5; ditambah Teorema 7, 8, dan 9 (semuanya lolos telaah), dan Teorema 10 bila lolos telaah. **Jalan mundur:** bila Q.1 dan Q.2 buntu, naskah memuat dikotomi harga berpangkat dan harga logaritmik, ditambah nilai kecil untuk relasi ekuivalensi fuzzy.
+**Kontribusi minimum:** Teorema 6, Teorema 2, dan Teorema 5; ditambah Teorema 7 sampai 10 (semuanya lolos telaah). **Jalan mundur:** bila Q.1 dan Q.2 buntu, naskah memuat dikotomi harga berpangkat dan harga logaritmik, ditambah nilai kecil untuk relasi ekuivalensi fuzzy.
 
 ## Risiko
 
@@ -413,3 +468,4 @@ Celah bertahan pada artikel yang diperiksa.
 - Hitungan tangan yang menyatakan $k=(3,4,8,10)$ layak untuk $(3,4,8,9)$ salah, karena melewatkan klaster $3+3+2$ pada taraf ketiga. Pencarian lengkap memberi $9/8$.
 - Untuk titik di bidang, menggabungkan paritas sel dari semua skala menumpuk satu faktor per taraf, sehingga cara itu tidak memberi konstanta.
 - Upaya pertama membuktikan konstanta $1$ pada Teorema 8 memakai aturan "kelas menjadi bintang-$m$ untuk pertama kali". Cara itu hanya memberi penyebut $n_1+\sum_{i<m}(n_{i+1}-n_1)/n_i$, sehingga konstantanya $1/e$. Penyebab kerugiannya ialah kelas Hilton–Milner, yang menunda status bintang hanya dengan satu titik asing. Pemakaian bagian utama mengatasi hal itu.
+- Dugaan 5 (skema kelompok optimal per profil sampai $1+o(1)$) gugur oleh Proposisi 11 pada profil $(2,2\sqrt N,N)$. Skema dengan satu kali perhalusan tidak cukup umum.

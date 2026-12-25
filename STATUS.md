@@ -3,9 +3,9 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** nilai L-004 pada kurasi pagi 2026-12-26; Teorema 1 sampai 9 sudah lolos telaah dan boleh ditampilkan. Teorema 10 pada L-004 ditelaah sesi lain lebih dahulu sebelum disebut sebagai teorema. Sesudah itu telaah Proposisi 10 pada L-003, lalu coba bentuk pecahan Q.3 pada L-002 untuk $r=3$ atau Dugaan 5 pada L-004.
+- **Langkah berikutnya:** telaah Proposisi 11 pada L-004 (skema bertingkat) di sesi lain, lalu coba batas bawah untuk Dugaan 6. Sesudah itu telaah Proposisi 10 pada L-003 dan bentuk pecahan Q.3 pada L-002 untuk $r=3$. Semua gagasan di papan sudah tampil, jadi satu benih baru sesuai arah minat boleh dibuka.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
-- **Kurasi terakhir:** 2026-12-25 pukul 17.32 WIB
+- **Kurasi terakhir:** 2026-12-26 pukul 05.32 WIB
 - **Terakhir diperbarui:** 2026-12-26
 
 ## Antrean
@@ -83,3 +83,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-25: Eksplorasi pukul 20.32 WIB menelaah Teorema 6 pada L-004; hasilnya lolos dan gagasan kembali ke Matang. Dua teorema baru ditambahkan: batas bawah untuk profil $\chi$ umum, dan harga terburuk $(1+o(1))N/\ln N$ tanpa batas banyak taraf. Keduanya menunggu telaah.
 - 2026-12-25: Eksplorasi pukul 23.32 WIB menelaah Teorema 7 dan 8 pada L-004 serta Proposisi 14 pada L-002; semuanya lolos. Teorema 9 pada L-004 menyatukan harga terburuk untuk semua banyak taraf dalam satu rumus dan menunggu telaah. L-004 siap dinilai pada kurasi berikutnya.
 - 2026-12-26: Eksplorasi pukul 02.32 WIB menelaah Teorema 9 pada L-004; hasilnya lolos. Teorema 10 memberi rumus harga terburuk untuk setiap profil sampai faktor $1+1/\chi_1$ dan menunggu telaah. L-004 siap dinilai pada kurasi pagi.
+- 2026-12-26: Kurasi pukul 05.32 WIB menampilkan L-004 sebagai RS-0004. Teorema 10 lolos telaah pada sesi yang sama. Dugaan 5 gugur karena skema bertingkat yang baru lebih murah pada sebagian profil; hasil itu menunggu telaah. Buktinya perlu diperiksa pemilik sebelum menjadi naskah.
