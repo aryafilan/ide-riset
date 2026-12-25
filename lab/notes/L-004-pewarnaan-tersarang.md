@@ -2,8 +2,8 @@
 
 - **Asal:** Q.4 pada [L-003](L-003-harga-ketersarangan.md); gagasan baru
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Matang (Teorema 1 sampai 8 lolos telaah; Teorema 9 terbukti pada sesi 23.32 WIB dan menunggu telaah sesi lain)
-- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Teorema 6); 2026-12-25 pukul 20.32 WIB (penguji Teorema 6, penyusun Teorema 7 dan 8); 2026-12-25 pukul 23.32 WIB (penguji Teorema 7 dan 8, penyusun Teorema 9)
+- **Tahap:** Matang (Teorema 1 sampai 9 lolos telaah; Teorema 10 terbukti pada sesi 2026-12-26 pukul 02.32 WIB dan menunggu telaah sesi lain)
+- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Teorema 6); 2026-12-25 pukul 20.32 WIB (penguji Teorema 6, penyusun Teorema 7 dan 8); 2026-12-25 pukul 23.32 WIB (penguji Teorema 7 dan 8, penyusun Teorema 9); 2026-12-26 pukul 02.32 WIB (penguji Teorema 9, penyusun Teorema 10)
 
 ## Masalah
 
@@ -189,7 +189,7 @@ Jadi harganya paling besar $(1+\delta)(1+o_\delta(1))N/\ln N$. Ambil $N\to\infty
 
 **Yang perlu diperiksa penguji.** (i) Kasus kedua pada Lema, terutama $i'\ne i$ dan penggunaan (S). (ii) Pemetaan satu-satu pada bagian "Banyaknya". (iii) Penjumlahan Abel memerlukan $w_j$ tidak naik dan $k_j$ tidak turun; bila $k_j<k_{j-1}$, barisan itu bukan penghalusan. (iv) Pengelompokan taraf pada batas atas dan jumlah kedua untuk taraf $l\ge q$.
 
-### Teorema 9 (rumus seragam untuk semua $m$; Dugaan 3). Terbukti pada sesi 2026-12-25 pukul 23.32, menunggu telaah
+### Teorema 9 (rumus seragam untuk semua $m$; Dugaan 3). Lolos telaah 2026-12-26 pukul 02.32 WIB
 
 *Tulis $T_m(N)=\dfrac N{1+m(N^{1/m}-1)}$. Bila $N\to\infty$, maka $P_m(N)=(1+o(1))\,T_m(N)$ seragam untuk **semua** $m\ge1$.*
 
@@ -213,6 +213,66 @@ Dengan demikian harganya paling besar $(1+\delta)(1+o_\delta(1))T_m(N)$, seragam
 **Uji (`seragam_m.py seragam`).** Batas bawah Teorema 7 dibagi $T_m$ paling sedikit $0.999$ untuk semua $m\le\ln N$ yang dicoba pada $N=10^{12},10^{24},10^{48},10^{96}$. Skema terpotong pada 300 profil acak per pasangan $(N,m)$ memberi nisbah terhadap $T_m$ paling besar $1.31,\ 1.17,\ 1.10,\ 1.06$ untuk keempat $N$ itu; yang terburuk selalu pada $m$ sekitar $\ln N$. Nisbah turun menuju $1$ sesuai teorema, tetapi lambat. Pencuplikan ini bukan bukti batas atas.
 
 **Yang perlu diperiksa penguji.** (i) Pemakaian (a) dengan banyak faktor $q-1\le\mu-2$. (ii) Keseragaman pada batas kedua kasus $\mu$. (iii) Jumlah kedua untuk $l<q$ dan pembulatan $s_i$. (iv) Pemilihan $i_0$ bila $a$ sedikit di bawah $B$.
+
+### Teorema 10 (harga per profil; Dugaan 4). Terbukti pada sesi 2026-12-26 pukul 02.32, menunggu telaah
+
+*Untuk profil $2\le\chi_1\le\dots\le\chi_m=N$ tulis $P(\chi)$ untuk harga terburuk di antara graf fuzzy dengan profil itu, dan*
+$$D(\chi)=\chi_1+\sum_{j=2}^m\Big(\frac{\chi_j}{\chi_{j-1}}-1\Big),\qquad \Phi(\chi)=\frac N{D(\chi)}.$$
+
+1. *$P(\chi)\le25\,\Phi(\chi)$ untuk setiap profil.*
+2. *$P(\chi)\ge(1-o(1))\,\Phi(\chi)$ bila $N\to\infty$, seragam untuk semua profil dan semua $m$.*
+3. *$P(\chi)\le\big(1+\frac1{\chi_1}+o(1)\big)\Phi(\chi)$ bila $\Phi(\chi)\to\infty$, seragam untuk semua profil dan semua $m$.*
+
+Jadi harga terburuk setiap profil diketahui sampai faktor $\frac32+o(1)$ bila $\Phi\to\infty$, dan faktor itu menuju $1$ bila $\chi_1\to\infty$. Dugaan 4 mengikuti dari butir 1 dan 2. Syarat (S) pada Teorema 7 tidak lagi diperlukan secara asimtotik.
+
+**Fakta pendukung.** Semua $x_i\ge1$.
+
+- (a) $\sum(x_i-1)\le\prod x_i-1$.
+- (b) Membuang taraf selain taraf teratas tidak menurunkan $D$. Untuk taraf tengah pakai (a). Untuk taraf pertama, $\chi_2-\chi_1-\frac{\chi_2}{\chi_1}+1=(\chi_1-1)(\frac{\chi_2}{\chi_1}-1)\ge0$. Akibatnya $D\le N$ dan $\Phi\ge1$.
+- (c) $D\ge1+\ln N$, karena $x-1\ge\ln x$.
+- (d) *Pengelompokan.* Untuk $\delta\in(0,1]$, kelompokkan taraf seperti pada Teorema 8 dan ambil nilai teratasnya $n_1<\dots<n_\mu=N$. Maka $n_{i+2}>(1+\delta)n_i$, jumlah semua $n_i\le x$ paling besar $Kx$ dengan $K=2(1+\delta)/\delta$, dan $D(\chi)\le D(n)\le(1+\delta)D(\chi)$. Ketaksamaan kiri adalah (b). Untuk yang kanan, tulis nisbah dua nilai teratas berurutan sebagai $\rho w$, dengan $\rho$ lompatan ke awal kelompok berikutnya dan $w\le1+\delta$ nisbah di dalam kelompok. Maka $\rho w-1=(\rho-1)w+(w-1)\le(1+\delta)(\rho-1)+(1+\delta)\ln w$, dan $\ln w$ tidak melebihi jumlah $x-1$ di dalam kelompok itu. Suku pertama memenuhi $n_1\le(1+\delta)\chi_1$.
+
+*Bukti butir 1.* Ambil $\delta=1$, jadi $K=4$. Tulis $x_i=n_i/n_{i-1}$, $D_q=n_1+\sum_{i=2}^q(x_i-1)$, dan $R_q=N/D_q$. Skema dengan kelompok $1,\dots,q$ memberi rasio paling besar $R_q+1+K+K\,n_{q-1}/n_1$ untuk $q\ge2$ (lihat Teorema 9), dan $R_1+1+K$ untuk $q=1$. Misalkan $q$ indeks terbesar dengan $q=1$ atau $n_{q-1}/n_1\le R_q$.
+
+- Bila $q=\mu$, tulis $U=R_\mu=\Phi(n)$.
+- Bila $q<\mu$, maka $n_q/n_1>R_{q+1}$. Tulis $U=\min\{R_q,\,n_q/n_1\}$. Kelompok $1,\dots,q$ atau $1,\dots,q+1$ memberi rasio paling besar $(1+K)(U+1)$. Dari (a), $\sum_{i>q}(x_i-1)\le N/n_q$. Jadi
+$$D(n)\,U\le D_qR_q+\frac N{n_q}\cdot\frac{n_q}{n_1}=N\Big(1+\frac1{n_1}\Big).$$
+
+Dalam kedua kasus $U\le\frac32\Phi(n)$. Pengelompokan menambah faktor $2$, sehingga $P(\chi)\le10(\frac32\Phi(n)+1)\le25\,\Phi(n)\le25\,\Phi(\chi)$. $\square$
+
+*Bukti butir 2.* Tetapkan $\delta$ dan $B=K^2+2K$. Dari $n_1<\dots<n_\mu$ pada (d), buang semua nilai di bawah $B$ kecuali yang terbesar, sebut $v$ bila ada. Pembuangan ini menaikkan $D$ paling besar $B$. Sisanya memenuhi (S):
+
+- untuk $n_l\ge B$, ruas kirinya paling besar $K^2/n_l^2\le1/n_l$;
+- untuk $n_l=v$, ruas kirinya paling besar $\frac2v\cdot\frac K{n'}+\frac{K^2}{n'^2}\le\frac1v\cdot\frac{2K+K^2}B=\frac1v$, dengan $n'\ge B>v$ nilai berikutnya.
+
+Teorema 7 memberi graf dengan subprofil itu dan harga paling sedikit $N/\big((1+\delta)D(\chi)+B\big)$. Taraf $l$ yang dibuang dilengkapi: $G_l$ adalah graf taraf terpilih terdekat di bawahnya (atau graf tanpa sisi) ditambah klik $K_{\chi_l}$ yang lepas, dengan klik-klik ini bersarang pada satu himpunan titik tambahan. Pembatasan pewarnaan ke taraf terpilih dan titik asal menunjukkan harganya tidak turun. Karena $D\ge1+\ln N$, diperoleh $P(\chi)\ge(1-o_\delta(1))\Phi(\chi)/(1+\delta)$. Ambil $N\to\infty$, lalu $\delta\to0$. $\square$
+
+*Bukti butir 3.* Tetapkan $\delta$, pakai $n_1<\dots<n_\mu$ dari (d), dan tulis $D=D(n)$. Bila $\mu=1$ harganya paling besar $1+\delta$. Misalkan $\mu\ge2$, $U^*=(1+\frac1{n_1})\frac ND$, $\omega=\sqrt{\ln N}$, dan $\varepsilon=1/\omega$.
+
+- *Kelompok murah:* $J=\{1\}\cup\{i\ge2:n_{i-1}\le\varepsilon n_1U^*\}=\{1,\dots,p\}$.
+- *Satu kelompok mahal:* $i^*$ indeks terbesar dengan $n_{i^*-1}\le n_1U^*$. Pakai $I=J\cup\{i^*\}$ bila $i^*>p$ dan $x_{i^*}\ge\omega$; selain itu $I=J$. Tulis $h=n_{i^*-1}$ pada kasus pertama dan $h=0$ pada kasus kedua.
+
+*Yang hilang.* Tulis $D_I=n_1+\sum_{i\in I,\,i\ge2}(x_i-1)$.
+
+- Kelompok $i>i^*$: bila ada, $n_{i^*}>n_1U^*$, jadi menurut (a) jumlahnya kurang dari $\frac N{n_1U^*}=\frac D{n_1+1}$.
+- Kelompok $p<i<i^*$: hasil kali $x_i$-nya $n_{i^*-1}/n_p<1/\varepsilon=\omega$, karena $n_p>\varepsilon n_1U^*$. Jumlahnya kurang dari $\omega$.
+- Kelompok $i^*$ sendiri, bila dibuang: kurang dari $\omega$.
+
+Jadi $D_I\ge\frac{n_1}{n_1+1}D-2\omega=(1-o(1))\frac{n_1}{n_1+1}D$, dan $N/D_I\le(1+o(1))U^*$.
+
+*Ukuran kelompok.* Ambil $U=\max\{U^*,(N+h)/D_I\}$, $s_1\le Un_1-h+1$, dan $s_i\le U(x_i-1)+1$ untuk $i\in I$, $i\ge2$, dengan jumlah $N$. Ini mungkin karena $UD_I-h\ge N$ dan $h\le n_1U^*\le n_1U$. Bila $h>0$, maka $h\le N/x_{i^*}\le N/\omega$. Jadi $U\le(1+o(1))U^*$.
+
+*Rasio pada taraf $l$.* Jumlah pertama paling besar $U-\frac h{n_l}+1+K$. Jumlah kedua paling besar $\frac h{n_l}+K\varepsilon U^*$ bila $l<i^*$, dan tanpa suku $h$ bila $l\ge i^*$. Suku $h$ saling menghapus. Jadi harganya paling besar $(1+\delta)\big[(1+o(1))U^*+1+K+K\varepsilon U^*\big]$. Karena $\Phi(n)\le\Phi(\chi)$ dan $n_1\ge\chi_1$, $U^*\le(1+\frac1{\chi_1})\Phi(\chi)$. Ambil $\Phi\to\infty$, lalu $\delta\to0$. $\square$
+
+**Arti.** Teorema 6, 8, dan 9 hanya menyangkut profil terburuk. Teorema 10 memberi rumus tertutup untuk setiap profil. Skema kelompok yang hanya melihat $\chi_1,\dots,\chi_m$ optimal sampai faktor $1+1/\chi_1$ di antara semua cara yang jaminannya hanya bergantung pada profil. Bila pewarnaan optimum $C_j$ diketahui, skemanya berjalan dalam waktu polinomial. Harga satu graf tertentu tetap dapat jauh lebih kecil daripada $\Phi$ (Teorema 4 dan 5).
+
+**Uji (`profil_terarah.py`).**
+
+- *Mode `cari`:* pencarian mendaki memaksimumkan nisbah skema bulat terbaik (semua himpunan kelompok) terhadap $\Phi$, untuk $m=3,4,5$. Nisbah terbesar $1.501$ pada $N=10^4$, $1.499$ pada $10^8$, dan $1.4997$ pada $10^{16}$. Pada $N\le10^{16}$ hampir semua yang terburuk memiliki $\chi_1=2$ dan satu nilai dekat $3\Phi$, sesuai rumus $1+1/\chi_1$. Pada $N=10^{32}$ pencarian tidak menemukan daerah itu (nisbah terbesar $1.036$), jadi angka tersebut tidak menunjukkan apa-apa tentang maksimumnya.
+- *Mode `banyak`:* 25 profil acak per pasangan untuk $m=8,15,30$ dan $N=10^{12},10^{24},10^{48}$; nisbah terbesar $1.369$.
+- *Mode `bawah`:* ketaksamaan (d), jarak antarnilai, kenaikan $D$ paling besar $B$, dan syarat (S) setelah pembuangan diperiksa dengan bilangan pecahan eksak pada 4000 profil acak untuk setiap $\delta\in\{1,\frac12,\frac15\}$, tanpa pelanggaran. Kode memakai $B=K^2+2K$ seperti pada bukti. Ketaksamaan $U\le(1+\frac1{n_1})\Phi(n)$ pada butir 1 juga diperiksa pada 20000 profil acak.
+
+**Yang perlu diperiksa penguji.** (i) Fakta (d), terutama ketaksamaan kanan. (ii) Pelengkapan taraf yang dibuang dengan klik bersarang, termasuk taraf dengan $\chi$ sama. (iii) Pada butir 3, kasus $i^*\le p$ dan penghapusan suku $h$. (iv) Urutan limit $\Phi\to\infty$ lalu $\delta\to0$, karena $K$ bergantung pada $\delta$.
 
 ## Uji Komputasi
 
@@ -299,6 +359,24 @@ Sesi ini tidak menyusun kedua teorema. Keempat butir yang diminta diperiksa, dan
 
 Celah bertahan pada artikel yang diperiksa.
 
+## Telaah Penguji Teorema 9 (2026-12-26, 02.32 WIB)
+
+Sesi ini tidak menyusun Teorema 9. Keempat butir yang diminta diperiksa, dan teoremanya **lolos**.
+
+1. *Pemakaian (a) dengan $q-1\le\mu-2$ faktor.* Rata-rata memberi $\sum_{i=2}^q(x_i-1)\ge(q-1)(y^{1/(q-1)}-1)$ dengan $y=\chi_q/\chi_1$. Fungsi itu tidak naik terhadap banyak faktor dan tidak turun terhadap $y$, jadi penggantian $q-1$ dengan $\mu-2$ dan $y$ dengan $\varepsilon a^{\mu-1}/\mu$ sah. Pangkatnya cocok: $a^{(\mu-1)/(\mu-2)}=a\cdot a^{1/(\mu-2)}$.
+2. *Keseragaman.* Pada $\mu\le\sqrt{\ln N}$, untuk setiap $M$ kasus $\mu\le M$ memberi nisbah yang menuju tak hingga secara seragam, sedangkan $\mu>M$ memberi paling sedikit $1-\frac2M-o(1)$. Pada $\mu>\sqrt{\ln N}$, dari $a\ge1+c_\delta$ diperoleh $\frac{a(1-z)}{a-1}\le(1+\frac1{c_\delta})(1-z)\to0$ bila $z<1$.
+3. *Jumlah kedua dan pembulatan.* Indeks $i>l\ge1$ membuat $\chi_{i-1}\ge\chi_1$, jadi $\chi_0$ tidak pernah muncul. Pembulatan $s_i$ menambah paling besar $1+K$. Suku itu $o(T)$ karena $T\ge\frac12\sqrt N$.
+4. *Pemilihan $i_0$.* Bila $i_0>1$ maka $a<B$, sehingga $a^{i_0}<B^2$ dan suku pertama penyebut $O_C(1)$. Bila $i_0=1$, penyebutnya paling besar $2+m(a-1)+O_C(1)$. Banyak taraf yang dipakai $m-i_0+1\le m$, dan selisihnya ditutup fakta (b).
+
+*Penjelasan tambahan untuk naskah.* Fakta (b) mengulang taraf, sedangkan taraf graf fuzzy menurut definisi berbeda. Tambahkan sisi lepas pada titik baru di taraf yang diulang. Bila $\chi_j\ge2$, bilangan kromatiknya tidak berubah, dan harganya tidak turun.
+
+**Pencarian ulang pendahulu** dengan *simultaneous chromatic numbers of nested graphs*, *hierarchical clique cover*, dan *price of hierarchy non-metric*. Dibuka:
+
+- [Dasgupta's Hierarchical Clustering Objective: Geometry and the Price of the Cardinality Constraint (2026)](https://arxiv.org/pdf/2609.07205): membandingkan dua ongkos Dasgupta pada satu graf. Rantai graf, banyak klaster per ambang, dan pewarnaan tidak dibahas.
+- [Arutyunova dan Röglin, The Price of Hierarchical Clustering (Algorithmica, 2025), salinan repositori](https://docserv.uni-duesseldorf.de/servlets/DerivateServlet/Derivate-77190): banyak klaster tetap dan ongkos dilonggarkan pada ruang metrik, sama seperti catatan sebelumnya.
+
+Celah bertahan pada artikel yang diperiksa.
+
 ## Kurasi 2026-12-25 pukul 17.32 WIB
 
 **Ditahan.** Syarat 6 dinilai meragukan dengan Teorema 1 lama, karena konstantanya berselisih faktor $m^{m+1}$. Teorema 6 mengatasi kelemahan itu, tetapi belum ditelaah sesi lain (syarat 1 dan 3). Pencarian ulang dengan *refining colorings*, *nested partitions into independent sets*, dan *successive refinement* tidak menemukan pendahulu. Naskah memakai nama **pewarnaan berjenjang** (*refining colorings of a graph chain*) untuk menghindari benturan dengan Cook (2015). Bila Teorema 6 lolos, gagasan layak dinilai ulang pada kurasi berikutnya.
@@ -307,20 +385,21 @@ Celah bertahan pada artikel yang diperiksa.
 
 - **Q.1 (konstanta relasi ekuivalensi fuzzy).** Tentukan $c^*$, supremum harga atas semua relasi kesamaan max-min. Yang diketahui: $6/5\le c^*\le2$ (batas bawah berbantuan komputer). **Dugaan 1:** $c^*<2$. Sketsa: aturan pembagian de Bruijn–Erdős ($x_k=\log_2(2k-1)$) memenuhi syarat pasangan pada limit ukuran besar dengan faktor sekitar $1.094$. Perhitungan ini belum ketat, hanya memakai syarat pasangan, dan mengabaikan pembulatan. Nilai kecil jelas melampauinya karena pembulatan.
 - **Q.2 (perlukah logaritma?).** Apakah harga pada Akibat 2 atau 3 terbatas oleh konstanta? **Dugaan 2:** untuk bidang Euklides harganya $O(1)$. Belum ada bukti maupun uji.
-- **Q.3.** Terjawab secara asimtotik oleh Teorema 6 ($m$ tetap), Teorema 8 (tanpa batas $m$), dan Teorema 9 (seragam untuk semua $m$; menunggu telaah). Dugaan 3 dengan demikian terbukti bila Teorema 9 lolos. Nilai eksak untuk $N$ berhingga dan $m\ge3$ masih terbuka.
+- **Q.3.** Terjawab secara asimtotik oleh Teorema 6 ($m$ tetap), Teorema 8 (tanpa batas $m$), dan Teorema 9 (seragam untuk semua $m$; lolos telaah). Dugaan 3 dengan demikian terbukti. Nilai eksak untuk $N$ berhingga dan $m\ge3$ masih terbuka.
 - **Q.4.** Apakah harga dapat dihampiri lebih baik daripada batas umum bila $C_j$ diketahui?
-- **Q.5 (harga per profil).** Misalkan profil $(\chi_1,\dots,\chi_m)$ ditetapkan. Apakah skema $m$ kelompok terbaik selalu berada dalam faktor konstan mutlak dari harga terburuk profil itu? **Dugaan 4:** ya. Batas bawahnya memakai Teorema 7 pada subbarisan taraf; taraf lain dilengkapi klik lepas supaya $\chi_j$-nya sesuai. Uji awal (`seragam_m.py profil`, 250 profil acak per $m\le4$ dan 120 untuk $m=5$, $N\le10^{12}$) memberi nisbah batas atas terhadap batas bawah paling besar $1.007,\ 1.478,\ 1.441,\ 1.311$ untuk $m=2,3,4,5$. Kasus terburuknya berbentuk $(2,\approx2\sqrt N,N)$. Ini hanya pencuplikan acak. Pencarian terarah belum dilakukan.
+- **Q.5 (harga per profil).** Misalkan profil $(\chi_1,\dots,\chi_m)$ ditetapkan. Apakah skema $m$ kelompok terbaik selalu berada dalam faktor konstan mutlak dari harga terburuk profil itu? **Dugaan 4:** ya; terbukti oleh Teorema 10 (menunggu telaah). Catatan awalnya: batas bawahnya memakai Teorema 7 pada subbarisan taraf; taraf lain dilengkapi klik lepas supaya $\chi_j$-nya sesuai. Uji awal (`seragam_m.py profil`, 250 profil acak per $m\le4$ dan 120 untuk $m=5$, $N\le10^{12}$) memberi nisbah batas atas terhadap batas bawah paling besar $1.007,\ 1.478,\ 1.441,\ 1.311$ untuk $m=2,3,4,5$. Kasus terburuknya berbentuk $(2,\approx2\sqrt N,N)$. Ini hanya pencuplikan acak. Pencarian terarah dilakukan pada 2026-12-26 dan nisbahnya mendekati $\frac32$.
+- **Q.6 (faktor $1+1/\chi_1$).** Untuk profil $(2,2\sqrt N,N)$ batas bawahnya $\frac23\sqrt N$ dan skemanya $\sqrt N$. **Dugaan 5:** nilai skema yang benar, yaitu $P(\chi)$ sama dengan nilai skema kelompok terbaik sampai faktor $1+o(1)$. Alasannya, sebuah kelas taraf 1 yang menetapkan koordinat ke-2 baru berguna bila hampir semua $\chi_2$ nilai koordinat itu dipakai, sedangkan Teorema 7 tidak menghitung ongkos bulat ini. Belum ada bukti maupun uji.
 
 ## Rencana
 
 1. ~~Telaah Teorema 1 sampai 5 pada sesi lain.~~ Selesai 2026-12-25 pukul 08.32 WIB; semuanya lolos.
 2. Q.1: buktikan $c^*<2$. Jalur: ganti pembagian dua serentak dengan pembagian bertahap, lalu buktikan syarat pasangan cukup untuk semua klaster bertingkat (integralitas aliran). **Titik keputusan:** bila kecukupan gagal pada instance lebih besar, laporkan selang dan nilai kecil.
 3. Q.2: cari keluarga selang yang harganya tak terbatas, atau skema konstan. **Titik keputusan:** dua sesi tanpa kemajuan berarti batas $O(\log)$ dipertahankan.
-4. ~~Rapatkan konstanta Teorema 1.~~ Teorema 6, 2026-12-25 pukul 17.32 WIB; lolos telaah pukul 20.32 WIB. Teorema 7 dan 8 lolos telaah pukul 23.32 WIB. Langkah berikutnya: telaah Teorema 9 pada sesi lain, lalu uji Dugaan 4 dengan pencarian terarah.
+4. ~~Rapatkan konstanta Teorema 1.~~ Teorema 6, 2026-12-25 pukul 17.32 WIB; lolos telaah pukul 20.32 WIB. Teorema 7 dan 8 lolos telaah pukul 23.32 WIB. Teorema 9 lolos telaah 2026-12-26. Langkah berikutnya: telaah Teorema 10 pada sesi lain, lalu Dugaan 5.
 5. Uji pada data jadwal ujian baku berbobot konflik: skema Teorema 1, serakah Teorema 5, dan pewarnaan per taraf.
 6. Tulis naskah.
 
-**Kontribusi minimum:** Teorema 6, Teorema 2, dan Teorema 5; ditambah Teorema 7 dan 8 (lolos telaah), dan Teorema 9 bila lolos telaah. **Jalan mundur:** bila Q.1 dan Q.2 buntu, naskah memuat dikotomi harga berpangkat dan harga logaritmik, ditambah nilai kecil untuk relasi ekuivalensi fuzzy.
+**Kontribusi minimum:** Teorema 6, Teorema 2, dan Teorema 5; ditambah Teorema 7, 8, dan 9 (semuanya lolos telaah), dan Teorema 10 bila lolos telaah. **Jalan mundur:** bila Q.1 dan Q.2 buntu, naskah memuat dikotomi harga berpangkat dan harga logaritmik, ditambah nilai kecil untuk relasi ekuivalensi fuzzy.
 
 ## Risiko
 
