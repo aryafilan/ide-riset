@@ -3,7 +3,7 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** L-003 (selimut titik tersarang pada graf fuzzy) kini Matang karena naskah Lin dkk. sudah dibaca; kurasi berikutnya mencari ulang pendahulu dan menilai gerbang. Sesi eksplorasi berikutnya menelaah Teorema 1 sampai 5 pada L-004 sebagai penguji, atau menggarap Dugaan Q.3 pada L-002 (himpunan saksi berukuran $\beta_k+1$), yang menentukan letak kebaruan PB-028-A01.
+- **Langkah berikutnya:** L-003 dan L-004 kini Matang; kurasi berikutnya (sekitar 17.32 WIB) menilai gerbang keduanya, dengan perhatian pada syarat 6 untuk L-004 dan benturan nama dengan Cook (2015). Sesi eksplorasi berikutnya menggarap Dugaan Q.3 pada L-002 (himpunan saksi berukuran $\beta_k+1$), yang menentukan letak kebaruan PB-028-A01, atau Q.1 pada L-004.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-25 pukul 05.32 WIB
 - **Terakhir diperbarui:** 2026-12-25
@@ -76,3 +76,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-25: Eksplorasi pukul 02.32 WIB menelaah Teorema 9' pada L-003; hasilnya lolos, sehingga $f_3=\alpha_3$ terbukti dengan bantuan komputer. Uji strategi berkeadaan tidak menunjukkan konstanta pecahan di bawah 2. L-003 tetap pada tahap Penguji sampai pemilik memutuskan soal naskah Lin dkk.
 - 2026-12-25: Kurasi pukul 05.32 WIB tidak menampilkan gagasan karena L-003 belum Matang. Eksplorasi pada sesi yang sama membuka L-004 tentang pewarnaan tersarang pada semua potongan-$\alpha$ graf fuzzy; gagasan mencapai tahap Rencana dan semua buktinya menunggu telaah.
 - 2026-12-25: Pemilik memberikan naskah Lin dkk., Muñoz dkk., serta Cicalese dan Laber. L-003 naik ke tahap Matang. Risiko, rencana, dan artikel terdekat pada PB-028-A01 diperbarui.
+- 2026-12-25: Eksplorasi pukul 08.32 WIB menelaah L-004 sebagai penguji. Teorema 1 sampai 5 lolos dan gagasan naik ke Matang. Uji SAT memberi harga antara $9/4$ dan $3$ untuk konstruksi terkecil Teorema 1. Naskah nanti perlu nama lain karena *nested coloring* sudah dipakai untuk objek lain.

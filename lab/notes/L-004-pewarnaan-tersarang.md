@@ -2,8 +2,8 @@
 
 - **Asal:** Q.4 pada [L-003](L-003-harga-ketersarangan.md); gagasan baru
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Rencana (Benih sampai Rencana tersusun pada satu sesi; semua bukti **menunggu telaah** sesi lain)
-- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun)
+- **Tahap:** Matang (Teorema 1 sampai 5 lolos telaah pada sesi 08.32 WIB; kurasi menilai gerbang, terutama syarat 6 dan benturan nama)
+- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji)
 
 ## Masalah
 
@@ -36,7 +36,7 @@ Semua dibaca lewat alat baca halaman, bukan naskah penuh baris demi baris.
 
 **Celah.** Pada artikel yang diperiksa, pewarnaan semua potongan yang saling memperhalus, beserta batas rasionya, belum dibahas.
 
-## Hasil (semua menunggu telaah)
+## Hasil (Teorema 1 sampai 5 lolos telaah 2026-12-25 pukul 08.32 WIB)
 
 ### Teorema 1 (harga umum untuk $m$ taraf)
 
@@ -109,6 +109,43 @@ Kode di `lab/code/L-004/`; `pip install python-sat` diperlukan untuk dua skrip S
 - `cukup_sat.py`: pohon label yang ditemukan diuji terhadap **semua** susunan klaster. Tidak ada kegagalan untuk $(2,3,6)$ (19 susunan), $(3,4,8,9)$ (2078), $(2,3,5,10)$ (1459), $(1,\dots,6)$ (278), dan $(1,\dots,8)$ (25831). Jadi harga terburuk kelima barisan itu berturut-turut $7/6,\ 9/8,\ 6/5,\ 7/6,\ 7/6$ (berbantuan komputer).
 - `acak_batas.py`: 4425 barisan acak dengan 4 sampai 6 taraf dan ukuran sampai 21 tidak memberi nilai di atas $6/5$. Ini pencarian acak, bukan bukti.
 
+## Telaah Penguji (2026-12-25, 08.32 WIB)
+
+Sesi ini tidak menyusun hasil di atas. Setiap bukti diperiksa ulang langkah demi langkah dengan tujuan menggugurkannya.
+
+**Teorema 1, batas atas: lolos.** Barisan $C_j$ pada taraf $1,\dots,j$ dan $C_j\wedge C_m$ pada taraf $j+1,\dots,m$ sah, karena pewarnaan graf yang lebih padat sah untuk graf yang lebih jarang, dan tersarang, karena $C_j\wedge C_m$ memperhalus $C_j$. Hasil kali $m$ rasio $\chi_{j+1}/\chi_j$ untuk $j=0,\dots,m-1$ sama dengan $\chi_m$, jadi indeks yang dipilih ada. Untuk $j=0$ suku pertama tidak muncul.
+
+**Teorema 1, batas bawah: lolos, dengan satu penjelasan tambahan.** Hitungan "paling banyak $m^j$ potongan" harus dibaca per kelas asli, bukan per pasangan kelas. Kelas asli $X$ pada taraf $j$ termuat dalam satu kelas asli $Y$ taraf $j-1$. Menurut induksi, $Y$ terpecah menjadi paling banyak $m^{j-1}$ potongan. Jadi $X$ bertemu paling banyak $m^{j-1}$ potongan, dan setiap irisan terpecah menjadi paling banyak $m$ bintang. Maka $X$ terpecah menjadi paling banyak $m^j$ potongan dan totalnya paling banyak $m^jk_j$. Kalimat ini perlu ditulis eksplisit di naskah. Pada $B_j$ dengan $j\ge2$, koordinat induk berindeks antara $j-1$ dan $m-1$ dan berbeda dari $m$, jadi dua koordinat yang berbeda ditetapkan. Setiap titik masuk ke $B_j$ untuk taraf pertama $j$ yang leluhurnya bertipe $m$; taraf seperti itu ada karena kelas taraf $m$ hanya dapat bertipe $m$.
+
+**Teorema 2: lolos.** Himpunan yang setiap pasangannya sekoordinat termuat dalam satu baris atau satu kolom; ini diperiksa dengan tiga titik. Kelas tunggal dihitung sebagai kelas kolom. Fungsi $t'\mapsto a(n-t')+t'$ turun untuk $a\ge2$, sehingga $k_1\le a+t$ memberi $k_2\ge t+a(n-t)$. Nilai $t$ optimum pada asimtotik, sekitar $c^2n/(1+c^2)$, memang kurang dari $n-a$. Skrip `harga_dua_taraf.py` diulang dengan keluaran yang sama.
+
+**Teorema 3: lolos, tetapi lemah.** Pada graf multipartit lengkap, $k_2=\chi_2$ memaksa setiap kelas sama dengan satu bagian. Reduksinya benar. Teorema ini hanya menyangkut varian berkendala ($k_2=\chi_2$), tidak menyangkut kesukaran harga itu sendiri. Di naskah teorema ini sebaiknya menjadi proposisi pendukung.
+
+**Teorema 4: lolos.** Potongan relasi kesamaan max-min adalah relasi ekuivalensi yang tersarang, sehingga klasternya laminar dan penomoran penelusuran pohon membuat setiap klaster berupa selang. Dua titik sekelas pada taraf $j$ berselisih nomor kurang dari $\chi_j\le N_j$. Perluasan ke titik pada garis dengan ambang jarak juga benar: bila $u<v$ berjarak paling besar $r_j$, semua titik di antaranya membentuk klik bersama $u$ dan $v$. Batas bawah $7/6$ untuk $(2,3,6)$ diperiksa ulang. Komponen $3+3$ memaksa setiap label taraf 2 memiliki tepat dua turunan secara global. Komponen $2+2+2$ memakai label $c$ tiga kali. Keduanya hidup dalam satu relasi sebagai komponen terpisah, dan label bersifat global, jadi kontradiksinya sah.
+
+**Teorema 5 dan akibatnya: lolos.** Nilai $d_j$ diambil sebagai derajat mundur maksimum, yang tidak turun terhadap $j$, sehingga $N_j\mid N_{j+1}$. Dari $e_j=\lfloor\log_2(d_j+1)\rfloor$ diperoleh $d_j<2^{e_j+1}$, jadi bagian yang terlarang per kelompok kurang dari $1/s$. Pada Akibat 2, tetangga mundur pada urutan eliminasi sempurna membentuk klik, jadi $d_j\le\chi_j-1$. Contoh selang berujung kiri tetap benar dengan urutan ujung kiri. Pada Akibat 3, konstanta $O(1)$ bergantung pada dimensi pengganda dan memerlukan sisi pada jarak paling besar $r_j$ (tertutup). Skrip `serakah_bit.py` diulang tanpa pelanggaran.
+
+**Uji baru: harga eksak konstruksi Teorema 1 untuk $(a,m)=(2,3)$.** Skrip `telaah_konstruksi_t1.py` memakai model SAT umum untuk $m$ taraf, dengan pemecah simetri berupa induk yang tidak turun. Di sini $|V|=64$ dan $\chi=(2,4,8)$.
+
+- Tak layak (UNSAT): semua kandidat $r<9/4$, yaitu $k=(2,4,8)$, $(2,4,9)$, $(2,5,10)$, $(2,5,11)$, $(3,6,12)$, $(3,6,13)$, $(3,7,14)$, $(3,7,15)$, $(4,8,16)$, dan $(4,8,17)$. Kasus $(3,7,15)$ selesai dalam 357 detik setelah upaya interupsi gagal; penyelesai tetap menjawab UNSAT, bukan "terhenti".
+- Layak (SAT): $k=(6,12,24)$, dalam 1 detik.
+- Tidak selesai dalam 25 menit: $k=(5,10,20)$, $(4,9,18)$, dan $(4,9,19)$.
+
+Karena harga selalu berbentuk $k_j/\chi_j$ dan semua kandidat di bawah $9/4$ tak layak, harga konstruksi ini memenuhi $9/4\le P\le3$ (berbantuan komputer). Untuk perbandingan, versi dua taraf dengan $(a,n)=(2,4)$ memiliki harga $7/4$.
+
+Batas bawah Teorema 1 untuk ukuran ini hanya $4/81$, dan skema batas atasnya memberi 4. Jadi konstruksi itu sudah memaksa harga yang jelas di atas 2 pada ukuran sangat kecil. Ini mendukung Q.3: konstanta $m^{-(m+1)}$ boros, sedangkan skema batas atas juga dapat diperbaiki dengan menyisipkan $t$ seperti Teorema 2.
+
+**Pencarian pendahulu (istilah lain).** Dibuka:
+
+- [Cook, Nested colorings of graphs (Australas. J. Combin. 62, 2015)](https://ajc-new.maths.uq.edu.au/pdf/62/ajc_v62_p100.pdf) dan [versi arXiv-nya](https://arxiv.org/pdf/1306.0140): "nested colouring" di sana berarti setiap kelas warna dapat diurutkan sehingga lingkungan terbukanya bersarang, pada **satu** graf. Bukan pendahulu, tetapi namanya bertabrakan. Di naskah gunakan nama lain, misalnya *refining colorings of a graph chain* atau *pewarnaan berjenjang*.
+- [Szyfelbein dan Dereniowski, Hierarchical $\mathcal F$-Clustering (2026)](https://arxiv.org/pdf/2607.13217): hierarki klaster dengan ongkos potong gaya Dasgupta dan taraf menurut bobot; tidak ada barisan graf dan tidak ada perbandingan banyak kelas dengan optimum per taraf.
+- [Golowich, Coloring Chains for Compression with Uncertain Priors](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v25i4p46/7749): objeknya rantai himpunan sebagai titik; bukan pendahulu.
+- Pencarian dengan *hierarchical coloring*, *sequence of graphs refinement*, *exam timetabling multiple conflict thresholds*, dan *hierarchical clique partition non-metric* tidak memunculkan artikel yang membahas pewarnaan barisan graf yang saling memperhalus beserta rasionya.
+
+Celah bertahan: pada artikel yang diperiksa, pewarnaan semua potongan yang saling memperhalus dan batas rasionya belum dibahas.
+
+**Penilaian kelayakan.** Teorema 1 (harga berpangkat yang ordenya tajam untuk $m$ tetap), Teorema 2 (nilai eksak dua taraf), dan Teorema 5 (harga logaritmik untuk kelas terstruktur) membentuk dikotomi yang wajar untuk satu artikel di jurnal matematika diskret terapan atau himpunan fuzzy. Kelemahannya: buktinya pendek, Teorema 3 hanya menyangkut varian berkendala, dan konstanta Teorema 1 longgar. Hasil Q.1 atau Q.3 akan memperkuat naskah secara nyata. Gagasan dinaikkan ke Matang dengan catatan agar kurasi menilai syarat 6 secara ketat.
+
 ## Dugaan dan Pertanyaan Terbuka
 
 - **Q.1 (konstanta relasi ekuivalensi fuzzy).** Tentukan $c^*$, supremum harga atas semua relasi kesamaan max-min. Yang diketahui: $6/5\le c^*\le2$ (batas bawah berbantuan komputer). **Dugaan 1:** $c^*<2$. Sketsa: aturan pembagian de Bruijn–Erdős ($x_k=\log_2(2k-1)$) memenuhi syarat pasangan pada limit ukuran besar dengan faktor sekitar $1.094$. Perhitungan ini belum ketat, hanya memakai syarat pasangan, dan mengabaikan pembulatan. Nilai kecil jelas melampauinya karena pembulatan.
@@ -118,7 +155,7 @@ Kode di `lab/code/L-004/`; `pip install python-sat` diperlukan untuk dua skrip S
 
 ## Rencana
 
-1. Telaah Teorema 1 sampai 5 pada sesi lain. Cari pendahulu dengan istilah *consistent*, *refining*, *filtration*, serta *incremental clique cover*.
+1. ~~Telaah Teorema 1 sampai 5 pada sesi lain.~~ Selesai 2026-12-25 pukul 08.32 WIB; semuanya lolos.
 2. Q.1: buktikan $c^*<2$. Jalur: ganti pembagian dua serentak dengan pembagian bertahap, lalu buktikan syarat pasangan cukup untuk semua klaster bertingkat (integralitas aliran). **Titik keputusan:** bila kecukupan gagal pada instance lebih besar, laporkan selang dan nilai kecil.
 3. Q.2: cari keluarga selang yang harganya tak terbatas, atau skema konstan. **Titik keputusan:** dua sesi tanpa kemajuan berarti batas $O(\log)$ dipertahankan.
 4. Rapatkan konstanta Teorema 1 untuk $m=3$ dengan menyisipkan $t$ seperti Teorema 2.
