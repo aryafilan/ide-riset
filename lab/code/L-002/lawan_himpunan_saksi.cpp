@@ -2,6 +2,8 @@
 // Instance: C = hutan elemen awal (l paling kecil), elemen luar C datang menurut urutan o,
 // batas atas semua melebihi semua batas bawah; urutan u: C dahulu, lalu elemen luar 'ea'.
 // Skor = banyak (P,H) sehingga (P\H)+f mengenai semua sertifikat untuk suatu f. Skor 0 -> periksa semua W berukuran beta+1.
+// Perbaikan 2026-12-25 14.32: anggota C tidak dihitung sebagai anggota W, sebab model l=-tak hingga
+// hanya sah bila W cap C kosong. Versi sebelumnya membolehkan f di C sehingga terlalu longgar.
 // Pakai: ./lawan_himpunan_saksi benih detik n m k
 #include <bits/stdc++.h>
 using namespace std; typedef unsigned U; mt19937 g; int R(int n){return g()%n;}
@@ -17,10 +19,10 @@ struct Ev{ const I&x;U C=0;int be=0;bool ok=false;vector<U>fl,hy,A;vector<int>co
   U a=C;for(int e:x.o)if(!(C>>e&1)){a|=1u<<e;A.push_back(a);}
   int ea=-1;for(int q=0;q<m;q++){int e=(x.ea+q)%m;if(!(C>>e&1)){ea=e;break;}}
   for(U P:fl)if((C&~P)==0&&(P>>ea&1))hi=P;ok=true;}
- bool kena(U W){int r=n-k;if((W&~hi)==0)return false;
+ bool kena(U W){int r=n-k;W&=~C;if((W&~hi)==0)return false;
   for(U P:fl)if((C&~P)==0&&(W&~P)==0&&rk((P&~W)|C)==r)return false; // M=C
   for(int i=A.size()-1;i>=0;i--)for(U P:fl)if((W&A[i]&~P)==0&&rk(P&A[i]&~W)==r)return false;return true;}
- int skor(){int s=0;for(U P:fl)for(U H:hy)if((H&~P)==0){U B=P&~H;bool q=kena(B);for(int f=0;f<m&&!q;f++)if(!(P>>f&1))q=kena(B|1u<<f);s+=q;}return s;}
+ int skor(){int s=0;for(U P:fl)for(U H:hy)if((H&~P)==0){U B=P&~H;bool q=kena(B);for(int f=0;f<m&&!q;f++)if(!(P>>f&1)&&!(C>>f&1))q=kena(B|1u<<f);s+=q;}return s;}
  long lengkap(){long c=0;U F=(1u<<m)-1;int s=min(be+1,m);for(U W=(1u<<s)-1;W<=F;){c+=kena(W);U a=W&-W,q=W+a;W=(((q^W)>>2)/a)|q;}return c;}
 };
 int main(int c,char**v){g.seed(atoi(v[1]));double lim=atof(v[2]);n=atoi(v[3]);m=atoi(v[4]);k=atoi(v[5]);

@@ -2,8 +2,8 @@
 
 - **Asal:** PB-028 (segmentasi citra dengan pohon merentang minimum)
 - **Bidang:** optimasi pada graf, algoritma, graf fuzzy
-- **Tahap:** Tampil sebagai PB-028-A01 (Teorema 1 sampai 9 dan Proposisi 10 lolos telaah; Proposisi 11, Teorema 12, dan Akibat 13 menunggu telaah)
-- **Sesi:** 2026-12-23 pukul 20.32 WIB; 2026-12-23 pukul 23.32 WIB (penguji); 2026-12-24 pukul 02.32 WIB (penguji kedua); 2026-12-24 pukul 05.32 WIB (kurasi); 2026-12-25 pukul 07.00 WIB (pembacaan Cicalese dan Laber); 2026-12-25 pukul 11.32 WIB (penyusun Teorema 12)
+- **Tahap:** Tampil sebagai PB-028-A01 (Teorema 1 sampai 9, Proposisi 10, Teorema 12, dan Akibat 13 lolos telaah; Proposisi 11 dan 14 menunggu telaah)
+- **Sesi:** 2026-12-23 pukul 20.32 WIB; 2026-12-23 pukul 23.32 WIB (penguji); 2026-12-24 pukul 02.32 WIB (penguji kedua); 2026-12-24 pukul 05.32 WIB (kurasi); 2026-12-25 pukul 07.00 WIB (pembacaan Cicalese dan Laber); 2026-12-25 pukul 11.32 WIB (penyusun Teorema 12); 2026-12-25 pukul 14.32 WIB (penguji Teorema 12)
 
 ## Masalah
 
@@ -407,7 +407,7 @@ $$\min\sum_e s(e)\quad\text{dengan}\quad \sum_{e\in Q}s(e)\ge1\ \text{untuk seti
 
 ## Himpunan Saksi: Kemajuan pada Dugaan Q.3 (2026-12-25, 11.32 WIB)
 
-Sesi ini tidak membuka sumber web. Semua bukti di bawah **menunggu telaah sesi lain**.
+Sesi ini tidak membuka sumber web. Bukti di bawah sudah ditelaah pada sesi 14.32; hasilnya ada pada bagian terakhir berkas ini.
 
 ### Kriteria kombinatorial
 
@@ -421,7 +421,7 @@ Pakai ketentuan Teorema 7: $M_\tau=\{e:u_e<\tau\}$, $A_\tau=\{e:l_e<\tau\}$, dan
 
 Kriteria ini membuat Q.3 dapat diuji secara eksak pada setiap keadaan, bukan lewat sampel realisasi.
 
-### Teorema 12 (himpunan saksi pada interval modular). Terbukti, menunggu telaah
+### Teorema 12 (himpunan saksi pada interval modular). Terbukti, lolos telaah sesi 2026-12-25 pukul 14.32
 
 *Misalkan untuk setiap flat $P$ berperingkat $r$, kekisi flat di dalam $P$ modular, yaitu $\mathrm{rank}X+\mathrm{rank}Y=\mathrm{rank}(X\cap Y)+\mathrm{rank}(X\cup Y)$ untuk semua flat $X,Y\subseteq P$. Maka pada setiap keadaan yang belum pasti ada $W$ dengan $|W|\le\beta_r(N)+1$ yang mengenai setiap sertifikat. Jadi Q.3 benar untuk $N$ dan $r$ itu.*
 
@@ -443,7 +443,7 @@ Pasangan $(P',K)$ sah karena $P'\cap C\subseteq K$. Himpunan $B'=P'\setminus K$ 
 - Semua matroid modular, yaitu jumlah langsung geometri proyektif, garis, dan berkas elemen sejajar.
 - Graf (boleh bersisi ganda) tanpa siklus yang panjangnya dari $4$ sampai $n-k+1$. Alasannya: setiap blok pada flat berperingkat $n-k$ memiliki paling banyak $n-k+1$ titik, dan blok dengan sedikitnya empat titik memuat siklus sepanjang sedikitnya $4$. Jadi bloknya paling banyak tiga titik. Keluarga tajam pada Teorema 9 termasuk di sini.
 
-### Akibat 13 (biaya kueri sembarang). Terbukti bila Teorema 12 benar, menunggu telaah
+### Akibat 13 (biaya kueri sembarang). Terbukti, lolos telaah sesi 2026-12-25 pukul 14.32
 
 *Pada kelas yang tercakup Teorema 12, rasio deterministik terbaik untuk biaya kueri sembarang yang diketahui adalah tepat $\beta_r(N)+1$.*
 
@@ -459,7 +459,7 @@ Bentuk yang lebih tajam, juga hanya teruji: **Dugaan Q.3'.** *Selalu ada $W=(P\s
 | --- | --- | --- |
 | `himpunan_saksi.cpp`, jenis 0, 2, 3, 5 (benih 1) | Q.3 eksak pada graf dan matroid linear acak, $m\le9$, keadaan awal dan sebagian terkueri | 28.9 juta keadaan belum pasti, 0 kegagalan; $\beta+1$ tercapai untuk $\beta\le8$ |
 | versi sementara dari kode yang sama | Q.3', $m\le8$ | 13.4 juta keadaan, 0 kegagalan |
-| `lawan_himpunan_saksi.cpp` (benih 1) | Pencarian mendaki yang meminimumkan banyak pasangan $(P,H)$ yang berhasil; graf $n\le7$, $m\le13$ | 94.6 juta evaluasi; paling sedikit 1 pasangan, tidak pernah 0 |
+| `lawan_himpunan_saksi.cpp` (benih 1) | Pencarian mendaki yang meminimumkan banyak pasangan $(P,H)$ yang berhasil; graf $n\le7$, $m\le13$ | 94.6 juta evaluasi; paling sedikit 1 pasangan, tidak pernah 0. **Tidak sah sebagai dukungan**: kode saat itu membolehkan $f\in C$ (lihat telaah sesi 14.32) |
 | `aturan_leksikografis.cpp`, jenis 0 benih 11 dan jenis 2 benih 12 | Teorema 12 | 11.6 juta keadaan modular (983 ribu dengan $r\ge3$), 0 kegagalan |
 | kode yang sama, keadaan tak modular | Apakah aturan leksikografis berlaku umum | **Tidak**: 1 kegagalan pada 957 ribu keadaan |
 
@@ -482,3 +482,85 @@ Bila $W\cap C=\varnothing$, lawan boleh diperkuat: anggap $l=-\infty$ pada $C$ d
 1. Telaah Teorema 12 dan Akibat 13 pada sesi lain, terutama kasus $a=b$, elemen $W$ yang sudah dikueri, dan pemakaian hukum modular.
 2. Tangani kasus tak modular pada bentuk sederhana di atas. Kasus terkecil adalah $r=3$ dengan blok siklus sepanjang $4$. **Titik keputusan:** dua sesi tanpa kemajuan berarti Teorema 12 berdiri sebagai hasil parsial dan Q.3 ditulis sebagai pertanyaan terbuka.
 3. Bila lolos telaah, usulkan Akibat 13 sebagai tambahan pada PB-028-A01 lewat kurasi.
+
+## Hasil Telaah Teorema 12 dan Akibat 13 (2026-12-25, 14.32 WIB)
+
+Sesi ini tidak menyusun hasil yang ditelaah.
+
+### Teorema 12: lolos
+
+- **Kriteria kombinatorial:** benar. Elemen $W$ yang sudah dikueri memenuhi $l=u$, sehingga ia berada di $A_\tau$ tepat ketika berada di $M_\tau$. Membuangnya tidak mengubah ketiga syarat.
+- **Kasus $\mathrm{rank}M_\tau=r$:** benar, termasuk saat $a=b$. Elemen dengan $u\le a$ menurut aturan seri berada di $C'$. Jadi elemen $W$ di luar $C'$ dengan $l\le a$ pasti belum dikueri dan tidak ikut terbuang.
+- **Kasus $\mathrm{rank}M_\tau\le r-1$:** benar. Elemen $x_1$ belum dikueri, sebab bila sudah maka $x_1\in M_\tau\subseteq C$. Hukum modular dipakai tiga kali: di dalam $P$ untuk $\mathrm{rank}(D\cap H)=\mathrm{rank}D-1$, di dalam $P'$ untuk $E\cap D=D\cap H$ (sah karena $D\cap H\subseteq D$), dan di dalam $P'$ untuk peringkat $K$. Ketiganya sah.
+- **Cakupan:** benar. Blok graf dengan sedikitnya empat titik memang memuat siklus sepanjang sedikitnya $4$.
+- **Uji mandiri:** `telaah_teorema12.py` ditulis langsung dari definisi kepastian, tanpa kriteria kombinatorial, dan memeriksa setiap $f$ yang dibolehkan aturan. Hasilnya 211131 keadaan modular yang belum pasti ($m\le8$, 20227 di antaranya dengan $r\ge3$), 0 kegagalan. Uji lama lebih longgar karena menerima $f$ mana pun.
+
+### Akibat 13: lolos, dengan satu penegasan
+
+Bukti primal-dualnya benar. Batas bawah berlaku untuk kelas semua instance dengan biaya sembarang. Untuk satu vektor biaya tertentu, rasio terbaiknya dapat lebih kecil. Naskah perlu menyebut kuantor ini.
+
+### Koreksi pada bukti komputasi Q.3
+
+`lawan_himpunan_saksi.cpp` memakai bentuk sederhana dengan $l=-\infty$ pada $C$. Bentuk itu hanya sah bila $W\cap C=\varnothing$, tetapi kodenya membolehkan $f\in C$ dan juga $P\setminus H$ yang memotong $C$. Akibatnya skor terlalu besar, dan 94.6 juta evaluasi lama tidak mendukung Q.3 pada bentuk itu. Kode sudah diperbaiki, dan pencarian diulang (lihat tabel di bawah). Uji acak `himpunan_saksi.cpp` memakai kriteria eksak, sehingga tidak terpengaruh.
+
+### Aturan leksikografis: contoh kecil pada $r=3$
+
+Graf dengan titik $1,\dots,5$, $k=2$, $r=3$. Sisi $14$ sudah dikueri dengan bobot terkecil. Urutan batas bawah sisi lain adalah $25,12,13,24,24',34,34',35$, dan urutan batas atasnya sama. Semua batas atas itu melebihi semua batas bawah. Di sini $C=\{14,25\}$ dan aturan memilih $B=\{12,13\}$ dari $P=\{12,13,25,35\}$.
+
+Pada ambang tepat setelah $34'$, klaster $P'$ pada titik $1,2,3,4$ terentang oleh $14,24,34$ tanpa menyentuh $B$. Sisi sejajar membuat satu $f$ di luar $C$ tidak menolong. Jadi aturan Teorema 12 gagal mulai $r=3$ bila tidak modular, dan batas $r\le2$ pada cakupannya tidak dapat dinaikkan dengan aturan itu. Q.3 tetap benar di sini, misalnya dengan $\{12,24,24',34\}$. Hanya $f=25$, yang berada di $C$, yang menyelamatkan $B$. Kode: `contoh_leksikografis_r3.py`.
+
+## Proposisi 14 (sertifikat yang saling lepas). Terbukti, menunggu telaah
+
+*Pada setiap matroid tanpa loop, setiap $1\le r\le\mathrm{rank}(N)-1$, dan setiap keadaan yang belum pasti:*
+
+1. *dua sertifikat yang saling lepas selalu memastikan flat yang sama;*
+2. *banyak sertifikat yang saling lepas berpasangan paling besar $\beta_r(N)+1$, dan batas ini tercapai.*
+
+**Bukti.** Misalkan $Q_1,\dots,Q_m$ saling lepas, dengan ambang $\tau_1\le\dots\le\tau_m$ dan flat $P_1,\dots,P_m$. Tulis $M_j=M_{\tau_j}$ dan $A_j=A_{\tau_j}$. Ada $T_j\subseteq Q_j\cap A_j$ sehingga $M_j\cup T_j$ merentang $P_j$, dan $Q_j$ memuat semua elemen $A_j\setminus P_j$.
+
+*Butir 1.* Ambil $j<m$. Elemen $T_j\setminus P_m$ berada di $A_j\setminus P_m\subseteq A_m\setminus P_m\subseteq Q_m$, sehingga harus kosong. Selain itu $M_j\subseteq M_m\subseteq P_m$. Jadi $P_j=\mathrm{cl}(M_j\cup T_j)\subseteq P_m$, dan peringkat yang sama memberi $P_j=P_m$. Tulis flat bersama itu $P$.
+
+*Butir 2.* Misalkan $j$ sertifikat dengan $\mathrm{rank}M_j=r$. Maka $\tau_j>a\ge b$ dan $P=C'$. Himpunan $\{l\le b\}$ berperingkat $r+1$, sehingga ada $f\notin C'$ dengan $l_f\le b$. Elemen ini belum dikueri dan berada di $A_j\setminus P\subseteq Q_j$. Jadi paling banyak ada satu sertifikat jenis ini, dan ia berambang terbesar. Untuk sertifikat lain, misalkan $M$ himpunan $M_j$ yang terbesar. Peringkatnya kurang dari $r$, sehingga ada hiperbidang $H$ dari $P$ yang memuat $M$. Setiap $T_j$ harus memuat elemen $P\setminus H$. Himpunan $T_j$ saling lepas, sehingga banyaknya paling besar $|P\setminus H|\le\beta_r$.
+
+*Ketajaman.* Pada batas bawah Teorema 7, setiap elemen $F'\setminus F$ sendirian adalah sertifikat bila dijawab $0.5$, dan $\{f\}$ adalah sertifikat bila dijawab $2.5$. Semuanya saling lepas dan banyaknya $\beta_r+1$. $\square$
+
+**Arti.** Himpunan saksi terkecil tidak mungkin lebih kecil daripada banyak sertifikat yang saling lepas. Q.3 menyatakan batas yang sama, $\beta_r+1$, juga berlaku untuk himpunan saksi. Proposisi 14 adalah sisi dualnya yang bulat, dan berlaku tanpa syarat modular. Proposisi ini **tidak** membuktikan Q.3 maupun rasio untuk biaya sembarang.
+
+**Yang cukup untuk biaya sembarang.** Lema 4.1 Cicalese dan Laber hanya memerlukan bentuk pecahan: bobot sertifikat $y\ge0$ dengan beban paling besar $1$ pada setiap elemen memenuhi $\sum y\le\beta_r+1$. Ini lebih lemah daripada Q.3. Menurut butir 1, sertifikat berflat beda selalu beririsan, sehingga campuran flat menghabiskan kapasitas lebih cepat. Pada $r=1$ dengan satu ambang, $\kappa\ge2$ berkas berukuran $\beta$ yang semuanya diberi bobot hanya mencapai $\kappa\beta/(\kappa\beta-\beta+1)<2$.
+
+## Pencarian Ulang Q.3 dan Perbaikan Lokal (2026-12-25, 14.32 WIB)
+
+Untuk pasangan flat $(P,H)$ dengan $P\cap C\subseteq H$, sebut *waktu gagal* indeks ambang terkecil dengan suatu $P'$ yang menggagalkan $W=P\setminus H$ pada bentuk sederhana. Model ini memperkuat lawan, sehingga keberhasilan di sini cukup untuk Q.3, sedangkan kegagalan belum tentu menyangkalnya.
+
+`perbaikan_lokal_saksi.cpp`, benih 21 sampai 28, masing-masing 200 detik. Evaluasi dihitung dengan pengulangan. Kolom waktu gagal diperiksa pada sepertiga evaluasi. "Tanpa $f$ gagal" berarti tidak ada $P\setminus H$ yang bertahan tanpa tambahan $f$.
+
+| $r$ | $n,m,k$ | Evaluasi | Q.3' gagal | Pasangan gagal | $P'$ tanpa $K$ yang lebih lama | Tanpa $f$ gagal | Iterasi berputar |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3 | 5,9,2 | 20995852 | 0 | 19345717 | 415 | 0 | 3 |
+| 3 | 5,11,2 | 15175137 | 0 | 17768741 | 747 | 0 | 6 |
+| 3 | 6,12,3 | 2102865 | 0 | 5037725 | 181 | 0 | 8 |
+| 3 | 7,12,4 | 667774 | 0 | 1711509 | 15 | 0 | 1 |
+| 4 | 6,10,2 | 7287477 | 0 | 6868059 | 387 | 3 | 11 |
+| 4 | 6,11,2 | 6175340 | 0 | 6593124 | 571 | 5 | 15 |
+| 4 | 7,11,3 | 885484 | 0 | 1841297 | 212 | 5 | 5 |
+| 5 | 7,11,2 | 4706676 | 0 | 4378338 | 357 | 4 | 4 |
+
+Jumlah evaluasi 58.0 juta.
+
+1. **Q.3' bertahan** pada kode yang sudah diperbaiki.
+2. **Bentuk tanpa $f$ gugur pada $r=4$.** Pertanyaan yang diuji: apakah selalu ada $P\setminus H$ yang tidak pernah gagal selama $\mathrm{rank}M_\tau<r$? Pada $r=3$ tidak ditemukan kegagalan, tetapi pada $r\ge4$ ada. Contoh: $n=6$, $k=2$, sisi $42,50,25,10,01,23,34,30,14,50$ dengan urutan indeks $8,5,4,0,2,9,1,7,3,6$ (mulai dari $0$).
+3. **Perbaikan lokal hampir selalu berhasil.** Bila $(P,H)$ gagal karena $P'$, hampir selalu ada hiperbidang $K$ dari $P'$ dengan waktu gagal yang lebih lama. Perkecualiannya langka tetapi nyata, sehingga waktu gagal saja bukan potensial yang sah.
+4. **Iterasi** dari $(\mathrm{cl}(C\cup x_1),C)$ ke pasangan terbaik di dalam $P'$ selesai dalam paling banyak dua langkah, kecuali pada segelintir keadaan yang berputar.
+
+### Sumber yang dibuka
+
+- [Randomized MST Certification beyond Cacti (2026)](https://arxiv.org/pdf/2611.29623), dibaca lewat ringkasan halaman: rasio acak untuk pohon merentang minimum. Teorema 1.2 mencakup biaya sembarang dengan rasio di bawah $1+1/\sqrt2$. Yang dipastikan adalah basis; partisi, flat, dan klaster tidak ditemukan. Artikel ini perlu dirujuk saat membahas biaya sembarang.
+
+Naskah Megow, Meißner, dan Skutella (versi 2015 dan 2017) tidak terbuka karena alamatnya dialihkan ke halaman umum.
+
+### Langkah berikutnya
+
+1. Telaah Proposisi 14 pada sesi lain.
+2. Coba bentuk pecahan untuk $r=3$ lebih dahulu, dengan butir 1 Proposisi 14 sebagai alat. Bila gagal, cari $W$ tanpa $f$ pada $r=3$, yang belum punya penyangkal.
+3. **Titik keputusan:** sesi ini adalah sesi pertama tanpa bukti pada kasus tak modular. Satu sesi lagi tanpa kemajuan berarti Q.3 ditulis sebagai pertanyaan terbuka.
+4. Kurasi berikutnya dapat menambahkan Akibat 13 pada PB-028-A01, beserta kuantornya dan rujukan baru di atas.
