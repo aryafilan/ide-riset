@@ -2,8 +2,8 @@
 
 - **Asal:** PB-028 (segmentasi citra dengan pohon merentang minimum)
 - **Bidang:** optimasi pada graf, algoritma, graf fuzzy
-- **Tahap:** Tampil sebagai PB-028-A01 (Teorema 1 sampai 9 dan Proposisi 10 lolos telaah; Proposisi 11 baru)
-- **Sesi:** 2026-12-23 pukul 20.32 WIB; 2026-12-23 pukul 23.32 WIB (penguji); 2026-12-24 pukul 02.32 WIB (penguji kedua); 2026-12-24 pukul 05.32 WIB (kurasi)
+- **Tahap:** Tampil sebagai PB-028-A01 (Teorema 1 sampai 9 dan Proposisi 10 lolos telaah; Proposisi 11, Teorema 12, dan Akibat 13 menunggu telaah)
+- **Sesi:** 2026-12-23 pukul 20.32 WIB; 2026-12-23 pukul 23.32 WIB (penguji); 2026-12-24 pukul 02.32 WIB (penguji kedua); 2026-12-24 pukul 05.32 WIB (kurasi); 2026-12-25 pukul 07.00 WIB (pembacaan Cicalese dan Laber); 2026-12-25 pukul 11.32 WIB (penyusun Teorema 12)
 
 ## Masalah
 
@@ -404,3 +404,81 @@ $$\min\sum_e s(e)\quad\text{dengan}\quad \sum_{e\in Q}s(e)\ge1\ \text{untuk seti
 **Yang sudah diketahui tentang $W=B\cup\{f\}$ dari algoritma Teorema 7 (sketsa, perlu ditelaah).** Untuk sertifikat berambang $\tau\le b$ atau $\tau\ge a$, himpunan ini selalu kena. Pada kasus tengah $b<\tau<a$, sertifikat dapat menghindarinya: seluruh $W$ dapat berada di dalam klaster dan terentang oleh elemen lain. Jadi $W$ harus dipilih lebih cermat, dan inilah inti pembuktian Q.3.
 
 **Langkah berikutnya:** buktikan atau patahkan Q.3. Mulailah dengan mendaftar semua $W$ minimum pada instance kecil yang gagal untuk $B\cup\{f\}$.
+
+## Himpunan Saksi: Kemajuan pada Dugaan Q.3 (2026-12-25, 11.32 WIB)
+
+Sesi ini tidak membuka sumber web. Semua bukti di bawah **menunggu telaah sesi lain**.
+
+### Kriteria kombinatorial
+
+Pakai ketentuan Teorema 7: $M_\tau=\{e:u_e<\tau\}$, $A_\tau=\{e:l_e<\tau\}$, dan elemen terkueri memiliki $l=u=w$. *Himpunan $W$ **tidak** mengenai semua sertifikat jika dan hanya jika ada $\tau$ dan flat $P$ berperingkat $r$ dengan*
+
+1. $M_\tau\subseteq P$,
+2. $W\cap A_\tau\subseteq P$, dan
+3. $P\cap A_\tau\setminus(W\setminus M_\tau)$ merentang $P$.
+
+*Bukti.* Sertifikat berambang $\tau$ dan berhasil $P$ harus memuat setiap elemen silang yang belum dikueri dengan $l<\tau$. Sertifikat itu juga menurunkan batas atas cukup banyak elemen dalam ke bawah $\tau$ sehingga $P$ terentang. Bila $W$ tidak disentuh, elemen $W\cap A_\tau$ harus berada di dalam $P$, dan elemen $W$ yang belum pasti ringan tidak dapat dipakai untuk merentang. Sebaliknya, bila ketiga syarat berlaku, beri bobot di bawah $\tau$ pada elemen butir 3 dan di atas $\tau$ pada elemen $A_\tau\setminus P$, lalu kueri keduanya. $\square$
+
+Kriteria ini membuat Q.3 dapat diuji secara eksak pada setiap keadaan, bukan lewat sampel realisasi.
+
+### Teorema 12 (himpunan saksi pada interval modular). Terbukti, menunggu telaah
+
+*Misalkan untuk setiap flat $P$ berperingkat $r$, kekisi flat di dalam $P$ modular, yaitu $\mathrm{rank}X+\mathrm{rank}Y=\mathrm{rank}(X\cap Y)+\mathrm{rank}(X\cup Y)$ untuk semua flat $X,Y\subseteq P$. Maka pada setiap keadaan yang belum pasti ada $W$ dengan $|W|\le\beta_r(N)+1$ yang mengenai setiap sertifikat. Jadi Q.3 benar untuk $N$ dan $r$ itu.*
+
+**Konstruksi.** Misalkan $C$ rentangan $r-1$ elemen pertama Kruskal menurut $u$, $a$ nilai $u$ dari elemen ke-$r$, $C'$ rentangan $r$ elemen pertama itu, dan $b$ nilai $l$ dari elemen ke-$(r+1)$ Kruskal menurut $l$. Tinjau semua pasangan flat $H\subset P$ dengan $\mathrm{rank}H=r-1$, $\mathrm{rank}P=r$, dan $P\cap C\subseteq H$. Urutkan elemen menurut $l$. Pilih pasangan yang himpunan $B=P\setminus H$-nya **maksimum secara leksikografis**: di antara dua himpunan, yang lebih besar adalah yang memuat elemen terawal pada selisih keduanya. Bila ada elemen $B$ dengan $l<a$ di luar $C'$, ambil $W=B$. Bila tidak, ambil $W=B\cup\{f\}$ dengan $f\notin C'$ dan $l_f\le b$. Elemen $f$ ada karena $\{l\le b\}$ berperingkat $r+1$. Terakhir, buang elemen yang sudah dikueri, sebab sertifikat tidak memuatnya.
+
+**Bukti.** Jelas $|B|\le\beta_r$ dan $B\cap C=\varnothing$. Misalkan $x_1$ elemen pertama di luar $C$ menurut $l$. Pasangan $(\mathrm{cl}(C\cup x_1),C)$ sah dan memuat $x_1$, jadi $x_1\in B$. Andaikan $W$ gagal pada $(\tau,P')$.
+
+*Kasus $\mathrm{rank}M_\tau=r$.* Maka $\tau>a$ dan $P'=C'$. Syarat 2 memaksa $W\cap A_\tau\subseteq C'$, bertentangan dengan pemilihan $W$.
+
+*Kasus $\mathrm{rank}M_\tau\le r-1$.* Di sini $M_\tau\subseteq C$. Karena $\mathrm{rank}A_\tau\ge r$, $A_\tau\not\subseteq C$, sehingga $x_1\in A_\tau$ dan $x_1\in P'$. Tulis $D=P\cap P'$. Maka $B\cap A_\tau\subseteq D$ dan $D\not\subseteq H$, sebab $x_1\in D\setminus H$. Karena $P$ modular, $D\cap H$ adalah hiperbidang $D$.
+
+Ambil $E=\mathrm{cl}\bigl((P'\cap C)\cup(D\cap H)\bigr)$. Karena $C\cap D\subseteq P\cap C\subseteq H$, hukum modular di dalam $P'$ memberi $E\cap D=D\cap H$. Perluas $E$ menjadi flat maksimal $K\subseteq P'$ dengan $K\cap D=D\cap H$. Modularitas memberi $\mathrm{rank}K=\mathrm{rank}(K\cup D)-1$. Bila $K\cup D$ belum merentang $P'$, tambahkan $y\in P'\setminus\mathrm{cl}(K\cup D)$. Kedua peringkat naik satu, sehingga $K\cap D$ tidak berubah, bertentangan dengan kemaksimalan. Jadi $K$ hiperbidang $P'$.
+
+Pasangan $(P',K)$ sah karena $P'\cap C\subseteq K$. Himpunan $B'=P'\setminus K$ memuat $D\setminus K=D\setminus H\supseteq B\cap A_\tau$. Menurut syarat 3 ada $z\in P'\cap A_\tau\setminus K$ dengan $z\notin W\setminus M_\tau$. Karena $M_\tau\subseteq P'\cap C\subseteq K$, berlaku $z\notin M_\tau$, jadi $z\notin W$. Maka $B\cap A_\tau\subsetneq B'\cap A_\tau$. Karena $A_\tau$ ruas awal pada urutan $l$, $B'$ lebih besar secara leksikografis daripada $B$, suatu kontradiksi. $\square$
+
+**Cakupan.**
+
+- Semua matroid bila $r\le2$. Untuk graf ini berarti $k\ge n-2$.
+- Semua matroid modular, yaitu jumlah langsung geometri proyektif, garis, dan berkas elemen sejajar.
+- Graf (boleh bersisi ganda) tanpa siklus yang panjangnya dari $4$ sampai $n-k+1$. Alasannya: setiap blok pada flat berperingkat $n-k$ memiliki paling banyak $n-k+1$ titik, dan blok dengan sedikitnya empat titik memuat siklus sepanjang sedikitnya $4$. Jadi bloknya paling banyak tiga titik. Keluarga tajam pada Teorema 9 termasuk di sini.
+
+### Akibat 13 (biaya kueri sembarang). Terbukti bila Teorema 12 benar, menunggu telaah
+
+*Pada kelas yang tercakup Teorema 12, rasio deterministik terbaik untuk biaya kueri sembarang yang diketahui adalah tepat $\beta_r(N)+1$.*
+
+**Bukti.** Pada setiap putaran ambil $W$ dari Teorema 12, kurangi sisa biaya setiap anggotanya dengan nilai terkecil $\delta$, lalu kueri elemen yang sisanya nol. Ini cara primal-dual Cicalese dan Laber. Bagian sertifikat optimum $Q$ yang belum dikueri adalah sertifikat keadaan itu, sehingga kena $W$. Jadi $\sum\delta\le c(Q)$, sedangkan biaya total paling besar $(\beta_r+1)\sum\delta$. Matroid $N$ tidak berubah oleh kueri, jadi $\beta_r$ tetap. Batas bawahnya berasal dari Teorema 7 dengan biaya satuan. $\square$
+
+Teorema 7 hanya mencakup biaya satuan, sehingga ini perluasan sejati, tetapi baru pada kelas di atas.
+
+### Status Q.3 secara umum: masih dugaan
+
+Bentuk yang lebih tajam, juga hanya teruji: **Dugaan Q.3'.** *Selalu ada $W=(P\setminus H)\cup\{f\}$ dengan $H\subset P$ flat berperingkat $r-1$ dan $r$, $P\cap C\subseteq H$, dan $f\notin P$.*
+
+| Kode | Yang diperiksa | Hasil |
+| --- | --- | --- |
+| `himpunan_saksi.cpp`, jenis 0, 2, 3, 5 (benih 1) | Q.3 eksak pada graf dan matroid linear acak, $m\le9$, keadaan awal dan sebagian terkueri | 28.9 juta keadaan belum pasti, 0 kegagalan; $\beta+1$ tercapai untuk $\beta\le8$ |
+| versi sementara dari kode yang sama | Q.3', $m\le8$ | 13.4 juta keadaan, 0 kegagalan |
+| `lawan_himpunan_saksi.cpp` (benih 1) | Pencarian mendaki yang meminimumkan banyak pasangan $(P,H)$ yang berhasil; graf $n\le7$, $m\le13$ | 94.6 juta evaluasi; paling sedikit 1 pasangan, tidak pernah 0 |
+| `aturan_leksikografis.cpp`, jenis 0 benih 11 dan jenis 2 benih 12 | Teorema 12 | 11.6 juta keadaan modular (983 ribu dengan $r\ge3$), 0 kegagalan |
+| kode yang sama, keadaan tak modular | Apakah aturan leksikografis berlaku umum | **Tidak**: 1 kegagalan pada 957 ribu keadaan |
+
+Contoh kegagalan aturan leksikografis: graf dengan sisi $30,01,05,45,15,24,34,40,13$, $r=4$, dan selang berturut-turut $(7,7),(4,13),(0,2),(1,10),(3,11),(9,9),(8,14),(6,15),(5,12)$. Pada keadaan ini $W$ berukuran $\beta_r+1$ tetap ada, jadi yang gagal adalah aturannya, bukan Q.3. Letak kegagalan pada bukti: tanpa modularitas, $\mathrm{rank}(D\cap H)$ dapat kurang dari $\mathrm{rank}D-1$, sehingga $K$ tidak selalu dapat menghindari seluruh $B\cap A_\tau$.
+
+### Hal yang gagal
+
+- $W=(P\setminus H)\cup\{f\}$ dengan $P$ dibatasi pada klaster menurut batas bawah, atau pada $P\supseteq C$, atau keduanya. Ada keadaan yang memerlukan $P$ lain.
+- $P$ dibatasi pada $\mathrm{cl}(C_i\cup\text{rakus menurut }l)$, dengan $C_i$ rentangan $i$ elemen pertama menurut $u$.
+- Memilih $|P\setminus H|$ terbesar.
+- Klaim bahwa setiap himpunan pemukul minimal berukuran paling besar $\beta_r+1$. Salah, juga bila dibatasi pada $W\cap C=\varnothing$.
+- Rakus menurut waktu (elemen ditambahkan hanya ketika $W$ gagal). Uji acak sampai $m=11$ tidak menemukan pelanggaran, tetapi `rakus_himpunan_saksi.cpp` menemukan ukuran sampai $\beta_r+4$. Pelajarannya: uji acak kecil tidak cukup; pencarian mendaki diperlukan.
+
+### Penyederhanaan untuk bukti umum
+
+Bila $W\cap C=\varnothing$, lawan boleh diperkuat: anggap $l=-\infty$ pada $C$ dan abaikan $M_\tau$ selama peringkatnya di bawah $r$. Yang tersisa hanya flat $C$ berperingkat $r-1$ dan satu urutan $x_1,x_2,\dots$ elemen di luarnya. Cari $W$ dengan $|W|\le\beta_r+1$, tidak termuat dalam $C'$, sehingga untuk setiap $i$ tidak ada flat $P$ berperingkat $r$ dengan $W\cap A_i\subseteq P$ dan $P\cap A_i\setminus W$ merentang $P$.
+
+### Langkah berikutnya
+
+1. Telaah Teorema 12 dan Akibat 13 pada sesi lain, terutama kasus $a=b$, elemen $W$ yang sudah dikueri, dan pemakaian hukum modular.
+2. Tangani kasus tak modular pada bentuk sederhana di atas. Kasus terkecil adalah $r=3$ dengan blok siklus sepanjang $4$. **Titik keputusan:** dua sesi tanpa kemajuan berarti Teorema 12 berdiri sebagai hasil parsial dan Q.3 ditulis sebagai pertanyaan terbuka.
+3. Bila lolos telaah, usulkan Akibat 13 sebagai tambahan pada PB-028-A01 lewat kurasi.
