@@ -563,4 +563,4 @@ Naskah Megow, Meißner, dan Skutella (versi 2015 dan 2017) tidak terbuka karena 
 1. Telaah Proposisi 14 pada sesi lain.
 2. Coba bentuk pecahan untuk $r=3$ lebih dahulu, dengan butir 1 Proposisi 14 sebagai alat. Bila gagal, cari $W$ tanpa $f$ pada $r=3$, yang belum punya penyangkal.
 3. **Titik keputusan:** sesi ini adalah sesi pertama tanpa bukti pada kasus tak modular. Satu sesi lagi tanpa kemajuan berarti Q.3 ditulis sebagai pertanyaan terbuka.
-4. Kurasi berikutnya dapat menambahkan Akibat 13 pada PB-028-A01, beserta kuantornya dan rujukan baru di atas.
+4. ~~Tambahkan Akibat 13 pada PB-028-A01.~~ Selesai pada kurasi 2026-12-25 pukul 17.32 WIB.

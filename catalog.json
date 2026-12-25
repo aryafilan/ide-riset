@@ -76,6 +76,41 @@
       "checked": null,
       "created": "2026-12-22",
       "updated": "2026-12-22"
+    },
+    {
+      "id": "RS-0003",
+      "title": "Harga Ketersarangan Selimut Titik pada Semua Potongan-$\\alpha$ Graf Fuzzy",
+      "slug": "harga-ketersarangan-selimut-titik",
+      "path": "ideas/RS-0003-harga-ketersarangan-selimut-titik.md",
+      "summary": "Selimut titik terbaik pada tiap potongan-$\\alpha$ umumnya tidak saling memuat. Berapa kerugian terburuk bila semuanya harus tersarang supaya membentuk satu himpunan fuzzy?",
+      "object": "Graf dengan bobot titik dan derajat keanggotaan sisi, beserta rantai selimut titik pada $m$ potongan-$\\alpha$.",
+      "importance": "Rencana bertahap yang tidak membongkar keputusan lama selalu lebih mahal daripada rencana terbaik per tahap. Nilai tepat kerugian terburuknya belum ditentukan untuk graf umum pada artikel yang diperiksa.",
+      "potential": "Rasio tepat $\\rho_m$ dengan $\\sum_{k=1}^m\\rho_m^{-k}=1$, algoritma polinomial pada graf bipartit, dan teori versi pecahan lewat program linear berukuran tetap.",
+      "contribution": "Menutup selang $[3/2,2]$ untuk selimut titik inkremental dengan urutan yang diketahui, sekaligus memberi nilai tepat untuk setiap banyak taraf.",
+      "exploration": [
+        "Limit harga versi pecahan",
+        "Himpunan pemukul pada hipergraf",
+        "Algoritma eksak untuk lebar pohon terbatas"
+      ],
+      "related": [],
+      "tags": [
+        "selimut titik",
+        "potongan-alfa",
+        "graf fuzzy",
+        "optimasi inkremental",
+        "algoritma hampiran"
+      ],
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "fuzzy"
+      ],
+      "status": "ready",
+      "labels": [],
+      "checked": "2026-12-25",
+      "created": "2026-12-25",
+      "updated": "2026-12-25"
     }
   ]
 }

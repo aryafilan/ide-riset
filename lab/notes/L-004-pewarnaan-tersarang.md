@@ -2,8 +2,8 @@
 
 - **Asal:** Q.4 pada [L-003](L-003-harga-ketersarangan.md); gagasan baru
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Matang (Teorema 1 sampai 5 lolos telaah pada sesi 08.32 WIB; kurasi menilai gerbang, terutama syarat 6 dan benturan nama)
-- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji)
+- **Tahap:** Penguji (Teorema 1 sampai 5 lolos telaah; Teorema 6, yang menjadi hasil utama baru, menunggu telaah sesi lain)
+- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Teorema 6)
 
 ## Masalah
 
@@ -98,6 +98,41 @@ Misalkan ada satu urutan titik sehingga setiap titik memiliki paling banyak $d_j
 
 Jadi ada jurang antara harga berpangkat pada kasus umum dan harga logaritmik atau konstan pada kasus terstruktur.
 
+### Teorema 6 (konstanta tepat untuk $m$ taraf). Terbukti pada sesi 2026-12-25 pukul 17.32, menunggu telaah
+
+*Tulis $P_m(N)$ untuk harga terbesar di antara graf fuzzy dengan $m$ taraf dan $\chi_m=N$. Untuk $m\ge2$ tetap dan $N\to\infty$,*
+$$P_m(N)=\Big(\frac1m+o(1)\Big)N^{1-1/m}.$$
+
+Ini menggantikan Teorema 1, yang batas atas dan bawahnya berselisih faktor $m^{m+1}$. Untuk $m=2$ hasilnya $\frac12\sqrt N$, sama dengan Teorema 2. Jadi Q.3 terjawab secara asimtotik.
+
+**Batas bawah eksplisit.** *Konstruksi Teorema 1 ($V=\prod_{i=1}^m[a^i]$, $\chi_j=a^j$) memiliki harga paling sedikit*
+$$\frac{a^{m-1}}{1+\sum_{j=2}^m\prod_{i=1}^{j-2}(1+a^{-i})}.$$
+
+*Bukti.* Misalkan $k_j\le ra^j$ pada suatu pewarnaan tersarang. Beri setiap titik $v$ sebuah tipe $t_j(v)\in\{j,\dots,m\}$ pada setiap taraf dan riwayat $H_j(v)$, yaitu himpunan tipe yang pernah dimilikinya sampai taraf $j$.
+
+- *Taraf 1.* Pada setiap kelas $X$ pilih $q\in X$. Setiap $p\in X$ memenuhi $p_i=q_i$ untuk suatu $i$; pilih satu sebagai $t_1(p)$.
+- *Taraf $j\ge2$.* Bila $t_{j-1}(v)\ge j$, tipenya dipertahankan. Bila $t_{j-1}(v)=j-1$, tinjau irisan sel $v$ pada taraf $j-1$ dengan kelas taraf $j$-nya. Pilih $q$ di irisan itu, lalu beri setiap $p$ di sana tipe $i\ge j$ dengan $p_i=q_i$.
+
+*Sel* taraf $j$ adalah himpunan titik dengan kelas taraf $j$ dan riwayat yang sama. Kelas taraf $j$ menentukan semua kelas leluhurnya, jadi untuk setiap kelas dan setiap riwayat ada paling banyak satu sel. Dengan induksi, semua koordinat yang tercantum pada riwayat bernilai tetap di dalam sel. Jadi ukuran sel berriwayat $H$ paling besar $a^{-\sum_{i\in H}i}$ dalam ukuran seragam pada $V$.
+
+Pada taraf $m$ semua tipe sama dengan $m$. Misalkan $B_j$ himpunan titik yang pertama kali bertipe $m$ pada taraf $j$. Untuk $j=1$, ada paling banyak $k_1$ sel berukuran paling besar $a^{-m}$, jadi $\mu(B_1)\le ra^{1-m}$. Untuk $j\ge2$, tipe berganti pada taraf $j$ hanya bila tipe sebelumnya $j-1$, sehingga riwayatnya $I\cup\{j-1,m\}$ dengan $I\subseteq\{1,\dots,j-2\}$. Maka
+$$\mu(B_j)\le ra^j\sum_{I}a^{-(j-1)-m-\sum_{i\in I}i}=ra^{1-m}\prod_{i=1}^{j-2}(1+a^{-i}).$$
+Jumlah semua $\mu(B_j)$ sama dengan $1$, dan batas pada $r$ menyusul. $\square$
+
+Hasil kali itu paling besar $e^{1/(a-1)}$, sehingga penyebutnya menuju $m$ bila $a\to\infty$. Untuk $N$ sembarang ambil $a=\lfloor N^{1/m}\rfloor$ dan tambahkan klik lepas $K_N$ yang hanya hadir pada taraf $m$. Karena $\chi_m$ berubah dari $a^m$ menjadi $N$ dengan $N/a^m\to1$, batas bawahnya hanya berubah dengan faktor $1+o(1)$.
+
+**Batas atas (skema $m$ kelompok).** Misalkan $C_j$ pewarnaan optimum $G_j$ dan $C_0$ satu kelas. Bagi kelas-kelas $C_m$ menjadi kelompok berukuran $s_1,\dots,s_m$ dengan $\sum s_i=N$. Titik pada kelompok $i$ memakai $C_{i-1}$ pada taraf kurang dari $i$, dan $C_{i-1}\wedge C_m$ pada taraf $i$ ke atas. Warna antarkelompok dibedakan. Barisan ini sah karena $C_{i-1}$ mewarnai $G_l$ untuk $l\le i-1$, dan tersarang karena kelompok tidak berubah. Rasio pada taraf $l$ paling besar
+$$\sum_{i\le l}\frac{s_i\chi_{i-1}}{\chi_l}+\sum_{i>l,\ s_i>0}\frac{\chi_{i-1}}{\chi_l}.$$
+
+Tulis $x_i=\chi_i/\chi_{i-1}\ge1$ dengan $\chi_0=1$, sehingga $\prod x_i=N$. Ambil $L=N^{1/(4m)}$ dan $T=N^{1/m}/L$.
+
+- *Semua $x_i\ge T$.* Ambil $R=N/\sum x_i$ dan $s_i\le Rx_i+1$. Ketaksamaan rata-rata memberi $R\le N^{1-1/m}/m$. Jumlah pertama paling besar $R\sum_{i\le l}\chi_i/\chi_l+m\le R(1+m/T)+m$. Pada jumlah kedua, $\chi_{i-1}/\chi_l=N/(x_1\cdots x_l\,x_i\cdots x_m)\le N/T^2=N^{1-3/(2m)}$. Jadi totalnya $(\frac1m+o(1))N^{1-1/m}$.
+- *Ada $x_i<T$.* Hasil kali yang lain melebihi $N/T$, sehingga nilai terbesar $x_h\ge(N/T)^{1/(m-1)}=N^{1/m}L^{1/(m-1)}$. Pakai satu kelompok saja, $s_h=N$. Rasionya paling besar $\max\{\chi_{h-1},\,N/x_h\}$, dan $\chi_{h-1}\le N/x_h$. Jadi rasionya $o(N^{1-1/m})$. $\square$
+
+**Uji (`harga_tajam_1_per_m.py`).** Nilai eksak kedua batas pada $\chi_j=a^j$, dibagi $a^{m-1}/m$: untuk $a=1000$ berada di antara $0.9994$ dan $1.005$ pada $m\le5$. Skema dibangun sungguhan pada $(a,m)\in\{(2,2),(3,2),(4,2),(2,3),(3,3)\}$; kesahan, ketersarangan, dan banyak kelasnya cocok. Argumen sel dijalankan pada 4300 pewarnaan tersarang acak tanpa pelanggaran batas $\mu(B_j)$. Pada barisan $\chi$ acak dengan $N=10^{18}$, rasio skema terhadap $N^{1-1/m}/m$ paling besar $1.0000$, $0.9998$, dan $0.9995$ untuk $m=2,3,4$. Untuk $(2,3)$ batas bawahnya $8/7$ dan skemanya memberi $3$, sejalan dengan hasil SAT $9/4\le P\le3$.
+
+**Yang perlu diperiksa penguji.** (i) Klaim satu sel per pasangan kelas dan riwayat. (ii) Pergantian tipe hanya terjadi tepat setelah tipe $j-1$. (iii) Kasus $\chi_1=1$, yaitu $G_1$ tanpa sisi, pada batas atas. (iv) Klik tambahan untuk $N$ sembarang.
+
 ## Uji Komputasi
 
 Kode di `lab/code/L-004/`; `pip install python-sat` diperlukan untuk dua skrip SAT.
@@ -146,11 +181,15 @@ Celah bertahan: pada artikel yang diperiksa, pewarnaan semua potongan yang salin
 
 **Penilaian kelayakan.** Teorema 1 (harga berpangkat yang ordenya tajam untuk $m$ tetap), Teorema 2 (nilai eksak dua taraf), dan Teorema 5 (harga logaritmik untuk kelas terstruktur) membentuk dikotomi yang wajar untuk satu artikel di jurnal matematika diskret terapan atau himpunan fuzzy. Kelemahannya: buktinya pendek, Teorema 3 hanya menyangkut varian berkendala, dan konstanta Teorema 1 longgar. Hasil Q.1 atau Q.3 akan memperkuat naskah secara nyata. Gagasan dinaikkan ke Matang dengan catatan agar kurasi menilai syarat 6 secara ketat.
 
+## Kurasi 2026-12-25 pukul 17.32 WIB
+
+**Ditahan.** Syarat 6 dinilai meragukan dengan Teorema 1 lama, karena konstantanya berselisih faktor $m^{m+1}$. Teorema 6 mengatasi kelemahan itu, tetapi belum ditelaah sesi lain (syarat 1 dan 3). Pencarian ulang dengan *refining colorings*, *nested partitions into independent sets*, dan *successive refinement* tidak menemukan pendahulu. Naskah memakai nama **pewarnaan berjenjang** (*refining colorings of a graph chain*) untuk menghindari benturan dengan Cook (2015). Bila Teorema 6 lolos, gagasan layak dinilai ulang pada kurasi berikutnya.
+
 ## Dugaan dan Pertanyaan Terbuka
 
 - **Q.1 (konstanta relasi ekuivalensi fuzzy).** Tentukan $c^*$, supremum harga atas semua relasi kesamaan max-min. Yang diketahui: $6/5\le c^*\le2$ (batas bawah berbantuan komputer). **Dugaan 1:** $c^*<2$. Sketsa: aturan pembagian de Bruijn–Erdős ($x_k=\log_2(2k-1)$) memenuhi syarat pasangan pada limit ukuran besar dengan faktor sekitar $1.094$. Perhitungan ini belum ketat, hanya memakai syarat pasangan, dan mengabaikan pembulatan. Nilai kecil jelas melampauinya karena pembulatan.
 - **Q.2 (perlukah logaritma?).** Apakah harga pada Akibat 2 atau 3 terbatas oleh konstanta? **Dugaan 2:** untuk bidang Euklides harganya $O(1)$. Belum ada bukti maupun uji.
-- **Q.3.** Konstanta tepat untuk $m\ge3$ pada Teorema 1; faktor $m^{-(m+1)}$ jelas boros.
+- **Q.3.** Terjawab secara asimtotik oleh Teorema 6 (menunggu telaah): konstantanya $1/m$. Yang tersisa adalah nilai eksak untuk $N$ berhingga dan $m\ge3$, serta laju bila $m$ tumbuh bersama $N$.
 - **Q.4.** Apakah harga dapat dihampiri lebih baik daripada batas umum bila $C_j$ diketahui?
 
 ## Rencana
@@ -158,11 +197,11 @@ Celah bertahan: pada artikel yang diperiksa, pewarnaan semua potongan yang salin
 1. ~~Telaah Teorema 1 sampai 5 pada sesi lain.~~ Selesai 2026-12-25 pukul 08.32 WIB; semuanya lolos.
 2. Q.1: buktikan $c^*<2$. Jalur: ganti pembagian dua serentak dengan pembagian bertahap, lalu buktikan syarat pasangan cukup untuk semua klaster bertingkat (integralitas aliran). **Titik keputusan:** bila kecukupan gagal pada instance lebih besar, laporkan selang dan nilai kecil.
 3. Q.2: cari keluarga selang yang harganya tak terbatas, atau skema konstan. **Titik keputusan:** dua sesi tanpa kemajuan berarti batas $O(\log)$ dipertahankan.
-4. Rapatkan konstanta Teorema 1 untuk $m=3$ dengan menyisipkan $t$ seperti Teorema 2.
+4. ~~Rapatkan konstanta Teorema 1.~~ Teorema 6, 2026-12-25 pukul 17.32 WIB; telaah pada sesi lain adalah langkah berikutnya.
 5. Uji pada data jadwal ujian baku berbobot konflik: skema Teorema 1, serakah Teorema 5, dan pewarnaan per taraf.
 6. Tulis naskah.
 
-**Kontribusi minimum:** Teorema 1, 2, 3, dan 5. **Jalan mundur:** bila Q.1 dan Q.2 buntu, naskah memuat dikotomi harga berpangkat dan harga logaritmik, ditambah nilai kecil untuk relasi ekuivalensi fuzzy.
+**Kontribusi minimum:** Teorema 6 (bila lolos telaah; bila tidak, Teorema 1), Teorema 2, dan Teorema 5. **Jalan mundur:** bila Q.1 dan Q.2 buntu, naskah memuat dikotomi harga berpangkat dan harga logaritmik, ditambah nilai kecil untuk relasi ekuivalensi fuzzy.
 
 ## Risiko
 
