@@ -51,4 +51,5 @@ def main():
             for d in (0.18,0.2,0.22,0.3):
                 print('   delta',d,'OPT',eksak_tol(a,1+d)[0])
     print(kasus,'graf lolos')
-main()
+if __name__=='__main__':
+    main()

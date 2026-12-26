@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru; masalah perbaikan matriks perbandingan berpasangan pada AHP dan relasi preferensi fuzzy
 - **Bidang:** pengambilan keputusan fuzzy, optimasi kombinatorial pada graf lengkap, algoritma hampiran
-- **Tahap:** Penguji (Teorema 1 sampai 3 dan Proposisi 4 lolos telaah; Proposisi 5 sampai 7 dari sesi 2026-12-26 pukul 20.32 WIB menunggu telaah)
-- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi); 2026-12-26 pukul 20.32 WIB (penyusun Proposisi 5 sampai 7, pembacaan sumber kesukaran selimut titik)
+- **Tahap:** Matang (Teorema 1 sampai 3 dan Proposisi 4 sampai 7 lolos telaah; percobaan AHP buatan tahap pertama selesai; syarat 6 dinilai pada kurasi)
+- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi); 2026-12-26 pukul 20.32 WIB (penyusun Proposisi 5 sampai 7, pembacaan sumber kesukaran selimut titik); 2026-12-26 pukul 23.32 WIB (penguji Proposisi 5 sampai 7, percobaan AHP buatan)
 
 ## Masalah
 
@@ -282,9 +282,89 @@ Di bawah UGC, $\frac1{2\delta}\le C^*(\delta)\le\frac{10}\delta$ untuk $0<\delta
 2. Rencana langkah 4: penyelesai aliran berongkos minimum dan percobaan pada matriks AHP terbit.
 3. Q.1: batas atas di bawah $10/\delta$, misalnya dengan pembulatan ambang acak atas $y$.
 
+## Telaah Proposisi 5 sampai 7 dan Percobaan AHP (2026-12-26 pukul 23.32 WIB, sesi penguji)
+
+Sesi ini tidak menyusun Proposisi 5 sampai 7. Tidak ada sumber web yang terbaca pada sesi ini: dua pencarian dijalankan untuk mencari pendahulu pada literatur *dense Min-CSP* (Karpinski dan Schudy 2009; $\ell_0$-*low rank approximation* atas bilangan real, arXiv 2311.00892), tetapi halamannya tidak dibuka, sehingga keduanya **belum** boleh dikutip dan menjadi tugas sesi berikutnya.
+
+### Proposisi 5 (lolos)
+
+Diperiksa butir demi butir.
+
+1. *Pembagian hitungan.* Pasangan $B$ yang memuat $i$ ada $d$ dan selalu dipenuhi jendela, jadi $|C_1|\le\mathrm{OPT}-d$. Setiap $j\in N$ memiliki $n-2$ pasangan yang tidak memuat $i$ dan $j$, jadi $|C_2|\le d(n-2)$; pasangan dengan dua ujung di $N$ terhitung dua kali, yang hanya melonggarkan batas.
+2. *Pasangan di luar $C_1\cup C_2$.* Kedua ujungnya bukan tetangga buruk dan pasangannya di luar $B$, jadi $ij,ik,jk\notin B$, $D_{jk}\le3$, tidak dibuang, dan $w'=w^*$ memenuhinya.
+3. *Pasangan buangan.* Bila $D_{jk}>3$, salah satu dari $ij,ik,jk$ berada di $B$. Bila $ij$ atau $ik$ di $B$, pasangan itu masuk $C_2$; bila tidak, $jk\in B$ dan masuk $C_1$. Jadi $r_t$ dan $q_t$ saling lepas di dalam $C_t$.
+4. *Kelebihan.* Untuk $C_1$: $|a_{jk}-(w'_k-w'_j)|\le D_{jk}+|w^*_j-a_{ij}|+|w^*_k-a_{ik}|\le5$. Untuk satu ujung di $N$: $\le D_{jk}+1\le4$. Untuk dua ujung di $N$: tepat $D_{jk}\le3$. Benar.
+5. *Syarat $\delta$.* $r_1+\frac4\delta q_1\le\frac4\delta(r_1+q_1)$ memerlukan $\delta\le4$, dan $r_2+\frac3\delta q_2\le\frac3\delta(r_2+q_2)$ memerlukan $\delta\le3$. Jadi syarat $\delta\le3$ cukup. Hitungan akhirnya sebenarnya sedikit lebih baik: dengan $d=2\,\mathrm{OPT}/n$ diperoleh $\frac1\delta(10-\frac{20}n)\mathrm{OPT}$.
+
+### Proposisi 6 (lolos)
+
+1. *Pembacaan Svensson.* Sesi 14.32 WIB membaca Teorema 1.1 langsung: kekokohan berlaku untuk **setiap** subgraf terinduksi pada $\varepsilon|V|$ titik. Himpunan $R$ berukuran lebih dari $\varepsilon n$; ambil sembarang $\lceil\varepsilon n\rceil$ titiknya, dan lintasannya berada di $D[R]$. Jadi membuang ekor busur sah.
+2. *Tabrakan pasangan.* Setiap busur memberi pasangan $(u^+,v^-)$ yang berbeda; $u^+\ne v^-$, dan busur $uv$ serta $vu$ tidak muncul bersamaan pada DAG. Pasangan itu tidak sama dengan pasangan $v^-v^+$ karena $u\ne v$.
+3. *Kasus YA.* Diperiksa ulang: untuk busur di luar $X$, $x_{v^-}\ge-\frac12+(\ell_u+1)\theta=x_{u^+}$; busur yang menyentuh $X$ memenuhi $x_{u^+}=-\frac12$ atau $x_{v^-}=\frac12$; batas atas $2$ terpenuhi karena semua unsur pada $[-\frac12,\frac12]$; pasangan poros sama seperti Teorema 3. Jadi $\mathrm{OPT}\le|X|$.
+4. *Kasus TIDAK.* $V<(1-\varepsilon)n<H$ memberi poros bersih, dan jendela sepanjang paling besar $1+3\delta$. Hitungan lintasan: $P(\theta-\delta)-(P-1)\delta=P\theta-2P\delta+\delta\le1+3\delta$, yaitu $P\theta-1\le(2P+2)\delta$. Benar.
+5. *Pemilihan $k$.* $k-1$ bilangan bulat terbesar di bawah $\frac1{2\delta}$, jadi $k\ge\frac1{2\delta}$ dan $\theta>2\delta$. Faktor $C<k$ membedakan kedua kasus karena $C(\frac1k+\varepsilon)<1-\varepsilon$ untuk $\varepsilon$ kecil.
+
+Uji `gadget_busur_langsung.py` diulang dengan hasil sama (27 gadget, empat mode, sekitar 14 detik).
+
+### Proposisi 7 (lolos, dengan satu catatan)
+
+Hitungan $x_{v^+}-x_{u^-}\ge(1-\delta)-\delta+(1-\delta)=2-3\delta$ terhadap jendela $1+3\delta$ memberi $\delta\ge\frac16$. Benar. Kasus $V\ge n$ dan sifat ketat reduksi sama dengan Proposisi 4.
+
+*Catatan.* Bagian UGC pada Proposisi 7 tidak menambah apa-apa: untuk $\delta<\frac16$, Proposisi 6 sudah memberi $\frac1{2\delta}>3>2$. Yang bernilai dari Proposisi 7 adalah bagian tanpa UGC (faktor di bawah $\sqrt2$ NP-sukar), dan pernyataannya di naskah sebaiknya hanya memuat bagian itu.
+
+### Kesimpulan teori sesudah telaah
+
+- Di bawah UGC: $\frac1{2\delta}\le C^*(\delta)\le\frac{10}\delta$ untuk $0<\delta<\frac12$ (terbukti).
+- Tanpa UGC: untuk $0\le\delta<\frac16$, faktor di bawah $\sqrt2$ NP-sukar (terbukti, dengan hasil Khot, Minzer, dan Safra sebagai bahan).
+- Pada $\delta=0$ tidak ada faktor konstan di bawah UGC (Teorema 3).
+
+### Percobaan pada matriks AHP buatan (`percobaan_ahp.py`, sekitar 1 menit)
+
+*Rancangan.* Bobot benar acak dengan rentang nisbah sampai $9$. Penilaian adalah nilai skala Saaty terdekat (dipotong pada $9$). Dengan peluang $p$, satu penilaian dirusak: arah ditukar atau diganti nilai Saaty acak; yang dihitung sebagai "rusak" hanya perubahan lebih dari faktor $\rho^2$. Skala log dengan $\rho=1.5$, jadi toleransi $1$ berarti nisbah boleh meleset sampai faktor $1.5$. Pembanding pada toleransi $1+\delta$: algoritma poros (Proposisi 5), program linear L1 global tanpa jendela, kuadrat terkecil log (baku AHP), kuadrat terkecil berulang yang membuang sisa terbesar, dan optimum eksak (program bulat, hanya $n\le9$). Ini data buatan, **bukan** matriks AHP terbit.
+
+*Hasil untuk $n\in\{5,7,9\}$, 30 matriks per sel* (jumlah pelanggaran pada toleransi $1+\delta$):
+
+| $p$ | $\delta$ | $n$ | poros | L1 | kuadrat terkecil | berulang | eksak |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.10 | 0.1 | 9 | 84 | 118 | 190 | 86 | 84 |
+| 0.10 | 0.5 | 9 | 77 | 99 | 129 | 89 | 59 |
+| 0.25 | 0.1 | 9 | 222 | 297 | 502 | 218 | 204 |
+| 0.25 | 0.5 | 9 | 221 | 265 | 383 | 232 | 166 |
+
+Pada $n\le9$ algoritma poros paling dekat ke optimum pada $p=0.10$ dan setara dengan kuadrat terkecil berulang pada $p=0.25$; ia kalah dari kuadrat terkecil berulang pada 7 dari 30 matriks untuk $n=9$, $p=0.25$. Kuadrat terkecil biasa melanggar dua sampai tiga kali lebih banyak. Waktu semua metode di bawah $0.03$ detik.
+
+*Hasil untuk $n$ besar* ($p=0.10$, $\delta=0.25$): pada $n=20$ algoritma poros setara dengan kuadrat terkecil berulang (100 terhadap 101). Pada $n=50$ ia **kalah** (717 terhadap 636), dan pada $n=100$ (hanya 10 poros acak) kalah jauh (2031 terhadap 1292); L1 global memberi 1297. Penyebabnya: jendela berjari-jari $1$ di sekitar baris poros memaksa semua galat baris poros masuk ke solusi. Kuadrat terkecil berulang memerlukan sekitar $9$ detik pada $n=100$, sedangkan L1 $0.3$ detik.
+
+*Kekalahan dilaporkan.* Pada data acak dengan galat yang tersebar, metode tanpa jaminan sering lebih baik daripada algoritma poros untuk $n\ge50$. Jaminan Proposisi 5 tetap bertahan bila keluarannya adalah yang terbaik di antara algoritma poros, L1, dan kuadrat terkecil berulang, karena pemilihan dilakukan menurut banyak pelanggaran yang dapat dihitung. Cara gabungan ini belum diuji.
+
+### Instance yang mengalahkan metode tanpa jaminan (`lawan_lsiter.py`, sekitar 50 detik)
+
+Pencarian mendaki pada kisi $a_{ij}\in\{-4,-3.5,\dots,4\}$ dengan $\delta=0.25$:
+
+- $n=6$: ada matriks dengan $\mathrm{OPT}=0$ (semua penilaian serasi dalam toleransi $1$), tetapi kuadrat terkecil berulang tetap melanggar $2$ pasangan pada toleransi $1.25$. Jadi metode itu **tidak memiliki faktor hampiran apa pun**. Algoritma poros melanggar $0$ pada matriks yang sama.
+- $n=6$: L1 global melanggar $8$ pasangan, sedangkan $\mathrm{OPT}=2$ dan algoritma poros melanggar $2$.
+- $n=8$: kuadrat terkecil berulang melanggar $9$, sedangkan $\mathrm{OPT}=4$ dan algoritma poros melanggar $4$.
+- Nisbah terburuk algoritma poros yang ditemukan: $6$ terhadap $\mathrm{OPT}=3$.
+
+Contoh ini hanya teruji secara komputasi dan berukuran kecil. Keluarga yang membuat kuadrat terkecil berulang gagal dengan nisbah tak terbatas pada $n$ besar belum disusun.
+
+### Penilaian penguji
+
+- Proposisi 5 sampai 7 lolos. Tidak ada keberatan matematis yang tersisa pada hasil L-005.
+- Percobaan menunjukkan dua hal yang jujur: algoritma poros unggul pada matriks berukuran AHP biasa ($n\le9$) atau ketika galatnya sedikit, tetapi kalah pada $n$ besar dengan galat tersebar; di sisi lain, metode yang lazim tidak memiliki jaminan dan dapat gagal pada matriks yang sebenarnya serasi.
+- Tahap dinaikkan ke **Matang**. Syarat 6 tetap dinilai pada kurasi. Bila ditampilkan, uraiannya harus menyebut kekalahan pada $n$ besar dan memakai cara gabungan sebagai algoritma yang dianjurkan.
+- Sebelum naskah: buka halaman Karpinski dan Schudy (2009) dan arXiv 2311.00892 untuk memastikan bahwa skema hampiran pada instance rapat tidak sudah mencakup masalah ini. Ini juga penting untuk Q.2. Kurasi sebaiknya menahan gagasan bila pemeriksaan itu belum dilakukan.
+
+### Langkah berikutnya
+
+1. Buka kedua sumber *dense CSP* di atas dan nilai apakah ada skema $(1+\varepsilon)$ untuk banyak pelanggaran pada graf lengkap dengan domain real (menyangkut syarat 2 dan 3).
+2. Uji cara gabungan (terbaik dari poros, L1, dan kuadrat terkecil berulang) pada $n=50$ dan $100$.
+3. Cari matriks AHP terbit dengan penilaian lengkap untuk percobaan data nyata.
+4. Q.1: rapatkan $[\frac12,10]$.
+
 ## Pertanyaan Terbuka
 
-- **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC (dirapatkan menjadi $[\frac12,10]$ oleh Proposisi 5 dan 6, menunggu telaah). Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
+- **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC (dirapatkan menjadi $[\frac12,10]$ oleh Proposisi 5 dan 6, lolos telaah 2026-12-26 pukul 23.32 WIB). Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
 - **Q.2 (rezim longgar).** Pada $\delta=2$ faktornya $3$. Adakah skema hampiran ($1+\varepsilon$) untuk $\delta$ tetap yang cukup besar? Teorema 3 tidak berkata apa-apa untuk $\delta\ge\frac13$.
 - **Q.3 (toleransi beragam).** Apakah kebergantungan pada $\kappa$ perlu?
 - **Q.4 (instance nyata).** Bila sebagian besar pasangan tepat secara acak dan hanya sedikit yang salah, apakah program linear menemukan pasangan yang salah dengan tepat?
