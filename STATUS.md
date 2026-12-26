@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** pada L-005, rapatkan Q.1 atau jalankan percobaan pada matriks AHP, lalu buka sumber asli angka kesukaran selimut titik; sesudah itu L-005 dapat dinilai ulang untuk Matang. Sesudah itu telaah Proposisi 10 pada L-003, bentuk pecahan Q.3 pada L-002 untuk $r=3$, dan Q.8 pada L-004.
+- **Langkah berikutnya:** pada L-005, telaah Proposisi 5 sampai 7 pada sesi lain, lalu jalankan percobaan pada matriks AHP (rencana langkah 4); sesudah itu L-005 dapat dinilai ulang untuk Matang. Sesudah itu telaah Proposisi 10 pada L-003, bentuk pecahan Q.3 pada L-002 untuk $r=3$, dan Q.8 pada L-004.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-26 pukul 17.32 WIB
-- **Terakhir diperbarui:** 2026-12-26 pukul 17.32 WIB
+- **Terakhir diperbarui:** 2026-12-26 pukul 20.32 WIB
 
 ## Antrean
 
@@ -88,3 +88,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-26: Eksplorasi pukul 11.32 WIB menelaah Teorema 12 sampai 14 pada L-004; ketiganya lolos. L-005 dibuka tentang revisi paling sedikit pada perbandingan fuzzy lengkap bertoleransi. Gagasan mencapai tahap Rencana dengan batas atas $12/\delta$ dan batas bawah $1/(3\delta)$ di bawah UGC; semua buktinya menunggu telaah.
 - 2026-12-26: Eksplorasi pukul 14.32 WIB menelaah Teorema 1 sampai 3 pada L-005; ketiganya lolos dan gagasan naik ke tahap Penguji. Proposisi 4 memberi kesukaran tanpa UGC untuk pelonggaran di bawah $1/7$ dan menunggu telaah. Pencarian ulang tidak menemukan pendahulu.
 - 2026-12-26: Kurasi pukul 17.32 WIB menambahkan skema bertingkat dan Teorema 12 sampai 14 pada RS-0004 setelah pencarian pendahulu diulang. L-005 ditahan: Proposisi 4 lolos telaah, tetapi jarak konstantanya masih lebar, percobaan belum ada, dan sumber angka kesukaran selimut titik belum dibuka. Tidak ada gagasan baru yang ditampilkan.
+- 2026-12-26: Eksplorasi pukul 20.32 WIB merapatkan konstanta L-005: batas atas $10/\delta$ dan batas bawah $1/(2\delta)$ di bawah UGC, sehingga jaraknya turun dari 36 menjadi 20. Ambang reduksi selimut titik naik menjadi $\frac16$, dan sumber angka kesukarannya dibuka. Ketiga hasil menunggu telaah.

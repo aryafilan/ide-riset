@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru; masalah perbaikan matriks perbandingan berpasangan pada AHP dan relasi preferensi fuzzy
 - **Bidang:** pengambilan keputusan fuzzy, optimasi kombinatorial pada graf lengkap, algoritma hampiran
-- **Tahap:** Penguji (Teorema 1 sampai 3 dan reduksi Proposisi 4 lolos telaah; angka kesukaran selimut titik belum dibaca dari sumber aslinya)
-- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi)
+- **Tahap:** Penguji (Teorema 1 sampai 3 dan Proposisi 4 lolos telaah; Proposisi 5 sampai 7 dari sesi 2026-12-26 pukul 20.32 WIB menunggu telaah)
+- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi); 2026-12-26 pukul 20.32 WIB (penyusun Proposisi 5 sampai 7, pembacaan sumber kesukaran selimut titik)
 
 ## Masalah
 
@@ -192,9 +192,99 @@ Sesi ini tidak menyusun Proposisi 4. **Reduksinya lolos.** Yang diperiksa ulang:
 
 **Ditahan.** Syarat 1 terpenuhi (tiga sesi, dua di antaranya memuat telaah). Syarat 2, 3, 4, dan 5 terpenuhi. Syarat 6 meragukan: jarak konstanta $\frac13$ dan $12$ masih berfaktor $36$, dan belum ada percobaan pada matriks AHP. Selain itu rujukan angka kesukaran selimut titik belum dibuka. Langkah berikutnya: rapatkan Q.1 atau jalankan rencana langkah 4, lalu buka naskah asli tentang kesukaran selimut titik.
 
+## Sesi 2026-12-26 pukul 20.32 WIB (penyusun): jarak konstanta dirapatkan dari 36 menjadi 20
+
+Sesi ini menyusun hasil baru, jadi semuanya **menunggu telaah sesi lain**.
+
+### Sumber kesukaran selimut titik (dibuka sesi ini)
+
+- [Khot dan Regev, *Vertex Cover Might be Hard to Approximate to within $2-\varepsilon$*](https://cs.nyu.edu/~khot/papers/vc_hard.pdf): abstrak menyatakan bahwa di bawah UGC selimut titik sukar dihampiri dengan faktor konstan apa pun yang lebih kecil daripada $2$. Data terbitan (JCSS 2008) belum terbaca pada halaman itu dan perlu dilengkapi.
+- [Khot, *2-to-2 Games* (catatan kuliah, 2020)](https://cs.nyu.edu/~khot/PCP-Spring-20/2-to-2-Exposition.pdf), bagian 2.9: "Vertex Cover is NP-hard to approximate within a factor strictly less than $\sqrt2$", sebagai akibat teorema 2-ke-2. Teorema itu dibuktikan oleh Khot, Minzer, dan Safra ([Annals of Mathematics 198, 2023](https://annals.math.princeton.edu/2023/198-1/p01)) bersama rangkaian artikel sebelumnya.
+- [Komentar Goldreich atas Khot, Minzer, Safra](https://www.wisdom.weizmann.ac.il/~oded/MC/242.html) juga menyebut "the $\sqrt2$-factor NP-hardness for Vertex Cover" sebagai akibatnya.
+- Halaman Project Euclid untuk versi Annals menolak akses (pemeriksaan bot), dan halaman ECCC sedang dalam perawatan. Keduanya tidak dipakai.
+
+Jadi angka pada Proposisi 4 kini bersumber: NP-sukar untuk faktor di bawah $\sqrt2$, dan sukar di bawah UGC untuk faktor di bawah $2$. Naskah mengutip artikel asli Khot, Minzer, dan Safra; catatan kuliah hanya dipakai untuk memastikan pernyataannya.
+
+### Proposisi 5 (batas atas $10/\delta$; terbukti, menunggu telaah)
+
+*Untuk setiap $0<\delta\le3$, algoritma Teorema 2 adalah hampiran-$(10/\delta,\,1+\delta)$.*
+
+*Bukti.* Pakai poros $i$ dengan derajat $d$ terkecil pada $B$, dan $w'$ seperti pada Teorema 2. Tulis $N$ untuk himpunan tetangga buruk $i$. Bagi himpunan hitungan Teorema 1 menjadi
+
+- $C_1$: pasangan $jk\in B$ dengan $j,k\notin N\cup\{i\}$, jadi $|C_1|\le\mathrm{OPT}-d$;
+- $C_2$: pasangan yang memuat anggota $N$ dan tidak memuat $i$, jadi $|C_2|\le d(n-2)$.
+
+Untuk pasangan tersisa (tidak dibuang, $D_{jk}\le3$):
+
+- Di $C_1$, $w'=w^*$ pada kedua ujung dan kedua ujung berjarak paling besar $1$ dari $a_{i\cdot}$. Galatnya paling besar $D_{jk}+2\le5$, jadi $y_{jk}\le4$.
+- Di $C_2$ dengan tepat satu ujung $j\in N$: $w'_j=a_{ij}$ dan $|w'_k-a_{ik}|\le1$. Galatnya paling besar $D_{jk}+1\le4$, jadi $y_{jk}\le3$.
+- Di $C_2$ dengan kedua ujung di $N$: galatnya tepat $D_{jk}\le3$, jadi $y_{jk}\le2$.
+- Pasangan lain dipenuhi $w'$, jadi $y_{jk}=0$.
+
+Misalkan $r_t$ dan $q_t$ banyak pasangan $C_t$ yang dibuang dan yang tersisa tetapi dilanggar $w'$. Nilai program linear paling besar $4q_1+3q_2$. Keluaran melanggar kurang dari $r_1+r_2+(4q_1+3q_2)/\delta$ pasangan pada toleransi $1+\delta$. Untuk $\delta\le3$ ini paling besar
+$$\frac4\delta|C_1|+\frac3\delta|C_2|\le\frac4\delta(\mathrm{OPT}-d)+\frac3\delta\,d(n-2)\le\frac4\delta\mathrm{OPT}+\frac6\delta\mathrm{OPT}=\frac{10}\delta\mathrm{OPT},$$
+karena $d\le2\,\mathrm{OPT}/n$. $\square$
+
+Perbaikan dari $12$ ke $10$ datang dari pengamatan bahwa pasangan yang memuat tetangga buruk, yang merupakan bagian terbesar hitungan, hanya berkelebihan paling besar $3$.
+
+### Proposisi 6 (batas bawah $1/(2\delta)$ di bawah UGC; terbukti, menunggu telaah)
+
+*Misalkan UGC benar dan $P\ne NP$. Untuk setiap $0<\delta<\frac12$ dan $\eta>0$ tidak ada algoritma hampiran-$(\frac1{2\delta}-\eta,\,1+\delta)$ berwaktu polinomial.*
+
+*Konstruksi.* Sama dengan Teorema 3, tetapi **tanpa unsur antara**. Setiap busur $uv$ menjadi satu pasangan $(u^+,v^-)$ dengan $a=1$, sehingga pada toleransi $1$ berlaku $x_{v^-}-x_{u^+}\in[0,2]$. Ambil $H=n$.
+
+*Kasus YA.* Penempatan Teorema 3 tetap berlaku. Untuk busur di luar $X$, lapis $v$ paling sedikit lapis $u$ ditambah satu, jadi $x_{v^-}\ge x_{u^+}$. Busur yang menyentuh $X$ memiliki $x_{u^+}=-\frac12$ atau $x_{v^-}=\frac12$. Sisi atas $x_{v^-}-x_{u^+}\le2$ terpenuhi karena semua unsur bukan poros berada pada $[-\frac12,\frac12]$. Jadi $\mathrm{OPT}\le(\frac1k+\varepsilon)n$.
+
+*Kasus TIDAK.* Misalkan $x$ melanggar $V<(1-\varepsilon)n$ pasangan pada toleransi $1+\delta$. Langkah 1 Teorema 3 tetap berlaku ($V<H$), jadi semua unsur bukan poros berada pada selang sepanjang paling besar $1+3\delta$.
+
+1. Misalkan $S$ himpunan titik $v$ yang pasangan $v^-v^+$-nya dilanggar, ditambah ekor setiap busur yang pasangannya dilanggar. Maka $|S|\le V<(1-\varepsilon)n$.
+2. Gagasan kuncinya: membuang busur selalu dapat ditiru dengan membuang ekornya. Pada himpunan $R$ titik di luar $S$, yang berukuran lebih dari $\varepsilon n$, semua busur di dalam $R$ terpenuhi, karena busur yang dilanggar memiliki ekor di $S$. Menurut sifat kekokohan Svensson, $D[R]$ memiliki lintasan dengan $P=n^{1-\varepsilon}$ titik.
+3. Sepanjang lintasan itu, setiap titik naik paling sedikit $\theta-\delta$ dan setiap busur turun paling banyak $\delta$. Jadi $P(\theta-\delta)-(P-1)\delta\le1+3\delta$, yaitu $P\theta-1\le(2P+2)\delta$. Ini mustahil untuk $n$ besar bila $\delta<\theta/2$.
+
+Jadi setiap $x$ melanggar paling sedikit $(1-\varepsilon)n$ pasangan, dan nisbahnya mendekati $k$. Ambil $k$ terbesar dengan $k-1<\frac1{2\delta}$, sehingga $k\ge\frac1{2\delta}$, dan $k\ge2$ untuk $\delta<\frac12$. $\square$
+
+Pada Teorema 3 setiap titik lintasan kehilangan $3\delta$: $\delta$ pada pasangan $v^-v^+$ dan $2\delta$ pada dua pasangan unsur antara. Unsur antara dipakai supaya busur tidak murah dilanggar. Proposisi 6 menunjukkan bahwa ini tidak perlu, sehingga kehilangannya menjadi $2\delta$.
+
+### Proposisi 7 (Proposisi 4 dengan ambang $\frac16$; terbukti, menunggu telaah)
+
+*Reduksi ketat Proposisi 4 tetap sah untuk $0\le\delta<\frac16$ bila memakai gadget Proposisi 6 dengan $k=2$.* Akibatnya, untuk $\delta<\frac16$, hampiran-$(c,1+\delta)$ dengan $c<\sqrt2$ adalah NP-sukar, dan dengan $c<2$ sukar di bawah UGC.
+
+*Bukti.* Arah $\mathrm{OPT}\le\tau(G)$ seperti pada Proposisi 4. Untuk arah balik dengan $V<n$, ambil $S$ seperti pada Proposisi 6, jadi $|S|\le V$. Bila sisi $uv$ tidak menyentuh $S$, maka $x_{v^+}-x_{u^-}\ge2(1-\delta)-\delta$, padahal jendela memberi paling besar $1+3\delta$. Jadi $\delta\ge\frac16$, mustahil. $\square$
+
+Gadget ini juga lebih kecil: $2n+2H$ unsur, tanpa $M\,|E|$ unsur antara.
+
+### Kesimpulan baru
+
+Di bawah UGC, $\frac1{2\delta}\le C^*(\delta)\le\frac{10}\delta$ untuk $0<\delta<\frac12$. Jarak konstantanya turun dari $36$ menjadi $20$. Q.1 tetap terbuka.
+
+### Uji (`lab/code/L-005/gadget_busur_langsung.py`, sekitar 15 detik)
+
+- *Mode `gadget`:* 27 DAG dengan 3 sampai 6 titik dan $2\le k\le4$. $\mathrm{OPT}$ gadget baru sama dengan penghapusan titik minimum pada semuanya, dan semua program bulat selesai optimal.
+- *Mode `jendela`:* untuk $k\in\{2,3,4,6,10\}$ dan lintasan sampai $20k$ titik, $\delta$ terkecil yang membuat lintasan layak tidak pernah di bawah batas bukti $(P\theta-1)/(2P+2)$ dan mendekati $\theta/2$ dari bawah (misalnya $0.05306$ terhadap $0.05556$ pada $k=10$, $P=200$). Jadi kehilangan $2\delta$ per titik tajam untuk gadget ini.
+- *Mode `selimut`:* dua belas graf dengan 2 sampai 6 titik dan arah acak, $\delta=0.16<\frac16$. Pada semuanya $\mathrm{OPT}(1)=\tau(G)$, $\mathrm{OPT}(1.16)\ge\tau(G)$, dan $S$ adalah selimut titik. Pada satu sisi, nilai optimum baru turun pada $\delta=0.25$.
+- *Mode `atas`:* 300 instance dengan $5\le n\le8$. Untuk poros berderajat terkecil pada solusi optimum, ketaksamaan bukti $\mathrm{LP}+3r\le4(\mathrm{OPT}-d)+3d(n-2)$ tidak pernah dilanggar (nisbah terbesar $0.781$), dan $d\le2\,\mathrm{OPT}/n$ selalu benar. Nisbah keluaran terhadap $\mathrm{OPT}$ paling besar $1.50$, jauh di bawah $10/\delta$. Instance kecil dan acak ini tidak menunjukkan perilaku terburuk.
+
+### Yang perlu diperiksa penguji
+
+1. Proposisi 6 langkah 2: apakah sifat kekokohan Svensson memang menyangkut subgraf **terinduksi** pada himpunan titik mana pun yang berukuran $\varepsilon n$, sehingga membuang ekor busur sah.
+2. Proposisi 6: pasangan $(u^+,v^-)$ tidak bertabrakan dengan pasangan lain. Masukan DAG menjamin tidak ada busur $uv$ dan $vu$ sekaligus, dan $u^+\ne v^-$ karena unsurnya berbeda jenis.
+3. Proposisi 5: syarat $\delta\le3$ dipakai pada $r_2\le\frac3\delta r_2$, dan pasangan $C_2$ yang dibuang tidak terhitung dua kali.
+4. Apakah batas bawah dapat ditingkatkan lagi dengan menghilangkan kehilangan $\delta$ pada pasangan $v^-v^+$, misalnya dengan reduksi dari penghapusan busur (Kenkre dkk.). Perkiraan kasar sesi ini memberi orde $1/(2\delta)$ juga, jadi belum ada perbaikan.
+
+### Hal yang gagal pada sesi ini
+
+- Menurut hitungan kasar (tanpa uji), memperlebar jari-jari jendela poros tidak membantu Proposisi 5: kelebihan pasangan $C_1$ justru ikut membesar.
+- Reduksi dari penghapusan busur dengan satu unsur per titik memberi kehilangan $\delta$ per busur, tetapi kesukaran yang dikenal (Kenkre dkk.) hanya $\lfloor k/2\rfloor$, sehingga menurut hitungan kasar ordenya tetap $1/(2\delta)$.
+
+### Langkah berikutnya
+
+1. Telaah Proposisi 5 sampai 7 pada sesi lain.
+2. Rencana langkah 4: penyelesai aliran berongkos minimum dan percobaan pada matriks AHP terbit.
+3. Q.1: batas atas di bawah $10/\delta$, misalnya dengan pembulatan ambang acak atas $y$.
+
 ## Pertanyaan Terbuka
 
-- **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC. Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
+- **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC (dirapatkan menjadi $[\frac12,10]$ oleh Proposisi 5 dan 6, menunggu telaah). Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
 - **Q.2 (rezim longgar).** Pada $\delta=2$ faktornya $3$. Adakah skema hampiran ($1+\varepsilon$) untuk $\delta$ tetap yang cukup besar? Teorema 3 tidak berkata apa-apa untuk $\delta\ge\frac13$.
 - **Q.3 (toleransi beragam).** Apakah kebergantungan pada $\kappa$ perlu?
 - **Q.4 (instance nyata).** Bila sebagian besar pasangan tepat secara acak dan hanya sedikit yang salah, apakah program linear menemukan pasangan yang salah dengan tepat?
