@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru; masalah perbaikan matriks perbandingan berpasangan pada AHP dan relasi preferensi fuzzy
 - **Bidang:** pengambilan keputusan fuzzy, optimasi kombinatorial pada graf lengkap, algoritma hampiran
-- **Tahap:** Matang (Teorema 1 sampai 3 dan Proposisi 4 sampai 7 lolos telaah; percobaan AHP buatan tahap pertama selesai; syarat 6 dinilai pada kurasi)
-- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi); 2026-12-26 pukul 20.32 WIB (penyusun Proposisi 5 sampai 7, pembacaan sumber kesukaran selimut titik); 2026-12-26 pukul 23.32 WIB (penguji Proposisi 5 sampai 7, percobaan AHP buatan)
+- **Tahap:** Matang (Teorema 1 sampai 3 dan Proposisi 4 sampai 7 lolos telaah; percobaan AHP buatan dan cara gabungan selesai; pendahulu *dense CSP* diperiksa 2026-12-27; syarat 6 dinilai pada kurasi)
+- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi); 2026-12-26 pukul 20.32 WIB (penyusun Proposisi 5 sampai 7, pembacaan sumber kesukaran selimut titik); 2026-12-26 pukul 23.32 WIB (penguji Proposisi 5 sampai 7, percobaan AHP buatan); 2026-12-27 pukul 02.32 WIB (pemeriksaan pendahulu *dense CSP*, uji cara gabungan)
 
 ## Masalah
 
@@ -362,6 +362,44 @@ Contoh ini hanya teruji secara komputasi dan berukuran kecil. Keluarga yang memb
 3. Cari matriks AHP terbit dengan penilaian lengkap untuk percobaan data nyata.
 4. Q.1: rapatkan $[\frac12,10]$.
 
+## Pemeriksaan Pendahulu *Dense CSP* dan Cara Gabungan (2026-12-27 pukul 02.32 WIB)
+
+### Sumber yang dibuka
+
+- [Karpinski dan Schudy, *Linear Time Approximation Schemes for the Gale-Berlekamp Game and Related Minimization Problems* (STOC 2009; arXiv 0811.3244)](https://arxiv.org/pdf/0811.3244): skema $(1+\varepsilon)$ untuk MIN-$k$CSP rapat yang **rapuh** (*fragile*): kendala yang terpenuhi menjadi tak terpenuhi bila satu peubah diubah. Domainnya berhingga dan berukuran tetap; ukuran sampel bergantung pada $|D|$. Domain real dan kendala selisih bertoleransi tidak dibahas. Artikel ini juga menyebut bahwa banyak MIN-CSP rapat yang tidak rapuh tidak memiliki skema kecuali $P=NP$.
+- [Cohen-Addad, Fan, Ghoshal, Lee, de Mesmay, Newman, Wang, *A PTAS for $\ell_0$-Low Rank Approximation: Solving Dense CSPs over Reals* (arXiv 2311.00892, SODA 2024 menurut dblp)](https://arxiv.org/pdf/2311.00892), [halaman abstrak](https://arxiv.org/abs/2311.00892v1): skema $(1+\varepsilon)$ untuk banyak entri paling sedikit yang harus diubah supaya matriks berpangkat paling besar $k$, dengan kendala **kesamaan tepat** $\langle u_i,w_j\rangle=A_{ij}$. Domain $\mathbb R^k$ direduksi ke alfabet berhingga lewat lapisan subruang dan sampel. Kendala bertoleransi $|A_{ij}-\langle u_i,w_j\rangle|\le t$ dan pelonggaran dwikriteria tidak dibahas; perluasan ke CSP real lain disebut sebagai arah terbuka.
+- [Karpinski dan Schudy, *Approximation Schemes for the Betweenness Problem in Tournaments and Related Ranking Problems* (arXiv 0911.2214)](https://arxiv.org/pdf/0911.2214): skema untuk CSP peringkat yang rapuh atau rapuh lemah pada turnamen. Objeknya urutan, bukan bilangan real bertoleransi.
+
+### Penilaian
+
+1. **Tidak mendahului.** Ketiganya memerlukan kendala yang rapuh atau kesamaan tepat. Kendala bertoleransi $|a_{ij}-(w_j-w_i)|\le1$ justru **tidak rapuh**: peubah dapat digeser sedikit tanpa melanggar kendala. Inilah celah yang dimanfaatkan gadget jendela pada Teorema 3 dan Proposisi 6.
+2. **Konsisten dengan hasil L-005.** Kesamaan tepat pada graf lengkap memiliki skema hampiran (kerangka $\ell_0$-LRA, dan untuk selisih tepat juga algoritma poros biasa), sedangkan versi bertoleransi pada $\delta=0$ tidak memiliki faktor konstan di bawah UGC (Teorema 3). Kontras ini menjadi kalimat pembuka yang kuat untuk naskah: kerapatan menolong bila kendala rapuh, tetapi toleransi merusak sifat itu, dan pelonggaran $1+\delta$ memulihkan faktor $\Theta(1/\delta)$.
+3. **Q.2.** Karena Proposisi 6 memberi batas bawah $\frac1{2\delta}$ untuk $\delta<\frac12$, skema $(1+\varepsilon)$ hanya mungkin untuk $\delta\ge\frac12$. Kerangka $\ell_0$-LRA tidak langsung berlaku karena memakai kesamaan tepat. Q.2 tetap terbuka.
+4. Syarat gerbang 2 dan 3 kini didukung pemeriksaan pada literatur *dense CSP*.
+
+### Uji cara gabungan (`cara_gabungan.py`, sekitar 40 detik)
+
+Pembangkit sama dengan `percobaan_ahp.py` ($p=0.10$, $\delta=0.25$). Gabungan memilih keluaran dengan pelanggaran paling sedikit di antara algoritma poros, L1 global, dan kuadrat terkecil berulang, sehingga jaminan Proposisi 5 tetap berlaku.
+
+| $n$ | matriks | dirusak | poros | L1 | berulang | gabungan | waktu gabungan |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 20 | 10 | 137 | 135 | 156 | 137 | 135 | 0.09 s |
+| 50 | 6 | 635 | 788 | 673 | 635 | 635 | 1.15 s |
+| 100 | 3 | 1224 | 2155 | 1249 | 1224 | 1224 | 9.80 s |
+
+Pada $n=100$ hanya sepuluh poros acak yang dicoba. Pada $n\ge50$ gabungan selalu sama dengan kuadrat terkecil berulang, yang tepat melanggar penilaian yang dirusak. Pada $n=20$ algoritma poros mencapai nilai gabungan pada kesepuluh matriks. Jadi cara gabungan tidak kehilangan apa pun pada data acak dan tetap berjaminan pada instance lawan (`lawan_lsiter.py`). Ini hanya teruji secara komputasi pada data buatan.
+
+### Hal yang gagal atau belum
+
+- Tidak ada matriks AHP terbit dengan penilaian lengkap yang dicari pada sesi ini.
+- Algoritma poros sendiri tetap kalah pada $n$ besar; gabungan hanya menutupi kekalahan itu, tidak memperbaikinya.
+
+### Langkah berikutnya
+
+1. Kurasi: nilai syarat 6. Uraian publik memakai cara gabungan sebagai algoritma yang dianjurkan dan menyebut kekalahan algoritma poros pada $n$ besar.
+2. Q.1: rapatkan $[\frac12,10]$.
+3. Percobaan pada matriks AHP terbit.
+
 ## Pertanyaan Terbuka
 
 - **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC (dirapatkan menjadi $[\frac12,10]$ oleh Proposisi 5 dan 6, lolos telaah 2026-12-26 pukul 23.32 WIB). Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
@@ -384,7 +422,7 @@ Contoh ini hanya teruji secara komputasi dan berukuran kecil. Keluarga yang memb
 
 - Bukti Teorema 2 pendek; nilainya bergantung pada batas bawah yang setara.
 - Batas bawah $\Theta(1/\delta)$ bersyarat pada UGC. Tanpa UGC hanya faktor konstan (Proposisi 4).
-- Mungkin ada pendahulu pada literatur sinkronisasi dengan istilah lain. Pencarian sesi ini belum mendalam.
+- Mungkin ada pendahulu pada literatur sinkronisasi dengan istilah lain. Literatur *dense CSP* sudah diperiksa pada 2026-12-27 dan tidak mendahului.
 - Pada AHP, indeks inkonsistensi Saaty lebih lazim daripada toleransi per pasangan. Naskah harus menjelaskan alasan memakai toleransi per pasangan.
 
 ## Hal yang Gagal

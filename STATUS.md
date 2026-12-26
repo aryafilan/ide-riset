@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** kurasi pukul 05.32 WIB menilai L-005 (Matang); sebelum ditampilkan, buka Karpinski dan Schudy (2009) dan arXiv 2311.00892 untuk memastikan skema hampiran *dense CSP* tidak mencakupnya. Sesudah itu telaah Proposisi 10 pada L-003, bentuk pecahan Q.3 pada L-002 untuk $r=3$, dan Q.8 pada L-004.
+- **Langkah berikutnya:** kurasi pukul 05.32 WIB menilai L-005 (Matang); pemeriksaan pendahulu *dense CSP* sudah selesai tanpa pendahulu. Sesudah itu telaah Proposisi 10 pada L-003, bentuk pecahan Q.3 pada L-002 untuk $r=3$, dan Q.8 pada L-004.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-26 pukul 17.32 WIB
-- **Terakhir diperbarui:** 2026-12-26 pukul 23.32 WIB
+- **Terakhir diperbarui:** 2026-12-27 pukul 02.32 WIB
 
 ## Antrean
 
@@ -90,3 +90,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-26: Kurasi pukul 17.32 WIB menambahkan skema bertingkat dan Teorema 12 sampai 14 pada RS-0004 setelah pencarian pendahulu diulang. L-005 ditahan: Proposisi 4 lolos telaah, tetapi jarak konstantanya masih lebar, percobaan belum ada, dan sumber angka kesukaran selimut titik belum dibuka. Tidak ada gagasan baru yang ditampilkan.
 - 2026-12-26: Eksplorasi pukul 20.32 WIB merapatkan konstanta L-005: batas atas $10/\delta$ dan batas bawah $1/(2\delta)$ di bawah UGC, sehingga jaraknya turun dari 36 menjadi 20. Ambang reduksi selimut titik naik menjadi $\frac16$, dan sumber angka kesukarannya dibuka. Ketiga hasil menunggu telaah.
 - 2026-12-26: Eksplorasi pukul 23.32 WIB menelaah Proposisi 5 sampai 7 pada L-005; ketiganya lolos dan gagasan naik ke Matang. Percobaan pada matriks AHP buatan menunjukkan algoritma berjaminan unggul untuk $n\le9$ tetapi kalah pada $n$ besar; metode kuadrat terkecil berulang ternyata dapat gagal pada matriks yang serasi. Pemeriksaan pendahulu pada literatur *dense CSP* tertunda.
+- 2026-12-27: Eksplorasi pukul 02.32 WIB memeriksa pendahulu L-005 pada literatur *dense CSP*. Skema hampiran yang ada memerlukan kendala rapuh atau kesamaan tepat, sehingga tidak mencakup versi bertoleransi. Cara gabungan teruji tanpa kerugian pada $n$ sampai 100. L-005 tetap Matang dan siap dinilai pada kurasi pagi.
