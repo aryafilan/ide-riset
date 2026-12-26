@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru, dipicu oleh PB-024 (bilangan dominasi dan bilangan kromatik); bukan pengembangan graf flake
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Tampil sebagai RS-0003 (semua hasil lolos telaah, kecuali Proposisi 10 yang menunggu telaah)
-- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8); 2026-12-24 pukul 14.32 WIB (penguji Teorema 6 sampai 8); 2026-12-24 pukul 17.32 WIB (penyusun Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 20.32 WIB (penguji Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 23.32 WIB (penyusun Teorema 9' dan percobaan $f_4$); 2026-12-25 pukul 02.32 WIB (penguji Teorema 9', uji eksploratif Q.1a); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Proposisi 10)
+- **Tahap:** Tampil sebagai RS-0003 (semua hasil lolos telaah, termasuk Proposisi 10)
+- **Sesi:** 2026-12-24 pukul 08.32 WIB (penyusun); 2026-12-24 pukul 11.32 WIB (penguji Teorema 1 sampai 5, penyusun Teorema 6 sampai 8); 2026-12-24 pukul 14.32 WIB (penguji Teorema 6 sampai 8); 2026-12-24 pukul 17.32 WIB (penyusun Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 20.32 WIB (penguji Teorema 9 dan argumen Lin dkk.); 2026-12-24 pukul 23.32 WIB (penyusun Teorema 9' dan percobaan $f_4$); 2026-12-25 pukul 02.32 WIB (penguji Teorema 9', uji eksploratif Q.1a); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Proposisi 10); 2026-12-27 pukul 05.32 WIB (penguji Proposisi 10)
 
 ## Masalah
 
@@ -346,13 +346,15 @@ Naskah lengkap diberikan pemilik. Yang dibaca: pendahuluan, kerangka umum (Bagia
 
 - [Lee dan Singla, Maximum Matching in the Online Batch-Arrival Model (IPCO 2017)](https://faculty.cc.gatech.edu/~ssingla7/papers/LS-IPCO17-TwoStageMatching.pdf) (dibaca lewat alat baca): selimut pecahan bipartit dengan $s$ tahap kedatangan sisi, tahap mendatang tidak diketahui. Rumus rasionya rusak pada hasil baca, tetapi rekurensi $q=2p/(2p+1)$ terbaca, dan [artikel 2608.04994](https://arxiv.org/pdf/2608.04994) mengutip rasionya sebagai $2-2^{1-s}$. Dengan $p=1$ untuk satu tahap, rekurensi itu memang memberi $1/(2-2^{1-s})$.
 
-### Proposisi 10 (akibat Lee dan Singla; menunggu telaah)
+### Proposisi 10 (akibat Lee dan Singla; lolos telaah 2026-12-27)
 
 *Untuk setiap $m\ge1$, $f_m\le2-2^{1-m}$. Untuk $m\ge2$ nilai ini lebih kecil daripada $\rho_m$.*
 
 **Bukti.** Algoritma daring mereka untuk $m$ tahap menghasilkan rantai selimut pecahan. Jaminannya berlaku pada setiap taraf $j$: bila tahap $j+1,\dots,m$ kosong, optimum akhirnya $\tau_j$, sedangkan solusi pada tahap $j$ tidak bergantung pada tahap mendatang dan tidak lebih besar daripada solusi akhirnya. Untuk bobot bulat, ganti setiap titik $v$ dengan $w_v$ salinan dan setiap sisi dengan graf bipartit lengkap antarsalinan. Optimumnya tetap $\tau_j$. Rata-rata nilai salinan adalah selimut pecahan graf asal dengan bobot yang sama. Bobot rasional dan real menyusul lewat penskalaan dan limit.
 
 Untuk perbandingan, $x\le\rho_m$ tepat bila $\sum_{k\le m}x^{-k}\ge1$, yaitu $2-x\ge x^{-m}$ untuk $x\in(1,2)$. Dengan $x=2-2^{1-m}$ syarat ini menjadi $(1-2^{-m})^m\ge\frac12$. Ketaksamaan Bernoulli memberi $(1-2^{-m})^m\ge1-m2^{-m}\ge\frac12$, dan untuk $m\ge2$ yang pertama tegas. $\square$
+
+**Telaah Proposisi 10 (2026-12-27 pukul 05.32 WIB, sesi penguji): lolos.** [Naskah Lee dan Singla](https://faculty.cc.gatech.edu/~ssingla7/papers/LS-IPCO17-TwoStageMatching.pdf) dibuka ulang lewat alat baca halaman. Rumus tertutupnya rusak pada hasil baca, tetapi rekursinya terbaca: dari nisbah $p$ untuk $s-1$ tahap diperoleh $q=\frac{2p}{2p+1}$ untuk $s$ tahap, dengan $p=1$ pada $s=1$. Jadi $\frac1q=1+\frac1{2p}$, sehingga $\frac1{q_s}=2-2^{1-s}$, sesuai Proposisi 10. Corollary 2 mereka menyatakan nisbah yang sama untuk selimut titik bipartit $s$ tahap, dengan nilai titik yang hanya boleh naik. Argumen tahap kosong sah karena keputusan pada tahap $j$ tidak bergantung pada tahap berikutnya. Rata-rata salinan sah karena setiap pasangan salinan dari satu sisi bertetangga. Perbandingan dengan $\rho_m$ juga benar; pada $m=2$ nilainya $\frac9{16}>\frac12$. Rumus tertutup tetap perlu dicocokkan dengan PDF asli sebelum naskah dikirim.
 
 **Akibat.** Pada kasus terburuk graf bipartit, rantai acak lebih baik daripada rantai pasti untuk setiap $m\ge2$. Ini menutup celah yang sebelumnya dicatat pada Kontribusi minimum. Selisih $f_2=4/3$ lawan $3/2$ dan $f_3\approx1.4237$ lawan $1.75$ membandingkan dua jaminan. Selisih itu baru berarti "nilai mengetahui masa depan" bila $2-2^{1-m}$ terbukti tajam untuk versi daring, dan hal itu belum diperiksa.
 

@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru; masalah perbaikan matriks perbandingan berpasangan pada AHP dan relasi preferensi fuzzy
 - **Bidang:** pengambilan keputusan fuzzy, optimasi kombinatorial pada graf lengkap, algoritma hampiran
-- **Tahap:** Matang (Teorema 1 sampai 3 dan Proposisi 4 sampai 7 lolos telaah; percobaan AHP buatan dan cara gabungan selesai; pendahulu *dense CSP* diperiksa 2026-12-27; syarat 6 dinilai pada kurasi)
-- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi); 2026-12-26 pukul 20.32 WIB (penyusun Proposisi 5 sampai 7, pembacaan sumber kesukaran selimut titik); 2026-12-26 pukul 23.32 WIB (penguji Proposisi 5 sampai 7, percobaan AHP buatan); 2026-12-27 pukul 02.32 WIB (pemeriksaan pendahulu *dense CSP*, uji cara gabungan)
+- **Tahap:** Tampil sebagai RS-0005 (Teorema 1 sampai 3 dan Proposisi 4 sampai 7 lolos telaah; Proposisi 8 menunggu telaah)
+- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi); 2026-12-26 pukul 20.32 WIB (penyusun Proposisi 5 sampai 7, pembacaan sumber kesukaran selimut titik); 2026-12-26 pukul 23.32 WIB (penguji Proposisi 5 sampai 7, percobaan AHP buatan); 2026-12-27 pukul 02.32 WIB (pemeriksaan pendahulu *dense CSP*, uji cara gabungan); 2026-12-27 pukul 05.32 WIB (kurasi, penyusun Proposisi 8)
 
 ## Masalah
 
@@ -400,9 +400,67 @@ Pada $n=100$ hanya sepuluh poros acak yang dicoba. Pada $n\ge50$ gabungan selalu
 2. Q.1: rapatkan $[\frac12,10]$.
 3. Percobaan pada matriks AHP terbit.
 
+## Kurasi dan Penyusunan Proposisi 8 (2026-12-27 pukul 05.32 WIB)
+
+### Pencarian ulang
+
+Istilah yang dipakai: *violated difference constraints complete graph tolerance bicriteria*, *minimum number of judgments to revise*, dan *robust one-dimensional synchronization outliers*. Tidak ada pendahulu yang ditemukan. Halaman yang dibuka:
+
+- [Bhore, Dey, de Mesmay, Newman, *Fitting Euclidean Distances with Minimum Disagreements* (2026)](https://arxiv.org/html/2612.07493): dibuka ulang untuk melengkapi nama penulis. Skema $(1+\varepsilon)$ untuk dimensi tetap dengan kesamaan tepat; versi dengan galat relatif kecil pada setiap pasangan disebut sebagai pertanyaan terbuka.
+- [Méot, de Mesmay, Mühlenthaler, Newman, *Voting Algorithms for Unique Games on Complete Graphs*](https://www.arxiv.org/pdf/2110.11851): faktor $3$ dan skema hampiran untuk alfabet berhingga tetap; versi bertoleransi atas bilangan real tidak ditemukan.
+- [Ghoshal dan Louis, *Approximating CSPs with Outliers*](https://arxiv.org/pdf/2205.11328) (sebagian): alfabet berhingga, pencilan berupa titik. Tidak mendahului.
+
+### Penilaian gerbang
+
+(1) Enam sesi sebelumnya, tiga di antaranya memuat telaah: terpenuhi. (2) Celah bertahan setelah tiga kali pencarian ulang. (3) Teorema 3 dan Proposisi 6 memakai Svensson sebagai bahan, tetapi gagasan jendela tidak ada di sana; skema *dense CSP* tidak berlaku karena kendalanya tidak rapuh. (4) Kontribusi minimum tanpa UGC tersedia. (5) Langkah pertama jelas. (6) Batas atas dan bawah berorde sama untuk masalah yang wajar, dengan kontras tajam terhadap versi tepat, ditambah percobaan yang melaporkan kekalahan: layak. **Tampil sebagai RS-0005.** Hasil Proposisi 8 di bawah ditandai belum ditelaah.
+
+### Proposisi 8 (batas atas $6/\delta+5$; terbukti, menunggu telaah)
+
+*Untuk setiap $\delta>0$, algoritma Teorema 2 adalah hampiran-$(\frac6\delta+5,\,1+\delta)$.* Untuk $\delta<0.8$ ini lebih baik daripada $10/\delta$. Algoritmanya tidak berubah; hanya buktinya yang baru.
+
+*Notasi.* $e_{ij}=a_{ij}-(w^*_j-w^*_i)$, jadi $e$ antisimetris dan $B=\{ij:|e_{ij}|>1\}$. Tulis $c_{ij}$ untuk $e_{ij}$ yang dipotong ke $[-1,1]$, $\sigma_{ij}$ untuk tanda $e_{ij}$ bila $ij\in B$ dan $0$ bila tidak, $d_i=\sum_j|\sigma_{ij}|$, dan $t_i=\sum_j\sigma_{ij}$. Untuk poros $i$, $\tilde D_{jk}=a_{ij}+a_{jk}-a_{ik}=e_{jk}+e_{ij}-e_{ik}$, dan pasangan dibuang bila $|\tilde D_{jk}|>3$.
+
+*Langkah 1: potong, jangan ganti.* Untuk poros $i$ (dengan $w^*_i=0$) ambil $w'_j=a_{ij}-c_{ij}$, yaitu $w^*_j$ yang dipotong ke jendela. Bukti lama memakai $w'_j=a_{ij}$ bagi tetangga buruk. Galat pasangan $jk$ di bawah $w'$ adalah
+$$E=\tilde D_{jk}+c_{ik}-c_{ij}=e_{jk}+(c_{ik}-e_{ik})-(c_{ij}-e_{ij}).$$
+
+*Langkah 2: kelebihan $y=(|E|-1)^+$ pasangan yang tidak dibuang.*
+
+- Bila $jk\notin B$ dan $ij,ik\notin B$, maka $E=e_{jk}$ dan $y=0$.
+- Bila $jk\notin B$ dan $ij\in B$, maka $y\le1+\sigma_{ij}c_{ik}$. Ambil $\sigma_{ij}=1$. Bentuk pertama memberi $E\le3+c_{ik}-1$. Bila $ik\notin B$ atau $\sigma_{ik}=-1$, bentuk kedua memberi $E\ge e_{jk}\ge-1$. Bila $\sigma_{ik}=1$, maka $E=\tilde D_{jk}$, sehingga $y\le2=1+c_{ik}$. Kasus $\sigma_{ij}=-1$ simetris.
+- Bila $jk\in B$, maka $y\le2+\sigma_{jk}(c_{ik}-c_{ij})$. Ambil $\sigma_{jk}=1$. Bila $E>0$, bentuk pertama memberi batas itu. Bila $E<-1$, bentuk kedua menunjukkan $e_{ik}>1$ atau $e_{ij}<-1$, jadi $c_{ik}=1$ atau $c_{ij}=-1$. Akibatnya $c_{ik}-c_{ij}\ge0$, dan $y\le2+|c_{ik}-c_{ij}|$ adalah batas yang sama.
+
+Dengan $s_i=\frac1n\sum_kc_{ik}$, jumlah kelebihan untuk poros $i$ paling besar
+$$V_i\le n(d_i+t_is_i)+\sum_{jk\in B}\big(2+\sigma_{jk}(c_{ik}-c_{ij})\big).$$
+Suku yang memuat $i$ sendiri tidak negatif, jadi boleh ikut dijumlahkan. Banyak pasangan yang dibuang memenuhi $R_i\le n\,d_i+\mathrm{OPT}$.
+
+*Langkah 3: rerata berbobot atas poros.* Ambil bobot $p_i=x_i/n$ dengan $x_i\ge0$ dan $\sum x_i=n$. Tulis $Y_j=\frac1n\sum_ix_ic_{ji}$. Karena $c$ antisimetris, $\sum_ip_ic_{ij}=-Y_j$, dan suku $jk\in B$ menjadi $2\,\mathrm{OPT}+\sum_jt_jY_j$. Karena $|t_i|\le d_i$ dan $\sum d_i=2\,\mathrm{OPT}$,
+$$\sum_ip_iV_i\le\sum_id_i\big(1+x_i+|x_is_i+Y_i|\big),\qquad x_is_i+Y_i=\frac1n\sum_jc_{ij}(x_i+x_j)=:m_i(x).$$
+
+*Langkah 4 (lema bobot).* *Untuk setiap matriks antisimetris $c$ dengan $|c_{ij}|\le1$ ada $x\ge0$ dengan $\sum x_i=n$ dan $x_i+|m_i(x)|\le2$ untuk semua $i$.*
+
+Pemetaan $x_i\mapsto\max\{0,2-|m_i(x)|\}$ kontinu dari $[0,2]^n$ ke dirinya sendiri, jadi menurut Brouwer memiliki titik tetap. Bila $x_i=0$, maka $|m_i|\le\frac1n\sum_jx_j\le2$. Jadi titik tetap itu memenuhi $x_i=2-|m_i(x)|$ untuk semua $i$. Misalkan $P=\{i:m_i\ge0\}$ dan $a=|P|$. Karena $c_{ij}(x_i+x_j)$ antisimetris, suku di dalam $P$ saling meniadakan, sehingga
+$$F:=\sum_{i\in P}|m_i|=\frac1n\sum_{i\in P,\,j\notin P}c_{ij}(x_i+x_j)=\sum_{j\notin P}|m_j|.$$
+Jadi $X_P=2a-F$ dan $X_{P^c}=2(n-a)-F$. Karena $|c|\le1$, $nF\le(n-a)X_P+a\,X_{P^c}=4a(n-a)-nF$, sehingga $F\le\frac{2a(n-a)}n\le\frac n2$. Maka $\sum x_i=2n-2F\ge n$. Penskalaan agar jumlahnya $n$ hanya memperkecil ruas kiri. $\square$
+
+*Langkah 5.* Dengan bobot itu $\sum p_iV_i\le3\sum d_i=6\,\mathrm{OPT}$, dan $\sum p_iR_i\le\sum x_id_i+\mathrm{OPT}\le5\,\mathrm{OPT}$ karena $x_i\le2$. Keluaran untuk poros $i$ melanggar paling banyak $R_i+V_i/\delta$ pasangan pada toleransi $1+\delta$. Jadi ada poros yang melanggar paling banyak $(\frac6\delta+5)\mathrm{OPT}$. $\square$
+
+**Akibat.** Di bawah UGC, $\lim_{\delta\to0}\delta\,C^*(\delta)$ (atau limit atas dan bawahnya) berada pada $[\frac12,6]$. Jaraknya turun dari $20$ menjadi $12$.
+
+**Uji (`batas_enam.py`, beberapa detik).** Bukti berlaku untuk bobot acuan sembarang, jadi galat $e$ dibuat langsung. Pada $2300$ instance ($4\le n\le14$, termasuk pola transitif dan dua kelompok), batas setiap pasangan pada langkah 2 tidak pernah dilanggar. Rerata berbobot $V$ paling besar $5.35\,|B|$ dan $R$ paling besar $3.20\,|B|$. Nilai $\max_i(x_i+|m_i|)$ paling besar $2.0000$, termasuk pada $600$ matriks dengan $20\le n\le79$. Jadi konstanta $2$ pada lema tercapai secara numerik.
+
+**Riwayat.** Versi pertama memilih $x_i\propto1/(1+|s_i|)$ dan hanya memberi $7/\delta$. Program linear atas bobot (`bobot_poros.py`) menunjukkan nilai $2$ yang tidak pernah dilampaui, dan pola itu menuntun ke lema bobot.
+
+**Yang perlu diperiksa penguji.** (a) Kasus $jk\notin B$ dengan $ij$ dan $ik$ sama-sama di $B$. (b) Kasus $E<-1$ pada $jk\in B$. (c) Titik tetap dengan $x_i=0$. (d) Apakah angka $5$ dapat dibuang dengan menghitung pasangan buangan bersama kelebihannya.
+
+### Langkah berikutnya
+
+1. Telaah Proposisi 8 pada sesi lain, lalu perbarui RS-0005.
+2. Q.1: konstanta kini di $[\frac12,6]$. Periksa apakah analisis algoritma tajam pada $6$, dan coba pembulatan ambang acak.
+3. Percobaan pada matriks AHP terbit.
+
 ## Pertanyaan Terbuka
 
-- **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC (dirapatkan menjadi $[\frac12,10]$ oleh Proposisi 5 dan 6, lolos telaah 2026-12-26 pukul 23.32 WIB). Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
+- **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC (dirapatkan menjadi $[\frac12,10]$ oleh Proposisi 5 dan 6, lolos telaah 2026-12-26 pukul 23.32 WIB; menjadi $[\frac12,6]$ oleh Proposisi 8, menunggu telaah). Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
 - **Q.2 (rezim longgar).** Pada $\delta=2$ faktornya $3$. Adakah skema hampiran ($1+\varepsilon$) untuk $\delta$ tetap yang cukup besar? Teorema 3 tidak berkata apa-apa untuk $\delta\ge\frac13$.
 - **Q.3 (toleransi beragam).** Apakah kebergantungan pada $\kappa$ perlu?
 - **Q.4 (instance nyata).** Bila sebagian besar pasangan tepat secara acak dan hanya sedikit yang salah, apakah program linear menemukan pasangan yang salah dengan tepat?

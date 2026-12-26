@@ -59,7 +59,7 @@ Pada artikel yang diperiksa, rasio tepat selimut titik tersarang pada graf umum 
 2. *Ketajaman.* Bintang berpusat bobot $1$ dengan jumlah bobot daun $b_i=\sum_{k\le i}\rho_m^{-k}$ pada taraf $i<m$ dan $b_m\ge\rho_m$ mencapai $\rho_m$. Graf bipartit lengkap tak berbobot mendekatinya.
 3. *Kesukaran.* Memutuskan apakah $\pi(G)\le4/3$ bersifat NP-sukar untuk $m=2$ pada gabungan lintasan tiga titik. Reduksinya dari Partition, jadi kesukarannya lemah.
 4. *Versi pecahan.* Tulis $f_m$ untuk harga terburuk pada graf bipartit. Berlaku $f_2=4/3$. Nilai $f_3\approx1.42369$ adalah akar terbesar dari $128185f^3-254309f^2+90732f+16384$, dibuktikan dengan bantuan komputer lewat aritmetika eksak. Selain itu $f_9\ge1.5838$ dan $f_{10}\ge1.5988$, keduanya bersertifikat rasional.
-**Yang terbukti tetapi belum ditelaah ulang.** Hasil Lee dan Singla memberi $f_m\le2-2^{1-m}$, dan nilai ini lebih kecil daripada $\rho_m$ untuk setiap $m\ge2$. Jadi pada kasus terburuk graf bipartit, rantai acak lebih baik daripada rantai pasti.
+5. *Batas atas versi pecahan.* Hasil Lee dan Singla memberi $f_m\le2-2^{1-m}$, dan nilai ini lebih kecil daripada $\rho_m$ untuk setiap $m\ge2$. Jadi pada kasus terburuk graf bipartit, rantai acak lebih baik daripada rantai pasti.
 
 **Yang hanya teruji secara komputasi.** Pada $55$ ribu percobaan graf acak dengan $n\le7$ dan $m\le5$, batas atas, kesahan rantai, dan sifat $S$ tidak pernah dilanggar. Program linear memberi $f_4\ge1.4766$ dan $f_{12}\ge1.621$ secara numerik.
 
@@ -68,7 +68,7 @@ Pada artikel yang diperiksa, rasio tepat selimut titik tersarang pada graf umum 
 ## Rencana Pembuktian dan Komputasi
 
 1. Tulis ulang bukti $\rho_m$ dan ketajamannya. Kasus $m=2$ sudah mengikuti argumen umum yang hanya memakai penggabungan solusi, sehingga kebaruan dinyatakan mulai $m\ge3$. Batas $2$ dirujuk ke cara primal-dual.
-2. Periksa penurunan $f_m\le2-2^{1-m}$ dari naskah lengkap Lee dan Singla. Bobot titik ditangani dengan menggandakan titik. Jaminan pada setiap taraf diperoleh karena tahap berikutnya boleh kosong.
+2. Tulis penurunan $f_m\le2-2^{1-m}$ dari hasil Lee dan Singla. Bobot titik ditangani dengan menggandakan titik. Jaminan pada setiap taraf diperoleh karena tahap berikutnya boleh kosong.
 3. Tentukan $\lim_{m\to\infty}f_m$, yang kini hanya diketahui berada pada $[1.5988,2]$. Jalur batas bawahnya keluarga tipe yang serupa-diri, mengikuti pola dukungan pada $m=5$ dan $m=6$. Titik keputusan: bila dua sesi kerja tidak merapatkan selang ini, laporkan selang dan nilai kecil saja.
 4. Perluas ke himpunan pemukul pada hipergraf seragam-$r$. Harganya paling besar $\min\{r,\beta_m\}$, dengan $\beta_m$ nilai permainan tawaran $m$ langkah. Cari nilai tepatnya untuk $r=3$.
 5. Susun algoritma eksak untuk graf dengan lebar pohon terbatas dan $m$ tetap.
@@ -99,3 +99,4 @@ Titik dapat berarti lokasi sensor, dan sisi berarti hubungan yang perlu diawasi 
 ## Riwayat Revisi
 
 - 2026-12-25: Ide dicatat setelah bukti utama ditelaah ulang dan pencarian literatur diulang.
+- 2026-12-27: Batas $f_m\le2-2^{1-m}$ selesai ditelaah ulang.
