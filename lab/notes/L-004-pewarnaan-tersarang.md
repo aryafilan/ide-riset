@@ -2,8 +2,8 @@
 
 - **Asal:** Q.4 pada [L-003](L-003-harga-ketersarangan.md); gagasan baru
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Tampil sebagai [RS-0004](../../ideas/RS-0004-harga-pewarnaan-berjenjang.md) (Teorema 1 sampai 10 dan Proposisi 11 lolos telaah; Teorema 12 sampai 14 menunggu telaah sesi lain)
-- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Teorema 6); 2026-12-25 pukul 20.32 WIB (penguji Teorema 6, penyusun Teorema 7 dan 8); 2026-12-25 pukul 23.32 WIB (penguji Teorema 7 dan 8, penyusun Teorema 9); 2026-12-26 pukul 02.32 WIB (penguji Teorema 9, penyusun Teorema 10); 2026-12-26 pukul 05.32 WIB (kurasi, penguji Teorema 10, penyusun Proposisi 11); 2026-12-26 pukul 08.32 WIB (penguji Proposisi 11, penyusun Teorema 12 sampai 14)
+- **Tahap:** Tampil sebagai [RS-0004](../../ideas/RS-0004-harga-pewarnaan-berjenjang.md) (Teorema 1 sampai 14 lolos telaah)
+- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Teorema 6); 2026-12-25 pukul 20.32 WIB (penguji Teorema 6, penyusun Teorema 7 dan 8); 2026-12-25 pukul 23.32 WIB (penguji Teorema 7 dan 8, penyusun Teorema 9); 2026-12-26 pukul 02.32 WIB (penguji Teorema 9, penyusun Teorema 10); 2026-12-26 pukul 05.32 WIB (kurasi, penguji Teorema 10, penyusun Proposisi 11); 2026-12-26 pukul 08.32 WIB (penguji Proposisi 11, penyusun Teorema 12 sampai 14); 2026-12-26 pukul 11.32 WIB (penguji Teorema 12 sampai 14)
 
 ## Masalah
 
@@ -299,7 +299,7 @@ Kelas $C_1$ pada taraf 1 dipakai bersama oleh baris pertama dan ketiga. Setiap k
 
 **Yang perlu diperiksa penguji.** (i) Kelas $C_1$ yang dipakai bersama pada taraf 1. (ii) Pernyataan tentang skema kelompok terbaik pada profil $(2,2q,q^2)$. (iii) Bentuk umum untuk $m\ge4$ belum ditulis.
 
-### Teorema 12 (graf hasil kali adalah kasus terburuk). Terbukti 2026-12-26 pukul 08.32 WIB, menunggu telaah
+### Teorema 12 (graf hasil kali adalah kasus terburuk). Lolos telaah 2026-12-26 pukul 11.32 WIB
 
 *Untuk profil $\chi=(\chi_1\le\dots\le\chi_m)$ misalkan $H_1\subseteq\dots\subseteq H_m$ rantai pada $\prod_i[\chi_i]$ dengan $p$ dan $q$ bertetangga di $H_j$ bila $p_i\ne q_i$ untuk semua $i\ge j$. Vektor $(k_1,\dots,k_m)$ yang tercapai pada rantai $H$ tercapai pula pada setiap rantai graf berprofil $\chi$. Jadi $P(\chi)$ sama dengan harga rantai $H$, dan supremumnya tercapai.*
 
@@ -307,7 +307,7 @@ Kelas $C_1$ pada taraf 1 dipakai bersama oleh baris pertama dan ketiga. Setiap k
 
 **Arti.** Harga terburuk per profil menjadi masalah pada **satu graf berhingga**. Teorema 2 adalah kasus $m=2$ yang diselesaikan tepat. Pemilihan konstruksi pada Teorema 1, 6, dan 7 kini beralasan: tidak ada konstruksi lain yang lebih buruk.
 
-### Teorema 13 (batas bawah tiga taraf). Terbukti 2026-12-26 pukul 08.32 WIB, menunggu telaah
+### Teorema 13 (batas bawah tiga taraf). Lolos telaah 2026-12-26 pukul 11.32 WIB
 
 *Misalkan $2\le a\le n\le N$. Setiap pewarnaan berjenjang rantai $H$ berprofil $(a,n,N)$ memenuhi*
 $$k_3\ \ge\ \Big(N-\frac{k_2}a\Big)_{+}\big(an-(a-1)\min\{k_1,n\}\big)-2ank_1-ak_2.$$
@@ -325,7 +325,7 @@ Karena $[i_z<a]\ge1-i_z/a$, jumlahnya paling sedikit $\sum_z(1-\frac{i_z}a)(an-(
 
 Gagasan kuncinya: kelas bukan bintang hanya memuat bagian titik yang terabaikan, dan membayar kelas $(x,\cdot,z)$ untuk sebagian $x$ saja tidak pernah lebih murah daripada untuk semua $x$ atau tidak sama sekali.
 
-### Teorema 14 (nilai asimtotik semua profil tiga taraf; Dugaan 6). Terbukti 2026-12-26 pukul 08.32 WIB, menunggu telaah
+### Teorema 14 (nilai asimtotik semua profil tiga taraf; Dugaan 6). Lolos telaah 2026-12-26 pukul 11.32 WIB
 
 *Untuk $a\ge2$ tetap dan $n/\sqrt N\to y\in(0,\infty)$ berlaku $P(a,n,N)=(c_a(y)+o(1))\sqrt N$ dengan*
 $$c_a(y)=\begin{cases}\dfrac{ay}{y^2+a},&y^2\le a(a-1),\\[2mm]\dfrac{y^2+a^2-a+1-\sqrt{(y^2+a^2-a+1)^2-4a(a-1)y^2}}{2(a-1)y},&y^2>a(a-1).\end{cases}$$
@@ -335,7 +335,7 @@ $$R_a=1+\frac{\sqrt a-1}{a(\sqrt a+1)}.$$
 $$(1-o(1))\,\Phi\le P\le(R_3+o(1))\,\Phi,\qquad R_3=1+\frac{\sqrt3-1}{3(\sqrt3+1)}\approx1.08932,$$
 *dan kedua konstanta tidak dapat diperbaiki.*
 
-Khususnya $P(2,2\sqrt N,N)\sim\frac{7-\sqrt{17}}4\sqrt N$, jadi Dugaan 6 **terbukti** (menunggu telaah).
+Khususnya $P(2,2\sqrt N,N)\sim\frac{7-\sqrt{17}}4\sqrt N$, jadi Dugaan 6 **terbukti**.
 
 *Bukti rumus.* Harganya $O(\sqrt N)$. Dengan $k_1\le ra$, $k_2\le rn$, $k_3\le rN$, dan $r=c\sqrt N$, suku galat Teorema 13 adalah $O(N)$, sedangkan suku utamanya berorde $N^{3/2}$. Pada limitnya
 $$c\ge g(c),\qquad g(c)=\Big(1-\frac{yc}a\Big)_+\big(ay-(a-1)\min\{ac,y\}\big).$$
@@ -492,6 +492,20 @@ Butir 1 dan 2 juga diperiksa: $q\ge2$ selalu mungkin karena $R_2\ge1$, dan $15\P
 
 Halaman DOI Muñoz dkk. dan artikel klaster paling sedikit (2109.13644) tidak dapat dibuka ulang pada sesi ini; keduanya sudah dibaca pada 2026-12-25. Celah bertahan pada artikel yang diperiksa.
 
+## Telaah Penguji Teorema 12 sampai 14 (2026-12-26, 11.32 WIB)
+
+Sesi ini tidak menyusun ketiganya. Semuanya **lolos**, dengan tiga penjelasan kecil.
+
+1. *Teorema 12.* Pemetaan $\varphi$ dan tarikan baliknya benar. Kalimat tentang sisi lepas tidak diperlukan: $H_j\ne H_{j+1}$ selalu berlaku karena $\chi_j\ge2$, juga bila $\chi_j=\chi_{j+1}$.
+2. *Teorema 13, langkah 1.* Kelas dengan tiga nilai $x$ atau lebih tercakup, karena setiap titik berbeda nilai $x$ dengan $p$ atau dengan $q$. Bila tidak ada pasangan dengan $y$ sama, setiap titik berbeda nilai $x$ dengan salah satu dari dua titik acuan, sehingga $z$-nya sama.
+3. *Teorema 13, langkah 3 dan 4.* Kelas taraf 3 yang juga memuat titik di $E_1\cup E_2$ tidak mengganggu. Yang dihitung hanya kelas yang memuat titik bersih, dan setiap titik kotor mengurangi hitungan paling besar satu.
+4. *Teorema 14, ketercapaian.* Selain $c<y/a$, perlu $c<a/y$ supaya suku $(1-\frac{yc}a)_+$ positif. Syarat ini setara dengan $d\sigma<Ra$, dan berlaku karena $d\sigma=\frac{R(a-1)(1+ad)}2<Ra$. Kalimat ini perlu masuk ke naskah. Pada $d=d_-$ diperoleh $\sigma=aR\sqrt a(\sqrt a+1)$, jadi $\sigma>a^2R$, sehingga $\sigma>a^2$ dan $c<y/a$ langsung terbaca.
+5. *Argumen subbarisan.* Bila $a$ terbatas, ada subbarisan dengan $a$ konstan karena $a$ bulat. Kasus $n/\sqrt N\to0$ dan $\to\infty$ diperiksa ulang dan benar.
+
+**Uji mandiri (`telaah_teorema14.py`).** Aljabar kuadrat dalam $\sigma$, diskriminan pada $d_-$, dan nilai $\sigma$ diperiksa secara simbolik. Minimum skema Proposisi 11 yang dihitung langsung pada $N=10^{12}$, tanpa rumus $c_a(y)$, memberi nisbah terbesar $1.0859,\ 1.0894,\ 1.0835,\ 1.0766$ untuk $a=2,3,4,5$; rumusnya $1.0858,\ 1.0893,\ 1.0833,\ 1.0764$. Mode `struktur` dan `konstanta` pada kode lama diulang tanpa pelanggaran.
+
+**Catatan untuk naskah.** Pencarian pendahulu tidak diulang pada sesi ini.
+
 ## Telaah Penguji Proposisi 11 (2026-12-26, 08.32 WIB)
 
 Sesi ini tidak menyusun Proposisi 11. Hasilnya **lolos**.
@@ -518,7 +532,7 @@ Sesi ini tidak menyusun Proposisi 11. Hasilnya **lolos**.
 - **Q.4.** Apakah harga dapat dihampiri lebih baik daripada batas umum bila $C_j$ diketahui?
 - **Q.5 (harga per profil).** Misalkan profil $(\chi_1,\dots,\chi_m)$ ditetapkan. Apakah skema $m$ kelompok terbaik selalu berada dalam faktor konstan mutlak dari harga terburuk profil itu? **Dugaan 4:** ya; terbukti oleh Teorema 10 (lolos telaah). Catatan awalnya: batas bawahnya memakai Teorema 7 pada subbarisan taraf; taraf lain dilengkapi klik lepas supaya $\chi_j$-nya sesuai. Uji awal (`seragam_m.py profil`, 250 profil acak per $m\le4$ dan 120 untuk $m=5$, $N\le10^{12}$) memberi nisbah batas atas terhadap batas bawah paling besar $1.007,\ 1.478,\ 1.441,\ 1.311$ untuk $m=2,3,4,5$. Kasus terburuknya berbentuk $(2,\approx2\sqrt N,N)$. Ini hanya pencuplikan acak. Pencarian terarah dilakukan pada 2026-12-26 dan nisbahnya mendekati $\frac32$.
 - **Q.6 (faktor $1+1/\chi_1$).** Untuk profil $(2,2\sqrt N,N)$ batas bawahnya $\frac23\sqrt N$ dan skemanya $\sqrt N$. **Dugaan 5 (gugur, lihat Proposisi 11):** nilai skema yang benar, yaitu $P(\chi)$ sama dengan nilai skema kelompok terbaik sampai faktor $1+o(1)$. Alasannya, sebuah kelas taraf 1 yang menetapkan koordinat ke-2 baru berguna bila hampir semua $\chi_2$ nilai koordinat itu dipakai, sedangkan Teorema 7 tidak menghitung ongkos bulat ini.
-- **Q.7 (pengganti Q.6).** Tentukan $P(2,2\sqrt N,N)/\sqrt N$, yang kini berada pada $[0.6667,0.7193]$ secara asimtotik. **Dugaan 6:** untuk $m=3$ dan $a$ tetap, skema bertingkat pada Proposisi 11 optimal secara asimtotik, sehingga nilainya $\frac{7-\sqrt{17}}4$. Alasannya hanya hitungan kasar pada konstruksi hasil kali yang menganggap setiap kelas berbentuk bintang. **Terbukti** oleh Teorema 13 dan 14 (menunggu telaah).
+- **Q.7 (pengganti Q.6).** Tentukan $P(2,2\sqrt N,N)/\sqrt N$, yang kini berada pada $[0.6667,0.7193]$ secara asimtotik. **Dugaan 6:** untuk $m=3$ dan $a$ tetap, skema bertingkat pada Proposisi 11 optimal secara asimtotik, sehingga nilainya $\frac{7-\sqrt{17}}4$. Alasannya hanya hitungan kasar pada konstruksi hasil kali yang menganggap setiap kelas berbentuk bintang. **Terbukti** oleh Teorema 13 dan 14 (lolos telaah).
 - **Q.8 (empat taraf atau lebih).** Menurut Teorema 12 cukup ditinjau satu graf hasil kali. Bagaimana bentuk skema bertingkat yang optimal untuk $m\ge4$, dan berapa supremum $P/\Phi$ atas semua $m$? Yang diketahui: supremum itu paling besar $\frac32$ (Teorema 10) dan paling sedikit $R_3\approx1.0893$ (Teorema 14). Belum ada dugaan. Jalur: buktikan bahwa kelas bukan bintang terabaikan pada setiap taraf, lalu selesaikan program linear atas riwayat tipe.
 
 ## Rencana
@@ -526,7 +540,7 @@ Sesi ini tidak menyusun Proposisi 11. Hasilnya **lolos**.
 1. ~~Telaah Teorema 1 sampai 5 pada sesi lain.~~ Selesai 2026-12-25 pukul 08.32 WIB; semuanya lolos.
 2. Q.1: buktikan $c^*<2$. Jalur: ganti pembagian dua serentak dengan pembagian bertahap, lalu buktikan syarat pasangan cukup untuk semua klaster bertingkat (integralitas aliran). **Titik keputusan:** bila kecukupan gagal pada instance lebih besar, laporkan selang dan nilai kecil.
 3. Q.2: cari keluarga selang yang harganya tak terbatas, atau skema konstan. **Titik keputusan:** dua sesi tanpa kemajuan berarti batas $O(\log)$ dipertahankan.
-4. ~~Rapatkan konstanta Teorema 1.~~ Teorema 6, 2026-12-25 pukul 17.32 WIB; lolos telaah pukul 20.32 WIB. Teorema 7 dan 8 lolos telaah pukul 23.32 WIB. Teorema 9 lolos telaah 2026-12-26. Teorema 10 lolos telaah 2026-12-26 pukul 05.32 WIB dan Dugaan 5 gugur. Proposisi 11 lolos telaah pukul 08.32 WIB dan Dugaan 6 terbukti lewat Teorema 13 dan 14. Langkah berikutnya: telaah Teorema 12 sampai 14 pada sesi lain, lalu Q.8.
+4. ~~Rapatkan konstanta Teorema 1.~~ Teorema 6, 2026-12-25 pukul 17.32 WIB; lolos telaah pukul 20.32 WIB. Teorema 7 dan 8 lolos telaah pukul 23.32 WIB. Teorema 9 lolos telaah 2026-12-26. Teorema 10 lolos telaah 2026-12-26 pukul 05.32 WIB dan Dugaan 5 gugur. Proposisi 11 lolos telaah pukul 08.32 WIB dan Dugaan 6 terbukti lewat Teorema 13 dan 14. Teorema 12 sampai 14 lolos telaah pukul 11.32 WIB. Langkah berikutnya: nilai penambahannya pada RS-0004 saat kurasi, lalu Q.8.
 5. Uji pada data jadwal ujian baku berbobot konflik: skema Teorema 1, serakah Teorema 5, dan pewarnaan per taraf.
 6. Tulis naskah.
 

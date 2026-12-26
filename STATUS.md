@@ -3,7 +3,7 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** telaah Teorema 12 sampai 14 pada L-004 (graf terburuk per profil dan nilai tepat tiga taraf) di sesi lain; bila lolos, pertimbangkan menambahkannya pada RS-0004 saat kurasi. Sesudah itu telaah Proposisi 10 pada L-003 dan bentuk pecahan Q.3 pada L-002 untuk $r=3$. Semua gagasan di papan sudah tampil, jadi satu benih baru sesuai arah minat boleh dibuka.
+- **Langkah berikutnya:** telaah Teorema 1 sampai 3 pada L-005 di sesi lain, termasuk pembacaan langsung Teorema 1.1 Svensson dan pencarian ulang pendahulu. Pada kurasi berikutnya, nilai penambahan Teorema 12 sampai 14 (L-004, lolos telaah) pada RS-0004. Sesudah itu telaah Proposisi 10 pada L-003 dan bentuk pecahan Q.3 pada L-002 untuk $r=3$.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-26 pukul 05.32 WIB
 - **Terakhir diperbarui:** 2026-12-26
@@ -85,3 +85,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-26: Eksplorasi pukul 02.32 WIB menelaah Teorema 9 pada L-004; hasilnya lolos. Teorema 10 memberi rumus harga terburuk untuk setiap profil sampai faktor $1+1/\chi_1$ dan menunggu telaah. L-004 siap dinilai pada kurasi pagi.
 - 2026-12-26: Kurasi pukul 05.32 WIB menampilkan L-004 sebagai RS-0004. Teorema 10 lolos telaah pada sesi yang sama. Dugaan 5 gugur karena skema bertingkat yang baru lebih murah pada sebagian profil; hasil itu menunggu telaah. Buktinya perlu diperiksa pemilik sebelum menjadi naskah.
 - 2026-12-26: Eksplorasi pukul 08.32 WIB menelaah Proposisi 11 pada L-004; hasilnya lolos. Dugaan 6 terbukti: harga terburuk semua profil tiga taraf kini diketahui tepat secara asimtotik, dan graf hasil kali terbukti sebagai kasus terburuk setiap profil (Teorema 12 sampai 14, menunggu telaah).
+- 2026-12-26: Eksplorasi pukul 11.32 WIB menelaah Teorema 12 sampai 14 pada L-004; ketiganya lolos. L-005 dibuka tentang revisi paling sedikit pada perbandingan fuzzy lengkap bertoleransi. Gagasan mencapai tahap Rencana dengan batas atas $12/\delta$ dan batas bawah $1/(3\delta)$ di bawah UGC; semua buktinya menunggu telaah.
