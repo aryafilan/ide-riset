@@ -2,8 +2,8 @@
 
 - **Asal:** Q.4 pada [L-003](L-003-harga-ketersarangan.md); gagasan baru
 - **Bidang:** graf fuzzy, optimasi kombinatorial, algoritma hampiran
-- **Tahap:** Tampil sebagai [RS-0004](../../ideas/RS-0004-harga-pewarnaan-berjenjang.md) (Teorema 1 sampai 10 lolos telaah; Proposisi 11 menunggu telaah sesi lain)
-- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Teorema 6); 2026-12-25 pukul 20.32 WIB (penguji Teorema 6, penyusun Teorema 7 dan 8); 2026-12-25 pukul 23.32 WIB (penguji Teorema 7 dan 8, penyusun Teorema 9); 2026-12-26 pukul 02.32 WIB (penguji Teorema 9, penyusun Teorema 10); 2026-12-26 pukul 05.32 WIB (kurasi, penguji Teorema 10, penyusun Proposisi 11)
+- **Tahap:** Tampil sebagai [RS-0004](../../ideas/RS-0004-harga-pewarnaan-berjenjang.md) (Teorema 1 sampai 10 dan Proposisi 11 lolos telaah; Teorema 12 sampai 14 menunggu telaah sesi lain)
+- **Sesi:** 2026-12-25 pukul 05.32 WIB (penyusun); 2026-12-25 pukul 07.00 WIB (pembacaan Muñoz dkk. dan Lin dkk.); 2026-12-25 pukul 08.32 WIB (penguji); 2026-12-25 pukul 17.32 WIB (kurasi, penyusun Teorema 6); 2026-12-25 pukul 20.32 WIB (penguji Teorema 6, penyusun Teorema 7 dan 8); 2026-12-25 pukul 23.32 WIB (penguji Teorema 7 dan 8, penyusun Teorema 9); 2026-12-26 pukul 02.32 WIB (penguji Teorema 9, penyusun Teorema 10); 2026-12-26 pukul 05.32 WIB (kurasi, penguji Teorema 10, penyusun Proposisi 11); 2026-12-26 pukul 08.32 WIB (penguji Proposisi 11, penyusun Teorema 12 sampai 14)
 
 ## Masalah
 
@@ -274,7 +274,7 @@ Jadi $D_I\ge\frac{n_1}{n_1+1}D-2\omega=(1-o(1))\frac{n_1}{n_1+1}D$, dan $N/D_I\l
 
 **Yang perlu diperiksa penguji.** (i) Fakta (d), terutama ketaksamaan kanan. (ii) Pelengkapan taraf yang dibuang dengan klik bersarang, termasuk taraf dengan $\chi$ sama. (iii) Pada butir 3, kasus $i^*\le p$ dan penghapusan suku $h$. (iv) Urutan limit $\Phi\to\infty$ lalu $\delta\to0$, karena $K$ bergantung pada $\delta$.
 
-### Proposisi 11 (skema bertingkat untuk $m=3$; Dugaan 5 gugur). Terbukti pada sesi 2026-12-26 pukul 05.32, menunggu telaah
+### Proposisi 11 (skema bertingkat untuk $m=3$; Dugaan 5 gugur). Lolos telaah 2026-12-26 pukul 08.32 WIB
 
 *Misalkan profilnya $(a,n,N)$, $0\le s<N$, dan $0\le t<n$. Selalu ada pewarnaan berjenjang dengan*
 $$k_1\le a+t,\qquad k_2\le as+t+a(n-t),\qquad k_3\le as+(N-s)\big(t+a(n-t)\big).$$
@@ -298,6 +298,71 @@ Kelas $C_1$ pada taraf 1 dipakai bersama oleh baris pertama dan ketiga. Setiap k
 **Uji (`skema_bertingkat_m3.py`).** Skema dibangun sungguhan pada 400 kasus acak dengan $a\le3$, $n\le5$, $N\le7$; kesahan, ketersarangan, dan banyak kelasnya cocok. Untuk 11 profil kecil dengan $N\le25$, skema ini **tidak** lebih baik daripada skema kelompok. Keunggulannya baru tampak pada $N$ besar: rasio dibagi $\sqrt N$ ialah $0.7360$ pada $N=10^4$ dan $0.71938$ pada $N=10^8$.
 
 **Yang perlu diperiksa penguji.** (i) Kelas $C_1$ yang dipakai bersama pada taraf 1. (ii) Pernyataan tentang skema kelompok terbaik pada profil $(2,2q,q^2)$. (iii) Bentuk umum untuk $m\ge4$ belum ditulis.
+
+### Teorema 12 (graf hasil kali adalah kasus terburuk). Terbukti 2026-12-26 pukul 08.32 WIB, menunggu telaah
+
+*Untuk profil $\chi=(\chi_1\le\dots\le\chi_m)$ misalkan $H_1\subseteq\dots\subseteq H_m$ rantai pada $\prod_i[\chi_i]$ dengan $p$ dan $q$ bertetangga di $H_j$ bila $p_i\ne q_i$ untuk semua $i\ge j$. Vektor $(k_1,\dots,k_m)$ yang tercapai pada rantai $H$ tercapai pula pada setiap rantai graf berprofil $\chi$. Jadi $P(\chi)$ sama dengan harga rantai $H$, dan supremumnya tercapai.*
+
+*Bukti.* Misalkan $G_1\subseteq\dots\subseteq G_m$ berprofil $\chi$ dan $C_j$ pewarnaan optimum $G_j$. Petakan $\varphi(v)=(C_1(v),\dots,C_m(v))$. Bila $uv\in G_j$, maka $uv\in G_i$ untuk semua $i\ge j$, jadi $C_i(u)\ne C_i(v)$ dan $\varphi(u)\varphi(v)\in H_j$. Tarikan balik pewarnaan berjenjang $H$ lewat $\varphi$ sah, tersarang, dan tidak menambah kelas. Sebaliknya $\chi(H_j)=\chi_j$ menurut Teorema 7, jadi $H$ sendiri berprofil $\chi$. Bila $\chi_j=\chi_{j+1}$, taraf tetap dibedakan dengan sisi lepas seperti pada Teorema 9. $\square$
+
+**Arti.** Harga terburuk per profil menjadi masalah pada **satu graf berhingga**. Teorema 2 adalah kasus $m=2$ yang diselesaikan tepat. Pemilihan konstruksi pada Teorema 1, 6, dan 7 kini beralasan: tidak ada konstruksi lain yang lebih buruk.
+
+### Teorema 13 (batas bawah tiga taraf). Terbukti 2026-12-26 pukul 08.32 WIB, menunggu telaah
+
+*Misalkan $2\le a\le n\le N$. Setiap pewarnaan berjenjang rantai $H$ berprofil $(a,n,N)$ memenuhi*
+$$k_3\ \ge\ \Big(N-\frac{k_2}a\Big)_{+}\big(an-(a-1)\min\{k_1,n\}\big)-2ank_1-ak_2.$$
+
+Skema Proposisi 11 memberi $k_3\le as+(N-s)(an-(a-1)t)$ dengan $k_1\le a+t$. Bentuk utamanya sama.
+
+*Bukti.* Tulis titik $(x,y,z)\in[a]\times[n]\times[N]$.
+
+1. *Kelas taraf 1.* Kelas $X$ yang tidak termuat dalam satu nilai $x$ termuat dalam satu nilai $z$, atau termuat dalam $\{y=y_0\}$ kecuali paling banyak $2an$ titik. Memang, bila ada $p,q\in X$ dengan $x$ berbeda dan $y$ sama, tulis $p=(x_1,y_0,z_0)$ dan $q=(x_2,y_0,z_1)$. Titik dengan $x\ne x_1$ cocok dengan $p$ pada $y$ atau $z$. Titik dengan $x=x_1$ cocok dengan $q$ pada $y$ atau $z$. Jadi $X\subseteq\{y=y_0\}\cup\{z\in\{z_0,z_1\}\}$. Bila tidak ada pasangan seperti itu, setiap dua titik dengan $x$ berbeda memiliki $z$ sama, sehingga seluruh $X$ memiliki satu $z$. Sebut kelas itu bertipe $x$, $z$, atau $y$. Titik pada kelas bertipe $z$ dan titik di luar $\{y=y_0\}$ pada kelas bertipe $y$ membentuk $E_1$, dengan $|E_1|\le2ank_1$. Misalkan $T$ himpunan nilai $y_0$ dari kelas bertipe $y$, jadi $|T|\le\min\{k_1,n\}$.
+2. *Kelas taraf 2.* Dua titiknya selalu cocok pada $y$ atau $z$, jadi kelas itu termuat dalam satu nilai $y$ atau satu nilai $z$. Kelas bernilai $z$ tunggal dengan induk bertipe $x$ termuat dalam garis $(x,\cdot,z)$. Tulis $\sigma(x,z)=1$ bila garis itu memuat kelas demikian, jadi $\sum\sigma\le k_2$. Kelas bernilai $z$ tunggal dengan induk bertipe $y$ memuat paling banyak $a$ titik di luar $E_1$; titik-titik itu membentuk $E_2$ dengan $|E_2|\le ak_2$.
+3. *Kelas taraf 3.* Tetapkan $(y,z)$ dan tinjau titik $(x,y,z)\notin E_1\cup E_2$ dengan $\sigma(x,z)=0$. Kelas taraf 2-nya bernilai $y$ tunggal, jadi kelas taraf 3-nya termuat dalam garis $(\cdot,y,z)$. Kelas untuk pasangan $(y,z)$ yang berlainan pasti berlainan. Bila $y\notin T$, induk taraf 1-nya bertipe $x$, sehingga $x$ yang berbeda memerlukan kelas berbeda.
+4. *Hitungan.* Misalkan $i_z$ banyak $x$ dengan $\sigma(x,z)=1$. Maka
+$$k_3\ge\sum_z\big(|T|\,[i_z<a]+(n-|T|)(a-i_z)\big)-|E_1|-|E_2|.$$
+Karena $[i_z<a]\ge1-i_z/a$, jumlahnya paling sedikit $\sum_z(1-\frac{i_z}a)(an-(a-1)|T|)\ge(N-\frac{k_2}a)(an-(a-1)|T|)$. Bila $k_2>aN$, jumlah itu tetap tidak negatif. $\square$
+
+Gagasan kuncinya: kelas bukan bintang hanya memuat bagian titik yang terabaikan, dan membayar kelas $(x,\cdot,z)$ untuk sebagian $x$ saja tidak pernah lebih murah daripada untuk semua $x$ atau tidak sama sekali.
+
+### Teorema 14 (nilai asimtotik semua profil tiga taraf; Dugaan 6). Terbukti 2026-12-26 pukul 08.32 WIB, menunggu telaah
+
+*Untuk $a\ge2$ tetap dan $n/\sqrt N\to y\in(0,\infty)$ berlaku $P(a,n,N)=(c_a(y)+o(1))\sqrt N$ dengan*
+$$c_a(y)=\begin{cases}\dfrac{ay}{y^2+a},&y^2\le a(a-1),\\[2mm]\dfrac{y^2+a^2-a+1-\sqrt{(y^2+a^2-a+1)^2-4a(a-1)y^2}}{2(a-1)y},&y^2>a(a-1).\end{cases}$$
+*Pada kasus pertama $P\sim\Phi$. Pada kasus kedua nisbah $P/\Phi$ lebih dari $1$, dan nilai terbesarnya atas $y$ tepat*
+$$R_a=1+\frac{\sqrt a-1}{a(\sqrt a+1)}.$$
+*Akibatnya, untuk semua profil tiga taraf dengan $\Phi\to\infty$,*
+$$(1-o(1))\,\Phi\le P\le(R_3+o(1))\,\Phi,\qquad R_3=1+\frac{\sqrt3-1}{3(\sqrt3+1)}\approx1.08932,$$
+*dan kedua konstanta tidak dapat diperbaiki.*
+
+Khususnya $P(2,2\sqrt N,N)\sim\frac{7-\sqrt{17}}4\sqrt N$, jadi Dugaan 6 **terbukti** (menunggu telaah).
+
+*Bukti rumus.* Harganya $O(\sqrt N)$. Dengan $k_1\le ra$, $k_2\le rn$, $k_3\le rN$, dan $r=c\sqrt N$, suku galat Teorema 13 adalah $O(N)$, sedangkan suku utamanya berorde $N^{3/2}$. Pada limitnya
+$$c\ge g(c),\qquad g(c)=\Big(1-\frac{yc}a\Big)_+\big(ay-(a-1)\min\{ac,y\}\big).$$
+Fungsi $g$ tidak naik, jadi $c$ paling sedikit titik tetap tunggal $c_a(y)$ dari $g$. Proposisi 11 dengan $t=\min\{\lfloor ac\sqrt N\rfloor,n\}$ dan $s=\lfloor ycN/a\rfloor$ mencapainya (bila $t=n$, baris ketiga kosong). Bila $c\ge y/a$, persamaannya $(1-\frac{yc}a)y=c$, yang memberi kasus pertama dan sah tepat bila $y^2\le a(a-1)$. Selain itu persamaannya $(a-yc)(y-(a-1)c)=c$.
+
+*Bukti $R_a$.* Tulis $c=Ray/(y^2+a)$, $\sigma=y^2+a$, dan $d=R-1$. Persamaan kasus kedua menjadi kuadrat dalam $\sigma$:
+$$-d\,\sigma^2+R(a-1)(1+ad)\,\sigma-a^2(a-1)R^2=0.$$
+Akar real menuntut $(a-1)(1+ad)^2\ge4a^2d$. Akar-akar persamaan batasnya adalah $d_\mp=\frac{\sqrt a\mp1}{a(\sqrt a\pm1)}$. Teorema 10 memberi $d\le\frac1a<d_+$, jadi $d\le d_-$. Pada $d=d_-$ akar kembarnya $\sigma=\frac{R(a-1)(1+ad)}{2d}$. Karena $ad<1$, berlaku $\sigma>a^2$ (jadi $y^2>a(a-1)$) dan $c<y/a$, sehingga nilai itu tercapai. Untuk $a=2,3,4,5$ nilainya $\frac52-\sqrt2$, $1.08932$, $\frac{13}{12}$, dan $1.07639$; dengan $u=\sqrt a$, fungsi $\frac{u-1}{u^2(u+1)}$ turun bila $u^2-1>u$, yaitu untuk semua $a\ge3$, sehingga maksimumnya pada $a=3$.
+
+*Bukti untuk semua profil.* Ambil barisan profil dengan $\Phi\to\infty$ dan pilih subbarisan.
+
+- $a\to\infty$: Teorema 10 memberi $P\sim\Phi$.
+- $a$ tetap dan $n/\sqrt N\to y\in(0,\infty)$: bagian di atas.
+- $a$ tetap dan $n/\sqrt N\to0$: memakai $C_2$ pada taraf 1 dan 2 lalu $C_2\wedge C_3$ memberi harga paling besar $n$. Karena $\Phi\le n$ dan $\Phi\to\infty$, $n\to\infty$, sehingga $\Phi=N/(\frac Nn+O(n))\sim n$.
+- $a$ tetap dan $n/\sqrt N\to\infty$: memakai $C_1$ lalu $C_1\wedge C_3$ memberi harga paling besar $\max\{a,\frac{aN}n\}$, dan $\Phi=N/(\frac na+\frac Nn+a-2)\sim\frac{aN}n\to\infty$.
+
+Batas bawahnya butir 2 Teorema 10. $\square$
+
+**Uji (`dugaan6_tiga_taraf.py`).**
+
+- *Mode `struktur`:* 1500 pewarnaan berjenjang acak pada $a\le3$, $n\le5$, $N\le8$, dengan 3302 kelas taraf 1 yang memuat titik di luar bintangnya. Langkah 1 sampai 4 tidak dilanggar dengan $|E_1\cup E_2|$ yang sebenarnya; pada 936 pewarnaan suku utamanya melebihi galat, jadi ujinya tidak kosong. Pada ukuran ini batas dengan galat $2ank_1+ak_2$ sendiri terlalu lemah untuk diuji.
+- *Mode `universal`:* penelusuran lengkap pada profil $(2,3)$, $(2,4)$, $(2,2,3)$, $(2,3,3)$ memberi harga rantai $H$ sebesar $\frac32,\frac74,\frac32,\frac32$. Setiap vektor $k$ minimalnya tercapai pada 60 rantai acak per profil (540 pemeriksaan).
+- *Mode `konstanta`:* rumus $c_a(y)$ cocok dengan titik tetap $g$ pada kisi $y$ untuk $2\le a\le8$, dan nilai terbesar nisbahnya cocok dengan $R_a$.
+
+**Yang perlu diperiksa penguji.** (i) Langkah 1 Teorema 13 bila kelas memuat titik dari satu atau lebih dari dua nilai $x$. (ii) Kelas taraf 3 pada langkah 3 yang juga memuat titik di $E_1\cup E_2$. (iii) Akar $d_\mp$ dan syarat ketercapaiannya. (iv) Argumen subbarisan, terutama saat $a$ terbatas tetapi tidak tetap.
+
+**Pencarian pendahulu.** Dua pencarian (*successive refinement of proper colorings*, *nested color classes multiple thresholds*) tidak menemukan pendahulu. Dibuka: [Cook, Nested colourings (AJC 62, 2015)](https://ajc-new.maths.uq.edu.au/pdf/62/ajc_v62_p100.pdf), yang tidak membahas rantai graf, dan [New stronger bounds for online coloring (2026)](https://arxiv.org/pdf/2611.39505) (sebagian), yang membahas satu graf daring tanpa pemecahan kelas. Pencarian ini singkat dan perlu diulang sebelum teoremanya ditampilkan.
 
 ## Uji Komputasi
 
@@ -427,6 +492,16 @@ Butir 1 dan 2 juga diperiksa: $q\ge2$ selalu mungkin karena $R_2\ge1$, dan $15\P
 
 Halaman DOI Muñoz dkk. dan artikel klaster paling sedikit (2109.13644) tidak dapat dibuka ulang pada sesi ini; keduanya sudah dibaca pada 2026-12-25. Celah bertahan pada artikel yang diperiksa.
 
+## Telaah Penguji Proposisi 11 (2026-12-26, 08.32 WIB)
+
+Sesi ini tidak menyusun Proposisi 11. Hasilnya **lolos**.
+
+1. *Kelas bersama.* Baris pertama dan ketiga sama-sama memakai $C_1$ pada taraf 1. Kelasnya termuat dalam kelas $C_1$, jadi sah, dan pada taraf 2 terpecah menurut $C_3$ atau $C_2$. Ketersarangan tidak terganggu.
+2. *Skema kelompok terbaik pada $(2,2q,q^2)$.* Bila $s_3>0$, taraf 1 memuat $2q$ kelas $C_2$ dan rasionya paling sedikit $q$. Bila $s_3=0$ dan rasionya di bawah $q$, maka $s_1<2q$ dan $k_2\ge s_1+2s_2=2q^2-s_1>2q^2-2q$, jadi rasio taraf 2 lebih dari $q-1$. Pernyataannya benar.
+3. *Nilai $c$.* Dari $(1-c)(4-2c)=c$ diperoleh $2c^2-7c+4=0$, jadi $c=\frac{7-\sqrt{17}}4$.
+
+**Uji mandiri (`dugaan6_tiga_taraf.py prop11`).** Kode baru membangun tabelnya pada 600 rantai graf acak berukuran 40 titik, bukan pada graf hasil kali. Kesahan, ketersarangan, dan ketiga batas $k_j$ tidak pernah dilanggar.
+
 ## Kurasi 2026-12-26 pukul 05.32 WIB
 
 **Ditampilkan sebagai RS-0004.** Penilaian keenam syarat: (1) delapan sesi, lima di antaranya memuat telaah; (2) celah bertahan setelah beberapa putaran pencarian dengan istilah berbeda; (3) rumus utama terbukti dan tidak mengikuti kerangka Lin dkk. atau harga hierarki metrik; (4) rumus $m$ taraf dan nilai dua taraf tetap bernilai bila konstanta per profil gagal; (5) langkah pertamanya menulis bukti yang sudah ada; (6) keberatan lama tentang konstanta yang longgar sudah teratasi oleh Teorema 6 sampai 10. Dugaan 5 tidak ikut ditampilkan karena gugur pada sesi ini; Proposisi 11 ditandai belum ditelaah ulang.
@@ -443,14 +518,15 @@ Halaman DOI Muñoz dkk. dan artikel klaster paling sedikit (2109.13644) tidak da
 - **Q.4.** Apakah harga dapat dihampiri lebih baik daripada batas umum bila $C_j$ diketahui?
 - **Q.5 (harga per profil).** Misalkan profil $(\chi_1,\dots,\chi_m)$ ditetapkan. Apakah skema $m$ kelompok terbaik selalu berada dalam faktor konstan mutlak dari harga terburuk profil itu? **Dugaan 4:** ya; terbukti oleh Teorema 10 (lolos telaah). Catatan awalnya: batas bawahnya memakai Teorema 7 pada subbarisan taraf; taraf lain dilengkapi klik lepas supaya $\chi_j$-nya sesuai. Uji awal (`seragam_m.py profil`, 250 profil acak per $m\le4$ dan 120 untuk $m=5$, $N\le10^{12}$) memberi nisbah batas atas terhadap batas bawah paling besar $1.007,\ 1.478,\ 1.441,\ 1.311$ untuk $m=2,3,4,5$. Kasus terburuknya berbentuk $(2,\approx2\sqrt N,N)$. Ini hanya pencuplikan acak. Pencarian terarah dilakukan pada 2026-12-26 dan nisbahnya mendekati $\frac32$.
 - **Q.6 (faktor $1+1/\chi_1$).** Untuk profil $(2,2\sqrt N,N)$ batas bawahnya $\frac23\sqrt N$ dan skemanya $\sqrt N$. **Dugaan 5 (gugur, lihat Proposisi 11):** nilai skema yang benar, yaitu $P(\chi)$ sama dengan nilai skema kelompok terbaik sampai faktor $1+o(1)$. Alasannya, sebuah kelas taraf 1 yang menetapkan koordinat ke-2 baru berguna bila hampir semua $\chi_2$ nilai koordinat itu dipakai, sedangkan Teorema 7 tidak menghitung ongkos bulat ini.
-- **Q.7 (pengganti Q.6).** Tentukan $P(2,2\sqrt N,N)/\sqrt N$, yang kini berada pada $[0.6667,0.7193]$ secara asimtotik. **Dugaan 6:** untuk $m=3$ dan $a$ tetap, skema bertingkat pada Proposisi 11 optimal secara asimtotik, sehingga nilainya $\frac{7-\sqrt{17}}4$. Alasannya hanya hitungan kasar pada konstruksi hasil kali yang menganggap setiap kelas berbentuk bintang. Belum ada bukti maupun uji.
+- **Q.7 (pengganti Q.6).** Tentukan $P(2,2\sqrt N,N)/\sqrt N$, yang kini berada pada $[0.6667,0.7193]$ secara asimtotik. **Dugaan 6:** untuk $m=3$ dan $a$ tetap, skema bertingkat pada Proposisi 11 optimal secara asimtotik, sehingga nilainya $\frac{7-\sqrt{17}}4$. Alasannya hanya hitungan kasar pada konstruksi hasil kali yang menganggap setiap kelas berbentuk bintang. **Terbukti** oleh Teorema 13 dan 14 (menunggu telaah).
+- **Q.8 (empat taraf atau lebih).** Menurut Teorema 12 cukup ditinjau satu graf hasil kali. Bagaimana bentuk skema bertingkat yang optimal untuk $m\ge4$, dan berapa supremum $P/\Phi$ atas semua $m$? Yang diketahui: supremum itu paling besar $\frac32$ (Teorema 10) dan paling sedikit $R_3\approx1.0893$ (Teorema 14). Belum ada dugaan. Jalur: buktikan bahwa kelas bukan bintang terabaikan pada setiap taraf, lalu selesaikan program linear atas riwayat tipe.
 
 ## Rencana
 
 1. ~~Telaah Teorema 1 sampai 5 pada sesi lain.~~ Selesai 2026-12-25 pukul 08.32 WIB; semuanya lolos.
 2. Q.1: buktikan $c^*<2$. Jalur: ganti pembagian dua serentak dengan pembagian bertahap, lalu buktikan syarat pasangan cukup untuk semua klaster bertingkat (integralitas aliran). **Titik keputusan:** bila kecukupan gagal pada instance lebih besar, laporkan selang dan nilai kecil.
 3. Q.2: cari keluarga selang yang harganya tak terbatas, atau skema konstan. **Titik keputusan:** dua sesi tanpa kemajuan berarti batas $O(\log)$ dipertahankan.
-4. ~~Rapatkan konstanta Teorema 1.~~ Teorema 6, 2026-12-25 pukul 17.32 WIB; lolos telaah pukul 20.32 WIB. Teorema 7 dan 8 lolos telaah pukul 23.32 WIB. Teorema 9 lolos telaah 2026-12-26. Teorema 10 lolos telaah 2026-12-26 pukul 05.32 WIB dan Dugaan 5 gugur. Langkah berikutnya: telaah Proposisi 11 pada sesi lain, lalu batas bawah untuk Dugaan 6 dan bentuk umum skema bertingkat.
+4. ~~Rapatkan konstanta Teorema 1.~~ Teorema 6, 2026-12-25 pukul 17.32 WIB; lolos telaah pukul 20.32 WIB. Teorema 7 dan 8 lolos telaah pukul 23.32 WIB. Teorema 9 lolos telaah 2026-12-26. Teorema 10 lolos telaah 2026-12-26 pukul 05.32 WIB dan Dugaan 5 gugur. Proposisi 11 lolos telaah pukul 08.32 WIB dan Dugaan 6 terbukti lewat Teorema 13 dan 14. Langkah berikutnya: telaah Teorema 12 sampai 14 pada sesi lain, lalu Q.8.
 5. Uji pada data jadwal ujian baku berbobot konflik: skema Teorema 1, serakah Teorema 5, dan pewarnaan per taraf.
 6. Tulis naskah.
 
