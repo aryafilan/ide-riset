@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru; masalah perbaikan matriks perbandingan berpasangan pada AHP dan relasi preferensi fuzzy
 - **Bidang:** pengambilan keputusan fuzzy, optimasi kombinatorial pada graf lengkap, algoritma hampiran
-- **Tahap:** Rencana (semua bukti menunggu telaah sesi lain)
-- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun)
+- **Tahap:** Penguji (Teorema 1 sampai 3 lolos telaah; Proposisi 4 menunggu telaah)
+- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4)
 
 ## Masalah
 
@@ -35,7 +35,7 @@ Halaman AAAI 2022 *Resolving Inconsistencies in Simple Temporal Problems* menola
 
 **Celah.** Pada artikel yang diperiksa, revisi paling sedikit pada perbandingan **lengkap dengan toleransi**, beserta pertukaran antara banyak revisi dan pelonggaran toleransi, belum dibahas.
 
-## Hasil (terbukti 2026-12-26 pukul 11.32 WIB, menunggu telaah)
+## Hasil (terbukti 2026-12-26 pukul 11.32 WIB; Teorema 1 sampai 3 lolos telaah pukul 14.32 WIB)
 
 ### Teorema 1 (poros sederhana)
 
@@ -116,6 +116,65 @@ Jadi setiap $x$ melanggar paling sedikit $(1-\varepsilon)n$ pasangan pada tolera
 4. Apakah Teorema 2 atau 3 sudah ada pada literatur *min-CSP* di graf lengkap, *robust synchronization*, atau *correlation clustering* berjarak.
 5. Apakah $a_{ij}$ pada konstruksi termasuk skala yang wajar untuk AHP. Nilainya terbatas pada $[-2,2]$ kali toleransi, jadi kesukarannya tidak bergantung pada nilai ekstrem.
 
+## Telaah (2026-12-26 pukul 14.32 WIB, sesi penguji)
+
+**Sumber yang dibuka sesi ini.**
+
+- [Svensson, versi Theory of Computing 9 (2013)](https://zesty2.cs.uchicago.edu/articles/v009a024/v009a024.pdf) dan [versi arXiv](https://arxiv.org/pdf/1206.3408): Teorema 1.1 dibaca langsung. Masukan DVD adalah DAG. Panjang lintasan dihitung dengan **banyak titik** (catatan kaki 1). Kelengkapan: ada $k$ himpunan lepas $V_1,\dots,V_k$ dengan $|V_i|\ge\frac{1-\varepsilon}k|V|$, dan gabungan sembarang $k-1$ di antaranya menginduksi graf tanpa lintasan dengan $k$ titik. Kekokohan: setiap subgraf terinduksi dengan $\varepsilon|V|$ titik memiliki lintasan dengan $|V|^{1-\varepsilon}$ titik. Ini sama dengan pemakaian pada Teorema 3.
+- [*A Randomized Rounding Approach for DAG Edge Deletion* (2025)](https://arxiv.org/pdf/2507.07943): ringkasan kesukaran DVD($k$) dan DED($k$). Menurut artikel ini, reduksi dari selimut titik memberi kesukaran NP faktor $\sqrt2$ untuk DVD($k$), $k\ge2$, dengan memakai hasil Khot, Minzer, dan Safra. Tidak ada hasil dwikriteria. (Nama penulis belum dicatat dari halaman; perlu dilengkapi sebelum dikutip.)
+- [Khot, Minzer, Safra, Annals of Mathematics 198 (2023)](https://annals.math.princeton.edu/2023/198-1/p01): abstrak menyebut perbaikan kesukaran selimut titik atas Dinur dan Safra, tanpa angka pada halaman itu.
+- [*Fitting Euclidean Distances with Minimum Disagreements* (2026)](https://arxiv.org/pdf/2612.07493): skema hampiran $(1+\varepsilon)$ untuk banyak pasangan yang dilanggar pada realisasi jarak Euclides berdimensi tetap (termasuk garis), dengan kesamaan **tepat**. Versi bertoleransi (galat relatif $\gamma$) disebut sebagai pertanyaan terbuka. Perbedaannya: jarak tak bertanda, bukan selisih bertanda, dan tidak ada pertukaran dengan toleransi.
+- [*Min-CSPs on Complete Instances* (2024)](https://arxiv.org/abs/2410.19066) dan [bagian III (2026)](https://arxiv.org/pdf/2611.13635): alfabet berhingga; domain tak berhingga, kendala selisih, dan pelonggaran toleransi tidak dibahas.
+- [Chubarian dan Sidiropoulos, *Computing Bi-Lipschitz Outlier Embeddings into the Line* (2020)](https://ar5iv.labs.arxiv.org/html/2002.10039): pencilan berupa **titik**, distorsi multiplikatif, jaminan dwikriteria $(O(c^6k\log^{5/2}n),O(c^{13}))$. Bukan pencilan pasangan.
+- [Fan dkk., *Learning Lines with Ordinal Constraints* (APPROX 2020)](https://drops.dagstuhl.de/storage/00lipics/lipics-vol176-approx-random2020/LIPIcs.APPROX-RANDOM.2020.45/LIPIcs.APPROX-RANDOM.2020.45.pdf): kendala urutan tripel pada instance rapat, tanpa jarak dan toleransi.
+- [Huang dkk., *Translation Synchronization via Truncated Least Squares* (NIPS 2017)](https://people.csail.mit.edu/xrhuang/publications/TranSync.pdf): pemulihan $x$ dari $x_i-x_j$ berderau dengan pencilan; jaminan pemulihan bila tiap titik memiliki sedikit pengukuran salah, tanpa nisbah hampiran terhadap banyak pencilan paling sedikit.
+- [Tu dkk., *Optimization Models to Meet the Conditions of Order Preservation in the AHP* (2024)](https://arxiv.org/html/2411.02227v1): program bulat campuran yang meminimumkan banyak entri yang direvisi (dengan bobot besar) ditambah besar perubahan; praktis untuk $3\le n\le9$, tanpa jaminan hampiran.
+
+Halaman PMC untuk Huang dkk. dibatasi oleh layanan pengambil halaman; versi PDF penulis dipakai.
+
+**Pencarian ulang.** Istilah yang dipakai: *min-CSP complete instances*, *minimum disagreements*, *outlier embedding into the line*, *translation synchronization outliers*, *minimum feasible subsystem difference constraints*, dan *AHP minimum number of modified judgments*. Pada artikel yang diperiksa, revisi paling sedikit pada perbandingan lengkap bertoleransi dengan jaminan hampiran dan pelonggaran toleransi belum dibahas. Yang paling dekat adalah artikel jarak Euclides (2026), yang justru menyebut versi bertoleransi sebagai pertanyaan terbuka untuk jarak tak bertanda.
+
+**Teorema 1 (lolos).** Bila $ij,ik,jk\notin B$ dan $w^*_i=0$, maka $D_{jk}\le|a_{ij}-w^*_j|+|a_{ik}-w^*_k|+|a_{jk}-(w^*_k-w^*_j)|\le3$. Pasangan yang memuat tetangga buruk dihitung berlebih (pasangan dengan dua tetangga buruk terhitung dua kali), dan ini hanya melonggarkan batas. Dengan $d\le2\,\mathrm{OPT}/n$ diperoleh $\mathrm{OPT}+d(n-3)<3\,\mathrm{OPT}$.
+
+**Teorema 2 (lolos).** Hal yang diminta diperiksa:
+
+- Bila $d=0$, maka $w'=w^*$ dan $r+q\le\mathrm{OPT}$, jadi batasnya malah lebih baik.
+- Pasangan yang dibuang ($D_{jk}>3$) selalu termasuk himpunan hitungan Teorema 1, karena sekurang-kurangnya satu dari $ij,ik,jk$ berada di $B$. Pasangan tersisa yang dilanggar $w'$ juga termasuk himpunan itu, dan keduanya saling lepas. Jadi $r+q\le3\,\mathrm{OPT}$.
+- Untuk pasangan tersisa dan $w$ dalam jendela, $|a_{jk}-(w_k-w_j)|\le D_{jk}+|a_{ik}-w_k|+|a_{ij}-w_j|\le5$, jadi $y_{jk}\le4$. Kelayakan $w'$ pada jendela: tetangga baik memenuhi $|a_{ij}-w^*_j|\le1$, tetangga buruk tepat di $a_{ij}$.
+- Penormalan $w_i=0$ sah karena masalahnya tak berubah oleh translasi.
+- Syarat $\delta\le4$ dipakai pada $r\le\frac4\delta r$.
+
+**Teorema 3 (lolos).** Diperiksa ulang baris demi baris:
+
+- *Kasus YA.* Jendela: $x_{v^+}\le-\frac12+(k-1)\theta=\frac12$. Pasangan $v^-v^+$: $a=1+\theta$ dan selisih $\theta$, jadi galatnya $1$. Busur $uv$ di luar $X$: lapis $v$ paling sedikit lapis $u$ ditambah satu, jadi $x_{v^-}\ge x_{u^-}+\theta=x_{u^+}$. Busur yang menyentuh $X$: $x_{u^+}=-\frac12$ atau $x_{v^-}=\frac12$. Ukuran $|X|\le n-(k-1)\frac{1-\varepsilon}kn\le(\frac1k+\varepsilon)n$.
+- *Langkah 1 kasus TIDAK.* Setiap pasangan yang dilanggar menyentuh paling banyak satu poros $A$ (pasangan $A$–$A$ tidak dipakai). Kurang dari $H$ pelanggaran berarti ada poros $A$ yang bersih, dan begitu pula poros $B$. Pasangan $A$–$B$ di antara keduanya termasuk pasangan poros $A$ yang bersih. Dari $a=-1$ diperoleh $x_B\le x_A+\delta$, jadi jendela unsur bukan poros sepanjang paling besar $1+3\delta$.
+- *Langkah 2 dan 3.* Benar. Masukan Svensson adalah DAG, jadi pelapisan pada kasus YA terdefinisi.
+- *Pemilihan $k$.* $k$ terbesar dengan $k-1<\frac1{3\delta}$ memenuhi $k\ge\frac1{3\delta}$, dan $k\ge2$ untuk $\delta<\frac13$.
+
+Kode `revisi_paling_sedikit.py` (mode `rasio` dan `jendela`) diulang dengan hasil yang sama, dalam sekitar 6 detik.
+
+### Proposisi 4 (baru, terbukti 2026-12-26 pukul 14.32 WIB, menunggu telaah)
+
+*Untuk $0\le\delta<\frac17$ ada reduksi yang mempertahankan hampiran dari selimut titik ke masalah revisi, dengan pelonggaran $1+\delta$. Akibatnya, untuk setiap $\eta>0$, hampiran-$(c-\eta,1+\delta)$ sama sukarnya dengan hampiran selimut titik berfaktor $c-\eta$. Dengan hasil yang dikenal, ini NP-sukar untuk $c=\sqrt2$ tanpa UGC, dan untuk $c=2$ di bawah UGC.*
+
+*Konstruksi.* Pakai gadget Teorema 3 dengan $k=2$ ($\theta=1$) pada graf $G$ dengan $n$ titik yang sisinya diberi arah sembarang, serta $H=M=n$.
+
+*Bukti.* Bila $X$ selimut titik, setiap busur menyentuh $X$. Penempatan kasus YA dengan satu lapis saja melanggar tepat $|X|$ pasangan pada toleransi $1$, jadi $\mathrm{OPT}\le\tau(G)$. Sebaliknya, misalkan $x$ melanggar $V$ pasangan pada toleransi $1+\delta$. Bila $V\ge n$, ambil semua titik sebagai selimut. Bila $V<n$, langkah 1 dan 2 Teorema 3 berlaku. Misalkan $S$ himpunan titik yang pasangan $v^-v^+$-nya dilanggar, jadi $|S|\le V$. Bila ada busur $uv$ dengan $u,v\notin S$, lintasan dua titik itu memberi $2(1-\delta)-2\delta\le1+3\delta$, yaitu $\delta\ge\frac17$, mustahil. Jadi $S$ selimut titik dengan $|S|\le V$, dan $S$ diperoleh dalam waktu polinomial. $\square$
+
+Masukan selimut titik tidak perlu DAG, karena satu lapis saja sudah cukup.
+
+**Arti.** Teorema 3 bersyarat UGC. Proposisi 4 memberi kesukaran tanpa UGC untuk $\delta<\frac17$, walaupun hanya faktor konstan. Sumber angka $\sqrt2$ saat ini adalah ringkasan pada artikel DED (2025); naskah Khot, Minzer, dan Safra harus dibaca sebelum dikutip.
+
+**Uji (`reduksi_selimut_titik.py`).** Sebelas graf dengan 2 sampai 5 titik, arah acak, dan $H=M=\tau(G)+1$. Pada semuanya $\mathrm{OPT}(1)=\tau(G)$, $\mathrm{OPT}(1.14)\ge\tau(G)$, dan himpunan $S$ dari solusi optimum adalah selimut titik. Pada sisi tunggal dan segitiga, nilai optimum mulai turun pada $\delta=0.2$. Jadi ambang $\frac17$ pada bukti longgar, dan ambang yang benar untuk gadget kecil ini sekitar $\frac15$. Ini hanya teruji secara komputasi.
+
+### Penilaian penguji
+
+- Teorema 1 tetap penyesuaian langsung, bukan kontribusi.
+- Teorema 2 dan 3 bersama-sama memberi pertukaran $\Theta(1/\delta)$ di bawah UGC. Hasilnya tidak langsung mengikuti teorema terbit: gagasan jendela pada Teorema 3 adalah bagian baru, dan Svensson hanya dipakai sebagai bahan.
+- Kelemahan utama: jarak konstanta $\frac13$ dan $12$ masih lebar (faktor 36), dan nilai terapannya bergantung pada percobaan pada matriks AHP nyata (rencana langkah 4).
+- Layak menjadi artikel di jurnal optimasi kombinatorial atau riset operasi bila Q.1 dirapatkan sedikit dan percobaan dilakukan. Kontribusi minimum (Teorema 2 dengan Proposisi 4) tetap bernilai tanpa UGC.
+- Tidak gugur. Tahap naik dari Rencana ke Penguji. Sebelum Matang diperlukan telaah Proposisi 4 pada sesi lain dan pembacaan pernyataan kesukaran selimut titik dari sumber aslinya.
+
 ## Pertanyaan Terbuka
 
 - **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC. Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
@@ -125,8 +184,8 @@ Jadi setiap $x$ melanggar paling sedikit $(1-\varepsilon)n$ pasangan pada tolera
 
 ## Rencana
 
-1. Telaah Teorema 1 sampai 3 pada sesi lain, dengan membaca naskah Svensson langsung. **Titik keputusan:** bila Teorema 3 gagal, gagasan turun menjadi algoritma berjaminan dengan batas bawah yang lebih lemah.
-2. Cari ulang pendahulu dengan istilah *minimum disagreement*, *approximate synchronization*, *outliers*, dan *min-CSP complete instances*.
+1. ~~Telaah Teorema 1 sampai 3 pada sesi lain, dengan membaca naskah Svensson langsung.~~ Selesai 2026-12-26 pukul 14.32 WIB; ketiganya lolos. Berikutnya: telaah Proposisi 4 dan baca pernyataan kesukaran selimut titik dari naskah aslinya.
+2. ~~Cari ulang pendahulu.~~ Selesai sebagian pada 2026-12-26 pukul 14.32 WIB tanpa pendahulu. Sisa: *robust synchronization* pada $\mathbb Z$ atau $\mathbb R$ dan *correlation clustering* berjarak.
 3. Rapatkan konstanta (Q.1): rerata atas poros, atau pembulatan acak ambang.
 4. Rancang penyelesai aliran berongkos minimum dan bandingkan dengan program bulat Bozóki dkk. pada matriks AHP terbit serta instance buatan sampai $n$ beberapa ratus. Laporkan juga kasus kekalahan.
 5. Kaitkan dengan perbandingan fuzzy segitiga: toleransi berubah menurut $\alpha$, dan $\mathrm{OPT}$ menjadi fungsi tangga terhadap $\alpha$.
@@ -137,7 +196,7 @@ Jadi setiap $x$ melanggar paling sedikit $(1-\varepsilon)n$ pasangan pada tolera
 ## Risiko
 
 - Bukti Teorema 2 pendek; nilainya bergantung pada batas bawah yang setara.
-- Batas bawah bersyarat pada UGC.
+- Batas bawah $\Theta(1/\delta)$ bersyarat pada UGC. Tanpa UGC hanya faktor konstan (Proposisi 4).
 - Mungkin ada pendahulu pada literatur sinkronisasi dengan istilah lain. Pencarian sesi ini belum mendalam.
 - Pada AHP, indeks inkonsistensi Saaty lebih lazim daripada toleransi per pasangan. Naskah harus menjelaskan alasan memakai toleransi per pasangan.
 
