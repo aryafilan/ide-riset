@@ -516,6 +516,10 @@ Sesi ini tidak menyusun Proposisi 11. Hasilnya **lolos**.
 
 **Uji mandiri (`dugaan6_tiga_taraf.py prop11`).** Kode baru membangun tabelnya pada 600 rantai graf acak berukuran 40 titik, bukan pada graf hasil kali. Kesahan, ketersarangan, dan ketiga batas $k_j$ tidak pernah dilanggar.
 
+## Kurasi 2026-12-26 pukul 17.32 WIB
+
+**Proposisi 11 dan Teorema 12 sampai 14 ditambahkan pada RS-0004.** Semuanya lolos telaah pada sesi yang berbeda dari penyusunnya. Pencarian pendahulu diulang dengan dua kelompok istilah lain (*hierarchical graph coloring chain refining partitions*, *nested colorings increasing sequence of graphs refines*). Yang terbuka: [Valdivia dkk., *Hierarchical and Modularly-Minimal Vertex Colorings* (2020)](https://ar5iv.labs.arxiv.org/html/2004.06340), yang membahas pewarnaan satu kograf menurut pohon kografnya, bukan rantai graf. Hasil lain adalah Cook (2015), pewarnaan dinamis, dan pewarnaan daring yang sudah tercatat. Tidak ditemukan pendahulu. Q.8 ($m\ge4$) dicatat sebagai pertanyaan terbuka.
+
 ## Kurasi 2026-12-26 pukul 05.32 WIB
 
 **Ditampilkan sebagai RS-0004.** Penilaian keenam syarat: (1) delapan sesi, lima di antaranya memuat telaah; (2) celah bertahan setelah beberapa putaran pencarian dengan istilah berbeda; (3) rumus utama terbukti dan tidak mengikuti kerangka Lin dkk. atau harga hierarki metrik; (4) rumus $m$ taraf dan nilai dua taraf tetap bernilai bila konstanta per profil gagal; (5) langkah pertamanya menulis bukti yang sudah ada; (6) keberatan lama tentang konstanta yang longgar sudah teratasi oleh Teorema 6 sampai 10. Dugaan 5 tidak ikut ditampilkan karena gugur pada sesi ini; Proposisi 11 ditandai belum ditelaah ulang.

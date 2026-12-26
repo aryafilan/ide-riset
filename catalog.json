@@ -120,10 +120,10 @@
       "summary": "Pewarnaan terbaik pada tiap potongan-$\\alpha$ umumnya tidak serasi. Berapa banyak warna tambahan yang diperlukan bila pewarnaan taraf berikutnya hanya boleh memecah kelas warna yang ada?",
       "object": "Rantai graf $G_1\\subseteq\\dots\\subseteq G_m$ dari potongan-$\\alpha$ graf fuzzy, beserta barisan pewarnaan yang saling memperhalus.",
       "importance": "Jadwal yang dapat diperketat tanpa menggabungkan kembali slot yang sudah terpisah memerlukan pewarnaan yang serasi pada semua taraf. Ongkos keserasian itu belum dibahas pada artikel yang diperiksa.",
-      "potential": "Rumus harga terburuk $(1+o(1))N/(1+m(N^{1/m}-1))$ untuk semua banyak taraf $m$ dengan $N=\\chi_m$, rumus untuk setiap profil sampai faktor $1+1/\\chi_1$, dan harga logaritmik atau konstan pada kelas terstruktur.",
+      "potential": "Rumus harga terburuk $(1+o(1))N/(1+m(N^{1/m}-1))$ untuk semua banyak taraf $m$ dengan $N=\\chi_m$, nilai asimtotik tepat setiap profil tiga taraf dengan nisbah terhadap $\\Phi$ paling besar $R_3\\approx1.0893$, rumus untuk setiap profil sampai faktor $1+1/\\chi_1$, dan harga logaritmik atau konstan pada kelas terstruktur.",
       "contribution": "Mempertemukan pewarnaan graf fuzzy dengan kajian harga hierarki, tanpa ketaksamaan segitiga dan dengan banyak kelas sebagai ongkos.",
       "exploration": [
-        "Konstanta tepat untuk setiap profil",
+        "Konstanta tepat untuk profil empat taraf atau lebih",
         "Konstanta untuk relasi ekuivalensi fuzzy",
         "Perlunya faktor logaritma pada kelas terstruktur"
       ],

@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru; masalah perbaikan matriks perbandingan berpasangan pada AHP dan relasi preferensi fuzzy
 - **Bidang:** pengambilan keputusan fuzzy, optimasi kombinatorial pada graf lengkap, algoritma hampiran
-- **Tahap:** Penguji (Teorema 1 sampai 3 lolos telaah; Proposisi 4 menunggu telaah)
-- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4)
+- **Tahap:** Penguji (Teorema 1 sampai 3 dan reduksi Proposisi 4 lolos telaah; angka kesukaran selimut titik belum dibaca dari sumber aslinya)
+- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi)
 
 ## Masalah
 
@@ -175,6 +175,23 @@ Masukan selimut titik tidak perlu DAG, karena satu lapis saja sudah cukup.
 - Layak menjadi artikel di jurnal optimasi kombinatorial atau riset operasi bila Q.1 dirapatkan sedikit dan percobaan dilakukan. Kontribusi minimum (Teorema 2 dengan Proposisi 4) tetap bernilai tanpa UGC.
 - Tidak gugur. Tahap naik dari Rencana ke Penguji. Sebelum Matang diperlukan telaah Proposisi 4 pada sesi lain dan pembacaan pernyataan kesukaran selimut titik dari sumber aslinya.
 
+## Telaah Proposisi 4 (2026-12-26 pukul 17.32 WIB, sesi penguji)
+
+Sesi ini tidak menyusun Proposisi 4. **Reduksinya lolos.** Yang diperiksa ulang:
+
+1. *$\mathrm{OPT}\le\tau(G)$.* Semua poros di $0$. Untuk $v\notin X$: $x_{v^-}=-\frac12$, $x_{v^+}=\frac12$, selisih $1$ dan $a=2$, galat $1$. Untuk $v\in X$: $x_{v^-}=\frac12$, $x_{v^+}=-\frac12$, galat $3$, jadi dilanggar. Busur $uv$ memenuhi $x_{u^+}\le x_{v^-}$ karena $u\in X$ (maka $x_{u^+}=-\frac12$) atau $v\in X$ (maka $x_{v^-}=\frac12$). Unsur antara diletakkan di antaranya, dan semua pasangan lain dengan $a=0$ berada dalam jendela sepanjang $1$. Pasangan poros $A$–$A$ dan $B$–$B$ juga bernilai $a=0$ dan terpenuhi.
+2. *Arah balik.* Bila $V<n=H=M$, langkah 1 dan 2 Teorema 3 berlaku tanpa memakai sifat DAG. Untuk busur $uv$ dengan $u,v\notin S$: $x_{v^+}-x_{u^-}\ge(1-\delta)-2\delta+(1-\delta)=2-4\delta$, sedangkan jendela memberi paling besar $1+3\delta$. Jadi $\delta\ge\frac17$. Hitungan benar.
+3. *Sifat reduksi.* Keluaran hampiran-$(C,1+\delta)$ memberi selimut berukuran $|S|\le V\le C\,\mathrm{OPT}\le C\,\tau(G)$. Jadi reduksinya ketat (faktor dipertahankan tepat), dan ukurannya $O(n+n|E|)$ unsur. Kasus $V\ge n$ juga benar karena seluruh titik adalah selimut berukuran $n\le V$.
+4. *Yang belum.* Angka $\sqrt2$ (NP) dan $2$ (UGC) untuk selimut titik belum dibaca dari sumber aslinya. Pernyataan yang sah saat ini: **setiap** faktor kesukaran selimut titik berpindah ke masalah revisi untuk $\delta<\frac17$. Angka hanya boleh dicantumkan setelah sumbernya dibuka. Pencarian sumber itu tidak dilakukan pada sesi ini.
+
+**Uji.** `reduksi_selimut_titik.py` diulang dengan hasil sama (sebelas graf lolos). Nilai $\delta=0.14$ memang di bawah $\frac17\approx0.142857$.
+
+**Penilaian.** Proposisi 4 memperkuat kontribusi minimum: kesukaran berfaktor konstan pada toleransi hampir tepat tanpa UGC. Tidak ada keberatan baru. Gagasan tetap pada tahap Penguji karena dua hal: angka kesukaran selimut titik belum terverifikasi, dan penguji sebelumnya meminta Q.1 dirapatkan atau percobaan dilakukan sebelum dinilai layak menjadi artikel (syarat 6).
+
+## Kurasi 2026-12-26 pukul 17.32 WIB
+
+**Ditahan.** Syarat 1 terpenuhi (tiga sesi, dua di antaranya memuat telaah). Syarat 2, 3, 4, dan 5 terpenuhi. Syarat 6 meragukan: jarak konstanta $\frac13$ dan $12$ masih berfaktor $36$, dan belum ada percobaan pada matriks AHP. Selain itu rujukan angka kesukaran selimut titik belum dibuka. Langkah berikutnya: rapatkan Q.1 atau jalankan rencana langkah 4, lalu buka naskah asli tentang kesukaran selimut titik.
+
 ## Pertanyaan Terbuka
 
 - **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC. Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
@@ -184,7 +201,7 @@ Masukan selimut titik tidak perlu DAG, karena satu lapis saja sudah cukup.
 
 ## Rencana
 
-1. ~~Telaah Teorema 1 sampai 3 pada sesi lain, dengan membaca naskah Svensson langsung.~~ Selesai 2026-12-26 pukul 14.32 WIB; ketiganya lolos. Berikutnya: telaah Proposisi 4 dan baca pernyataan kesukaran selimut titik dari naskah aslinya.
+1. ~~Telaah Teorema 1 sampai 3 pada sesi lain, dengan membaca naskah Svensson langsung.~~ Selesai 2026-12-26 pukul 14.32 WIB; ketiganya lolos. Proposisi 4 lolos telaah pukul 17.32 WIB. Sisa: baca pernyataan kesukaran selimut titik dari naskah aslinya.
 2. ~~Cari ulang pendahulu.~~ Selesai sebagian pada 2026-12-26 pukul 14.32 WIB tanpa pendahulu. Sisa: *robust synchronization* pada $\mathbb Z$ atau $\mathbb R$ dan *correlation clustering* berjarak.
 3. Rapatkan konstanta (Q.1): rerata atas poros, atau pembulatan acak ambang.
 4. Rancang penyelesai aliran berongkos minimum dan bandingkan dengan program bulat Bozóki dkk. pada matriks AHP terbit serta instance buatan sampai $n$ beberapa ratus. Laporkan juga kasus kekalahan.
