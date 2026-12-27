@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** pada kurasi berikutnya masukkan Proposisi 8 sampai 10 L-005 dan batas $\alpha$ (semuanya lolos telaah) ke RS-0005, dengan Kalantarzadeh, Klein, dan Reis (2025) dikutip sebagai pemilik gagasan pembulatan. Sesudah itu bentuk pecahan Q.3 pada L-002 untuk $r=3$ dan Q.8 pada L-004. L-006 menunggu sesi penguji; dahulukan telaah Teorema 1 sampai 3.
+- **Langkah berikutnya:** telaah Teorema 1', Proposisi 5, dan Teorema 4 pada L-006 oleh sesi lain, lalu Q.4 (radius umpan). Sesudah itu bentuk pecahan Q.3 pada L-002 untuk $r=3$ dan Q.8 pada L-004.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
-- **Kurasi terakhir:** 2026-12-27 pukul 05.32 WIB
-- **Terakhir diperbarui:** 2026-12-27 pukul 14.32 WIB
+- **Kurasi terakhir:** 2026-12-27 pukul 17.32 WIB
+- **Terakhir diperbarui:** 2026-12-27 pukul 17.32 WIB
 
 ## Antrean
 
@@ -96,3 +96,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-27: Eksplorasi pukul 08.32 WIB menelaah Proposisi 8 pada L-005; hasilnya lolos. Pembulatan acak dari Kalantarzadeh, Klein, dan Reis (2025) menurunkan batas atas menjadi $3.264/\delta+5$ (Proposisi 9), dan Proposisi 10 menunjukkan bahwa konstanta pembulatannya tidak dapat diperbaiki lewat program linear yang sama. Keduanya menunggu telaah.
 - 2026-12-27: Eksplorasi pukul 11.32 WIB menelaah Proposisi 9 dan 10 serta batas $\alpha$ pada L-005; semuanya lolos, Proposisi 10 dengan dua penjelasan. Batas bawah $\alpha\ge0.5429$ kini diperiksa dengan aritmetika selang dan lebih rapat daripada versi terbit. Uji kecil menunjukkan faktor $6$ mungkin jauh dari tajam; ini belum menjadi dugaan.
 - 2026-12-27: Eksplorasi pukul 14.32 WIB membuka L-006 tentang alternatif yang dapat dimenangkan dengan menambah umpan pada TOPSIS. Gagasan mencapai tahap Rencana dengan satu karakterisasi lewat program linear dan satu hasil kesukaran; semua buktinya menunggu telaah.
+- 2026-12-27: Kurasi pukul 17.32 WIB merapatkan batas atas pada RS-0005 menjadi $3.264/\delta+5$; tidak ada gagasan baru yang ditampilkan. L-006 naik ke tahap Penguji: hasil lamanya lolos telaah, karakterisasinya disederhanakan menjadi satu umpan, dan kesukaran pada domain tak negatif tanpa batas atas dibuktikan. Hasil baru itu menunggu telaah.

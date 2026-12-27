@@ -159,7 +159,7 @@
       "object": "Perbandingan lengkap $n$ alternatif dengan nilai $a_{ij}$ dan toleransi, beserta bobot $w$ yang melanggar pasangan paling sedikit.",
       "importance": "Revisi paling sedikit biasanya diselesaikan dengan program bulat tanpa jaminan. Pada artikel yang diperiksa, pengaruh toleransi terhadap kesukaran dan mutu hampirannya belum dibahas.",
       "potential": "Pertukaran $\\Theta(1/\\delta)$ antara faktor hampiran dan pelonggaran $1+\\delta$ di bawah Unique Games Conjecture, dengan algoritma program linear yang mencapainya.",
-      "contribution": "Batas atas $10/\\delta$ dan batas bawah $1/(2\\delta)$, kesukaran tanpa syarat tersebut untuk $\\delta<1/6$, serta percobaan yang juga melaporkan kasus kekalahan.",
+      "contribution": "Batas atas $3.264/\\delta+5$ dan batas bawah $1/(2\\delta)$, kesukaran tanpa syarat tersebut untuk $\\delta<1/6$, serta percobaan yang juga melaporkan kasus kekalahan.",
       "exploration": [
         "Merapatkan konstanta pada batas atas dan bawah",
         "Skema hampiran untuk pelonggaran besar",

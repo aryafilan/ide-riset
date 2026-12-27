@@ -1,8 +1,8 @@
 # L-006: Siapa yang Dapat Dimenangkan dengan Menambah Alternatif Umpan pada TOPSIS
 
 - **Asal:** gagasan baru, berdekatan dengan PB-001 (kestabilan peringkat fuzzy TOPSIS) dan L-001 (ketahanan terhadap bobot).
-- **Tahap:** Rencana. Semua bukti di bawah **menunggu telaah sesi lain**.
-- **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun).
+- **Tahap:** Penguji. Teorema 1, Akibat 2, dan Teorema 3 lolos telaah (2026-12-27 pukul 17.32 WIB). Teorema 1', Proposisi 5, dan Teorema 4 **menunggu telaah sesi lain**.
+- **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4).
 
 ## Masalah
 
@@ -36,7 +36,7 @@ Tidak terbuka: García-Cascales dan Lamata (2012), Yang (2020), artikel 2019 di 
 
 ## Hasil
 
-### Teorema 1 (karakterisasi tanpa batas domain). Tersusun, menunggu telaah
+### Teorema 1 (karakterisasi tanpa batas domain). Lolos telaah, digantikan oleh Teorema 1'
 
 Misalkan nilai umpan boleh sembarang bilangan real dan $n\ge2$. Untuk setiap $w>0$, pernyataan berikut setara:
 
@@ -63,7 +63,7 @@ memenuhi $F_c(x_p)=0>F_c(x_i)$ untuk $i\ne p$. Setiap sukunya kuadratik dan tida
 
 *(3 setara 4)* Alternatif teorema (Gordan–Ville) untuk sistem $\sum_j\beta_j(x_{pj}-x_{ij})+\alpha_j[(M_j-x_{ij})^2-(M_j-x_{pj})^2]>0$ dengan $\alpha,\beta\ge0$. $\square$
 
-### Akibat 2. Tersusun, menunggu telaah
+### Akibat 2. Lolos telaah
 
 1. **Bobot tidak melindungi.** Himpunan alternatif yang dapat dimenangkan sama untuk semua bobot positif.
 2. **Setiap pasangan yang tidak saling mendominasi dapat dibalik.** Untuk dua alternatif, butir 3 berlaku begitu ada satu kriteria yang mengunggulkan $p$. Bobot dapat membuatnya sukar terlihat, tetapi tidak mencegahnya.
@@ -71,7 +71,7 @@ memenuhi $F_c(x_p)=0>F_c(x_i)$ untuk $i\ne p$. Setiap sukunya kuadratik dan tida
 4. **Tidak terdominasi tidak cukup.** Pada contoh yang sama dengan $p=(t,t)$ dan $0<t<5$, $p$ dapat dimenangkan tepat bila $(10-t)^2<50$, yaitu $t>10-\sqrt{50}\approx2.93$. Dengan $\lambda=(\frac12,\frac12)$, rerata kekurangan kuadratnya $50$.
 5. **Himpunan $k$ teratas.** Dengan alasan yang sama, $S$ dapat menjadi $k$ teratas tepat bila suatu $F$ pada kerucut cekung di atas, atau pada kerucut cembung $\sum_j(\beta_jx_j+\alpha_j(x_j-m_j)^2)$, memisahkan $S$ dari sisanya. Untuk $k>1$ kerucut cembung tidak dapat dibuang dengan alasan garis singgung.
 
-### Teorema 3 (kesukaran pada domain berbatas). Tersusun, menunggu telaah
+### Teorema 3 (kesukaran pada domain berbatas). Lolos telaah
 
 Bila nilai umpan pada kriteria $j$ harus berada pada $[L_j,U_j]$, memutuskan apakah $p$ dapat dimenangkan adalah **NP-hard kuat**. Ini berlaku pula bila hanya satu umpan dipakai dan umpan itu harus kalah.
 
@@ -117,7 +117,7 @@ Akibatnya jumlah jarak $s_v$ ke $\{\frac12,1\}$ paling besar $0.062$. Karena $|g
 ## Dugaan dan Pertanyaan Terbuka
 
 - **Q.1 (sedikit alternatif).** Pada domain berbatas dengan $m$ tetap, apakah masalahnya NP-hard lemah dan memiliki skema hampiran penuh? **Dugaan 1:** ya untuk $m=2$. Belum ada bukti maupun uji.
-- **Q.2 (domain sepihak).** Harga dapat dinaikkan tanpa batas, tetapi mutu terbatas. Teorema 3 memakai domain berhingga. Apakah kesukaran bertahan bila setiap kriteria hanya terbatas pada satu sisi?
+- **Q.2 (domain sepihak; terjawab oleh Proposisi 5 dan Teorema 4, menunggu telaah).** Harga dapat dinaikkan tanpa batas, tetapi mutu terbatas. Teorema 3 memakai domain berhingga. Apakah kesukaran bertahan bila setiap kriteria hanya terbatas pada satu sisi?
 - **Q.3 (normalisasi vektor).** Umpan juga mengubah norma kolom. Bila data tak negatif, $l_j\ge0$ membatasi kerucut. Seperti apa karakterisasinya?
 - **Q.4 (geseran terkecil).** Berapa rentang terkecil yang membuat $p$ menang? Ini dapat menjadi ukuran ketahanan terhadap umpan, sejajar dengan radius bobot pada L-001.
 - **Q.5 (fuzzy).** Pada fuzzy TOPSIS dengan bilangan segitiga dan jarak titik, setiap kriteria menjadi tiga koordinat dengan rentang bersama. Teorema 1 perlu kerucut dengan $\alpha_j$ dan $\beta_j$ yang dipakai bersama oleh ketiga koordinat. Tampaknya langsung, belum diperiksa.
@@ -140,6 +140,113 @@ Akibatnya jumlah jarak $s_v$ ke $\{\frac12,1\}$ paling besar $0.062$. Karena $|g
 - Umpan pada Teorema 1 dapat bernilai sangat ekstrem sehingga mudah dikenali. Karena itu Q.4 penting bagi arti praktisnya.
 - Hasil ini menjelaskan kerentanan. Naskah sebaiknya menyertakan anjuran pencegahan, yaitu menetapkan rentang acuan sebelum alternatif masuk.
 
+## Telaah dan Penguatan (2026-12-27 pukul 17.32 WIB, sesi penguji)
+
+### Teorema 1, Akibat 2, dan Teorema 3 (lolos)
+
+- *Teorema 1, kasus $c<1$ dan $M'_p=0$.* Benar. Bila $M'_p=0$, setiap alternatif lain yang kalah tegas memiliki satu kriteria di bawah $p$, jadi $\beta>0$ memisahkannya. Butir 3 ke 2 benar: selisih $N_i$ berorde $1/T$, sedangkan urutan $M'_i$ tetap.
+- *Akibat 2.* Butir 5 benar untuk kedua kerucut.
+- *Teorema 3.* Linearisasi, $g_0$, $g_1$, $\mu=2.875/1.1875$, koefisien $7.579$, jumlah jarak $\le0.0619$, dan hitungan $k$ dihitung ulang dan benar. Batas $|E|\le21\varepsilon^2n^2$ longgar; hitungan kasar sesi ini memberi sekitar $11\varepsilon^2n^2$. Kode lama diulang dengan hasil sama.
+- *Kelemahan yang ditemukan.* Butir 3 dan 4 Teorema 1 berlebihan. Menurut Jensen, syarat kedua pada butir 4 sudah mengakibatkan syarat pertama: $(M_j-\sum_i\lambda_ix_{ij})^2\le\sum_i\lambda_i(M_j-x_{ij})^2\le(M_j-x_{pj})^2$. Jadi $\beta$ tidak perlu, dan umpan tidak perlu menaikkan nilai terbesar. Ini menghasilkan bentuk yang lebih kuat dan bukti yang lebih pendek di bawah.
+
+### Teorema 1' (satu umpan cukup, semua $q\ge1$). Terbukti, menunggu telaah
+
+Ganti pangkat $2$ dengan $q\ge1$: $N_i=\sum_jw_j^q\big(\frac{x_{ij}-l_j}{u_j-l_j}\big)^q$ dan $M'_i=\sum_jw_j^q\big(\frac{u_j-x_{ij}}{u_j-l_j}\big)^q$. Peringkat ditentukan oleh $N_i/M'_i$. Untuk setiap $w>0$ dan $n\ge1$, pernyataan berikut setara:
+
+1. $p$ dapat dimenangkan dengan umpan.
+2. $p$ dapat dimenangkan dengan **satu** umpan yang tidak lebih baik daripada alternatif asli mana pun pada semua kriteria.
+3. Ada $\alpha\in\mathbb R^n_{\ge0}$ sehingga $p$ peminimum tunggal, di antara alternatif asli, dari $\sum_j\alpha_j(M_j-x_j)^q$.
+4. Tidak ada bobot peluang $\lambda$ pada alternatif selain $p$ dengan $\sum_i\lambda_i(M_j-x_{ij})^q\le(M_j-x_{pj})^q$ untuk setiap $j$.
+
+*Bukti.*
+
+*(1 ke 3)* Tulis $z=(M_j-x)^q$, $t=z^{1/q}$, $D=M_j-l_j$, dan $d=u_j-M_j\ge0$. Untuk $c\ge0$, suku ke-$j$ dari $N-cM'$ sebanding dengan
+$$G(z)=(D-t)^q-c\,(t+d)^q,\qquad G'(z)=-\Big(\frac Dt-1\Big)^{q-1}-c\Big(1+\frac dt\Big)^{q-1}.$$
+$G'$ tidak positif dan tidak turun terhadap $t$, jadi $G$ **cembung dan tidak naik terhadap $z$ untuk setiap $c\ge0$**. Tidak perlu pemisahan kasus. Ambil $c=N_p/M'_p$ dan $\alpha_j$ sama dengan $-G'(z_{pj})$ kali konstanta positif sukunya. Garis singgung memberi $\sum_j\alpha_j(z_{ij}-z_{pj})\ge-\big[(N_i-cM'_i)-(N_p-cM'_p)\big]>0$. Bila $z_{pj}=0$, turunannya dapat tak hingga; karena datanya berhingga dan $G$ tidak naik, ganti dengan $\alpha_j$ yang cukup besar. Bila $M'_p=0$, semua $z_{pj}=0$ dan $\alpha=(1,\dots,1)$ cukup.
+
+*(3 ke 2)* Tambah $\alpha$ sedikit supaya semuanya positif. Ambil $u=M$ dan $l_j=M_j-Tw_j\alpha_j^{-1/q}$. Maka $M'_i=T^{-q}\sum_j\alpha_jz_{ij}$, sedangkan $N_i\to\sum_jw_j^q$. Untuk $T$ besar $p$ unggul tegas. Satu umpan bernilai $l$ mewujudkan rentang itu; $N$-nya $0$, jadi ia di urutan terakhir.
+
+*(3 setara 4)* Alternatif Gordan–Ville. $\square$
+
+**Arti.**
+
+- *Hubungan dengan pemrograman kompromi.* Himpunan yang dapat dimenangkan adalah himpunan alternatif yang terdekat ke titik ideal untuk **suatu** bobot, yaitu solusi kompromi $L_q$ dengan bobot bebas. Umpan jelek menghapus pengaruh titik ideal negatif dan sekaligus mengganti bobot pilihan pengambil keputusan dengan bobot pilihan pembuat umpan.
+- *Umpan tak masuk akal sudah cukup.* Umpannya terdominasi oleh semua alternatif asli. Aturan yang melarang umpan terlalu bagus tidak menolong; yang perlu dijaga adalah **nilai terburuk**.
+- *Atap tidak berpengaruh.* Lihat Proposisi 5.
+
+### Proposisi 5 (kasus mudah). Terbukti, menunggu telaah
+
+1. *Lantai bebas.* Bila $L_j=-\infty$ untuk semua $j$, himpunan yang dapat dimenangkan sama untuk setiap pilihan atap $U_j\ge M_j$, dan keputusannya satu program linear dengan $n$ peubah. (Teorema 1' memakai $u=M$.)
+2. *$q=1$.* Pada domain kotak mana pun, keputusannya program linear. Untuk $q=1$ berlaku $N_i+M'_i=\sum_jw_j$, jadi $p$ menang tepat bila $\sum_jw_js_j(x_{pj}-x_{ij})>0$ untuk semua $i\ne p$, dengan $s_j=1/(u_j-l_j)$ yang bebas mengisi selang $\big[\frac1{U_j-L_j},\frac1{M_j-m_j}\big]$ (ujung kiri $0$ dan terbuka bila domainnya tak terbatas).
+
+### Teorema 4 (lantai terikat, atap bebas, $q=2$). Terbukti, menunggu telaah
+
+*Bila semua nilai harus tak negatif dan tidak ada batas atas, memutuskan apakah $p$ dapat dimenangkan tetap NP-hard kuat. Ini berlaku pula untuk satu umpan yang harus kalah.*
+
+Jadi yang menentukan kesukaran adalah lantainya. Domain $[0,\infty)$ adalah domain wajar untuk data tak negatif.
+
+*Bukti.* Pakai reduksi Teorema 3 dengan $\varepsilon=10^{-6}n^{-2}$, $\eta=\frac1{100}$, dan domain $[0,\infty)$ pada semua kriteria. Data asli sudah memuat nilai $0$ dan $1$ pada setiap kriteria, jadi $l=0$ dan $s_j=1/u_j\in(0,1]$ bebas, termasuk pada dua kriteria dasar. Tambahkan dua kelompok alternatif.
+
+*Jangkar.* Dengan $\sigma=\varepsilon^2n$, jangkar bernilai $(\frac{38}{39}-\sigma,\frac6{13}-\sigma)$ dan cerminnya pada kriteria dasar, serta $\frac12$ pada semua kriteria titik (sama dengan $p$). Tulis $S_1=s_1+s_2$ dan $S_2=s_1^2+s_2^2$ untuk kriteria dasar, $c=N_p/M'_p$, dan $f=\frac{208}{1521}$. Tanpa $\sigma$, jumlah $N-cM'$ kedua jangkar ialah $f\,[2(1-c)S_2+\frac32cS_1]$ untuk setiap $c$. Tanpa kriteria titik, nilai ini tepat
+$$f\cdot\frac{9\,S_2\,(2-S_1)}{9-6S_1+2S_2}\ \ge0,\qquad\text{nol hanya bila }s_1=s_2=1.$$
+Penyebutnya $\frac92M'_p>0$. Jadi begitu atap kriteria dasar dinaikkan, salah satu jangkar mengalahkan $p$. Dengan $\sigma$ dan kriteria titik:
+
+- *Bila $S_1\ge\frac12$:* $S_2\ge\frac18$ dan penyebutnya paling besar $9$, jadi jumlah itu paling sedikit $\frac f8(2-S_1)$. Kriteria titik mengubah $c$ paling banyak $19.2\varepsilon^2n$ dan geseran $\sigma$ mengubah jumlah paling banyak $33\varepsilon^2n$. Kemenangan $p$ memaksa $2-S_1<2100\,\varepsilon^2n$.
+- *Bila $S_1<\frac12$:* $2S_2<S_1$, jadi jumlahnya paling sedikit $f(2S_2+\frac12cS_1)$, sedangkan pengaruh $\sigma$ paling besar $(4S_2+8cS_1)\sigma$ ditambah suku berorde $\sigma^2(1+c)S_2$. Jadi $p$ kalah.
+
+*Penjaga.* Untuk setiap titik $v$, satu alternatif dengan $x=0$ pada $v$, $\frac12$ pada titik lain, dan syarat $\frac12g_0(s_v)\ge\frac12g_0(\frac12)-\eta_2$ dengan $\eta_2=\frac1{1000n}$. Karena $g_0'\ge6.5$ pada $[0,\frac12]$, ini memaksa $s_v\ge\frac12-\frac{4\cdot10^{-4}}n$.
+
+*Galat.* Bila $2-S_1<2100\varepsilon^2n$, maka $c$ bergeser dari $4$ dan bentuk linear Teorema 3 berubah paling banyak $|E|\le5\cdot10^5\varepsilon^2n^2\le5\cdot10^{-7}n^{-2}$, jauh di bawah $\eta_2$ dan $\eta$.
+
+*Ya ke ya.* Ambil $s=1$ pada kriteria dasar dan solusi Teorema 3. Setiap jangkar kalah karena geseran $\sigma$ menurunkan nilainya paling sedikit $4\sigma$, sedangkan pengaruh kriteria titik paling besar $0.78\sigma$. Penjaga kalah dengan sela paling sedikit $\eta_2$. Umpan bernilai $0$ pada kriteria dasar dan $u_v$ pada kriteria titik tetap di urutan terakhir.
+
+*Menang ke ya.* Jangkar dan penjaga mengembalikan keadaan Teorema 3, kecuali $s_v$ boleh sedikit di bawah $\frac12$. Akibatnya $\sum_v(s_v-\frac12)(1-s_v)$ kehilangan paling banyak $2\cdot10^{-4}$, dan jumlah jarak ke $\{\frac12,1\}$ paling besar $0.0632$. Hitungan $k$ tetap: $1.1875(k'-k)\le0.31$ dan $2.875(k'-k)\ge-0.44$. Sisi yang kedua ujungnya dekat $1$ memberi paling sedikit $8.23>7.72$. $\square$
+
+### Peta kesukaran sesudah sesi ini
+
+| Domain umpan | $q=1$ | $q=2$ |
+| --- | --- | --- |
+| Lantai bebas, atap apa pun | program linear | program linear, satu umpan (Teorema 1') |
+| Lantai terikat, atap bebas | program linear | NP-hard kuat (Teorema 4) |
+| Lantai dan atap terikat | program linear | NP-hard kuat (Teorema 3) |
+
+Belum tercakup: campuran kriteria berlantai bebas dan terikat, $1<q\ne2$ pada lantai terikat, dan keanggotaan NP.
+
+### Uji
+
+| Kode | Yang diperiksa | Hasil |
+| --- | --- | --- |
+| `satu_umpan.py 1`, `2`, `3` | $q\in\{1,1.5,2,3\}$, 100 data per $q$ dan per benih; konstruksi satu umpan diperiksa eksak untuk $q$ bulat | konstruksi tidak pernah gagal; 1200000 rentang acak tanpa pelanggaran butir 3 |
+| `atap_bebas.py` | identitas jangkar (simbolik); 1380 uji jangkar; semua graf 2 sampai 5 titik dan semua $k$ | identitas benar; $p$ menang hanya bila $2-S_1\le4.97\,\varepsilon^2n$ (bukti: $2100$); 130 instance "ya" menang, 100 instance "tidak" tanpa penyangkal |
+
+Pencarian pada instance "tidak" dilakukan dengan kriteria dasar di $s=1$ saja; rentang dasar lain hanya diuji lewat uji jangkar.
+
+### Pendahulu yang diperiksa
+
+- [Telgen dan Schotanus (2010), *Supplier selection requires full transparency*](https://ris.utwente.nl/ws/files/6160610/supplier.pdf): bila tidak ada penawaran yang didominasi oleh kombinasi konveks, setiap pemasok dapat dimenangkan dengan memilih kemiringan skor, baik mutlak maupun relatif. Contoh penambahan penawar berharga sangat rendah ada, tanpa teorema. Yang dimanipulasi di sana adalah **skor**, bukan daftar alternatif. Ini analog terdekat bagi syarat konveks pada butir 4 dan wajib dikutip. (Tahun terbit belum dicatat dari halaman; periksa sebelum mengutip.)
+- [Menton, *Normalized Range Voting Broadly Resists Control*](https://arxiv.org/pdf/1005.5698): pemungutan suara dengan penormalan rentang; menambah calon dari **daftar yang diberikan** NP-hard (reduksi dari himpunan pemukul). Pemilih berperan seperti kriteria dan skornya linear. Di sini umpannya bebas dibuat, dan untuk skor linear ($q=1$) masalahnya justru mudah. Pendahulu penting dari sisi kompleksitas.
+- [Opricovic dan Tzeng (2004), perbandingan VIKOR dan TOPSIS](https://ir.lib.nycu.edu.tw/bitstream/11536/26562/1/000220346300012.pdf): pemenang TOPSIS tidak selalu yang terdekat ke titik ideal; metrik $L_p$ berasal dari pemrograman kompromi. Teorema 1' melengkapi pengamatan itu: dengan umpan, pemenang yang mungkin tepat yang terdekat untuk suatu bobot.
+- [Gearhart (1979), *Compromise solutions and estimation of the noninferior set*](https://link.springer.com/doi/10.1007/BF00933599) (abstrak): hubungan solusi kompromi dengan himpunan tak terdominasi. Tidak ada umpan.
+- [Wang dan Rangaiah, bab tentang metode bertipe acuan](https://arxiv.org/pdf/2508.16087): menyebut bahwa pembalikan dapat terjadi; tanpa teorema.
+
+Lima kelompok istilah dicari: *dominated alternative rank reversal*, *decoy* dan *range normalization*, *relative scoring phantom bid*, *compromise programming*, serta *control by adding candidates*. Pada artikel yang diperiksa, karakterisasi alternatif yang dapat dimenangkan dengan umpan bebas pada TOPSIS dan kompleksitasnya belum dibahas.
+
+**Masih tertutup:** naskah Telgen dan Timmer (2016). Empat jalur dicoba pada sesi ini: dua halaman gagal dibuka, satu mengalihkan ke situs lain yang tidak diikuti, dan halaman universitas hanya memuat abstrak. Artikel Liu dkk. tentang manipulasi bobot strategis kembali menolak akses.
+
+### Penilaian penguji
+
+- Teorema 1' lebih bersih daripada versi lama, tetapi buktinya sangat pendek. Sendirian, ia lebih mirip catatan singkat.
+- Bersama Teorema 4, gagasan ini memiliki pesan yang tajam: lantai domain menentukan mudah atau sukarnya manipulasi. Bagian itu tidak mengikuti teorema terbit yang diperiksa.
+- Yang kurang: algoritma untuk kasus sukar, ukuran ketahanan (Q.4) beserta data, dan pembacaan Telgen dan Timmer (2016). **Belum Matang.**
+
+### Hal yang gagal
+
+- Dugaan awal bahwa sisi atap dan lantai setangkup gugur: pencerminan menukar $N$ dan $M'$, sehingga pemenang menjadi yang terakhir.
+- Uji pertama Teorema 1' untuk $q=3$ melaporkan 75 pelanggaran. Semuanya ternyata akibat toleransi LP: $p$ bernilai terbesar pada satu kriteria sehingga $\alpha$ yang diperlukan sangat timpang. Kode kini memeriksa kasus seperti itu dengan sertifikat rasional, dan ke-75-nya sah.
+
 ## Langkah Berikutnya
 
-Sesi penguji: periksa bukti Teorema 1 (terutama kasus $c<1$ dan $M'_p=0$), konstanta pada Teorema 3, dan cari pendahulu dengan istilah *IIA violation*, *scoring auction*, *range normalization*, dan *decoy*.
+1. Sesi penguji lain: telaah Teorema 1' (terutama $z_{pj}=0$), Proposisi 5, dan Teorema 4 (konstanta jangkar $19.2$, $33$, dan $5\cdot10^5$).
+2. Q.4: definisikan radius umpan sebagai perbesaran rentang ke bawah terkecil yang memenangkan $p$. Pada lantai terikat keputusannya mungkin sukar, jadi mulai dari satu faktor bersama untuk semua kriteria.
+3. Q.1: algoritma untuk $m$ tetap atau $n$ tetap pada lantai terikat.
+4. Q.5 (fuzzy): $\alpha_j$ harus dipakai bersama oleh tiga koordinat, sedangkan garis singgung memberi tiga nilai berbeda, jadi Teorema 1' tidak langsung meluas.
