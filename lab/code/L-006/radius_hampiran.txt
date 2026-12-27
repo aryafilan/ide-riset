@@ -1,0 +1,7 @@
+identitas jangkar: True
+R 1 min F/((z/2)(2-s1-s2)) = 1.7557608874043082
+R 3 min F/((z/2)(2-s1-s2)) = 1.8882070496058343
+R 10 min F/((z/2)(2-s1-s2)) = 1.9620170734458604
+R 100 min F/((z/2)(2-s1-s2)) = 1.9960200412053613
+ya menang (eksak): 185 gagal: 0 | tidak: 115 pelanggaran terkecil / D^2: 0.13481947113748116
+galat linearisasi terbesar / batas 21*Lam*n: 0.346399673029803

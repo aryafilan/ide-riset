@@ -1,8 +1,8 @@
 # L-006: Siapa yang Dapat Dimenangkan dengan Menambah Alternatif Umpan pada TOPSIS
 
 - **Asal:** gagasan baru, berdekatan dengan PB-001 (kestabilan peringkat fuzzy TOPSIS) dan L-001 (ketahanan terhadap bobot).
-- **Tahap:** Penguji. Teorema 1 sampai 4, Teorema 1', dan Proposisi 5 lolos telaah. Teorema 6 (radius umpan sukar) dan Teorema 7 (relaksasi hampir tepat) **menunggu telaah sesi lain**.
-- **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4); 2026-12-27 pukul 20.32 WIB (penguji Teorema 1', Proposisi 5, dan Teorema 4; penyusun Teorema 6 dan 7).
+- **Tahap:** Matang. Teorema 1 sampai 4, 1', 6, 7, dan Proposisi 5 lolos telaah. Teorema 8 (radius tak terhampiri), Teorema 9 (pembulatan acak), dan Proposisi 10 (SAW) **menunggu telaah sesi lain**, jadi belum boleh ditampilkan.
+- **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4); 2026-12-27 pukul 20.32 WIB (penguji Teorema 1', Proposisi 5, dan Teorema 4; penyusun Teorema 6 dan 7); 2026-12-27 pukul 23.32 WIB (penguji Teorema 6 dan 7; penyusun Teorema 8, 9, dan Proposisi 10).
 
 ## Masalah
 
@@ -264,7 +264,7 @@ $$N_i=\sum_jw_j^2(1-s_jt_{ij})^2,\qquad M'_i=\sum_jw_j^2s_j^2t_{ij}^2.$$
 
 **Definisi.** *Radius umpan* $\rho^*(p)$ adalah infimum semua $\rho\ge0$ sehingga $p$ dapat dimenangkan dengan $0\le\rho_j\le\rho$ untuk semua $j$. Jadi $\rho^*=0.5$ berarti cukup satu penawaran yang pada setiap kriteria paling jauh setengah lebar rentang di bawah nilai terburuk. Menurut Teorema 1', $\rho^*(p)<\infty$ dapat diputuskan dengan program linear.
 
-### Teorema 6 (radius umpan sukar). Terbukti untuk $\rho=1$, menunggu telaah
+### Teorema 6 (radius umpan sukar). Terbukti untuk $\rho=1$, lolos telaah, diperkuat oleh Teorema 8
 
 *Memutuskan apakah $p$ dapat dimenangkan dengan satu umpan yang melebarkan setiap rentang paling banyak dua kali ($\rho_j\le1$) adalah NP-hard kuat.* Semua kriteria mendapat batas yang sama; tidak ada kriteria yang dikunci.
 
@@ -297,7 +297,7 @@ Dua alternatif bantu bernilai $(1,0)$ dan $(0,1)$ pada kriteria dasar serta $1$ 
 
 **Arti.** Bila umpan bebas, soalnya program linear. Bila umpan harus wajar, soalnya sukar. Jadi radius umpan pun tidak dapat dihitung cepat secara umum, kecuali $\mathrm{P}=\mathrm{NP}$.
 
-### Teorema 7 (relaksasi hampir tepat bila kriterianya banyak). Terbukti, menunggu telaah
+### Teorema 7 (relaksasi hampir tepat bila kriterianya banyak). Terbukti, lolos telaah
 
 Untuk $c\ge0$ tetap, ganti $s_j^2$ dengan $y_j$ dan syaratkan $s_j^2\le y_j\le(1+s_0)s_j-s_0$, yaitu lambung cembung kurva $(s,s^2)$ pada $[s_0,1]$. Relaksasi $R(c)$ mencari $(s,y)$ dengan
 $$N_p-cM'_p\ge gW,\qquad N_i-cM'_i\le-gW\ (i\ne p),\qquad W=\sum_jw_j^2.$$
@@ -309,7 +309,7 @@ maka $p$ benar-benar dapat dimenangkan dengan $\rho_j\le\rho$. Untuk bobot sama,
 
 *Bukti.* Butir 1: kemenangan $p$ dengan $c=N_p/M'_p$ memberi titik layak $y_j=s_j^2$. (Bila $M'_p=0$, $p$ sudah terbaik pada semua kriteria.) Butir 2: vektor $\big(N_i-cM'_i\big)_i\in\mathbb R^m$ adalah jumlah $n$ suku, masing-masing pada lambung cembung satu kurva. Menurut lema Shapley–Folkman, jumlah yang sama dapat ditulis dengan paling banyak $m$ suku yang bukan titik kurva. Pada suku itu $y_j$ diganti $s_j^2$. Perubahannya paling besar $|1-c|w_j^2t^2(y_j-s_j^2)\le|1-c|w_j^2\frac{(1-s_0)^2}4$, dan $1-s_0=\frac\rho{1+\rho}$. $\square$
 
-**Arti.** Kesukaran memerlukan banyak alternatif dibandingkan banyak kriteria. Pada Teorema 6 memang $m\ge n$. Untuk $m$ tetap, $n$ besar, dan bobot merata, relaksasinya tepat secara asimtotik. Galatnya juga mengecil seperti $\rho^2$. Pada $c=1$ relaksasi selalu tepat.
+**Arti (kalimat pertama dikoreksi oleh Teorema 9).** Kesukaran memerlukan banyak alternatif dibandingkan banyak kriteria. Pada Teorema 6 memang $m\ge n$. Untuk $m$ tetap, $n$ besar, dan bobot merata, relaksasinya tepat secara asimtotik. Galatnya juga mengecil seperti $\rho^2$. Pada $c=1$ relaksasi selalu tepat.
 
 ### Algoritma dan uji
 
@@ -333,7 +333,7 @@ maka $p$ benar-benar dapat dimenangkan dengan $\rho_j\le\rho$. Untuk bobot sama,
 | 15 | 6 | 0 dari 30 | 0.3461 | 0.3470 | 0.11% | 0.5% | 83% |
 | 15 | 12 | 0 dari 30 | 0.2088 | 0.2090 | 0.10% | 0.2% | 97% |
 
-Pada data acak, radius median peringkat kedua sekitar $0.2$ sampai $0.7$ (ukuran sampel kecil). Celah terbesar $33%$ muncul pada satu data; sebabnya belum diperiksa. Pada sebagian besar data, umpan yang paling banyak menggandakan rentang sudah cukup. Data Gaona dkk. jauh lebih kebal; angkanya disalin dari L-001 dan masih perlu dicocokkan dengan PDF.
+Pada data acak, radius median peringkat kedua sekitar $0.2$ sampai $0.7$ (ukuran sampel kecil). Celah terbesar $33\%$ muncul pada satu data; sebabnya belum diperiksa. Pada sebagian besar data, umpan yang paling banyak menggandakan rentang sudah cukup. Data Gaona dkk. jauh lebih kebal; angkanya disalin dari L-001 dan masih perlu dicocokkan dengan PDF.
 
 ### Pencarian ulang
 
@@ -352,10 +352,92 @@ Arsip arXiv 1712.08559 tidak terbuka karena izin tidak terjawab. Telgen dan Timm
 
 Dengan Teorema 6 dan 7, gagasan ini memuat karakterisasi, peta kesukaran, ukuran ketahanan, dan algoritma berbatas. Syarat menuju Matang: telaah Teorema 6 dan 7 oleh sesi lain, serta keputusan tentang Telgen dan Timmer (2016).
 
+## Telaah Ketiga, Ketakterhampiran, dan Pembulatan Acak (2026-12-27 pukul 23.32 WIB)
+
+### Teorema 6 dan 7 (lolos)
+
+Semua langkah dihitung ulang dengan tangan, dan `radius_sukar.py` diulang dengan hasil sama.
+
+- *Teorema 6, jangkar.* Rumus $F$, turunannya, dan batas $-8\cdot10^{-4}$ benar. Konstanta $416$ longgar: karena $\delta N$ dan $\delta M'$ bertanda sama, geseran $c$ paling besar $128\varepsilon^2n$. Konstanta $8.1$ benar. Jumlahnya di bawah $8.8\varepsilon^2n$, jadi $2-s_1-s_2\le1.1\cdot10^4\varepsilon^2n$.
+- *Teorema 6, galat.* Turunan $\kappa$ di dekat $s_2=1$ ialah $-12$. Kriteria titik memberi sekitar $10^5\varepsilon^2n^2$ dan kriteria dasar sekitar $4.4\cdot10^4\varepsilon^2n^2$, di bawah $2\cdot10^5\varepsilon^2n^2$.
+- *Teorema 6, hitungan $k$ dan sisi.* Benar.
+- *Batas pernyataan.* Radius didefinisikan untuk umpan yang hanya menurunkan lantai. Pernyataan Teorema 6 harus dibaca begitu. Umpan yang juga menaikkan nilai terbesar secara terbatas belum dibahas (Q.7).
+- *Teorema 7.* Arah ketaksamaan dan pemakaian lema Shapley–Folkman benar. Keunggulan $p$ tegas karena $N_p-cM'_p>0>N_i-cM'_i$.
+
+### Teorema 8 (radius umpan tidak dapat dihampiri). Terbukti, menunggu telaah
+
+*Untuk setiap bilangan rasional tetap $\rho_0>0$ dan setiap polinomial $R(n)\ge\rho_0$, membedakan $\rho^*(p)\le\rho_0$ dari $\rho^*(p)>R(n)$ adalah NP-hard kuat.* Akibatnya tidak ada algoritma polinomial yang menghampiri $\rho^*$ dalam faktor polinomial apa pun, kecuali $\mathrm P=\mathrm{NP}$. Teorema 6 untuk setiap $\rho>0$ tetap menjadi akibatnya.
+
+*Gagasan kunci.* Kendala titik dan jangkar dapat menahan $s$ dengan sendirinya. Batas $R$ yang sangat longgar pun tidak menolong instance "tidak".
+
+*Bukti.* Reduksi dari himpunan bebas berukuran $k$ pada graf dengan $n\ge2$ titik. Tulis $\sigma=\frac1{1+\rho_0}$, $\tau=\frac1{1+R}\le\sigma$, dan $D=1-\sigma$. Peubahnya $s\in[\tau,1]$. Susunan kriteria, $p$, $h_0$, $h_1$, dan $F$ sama seperti pada Teorema 6. Ambil
+$$z=\frac1{\lceil90/\tau^3\rceil},\quad q_1=\frac{z(3-z)}{2(1+z^2)},\quad q_2=\frac12-\frac{z(1+3z)}{2(1+z^2)},\quad \eta=\frac{D^2}{200},\quad \varepsilon=\frac1{\lceil400n^2/(z\tau D)\rceil}.$$
+Berlaku $q_1+2q_1^2+q_2+2q_2^2=1$ untuk setiap $z$. (Jangkar lama ialah $z=\frac1{347}$.)
+
+*Jangkar.* $F(1,1)=0$ dan $F$ turun terhadap $s_1$ dengan laju paling sedikit $2q_1\ge2z$. Karena $q_1\le\frac32z$, $1-2q_2\ge z$, dan $2q_2\ge0.9$,
+$$\frac{\partial F}{\partial s_2}(1,s_2)\le-0.9z+\frac{16q_1^2}{\tau^3}\le-0.9z+\frac{36z^2}{\tau^3}\le-\frac z2.$$
+Jadi $F\ge\frac z2(2-s_1-s_2)$ pada seluruh $[\tau,1]^2$. Jangkarnya $(q_1,q_2+x)$ dengan $x=\varepsilon^2n$, dan $\frac12$ pada kriteria titik. Kriteria titik menggeser $c$ paling banyak $8x/\tau^4$ dan dikalikan $|\sum s^2e|\le2z$, jadi pengaruhnya di bawah $0.2x/\tau$. Geseran $x$ berpengaruh paling banyak $12x$. Bila $p$ menang, maka
+$$2-s_1-s_2\le\Lambda:=\frac{26\,\varepsilon^2n}{z\tau}.$$
+Pada $s_1=s_2=1$ jangkar kalah: geserannya menurunkan nilai paling sedikit $2x$, sedangkan pengaruh kriteria titik paling besar $5x\cdot2z<0.12x$.
+
+*Kendala.* Seperti pada Teorema 6, alternatif $(0,\frac12-\frac{\varepsilon^2r}6)$ menghasilkan kendala tentang $h_0$ dan $h_1$. Untuk $|r|\le4n$, galat linearisasinya paling besar $E=21\Lambda n<\eta/n$. Kendalanya:
+- $A$: $\sum h_0(s_v)<H_0+\eta$, dan $B$: $\sum h_1(s_v)>H_1-\eta$. $H_0$ dan $H_1$ dihitung dengan $k$ titik di $1$ dan sisanya di $\sigma$.
+- **$L_v$ untuk setiap titik (baru)**: $t=1$ pada $v$ dan $\frac12$ pada yang lain, yaitu $h_1(s_v)>h_1(\sigma)-\frac\eta n$. Kendala ini menahan $s_v$ dari bawah tanpa bantuan $R$.
+- Sisi $ab$: $h_0(s_a)+h_0(s_b)<h_0(1)+h_0(\sigma)+D$.
+
+Dua alternatif bantu sama seperti sebelumnya.
+
+*Ya ke $\rho^*\le\rho_0$.* Himpunan bebas berukuran $k$ memberi $s_v=1$ di dalamnya, $\sigma$ di luarnya, dan $s_1=s_2=1$. Semua kendala terpenuhi dengan sela paling sedikit $\eta/n>E$.
+
+*Menang dengan $\rho\le R$ ke ya.* Dari $L_v$ dan $h_1'\ge1$, $s_v\ge\sigma-2\eta/n$. Dengan $\mu=\frac{4+3\sigma}{2+\sigma}$ berlaku
+$$h_1-\mu h_0=\text{konstanta}-\tfrac2{2+\sigma}(s-\sigma)(1-s).$$
+Dari $A$ dan $B$, $\sum_v(s_v-\sigma)(1-s_v)\le7.5\eta$. Bagian negatifnya paling besar $2\eta$, jadi jumlah jarak $s_v$ ke $\{\sigma,1\}$ paling besar $\frac{21\eta}D<0.11D$. Karena $h_0'\le3$, $h_1'\le7$, $h_0(1)-h_0(\sigma)\ge2D$, dan $h_1(1)-h_1(\sigma)\ge4D$, banyak titik dekat $1$ tepat $k$. Dua ujung sisi yang keduanya dekat $1$ memberi paling sedikit $4-0.33D$, sedangkan batasnya $4-(1+\sigma)D$; bertentangan. Jadi titik-titik itu himpunan bebas.
+
+Untuk $R$ polinomial semua bilangan berpembilang dan berpenyebut polinomial. Dengan $R=2^{\mathrm{poly}(n)}$ bukti yang sama memberi NP-hard biasa. $\square$
+
+### Teorema 9 (versi bersela dapat diselesaikan). Terbukti, menunggu telaah
+
+Untuk $\theta\in[0,1]$ tulis $\Phi_i=(1-\theta)N_i-\theta M'_i$. *Sela* kemenangan $p$ ialah nilai terbesar $g$ sehingga untuk suatu $\theta$ berlaku $\Phi_p\ge gW$ dan $\Phi_i\le-gW$ untuk semua $i\ne p$. Misalkan $\Delta=\frac\rho{1+\rho}$, $k=\min(n,m-1)$, dan $S$ jumlah $k$ nilai terbesar dari $w_j^4$.
+
+*Bila $p$ dapat dimenangkan dengan $\rho_j\le\rho$ dan sela $g$, maka untuk setiap $\zeta>0$ algoritma deterministik berwaktu polinomial dalam $m,n,1/\zeta$ menemukan umpan dengan $\rho_j\le\rho$ dan sela paling sedikit*
+$$g-\zeta-\frac{\Delta\sqrt{2S\ln m}}W.$$
+Untuk bobot sama, kerugiannya paling besar $\zeta+\Delta\sqrt{2\ln m/n}$.
+
+*Bukti.* Bagi $\theta$ dan $s$ menjadi kisi. Karena $(1-st)^2+s^2t^2\le1$, turunan $\Phi_i$ terhadap $\theta$ paling besar $W$. Suku $f=(1-\theta)(1-st)^2-\theta s^2t^2$ tidak naik terhadap $s$ dan $|f'|\le2$. Jadi kisi berukuran $O(1/\zeta)$ merugikan paling banyak $\zeta W$. Untuk setiap $\theta$ pada kisi, selesaikan program linear yang memilih satu sebaran peluang atas nilai kisi $s_j$ untuk setiap $j$ dan memaksimumkan sela. Penyelesaian dasarnya memiliki paling banyak $n+m$ peubah basis, termasuk sela, jadi paling banyak $k$ kriteria yang sebarannya pecahan. Pilih nilai tiap kriteria secara acak dan saling bebas menurut sebaran itu. Rentang suku ke-$j$ paling besar $2\Delta w_j^2$. Ketaksamaan Hoeffding dan batas gabungan untuk $m$ kendala memberi kerugian $\Delta\sqrt{2S\ln m}$. Harapan bersyarat dengan penaksir Hoeffding menghilangkan keacakannya; sisa pembulatan numeriknya masuk ke $\zeta$. $\square$
+
+**Arti.** Teorema 8 dan 9 berpasangan. Radius tepat tidak dapat dihampiri sama sekali, tetapi kesukarannya hidup pada sela yang sangat tipis dan bobot yang sangat timpang. Bila bobot merata dan $\ln m=o(n)$, setiap kemenangan bersela tetap dapat ditemukan. Ini mengoreksi tafsir Teorema 7: syaratnya bukan $m\ll n$, melainkan cukup $\ln m\ll n$. Teorema 7 tetap lebih tajam untuk $m$ kecil karena galatnya berorde $\Delta^2m/n$.
+
+### Proposisi 10 (pembanding: skor aditif mudah). Terbukti, menunggu telaah
+
+*Pada penjumlahan berbobot dengan normalisasi min-maks, radius umpan dihitung oleh dua program linear.* Selisih skor $p$ dan $i$ ialah $\sum_jw_js_j(t_{ij}-t_{pj})$, linear dalam $s$. Maka $\frac1{1+\rho^*}$ adalah supremum $\sigma$ dengan $\sigma\le s_j\le1$ dan semua selisih positif. Kelayakan tegas diperiksa lebih dahulu dengan satu program linear lain yang memaksimumkan sela; bila layak, supremum itu sama dengan maksimum pada versi tak tegas karena himpunannya cembung. $\square$
+
+Jadi kesukaran pada Teorema 8 berasal dari nisbah jarak TOPSIS, bukan dari normalisasi min-maks saja.
+
+### Uji
+
+| Kode | Yang diperiksa | Hasil |
+| --- | --- | --- |
+| `radius_hampiran.py` (`.txt`) | identitas jangkar (simbolik); $F/(\frac z2(2-s_1-s_2))$ pada kisi untuk $R=1,3,10,100$ | identitas benar; nisbah terkecil $1.76$ (yang diperlukan $1$) |
+| sama | semua graf 2 sampai 4 titik, lima pasangan $(\rho_0,R)$ sampai $(1,1000)$ | 185 instance "ya" menang (eksak, rasional); pada 115 instance "tidak" pencarian lokal atas kendala yang dilinearkan tidak menemukan penyangkal (pelanggaran terkecil $0.13D^2$, sedangkan $\eta=0.005D^2$) |
+| sama | galat linearisasi terhadap $21\Lambda n$ | paling besar $0.35$ dari batas |
+| `pembulatan_acak.py` (`.txt`) | 144 data acak, bobot sama, $m\le60$, $n\le80$, $\rho\in\{\frac14,1\}$ | batas Teorema 9 tidak pernah dilanggar; sela positif bertahan sesudah pembulatan pada 125 dari 131 data; kriteria pecahan paling banyak 8 |
+
+Pada uji Teorema 9, kerugian terbesar per ukuran data tidak melebihi seperempat batasnya.
+
+### Pencarian ulang
+
+- [Telgen dan Schotanus, *Supplier selection requires full transparency*](https://ris.utwente.nl/ws/files/6160610/supplier.pdf). **Pendahulu yang wajib dirujuk.** Teorema 3 mereka: penawar mana pun dapat dimenangkan lewat pilihan *gradien* skor relatif, dengan anggapan tidak ada dominasi cembung. Skornya linear, yang diubah adalah aturan skor, bukan penawaran umpan, dan tidak ada kompleksitas maupun TOPSIS. Akibat 2 butir 1 (bobot tidak melindungi) sejiwa dengan Teorema 1 mereka, jadi kebaruannya jangan dilebihkan. (Rumus pada hasil ekstraksi rusak; yang terbaca hanya pernyataannya.)
+- [Menton, *Normalized Range Voting Broadly Resists Control*](https://arxiv.org/pdf/1005.5698). Normalisasi min-maks per pemilih, dan kendali dengan menambah kandidat adalah NP-hard. Kandidat tambahannya **dipilih dari daftar yang diberikan**, bukan dirancang bebas, dan skornya aditif. Proposisi 10 menunjukkan bahwa versi rancang bebasnya mudah. Tidak ada radius maupun ketakterhampiran. Wajib dirujuk.
+- Tiga kelompok istilah lain (kompleksitas umpan, margin kemenangan, karakterisasi lewat program linear) tidak memunculkan pendahulu. Halaman CORE untuk Telgen dan Timmer (2016) gagal dibuka, jadi naskah itu tetap belum terbaca.
+
+### Penilaian gerbang
+
+Syarat 1 sampai 6 dinilai terpenuhi untuk Teorema 1', 3, 4, 6, dan 7, jadi gagasan naik ke **Matang**. Telgen dan Timmer (2016) membahas skor relatif terhadap penawaran terbaik; dari abstraknya, naskah itu dapat mendahului sebagian semangat Teorema 1', tetapi tidak menyentuh kesukaran atau radius. Risiko ini harus disebut bila ditampilkan. Teorema 8, 9, dan Proposisi 10 ditelaah sesi lain sebelum ikut ditampilkan.
+
 ## Langkah Berikutnya
 
-1. Sesi penguji lain: telaah Teorema 6 (jangkar, konstanta $416$, $8.1$, dan $2\cdot10^5$) dan Teorema 7 (pemakaian Shapley–Folkman dan arah ketaksamaan).
-2. Tulis konstanta Teorema 6 untuk setiap $\rho>0$ tetap. Periksa apakah radius juga sukar dihampiri.
-3. Kumpulkan minimal dua matriks keputusan terbit lagi, sebaiknya data tender, dan hitung radiusnya.
-4. Q.1: skema hampiran untuk $m$ tetap. Teorema 7 sudah memberi jawaban sebagian bila bobotnya merata.
+1. Sesi lain: telaah Teorema 8 (kendala $L_v$, batas $\Lambda$, galat $21\Lambda n$), Teorema 9 (hitungan basis dan Hoeffding), dan Proposisi 10.
+2. Kumpulkan minimal dua matriks keputusan terbit, sebaiknya data tender, lalu hitung radiusnya.
+3. **Q.7:** radius bila umpan juga boleh menaikkan nilai terbesar secara terbatas. **Q.8:** apakah kesukaran bertahan bila semua bobot sama? Bobot kriteria titik pada Teorema 8 sangat kecil.
+4. Q.1: skema hampiran untuk $m$ tetap.
 5. Q.5 (fuzzy): $\alpha_j$ harus dipakai bersama oleh tiga koordinat, sedangkan garis singgung memberi tiga nilai berbeda, jadi Teorema 1' tidak langsung meluas.
