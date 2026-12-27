@@ -9,3 +9,4 @@ Catatan kerja lengkap untuk semua gagasan.
 | [L-003](notes/L-003-harga-ketersarangan.md) | Harga ketersarangan selimut titik pada semua potongan-$\alpha$ graf fuzzy | Tampil (RS-0003) | Limit $f_m$ (Proposisi 10 lolos telaah) |
 | [L-004](notes/L-004-pewarnaan-tersarang.md) | Harga pewarnaan berjenjang pada semua potongan-$\alpha$ graf fuzzy | Tampil (RS-0004, termasuk Teorema 12 sampai 14) | Q.8 ($m\ge4$): skema bertingkat umum dan batas bawahnya |
 | [L-005](notes/L-005-revisi-perbandingan.md) | Revisi paling sedikit agar perbandingan fuzzy lengkap konsisten dalam toleransi | Tampil (RS-0005; Proposisi 8 sampai 10 dan batas $\alpha$ lolos telaah) | Kurasi: tambah Proposisi 9 ($3.264/\delta+5$) dan 10 ke RS-0005; lalu Q.1 dan data AHP terbit |
+| [L-006](notes/L-006-umpan-topsis.md) | Alternatif yang dapat dimenangkan dengan menambah umpan pada TOPSIS | Rencana (menunggu penguji) | Telaah Teorema 1 sampai 3; baca Telgen dan Timmer (2016) |
