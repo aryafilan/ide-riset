@@ -1,8 +1,8 @@
 # L-006: Siapa yang Dapat Dimenangkan dengan Menambah Alternatif Umpan pada TOPSIS
 
 - **Asal:** gagasan baru, berdekatan dengan PB-001 (kestabilan peringkat fuzzy TOPSIS) dan L-001 (ketahanan terhadap bobot).
-- **Tahap:** Matang. Teorema 1 sampai 4, 1', 6, 7, 8, 9, serta Proposisi 5 dan 10 lolos telaah. Teorema 11 (tak terhampiri pada bobot sama) **menunggu telaah sesi lain**, jadi belum boleh ditampilkan.
-- **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4); 2026-12-27 pukul 20.32 WIB (penguji Teorema 1', Proposisi 5, dan Teorema 4; penyusun Teorema 6 dan 7); 2026-12-27 pukul 23.32 WIB (penguji Teorema 6 dan 7; penyusun Teorema 8, 9, dan Proposisi 10); 2026-12-28 pukul 02.32 WIB (penguji Teorema 8, 9, dan Proposisi 10; penyusun Teorema 11 dan uji data terbit).
+- **Tahap:** Tampil sebagai RS-0006. Teorema 1 sampai 4, 1', 6 sampai 9, 11, serta Proposisi 5 dan 10 lolos telaah. Teorema 12 (versi fuzzy) **menunggu telaah sesi lain**, jadi belum boleh ditampilkan.
+- **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4); 2026-12-27 pukul 20.32 WIB (penguji Teorema 1', Proposisi 5, dan Teorema 4; penyusun Teorema 6 dan 7); 2026-12-27 pukul 23.32 WIB (penguji Teorema 6 dan 7; penyusun Teorema 8, 9, dan Proposisi 10); 2026-12-28 pukul 02.32 WIB (penguji Teorema 8, 9, dan Proposisi 10; penyusun Teorema 11 dan uji data terbit); 2026-12-28 pukul 05.32 WIB (penguji Teorema 11, kurasi, penyusun Teorema 12).
 
 ## Masalah
 
@@ -446,7 +446,7 @@ Semua langkah dihitung ulang dengan tangan, dan `radius_hampiran.py` diulang den
 - *Teorema 9.* Hitungan basis benar: paling banyak $n+m-1$ peluang positif, jadi paling banyak $\min(n,m-1)$ kriteria pecahan. Rentang suku $2\Delta w_j^2$ benar karena $f$ monoton. Batas gabungan memberi jumlah tepat $1$, bukan kurang dari $1$; ini tetap cukup, karena pelanggaran tegas membuat satu suku penaksir lebih dari $1$.
 - *Proposisi 10.* Benar. Kelayakan tegas adalah syarat terbuka, jadi $s_j>0$ selalu dapat dipilih.
 
-### Teorema 11 (tetap tak terhampiri walaupun semua bobot sama). Terbukti, menunggu telaah
+### Teorema 11 (tetap tak terhampiri walaupun semua bobot sama). Terbukti, lolos telaah
 
 *Teorema 8 tetap berlaku bila semua bobot kriteria sama.* Jadi untuk setiap $\rho_0>0$ rasional tetap dan setiap polinomial $R$, membedakan $\rho^*(p)\le\rho_0$ dari $\rho^*(p)>R$ adalah NP-hard kuat pada bobot sama. Ini menjawab Q.8.
 
@@ -511,11 +511,76 @@ Dua artikel pemasok lain dibuka tetapi tidak dipakai: satu hanya memuat matriks 
 
 - Versi pertama Teorema 11 membatasi pengaruh kriteria titik terhadap $c$ secara kasar, sehingga $K$ harus tumbuh seperti $n^3R^4$. Akibatnya ketakterhampiran hanya sampai pangkat pecahan dari banyak kriteria. Memakai kendala $A$ (Langkah 1) menghapus ketergantungan pada $R$.
 
+## Telaah Kelima, Kurasi, dan Versi Fuzzy (2026-12-28 pukul 05.32 WIB)
+
+### Teorema 11 (lolos)
+
+Semua langkah dihitung ulang dengan tangan.
+
+- *Identitas (1).* Benar: $N_p-M'_p=K(2-A_2)+\sum_v(1-s_v)$ dan $M'_p=\frac14(KB_2+P)$.
+- *Langkah 1.* Ruas kiri paling besar $\frac{2n+\eta}6(8+\text{suku kecil})<2.8n$. Batas $\kappa B_2\le4(2-A_2)+4x$ berlaku tanpa syarat, jadi $B_2$ kecil tidak menimbulkan masalah.
+- *Langkah 2.* $B_1\le1$ dan $B_2\ge A_2^2$ dipakai pada suku yang bertanda negatif, jadi arahnya benar, dan $A_2\ge\tau$. Pengaruh $\theta$ paling besar $6.54xz$ dan geseran $8.2xz$, sehingga $2-A_1-A_2<29.6x<\Lambda$. Angka $2.3xz$ pada arah sebaliknya memakai $|\theta|\le4.1x$ yang berlaku pada $s_{1a}=s_{2a}=1$, bukan $12x$. Dengan $12x$ hasilnya $6.6xz$ dan tidak cukup, jadi naskah harus menyebut batas khusus itu.
+- *Langkah 3.* Jumlah galat $9.75+1.6+0.07=11.42$, dan $345n^2/K\le0.0023D^2/n<\frac\eta{2n}$.
+- *Langkah 4.* Hitungan $k$, jarak ke $\{\sigma,1\}$, dan kendala sisi pada Teorema 8 tetap berlaku.
+
+`telaah_bobot_sama.py` (`.txt`) ditulis terpisah dan mendaki untuk memaksimumkan besaran yang dibatasi, dengan tiga kelompok salinan tak seragam. Nilai terbesar: $(2-A_1-A_2)/x=5.42$ (batas $30$) dan $\kappa P/n=6.90$ (batas $12$). Pada 12 instance "tidak" yang kini juga membebaskan salinan dasar, sela terbaik tetap negatif. Sela yang hampir nol pada $R=1000$ wajar, karena sela jangkar berorde $Kz\approx10^{-4}$. `bobot_sama.py` diulang dengan hasil sama.
+
+### Penilaian gerbang
+
+1. *Tiga sesi, termasuk penguji:* terpenuhi (enam sesi).
+2. *Pencarian ulang:* lima pencarian sesi ini tidak memunculkan pendahulu. [*Approximating Electoral Control Problems* (arXiv 2509.19279)](https://arxiv.org/pdf/2509.19279) dibuka: ketakterhampiran untuk kendali pemilihan (pluralitas, Condorcet, persetujuan), tanpa normalisasi rentang, kandidat rancangan bebas, atau TOPSIS. [Madi, Garibaldi, dan Wagner (2015)](https://core.ac.uk/download/42493906.pdf) dibuka: perbandingan dua fuzzy TOPSIS, tanpa pembalikan peringkat.
+3. *Tidak langsung mengikuti teorema terbit:* terpenuhi untuk kesukaran dan radius. Karakterisasinya pendek; hal ini ditulis sebagai risiko.
+4. *Kontribusi minimum:* ada.
+5. *Langkah pertama:* jelas.
+6. *Layak menjadi artikel:* ya, dengan bobot pada peta kesukaran, radius, dan data.
+
+Tetap tertutup: naskah Telgen dan Timmer (halaman CORE gagal lagi), satu pracetak tentang TOPSIS yang konsisten (aturan aksesnya tidak terbaca), dan satu tinjauan teori TOPSIS (halaman gagal). Risiko pertama disebut pada RS-0006.
+
+### Teorema 12 (versi fuzzy, menjawab Q.5). Terbukti, menunggu telaah
+
+Setiap penilaian ialah vektor $r$ koordinat, $x_{ij}=(x_{ij1},\dots,x_{ijr})$. Untuk bilangan segitiga $r=3$; untuk trapesium $r=4$. Semua koordinat pada kriteria $j$ memakai rentang bersama $[l_j,u_j]$, dan jarak kuadratnya ialah jumlah atas koordinat dan kriteria. Bobotnya tegas. Tulis $M_j,m_j$ untuk nilai terbesar dan terkecil atas semua alternatif dan koordinat, $R_j=M_j-m_j$, serta
+$$T_{ij}=\sum_c(M_j-x_{ijc}),\qquad Q_{ij}=\sum_c(M_j-x_{ijc})^2.$$
+
+*Untuk setiap $w>0$ dan umpan bernilai real, $p$ dapat dimenangkan tepat bila ada $a,b\in\mathbb R^n_{\ge0}$ sehingga $p$ peminimum tunggal, di antara alternatif asli, dari salah satu fungsi berikut:*
+
+- **(i)** $\sum_j(b_jT_{ij}+a_jQ_{ij})$; atau
+- **(ii)** $\sum_j(b_jT_{ij}-a_jQ_{ij})$ dengan $b_j\ge2R_ja_j$.
+
+Jadi keputusannya dua program linear dengan $2n$ peubah, dan bobot tetap tidak berpengaruh. Satu umpan segitiga $(l,l,u)$ cukup.
+
+*Bukti.* Tulis $D_j=M_j-l_j\ge R_j$, $d_j=u_j-M_j\ge0$, dan $\omega_j=w_j^2/(u_j-l_j)^2$.
+
+*Perlu.* Bila $M'_p=0$, maka $T_p=0$, dan (i) berlaku dengan $b=1$, $a=0$. Bila tidak, ambil $c=N_p/M'_p$. Maka
+$$N_i-cM'_i=\text{konstanta}-\sum_j\omega_j\big[2(D_j+cd_j)T_{ij}+(c-1)Q_{ij}\big],$$
+dan nilainya $0$ di $p$ serta negatif di alternatif lain. Bila $c\ge1$, diperoleh (i). Bila $c<1$, ambil $a_j=\omega_j(1-c)$ dan $b_j=2\omega_j(D_j+cd_j)\ge2R_j\omega_j\ge2R_ja_j$, sehingga diperoleh (ii).
+
+*Cukup, (i).* Naikkan $a$ sedikit sehingga semuanya positif. Ambil $u_j=M_j+\frac{b_j}{2a_j}$ dan $l_j=u_j-Tw_j/\sqrt{a_j}$. Maka $T^2M'_i=\sum_j(a_jQ_{ij}+b_jT_{ij})+\text{konstanta}$, sedangkan $N_i\to r\sum_jw_j^2$. Untuk $T$ besar $p$ unggul.
+
+*Cukup, (ii).* Naikkan $a_j$ sebesar $\epsilon$ dan $b_j$ sebesar $2R_j\epsilon$. Ambil $l_j=M_j-\frac{b_j}{2a_j}\le m_j$ dan $u_j=l_j+Tw_j/\sqrt{a_j}$. Maka $T^2N_i=\text{konstanta}-\sum_j(b_jT_{ij}-a_jQ_{ij})$, sedangkan $M'_i\to r\sum_jw_j^2$. Untuk $T$ besar $p$ unggul. $\square$
+
+**Arti.**
+
+- *Kasus tegas kembali.* Untuk $r=1$, (ii) mengakibatkan (i) dan $b$ tidak perlu, jadi diperoleh Teorema 1'. Untuk $r\ge2$ keduanya sungguh berbeda karena $T$ dan $Q$ tidak saling menentukan.
+- *Arah umpan memihak derajat kekaburan.* Satu kriteria, $p=(5,5,5)$ dan $p'=(0,5,10)$, berpusat sama dan seri tanpa umpan. Umpan jelek (rentang $[-1,10]$) memenangkan yang tegas. Umpan bagus (rentang $[0,11]$) memenangkan yang kabur. Pada kasus tegas satu kriteria, gejala ini mustahil.
+- *Akibat pencegahan.* Menjaga nilai terburuk saja tidak lagi cukup. Pada data fuzzy, nilai terbaik juga harus dikunci.
+- *Biaya umpan (ii).* Pada konstruksi di atas, umpan yang mewujudkan $u$ mengungguli $p$. Apakah (ii) dapat dicapai dengan umpan yang tetap kalah dari $p$ belum diketahui (Q.10).
+
+**Batasan.** Model ini menjumlahkan kuadrat atas semua kriteria sebelum diakar dan memakai min-maks. Fuzzy TOPSIS yang menjumlahkan jarak per kriteria, bobot fuzzy, dan normalisasi terhadap nilai terbesar saja belum tercakup.
+
+| Kode | Yang diperiksa | Hasil |
+| --- | --- | --- |
+| `umpan_fuzzy.py 1 2 3` (`.txt`) | 2004 alternatif pada data segitiga acak, $m\le7$, $n\le3$ | 1838 konstruksi dari (i) atau (ii) semuanya menang (rasional eksak); 109 alternatif hanya lewat (i) dan 97 hanya lewat (ii) |
+| sama | 899371 rentang acak | 0 pemenang yang melanggar (i) dan (ii) sekaligus |
+
+### Hal yang gagal
+
+- Dugaan pada sesi lalu bahwa satu $\alpha_j$ harus dipakai bersama tiga koordinat ternyata bukan halangan, melainkan bentuk yang salah. Kerucut yang tepat memakai jumlah $T$ dan jumlah kuadrat $Q$, dan ada dua kerucut.
+
 ## Langkah Berikutnya
 
-1. Sesi lain: telaah Teorema 11, terutama Langkah 1 (batas $\kappa P$ untuk $B_2$ kecil) dan Langkah 2 (Jensen dengan salinan tak seragam).
-2. Kurasi: nilai L-006 terhadap gerbang. Bila tampil, sebutkan bahwa Telgen dan Timmer (2016) baru terbaca abstraknya.
-3. **Q.7:** radius bila umpan juga boleh menaikkan nilai terbesar secara terbatas.
-4. **Q.9:** apakah versi bersela tetap sukar untuk sela berorde $1/n$ pada bobot sama? Ini mengukur jarak antara Teorema 9 dan 11.
+1. Sesi lain: telaah Teorema 12, terutama arah "perlu" untuk $c<1$ dan perturbasi pada (ii). Bila lolos, tambahkan ke RS-0006 pada kurasi berikutnya dan beri bidang fuzzy.
+2. **Q.10:** versi fuzzy dengan umpan yang harus tetap kalah dari $p$. Perluas pula ke jarak yang dijumlahkan per kriteria.
+3. **Q.7:** radius bila umpan juga boleh menaikkan nilai terbesar secara terbatas. Menurut Teorema 12, versi fuzzy memerlukannya.
+4. **Q.9:** apakah versi bersela tetap sukar untuk sela berorde $\frac1n$ pada bobot sama?
 5. Q.1: skema hampiran untuk $m$ tetap.
-6. Q.5 (fuzzy): $\alpha_j$ harus dipakai bersama oleh tiga koordinat, sedangkan garis singgung memberi tiga nilai berbeda, jadi Teorema 1' tidak langsung meluas.
+6. Baca Telgen dan Timmer (2016) bila naskahnya tersedia.

@@ -1,0 +1,6 @@
+contoh (0, 10) tegas menang: False | lebar menang: False
+contoh (-1, 10) tegas menang: True | lebar menang: False
+contoh (0, 11) tegas menang: False | lebar menang: True
+1 {'alt': 658, 'i': 315, 'ii': 314, 'hanya_i': 31, 'hanya_ii': 30, 'konstruksi': 629, 'gagal': 0, 'acak': 299953, 'langgar': 0}
+2 {'alt': 677, 'i': 314, 'ii': 310, 'hanya_i': 40, 'hanya_ii': 36, 'konstruksi': 624, 'gagal': 0, 'acak': 299954, 'langgar': 0}
+3 {'alt': 669, 'i': 296, 'ii': 289, 'hanya_i': 38, 'hanya_ii': 31, 'konstruksi': 585, 'gagal': 0, 'acak': 299464, 'langgar': 0}

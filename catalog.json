@@ -184,6 +184,39 @@
       "checked": "2026-12-27",
       "created": "2026-12-27",
       "updated": "2026-12-27"
+    },
+    {
+      "id": "RS-0006",
+      "title": "Alternatif yang Dapat Dimenangkan dengan Umpan pada TOPSIS",
+      "slug": "umpan-pada-topsis",
+      "path": "ideas/RS-0006-umpan-pada-topsis.md",
+      "summary": "Menambah satu alternatif jelek dapat mengubah pemenang TOPSIS. Alternatif mana yang dapat dimenangkan dengan cara itu, dan seberapa jauh umpannya harus menyimpang?",
+      "object": "Matriks keputusan dengan $m$ alternatif dan $n$ kriteria, normalisasi min-maks, dan alternatif umpan yang melebarkan rentang kriteria.",
+      "importance": "Pembalikan peringkat biasanya ditinjau per pasangan atau lewat simulasi. Pada artikel yang diperiksa, siapa yang dapat menang dan seberapa sukar memutuskannya belum dibahas.",
+      "potential": "Karakterisasi lewat satu program linear yang tidak bergantung pada bobot, peta kesukaran menurut lantai domain, dan radius umpan sebagai ukuran ketahanan.",
+      "contribution": "Satu umpan jelek selalu cukup bila umpan mungkin, radius umpan $\\rho^*$ tidak dapat dihampiri walaupun bobotnya sama, tetapi kemenangan bersela dapat ditemukan secara efisien.",
+      "exploration": [
+        "Perluasan ke fuzzy TOPSIS dengan bilangan segitiga",
+        "Radius bila umpan juga boleh menaikkan nilai terbaik",
+        "Skema hampiran untuk banyak alternatif yang tetap"
+      ],
+      "related": [],
+      "tags": [
+        "TOPSIS",
+        "pembalikan peringkat",
+        "umpan",
+        "kesukaran hampiran",
+        "ketahanan keputusan"
+      ],
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi"
+      ],
+      "status": "ready",
+      "labels": [],
+      "checked": "2026-12-28",
+      "created": "2026-12-28",
+      "updated": "2026-12-28"
     }
   ]
 }

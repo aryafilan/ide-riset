@@ -1,0 +1,24 @@
+rho0=1 R=1 C=20: jangkar maks 4.538 (30); kappa P/n maks 4.102 (12)
+rho0=1 R=1 C=150000: jangkar maks 5.265 (30); kappa P/n maks 4.148 (12)
+rho0=0.25 R=20 C=20: jangkar maks 5.421 (30); kappa P/n maks 6.903 (12)
+rho0=0.25 R=20 C=150000: jangkar maks 4.717 (30); kappa P/n maks 6.817 (12)
+rho0=1 R=1000 C=20: jangkar maks 3.220 (30); kappa P/n maks 6.756 (12)
+rho0=1 R=1000 C=150000: jangkar maks 4.379 (30); kappa P/n maks 6.476 (12)
+rho0=3 R=100000 C=20: jangkar maks 4.181 (30); kappa P/n maks 4.673 (12)
+rho0=3 R=100000 C=150000: jangkar maks 2.703 (30); kappa P/n maks 5.095 (12)
+tidak n=3 k=2 |E|=3 rho0=1 R=1: sela terbaik/D^2 -0.4225
+tidak n=3 k=2 |E|=3 rho0=1 R=1000: sela terbaik/D^2 -0.0000
+tidak n=3 k=2 |E|=3 rho0=0.25 R=20: sela terbaik/D^2 -1.5435
+tidak n=4 k=3 |E|=3 rho0=1 R=1: sela terbaik/D^2 -0.8577
+tidak n=4 k=3 |E|=3 rho0=1 R=1000: sela terbaik/D^2 -0.1279
+tidak n=4 k=3 |E|=3 rho0=0.25 R=20: sela terbaik/D^2 -6.4351
+tidak n=4 k=3 |E|=3 rho0=1 R=1: sela terbaik/D^2 -0.8161
+tidak n=4 k=3 |E|=3 rho0=1 R=1000: sela terbaik/D^2 -0.0001
+tidak n=4 k=3 |E|=3 rho0=0.25 R=20: sela terbaik/D^2 -1.8145
+tidak n=4 k=2 |E|=6 rho0=1 R=1: sela terbaik/D^2 -0.3011
+tidak n=4 k=2 |E|=6 rho0=1 R=1000: sela terbaik/D^2 -0.1777
+tidak n=4 k=2 |E|=6 rho0=0.25 R=20: sela terbaik/D^2 -0.1835
+
+real	0m56.466s
+user	0m56.376s
+sys	0m0.013s
