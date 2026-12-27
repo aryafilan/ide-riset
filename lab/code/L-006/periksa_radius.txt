@@ -1,0 +1,1 @@
+titik s di bawah batas bawah: 8539620 | menang (harus 0): 0 | celah median 0.001652474218632852 maks 0.11168992377804823

@@ -1,8 +1,8 @@
 # L-006: Siapa yang Dapat Dimenangkan dengan Menambah Alternatif Umpan pada TOPSIS
 
 - **Asal:** gagasan baru, berdekatan dengan PB-001 (kestabilan peringkat fuzzy TOPSIS) dan L-001 (ketahanan terhadap bobot).
-- **Tahap:** Penguji. Teorema 1, Akibat 2, dan Teorema 3 lolos telaah (2026-12-27 pukul 17.32 WIB). Teorema 1', Proposisi 5, dan Teorema 4 **menunggu telaah sesi lain**.
-- **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4).
+- **Tahap:** Penguji. Teorema 1 sampai 4, Teorema 1', dan Proposisi 5 lolos telaah. Teorema 6 (radius umpan sukar) dan Teorema 7 (relaksasi hampir tepat) **menunggu telaah sesi lain**.
+- **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4); 2026-12-27 pukul 20.32 WIB (penguji Teorema 1', Proposisi 5, dan Teorema 4; penyusun Teorema 6 dan 7).
 
 ## Masalah
 
@@ -119,7 +119,7 @@ Akibatnya jumlah jarak $s_v$ ke $\{\frac12,1\}$ paling besar $0.062$. Karena $|g
 - **Q.1 (sedikit alternatif).** Pada domain berbatas dengan $m$ tetap, apakah masalahnya NP-hard lemah dan memiliki skema hampiran penuh? **Dugaan 1:** ya untuk $m=2$. Belum ada bukti maupun uji.
 - **Q.2 (domain sepihak; terjawab oleh Proposisi 5 dan Teorema 4, menunggu telaah).** Harga dapat dinaikkan tanpa batas, tetapi mutu terbatas. Teorema 3 memakai domain berhingga. Apakah kesukaran bertahan bila setiap kriteria hanya terbatas pada satu sisi?
 - **Q.3 (normalisasi vektor).** Umpan juga mengubah norma kolom. Bila data tak negatif, $l_j\ge0$ membatasi kerucut. Seperti apa karakterisasinya?
-- **Q.4 (geseran terkecil).** Berapa rentang terkecil yang membuat $p$ menang? Ini dapat menjadi ukuran ketahanan terhadap umpan, sejajar dengan radius bobot pada L-001.
+- **Q.4 (geseran terkecil; didefinisikan sebagai radius umpan, lihat Teorema 6 dan 7).** Berapa rentang terkecil yang membuat $p$ menang? Ini dapat menjadi ukuran ketahanan terhadap umpan, sejajar dengan radius bobot pada L-001.
 - **Q.5 (fuzzy).** Pada fuzzy TOPSIS dengan bilangan segitiga dan jarak titik, setiap kriteria menjadi tiga koordinat dengan rentang bersama. Teorema 1 perlu kerucut dengan $\alpha_j$ dan $\beta_j$ yang dipakai bersama oleh ketiga koordinat. Tampaknya langsung, belum diperiksa.
 - **Q.6 (peringkat penuh).** Kompleksitas memutuskan apakah suatu peringkat penuh dapat dicapai.
 
@@ -149,7 +149,7 @@ Akibatnya jumlah jarak $s_v$ ke $\{\frac12,1\}$ paling besar $0.062$. Karena $|g
 - *Teorema 3.* Linearisasi, $g_0$, $g_1$, $\mu=2.875/1.1875$, koefisien $7.579$, jumlah jarak $\le0.0619$, dan hitungan $k$ dihitung ulang dan benar. Batas $|E|\le21\varepsilon^2n^2$ longgar; hitungan kasar sesi ini memberi sekitar $11\varepsilon^2n^2$. Kode lama diulang dengan hasil sama.
 - *Kelemahan yang ditemukan.* Butir 3 dan 4 Teorema 1 berlebihan. Menurut Jensen, syarat kedua pada butir 4 sudah mengakibatkan syarat pertama: $(M_j-\sum_i\lambda_ix_{ij})^2\le\sum_i\lambda_i(M_j-x_{ij})^2\le(M_j-x_{pj})^2$. Jadi $\beta$ tidak perlu, dan umpan tidak perlu menaikkan nilai terbesar. Ini menghasilkan bentuk yang lebih kuat dan bukti yang lebih pendek di bawah.
 
-### Teorema 1' (satu umpan cukup, semua $q\ge1$). Terbukti, menunggu telaah
+### Teorema 1' (satu umpan cukup, semua $q\ge1$). Terbukti, lolos telaah
 
 Ganti pangkat $2$ dengan $q\ge1$: $N_i=\sum_jw_j^q\big(\frac{x_{ij}-l_j}{u_j-l_j}\big)^q$ dan $M'_i=\sum_jw_j^q\big(\frac{u_j-x_{ij}}{u_j-l_j}\big)^q$. Peringkat ditentukan oleh $N_i/M'_i$. Untuk setiap $w>0$ dan $n\ge1$, pernyataan berikut setara:
 
@@ -174,12 +174,12 @@ $G'$ tidak positif dan tidak turun terhadap $t$, jadi $G$ **cembung dan tidak na
 - *Umpan tak masuk akal sudah cukup.* Umpannya terdominasi oleh semua alternatif asli. Aturan yang melarang umpan terlalu bagus tidak menolong; yang perlu dijaga adalah **nilai terburuk**.
 - *Atap tidak berpengaruh.* Lihat Proposisi 5.
 
-### Proposisi 5 (kasus mudah). Terbukti, menunggu telaah
+### Proposisi 5 (kasus mudah). Terbukti, lolos telaah
 
 1. *Lantai bebas.* Bila $L_j=-\infty$ untuk semua $j$, himpunan yang dapat dimenangkan sama untuk setiap pilihan atap $U_j\ge M_j$, dan keputusannya satu program linear dengan $n$ peubah. (Teorema 1' memakai $u=M$.)
 2. *$q=1$.* Pada domain kotak mana pun, keputusannya program linear. Untuk $q=1$ berlaku $N_i+M'_i=\sum_jw_j$, jadi $p$ menang tepat bila $\sum_jw_js_j(x_{pj}-x_{ij})>0$ untuk semua $i\ne p$, dengan $s_j=1/(u_j-l_j)$ yang bebas mengisi selang $\big[\frac1{U_j-L_j},\frac1{M_j-m_j}\big]$ (ujung kiri $0$ dan terbuka bila domainnya tak terbatas).
 
-### Teorema 4 (lantai terikat, atap bebas, $q=2$). Terbukti, menunggu telaah
+### Teorema 4 (lantai terikat, atap bebas, $q=2$). Terbukti, lolos telaah
 
 *Bila semua nilai harus tak negatif dan tidak ada batas atas, memutuskan apakah $p$ dapat dimenangkan tetap NP-hard kuat. Ini berlaku pula untuk satu umpan yang harus kalah.*
 
@@ -244,9 +244,118 @@ Lima kelompok istilah dicari: *dominated alternative rank reversal*, *decoy* dan
 - Dugaan awal bahwa sisi atap dan lantai setangkup gugur: pencerminan menukar $N$ dan $M'$, sehingga pemenang menjadi yang terakhir.
 - Uji pertama Teorema 1' untuk $q=3$ melaporkan 75 pelanggaran. Semuanya ternyata akibat toleransi LP: $p$ bernilai terbesar pada satu kriteria sehingga $\alpha$ yang diperlukan sangat timpang. Kode kini memeriksa kasus seperti itu dengan sertifikat rasional, dan ke-75-nya sah.
 
+## Telaah Kedua dan Radius Umpan (2026-12-27 pukul 20.32 WIB)
+
+### Teorema 1', Proposisi 5, dan Teorema 4 (lolos)
+
+Semua langkah dihitung ulang dengan tangan dan kedua kode lama diulang dengan hasil yang sama.
+
+- *Teorema 1'.* Rumus $G'$, kecembungan $G$ terhadap $z$, kasus $z_{pj}=0$, dan kasus $M'_p=0$ benar. Untuk $z_{pj}=0$ cukup diambil $\alpha_j=\max_i\frac{G_j(0)-G_j(z_{ij})}{z_{ij}}$ atas $i$ dengan $z_{ij}>0$.
+- *Proposisi 5.* Benar.
+- *Teorema 4, jangkar.* Dari $a+b-\frac43=\frac4{39}$ dan $a^2+b^2-\frac89=2f$ diperoleh bentuk pada catatan. Penyebutnya berada di antara $1$ dan $9$. Konstanta $19.2$ benar ($4.25\cdot4.5\approx19.1$). Pada $S_1\ge\frac12$, pengaruh $\sigma$ paling besar sekitar $32\sigma$ dan pengaruh $c$ sekitar $2.7\varepsilon^2n$. Jumlahnya di bawah $35\varepsilon^2n$, sedangkan yang diizinkan $2100\cdot\frac f8\approx35.9$. Jadi angka $33$ sebaiknya dibaca $35$; kesimpulannya tetap.
+- *Teorema 4, galat dan penjaga.* Hitungan kasar memberi galat sekitar $4\cdot10^4\varepsilon^2n^2$, di bawah $5\cdot10^5\varepsilon^2n^2$. Penjaga memberi $\frac12-s_v\le3.1\cdot10^{-4}/n$.
+
+### Radius umpan
+
+Kelemahan Teorema 1' ialah umpannya boleh sangat ekstrem. Ukuran berikut membatasinya.
+
+Tulis $t_{ij}=\frac{M_j-x_{ij}}{M_j-m_j}\in[0,1]$ (kekurangan ternormalkan). Umpan yang tidak lebih baik daripada siapa pun menurunkan lantai menjadi $l_j=m_j-\rho_j(M_j-m_j)$. Dengan $s_j=\frac1{1+\rho_j}$,
+$$N_i=\sum_jw_j^2(1-s_jt_{ij})^2,\qquad M'_i=\sum_jw_j^2s_j^2t_{ij}^2.$$
+
+**Definisi.** *Radius umpan* $\rho^*(p)$ adalah infimum semua $\rho\ge0$ sehingga $p$ dapat dimenangkan dengan $0\le\rho_j\le\rho$ untuk semua $j$. Jadi $\rho^*=0.5$ berarti cukup satu penawaran yang pada setiap kriteria paling jauh setengah lebar rentang di bawah nilai terburuk. Menurut Teorema 1', $\rho^*(p)<\infty$ dapat diputuskan dengan program linear.
+
+### Teorema 6 (radius umpan sukar). Terbukti untuk $\rho=1$, menunggu telaah
+
+*Memutuskan apakah $p$ dapat dimenangkan dengan satu umpan yang melebarkan setiap rentang paling banyak dua kali ($\rho_j\le1$) adalah NP-hard kuat.* Semua kriteria mendapat batas yang sama; tidak ada kriteria yang dikunci.
+
+*Bukti.* Reduksi dari himpunan bebas berukuran $k$ pada graf dengan $n$ titik. Peubahnya $s_j\in[\frac12,1]$. Pakai dua kriteria dasar berbobot $1$ dan $n$ kriteria titik berbobot $\varepsilon=\frac{10^{-6}}n$.
+
+*Alternatif.* $p$ bernilai $t=(0,\frac12)$ pada kriteria dasar dan $\frac12$ pada kriteria titik. Bila $s=(1,1)$ pada kriteria dasar, nisbah $p$ di sana $c=5$. Untuk $i\ne p$, tulis $\kappa=c-1$, $d=t_i-t_p$, dan $e=t_i^2-t_p^2$. Maka
+$$(N_i-cM'_i)-(N_p-cM'_p)=-\sum_jw_j^2\big(2s_jd_{ij}+\kappa s_j^2e_{ij}\big),$$
+dan $p$ mengungguli $i$ tepat bila nilai ini negatif.
+
+*Jangkar.* Ambil $q=(\frac{52}{12041},\frac{6003}{12041})$, yang memenuhi $q_1+2q_1^2+q_2+2q_2^2=1$. Tanpa kriteria titik $\kappa=4(2-s_2)/s_2^2$, dan selisih untuk $q$ ialah
+$$F(s_1,s_2)=-2s_1q_1+2s_2(\tfrac12-q_2)+4(2-s_2)(\tfrac14-q_2^2)-4(2-s_2)\frac{s_1^2}{s_2^2}q_1^2,\qquad F(1,1)=0.$$
+$F$ turun terhadap $s_1$ dengan laju paling sedikit $2q_1$. Selain itu
+$$\frac{\partial F}{\partial s_2}(1,s_2)=-2q_2(1-2q_2)+\frac{4q_1^2(4-s_2)}{s_2^3}\le-2q_2(1-2q_2)+112q_1^2<-8\cdot10^{-4}.$$
+Jadi $F\ge0.0086(1-s_1)+0.0008(1-s_2)$ pada seluruh $[\frac12,1]^2$. Jangkar bernilai $(q_1,q_2+\varepsilon^2n)$ dan $\frac12$ pada kriteria titik. Kriteria titik menggeser $c$ paling banyak $416\varepsilon^2n$, dan $|\sum s^2e|<0.0015$; geseran $\varepsilon^2n$ mengubah nilainya paling banyak $8.1\varepsilon^2n$. Jadi kemenangan $p$ memaksa $2-s_1-s_2\le1.1\cdot10^4\varepsilon^2n$. Sebaliknya, pada $s_1=s_2=1$ jangkar kalah, sebab geserannya menurunkan nilai sekitar $6\varepsilon^2n$, sedangkan pengaruh kriteria titik di bawah $0.04\varepsilon^2n$.
+
+*Kendala.* Alternatif bernilai $(0,\frac12-\frac{\varepsilon^2r}6)$ pada kriteria dasar menambahkan $\varepsilon^2r$. Pada kriteria titik, $t=0$ memberi $h_0$ dan $t=1$ memberi $-h_1$, dengan $h_0(s)=s+s^2$ dan $h_1(s)=s+3s^2$; $t=\frac12$ memberi nol. Misalkan $H_0$ dan $H_1$ nilai $\sum h_0$ dan $\sum h_1$ bila tepat $k$ titik memiliki $s=1$ dan sisanya $\frac12$, serta $\eta=\frac1{1000}$. Kendalanya:
+- $A$ ($t=0$ pada semua titik): $\sum h_0(s_v)<H_0+\eta$.
+- $B$ ($t=1$ pada semua titik): $\sum h_1(s_v)>H_1-\eta$.
+- Sisi $ab$ ($t=0$ pada $a,b$): $h_0(s_a)+h_0(s_b)<3.05$.
+
+Dua alternatif bantu bernilai $(1,0)$ dan $(0,1)$ pada kriteria dasar serta $1$ pada semua kriteria titik; nisbahnya sekitar $1$ bila $s=(1,1)$. Dengan itu setiap kriteria memuat $t=0$ dan $t=1$. Galat linearisasi paling besar $2\cdot10^5\varepsilon^2n^2\le2\cdot10^{-7}$.
+
+*Ya ke ya.* Himpunan bebas berukuran $k$ memberi $s_v=1$ di dalamnya dan $\frac12$ di luarnya. Kendala terpenuhi dengan sela $\eta$ atau $0.3$. Umpan bernilai $t_j=1/s_j$, jadi $N=0$ dan ia terakhir.
+
+*Menang ke ya.* $h_1-2.2h_0=-0.4-0.8(s-\frac12)(1-s)$. Dari $A$ dan $B$, $\sum_v(s_v-\frac12)(1-s_v)\le4\eta'$ dengan $\eta'=\eta+2\cdot10^{-7}$. Jumlah jarak $s_v$ ke $\{\frac12,1\}$ paling besar $16\eta'<0.017$. Karena $h_0'\le3$ dan $h_1'\le7$, sedangkan $h_0(1)-h_0(\frac12)=1.25$ dan $h_1(1)-h_1(\frac12)=2.75$, banyak titik dekat $1$ tepat $k$. Dua ujung sisi yang keduanya dekat $1$ memberi paling sedikit $3.94>3.05$. $\square$
+
+**Catatan tanda.** Pada $t=1$ berlaku $2sd+4s^2e=s+3s^2$; pada $t=0$ nilainya $-(s+s^2)$.
+
+**Setiap $\rho>0$ tetap (sketsa).** Dengan $s_0=\frac1{1+\rho}$, koefisien kuadrat $h_1-\mu h_0$ ialah $\frac2{2+s_0}>0$ dan jangkar yang lebih dekat ke $(0,\frac12)$ tetap bekerja (titik rasional rapat pada lingkaran $(4q_1+1)^2+(4q_2+1)^2=10$). Konstantanya belum ditulis, jadi yang diklaim terbukti hanya $\rho=1$.
+
+**Arti.** Bila umpan bebas, soalnya program linear. Bila umpan harus wajar, soalnya sukar. Jadi radius umpan pun tidak dapat dihitung cepat secara umum, kecuali $\mathrm{P}=\mathrm{NP}$.
+
+### Teorema 7 (relaksasi hampir tepat bila kriterianya banyak). Terbukti, menunggu telaah
+
+Untuk $c\ge0$ tetap, ganti $s_j^2$ dengan $y_j$ dan syaratkan $s_j^2\le y_j\le(1+s_0)s_j-s_0$, yaitu lambung cembung kurva $(s,s^2)$ pada $[s_0,1]$. Relaksasi $R(c)$ mencari $(s,y)$ dengan
+$$N_p-cM'_p\ge gW,\qquad N_i-cM'_i\le-gW\ (i\ne p),\qquad W=\sum_jw_j^2.$$
+
+1. *Sertifikat.* Bila $R(c)$ dengan sela $g=0$ tak layak untuk setiap $c\ge0$, maka $\rho^*(p)\ge\rho$.
+2. *Mutu.* Misalkan $m$ banyak alternatif. Bila $R(c)$ layak dengan
+$$g>\frac{m\,|c-1|\,\max_jw_j^2}{4W}\Big(\frac\rho{1+\rho}\Big)^2,$$
+maka $p$ benar-benar dapat dimenangkan dengan $\rho_j\le\rho$. Untuk bobot sama, ambangnya $\frac{m|c-1|}{4n}\big(\frac\rho{1+\rho}\big)^2$.
+
+*Bukti.* Butir 1: kemenangan $p$ dengan $c=N_p/M'_p$ memberi titik layak $y_j=s_j^2$. (Bila $M'_p=0$, $p$ sudah terbaik pada semua kriteria.) Butir 2: vektor $\big(N_i-cM'_i\big)_i\in\mathbb R^m$ adalah jumlah $n$ suku, masing-masing pada lambung cembung satu kurva. Menurut lema Shapley–Folkman, jumlah yang sama dapat ditulis dengan paling banyak $m$ suku yang bukan titik kurva. Pada suku itu $y_j$ diganti $s_j^2$. Perubahannya paling besar $|1-c|w_j^2t^2(y_j-s_j^2)\le|1-c|w_j^2\frac{(1-s_0)^2}4$, dan $1-s_0=\frac\rho{1+\rho}$. $\square$
+
+**Arti.** Kesukaran memerlukan banyak alternatif dibandingkan banyak kriteria. Pada Teorema 6 memang $m\ge n$. Untuk $m$ tetap, $n$ besar, dan bobot merata, relaksasinya tepat secara asimtotik. Galatnya juga mengecil seperti $\rho^2$. Pada $c=1$ relaksasi selalu tepat.
+
+### Algoritma dan uji
+
+`radius_umpan.py` memakai $\theta=\frac c{1+c}\in[0,1]$ yang dibagi secara cabang dan batas. Pada selang $[\theta_1,\theta_2]$, syarat $p$ dinilai di $\theta_1$ dan syarat lawan di $\theta_2$; ini sah karena $(1-\theta)N-\theta M'$ turun terhadap $\theta$. Batas bawah radius berasal dari relaksasi, sedangkan batas atas berasal dari titik relaksasi yang diperbaiki secara lokal lalu diperiksa langsung. Batas bawahnya numerik (program linear titik mengambang), bukan sertifikat eksak.
+
+| Kode | Yang diperiksa | Hasil |
+| --- | --- | --- |
+| `radius_sukar.py` | identitas jangkar (simbolik), kisi $801^2$, semua graf 2 sampai 4 titik dan sebagian graf 5 titik, galat | 435 instance "ya" menang (eksak); 329 instance "tidak" tanpa penyangkal (pelanggaran terkecil $0.048$, kriteria dasar di $s=1$); galat $\le5.1\cdot10^4\varepsilon^2n^2$ |
+| `periksa_radius.py` | 40 data; 8.5 juta titik $s$ di bawah batas bawah | tidak ada yang memenangkan $p$ |
+| `radius_umpan.py 1 30` | peringkat kedua pada data acak, 30 data per ukuran (`radius_acak.txt`) | tabel berikut |
+| `data_gaona.py` | Tabel 1 Gaona dkk. (2025), bobot sama | A2/O-D pemenang awal; radius UCT $1.75$, A2/O-S $4.05$ sampai $4.07$, BARD $4.68$ sampai $4.72$ |
+
+| $m$ | $n$ | Tak dapat dimenangkan | Median batas bawah | Median batas atas | Celah median | Celah terbesar | Radius $\le1$ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 4 | 3 | 7 dari 30 | 0.6512 | 0.6520 | 0.12% | 1.6% | 65% |
+| 4 | 6 | 1 dari 30 | 0.7219 | 0.7228 | 0.16% | 0.9% | 52% |
+| 4 | 12 | 0 dari 30 | 0.3604 | 0.3609 | 0.11% | 33.3% | 77% |
+| 8 | 4 | 0 dari 30 | 0.7335 | 0.7344 | 0.15% | 6.0% | 57% |
+| 8 | 8 | 0 dari 30 | 0.6315 | 0.6323 | 0.11% | 0.8% | 70% |
+| 8 | 16 | 0 dari 30 | 0.3042 | 0.3045 | 0.09% | 0.3% | 87% |
+| 15 | 6 | 0 dari 30 | 0.3461 | 0.3470 | 0.11% | 0.5% | 83% |
+| 15 | 12 | 0 dari 30 | 0.2088 | 0.2090 | 0.10% | 0.2% | 97% |
+
+Pada data acak, radius median peringkat kedua sekitar $0.2$ sampai $0.7$ (ukuran sampel kecil). Celah terbesar $33%$ muncul pada satu data; sebabnya belum diperiksa. Pada sebagian besar data, umpan yang paling banyak menggandakan rentang sudah cukup. Data Gaona dkk. jauh lebih kebal; angkanya disalin dari L-001 dan masih perlu dicocokkan dengan PDF.
+
+### Pencarian ulang
+
+- [*Closing a 17-Year Gap* (arXiv 2508.00129)](https://arxiv.org/pdf/2508.00129): alat uji pembalikan peringkat untuk 27 rangkaian metode, termasuk TOPSIS. Gangguannya diacak. Tidak ada karakterisasi pemenang, hasil kesukaran, atau ukuran perubahan terkecil.
+- [Artikel tentang celah dualitas soal terpisah (arXiv 2601.19003)](https://arxiv.org/html/2601.19003v2): batas Shapley–Folkman untuk soal tak cembung terpisah dengan sedikit kendala. Teknik Teorema 7 baku dan wajib dirujuk; yang khusus di sini ialah konstanta dan pemakaiannya pada nisbah TOPSIS.
+- [Ortner dkk. (2026), *Scoring and Cartel Discipline in Procurement Auctions*](https://people.bu.edu/jortner/static/scoring_cartels.pdf): skornya hanya bergantung pada penawaran sendiri, jadi tidak ada pengaruh umpan. (Terbaca 100000 dari 129905 karakter.)
+
+Arsip arXiv 1712.08559 tidak terbuka karena izin tidak terjawab. Telgen dan Timmer (2016) tetap belum terbaca.
+
+### Hal yang gagal
+
+- Jangkar gaya Teorema 4 (dua cermin di sekitar $p$ yang setangkup) tidak dapat dipakai bila yang bergerak lantainya: kecembungan $t^2$ memberi tanda yang salah. Jalan keluarnya ialah $p$ yang tidak setangkup, $(0,\frac12)$, dengan satu jangkar.
+- Versi pertama algoritma berhenti pada lebar selang $\theta$ sebesar $10^{-3}$. Akibatnya batas bawah longgar (celah sampai $46\%$). Dengan lebar $10^{-6}$, celah mediannya sekitar $0.1\%$.
+
+### Penilaian
+
+Dengan Teorema 6 dan 7, gagasan ini memuat karakterisasi, peta kesukaran, ukuran ketahanan, dan algoritma berbatas. Syarat menuju Matang: telaah Teorema 6 dan 7 oleh sesi lain, serta keputusan tentang Telgen dan Timmer (2016).
+
 ## Langkah Berikutnya
 
-1. Sesi penguji lain: telaah Teorema 1' (terutama $z_{pj}=0$), Proposisi 5, dan Teorema 4 (konstanta jangkar $19.2$, $33$, dan $5\cdot10^5$).
-2. Q.4: definisikan radius umpan sebagai perbesaran rentang ke bawah terkecil yang memenangkan $p$. Pada lantai terikat keputusannya mungkin sukar, jadi mulai dari satu faktor bersama untuk semua kriteria.
-3. Q.1: algoritma untuk $m$ tetap atau $n$ tetap pada lantai terikat.
-4. Q.5 (fuzzy): $\alpha_j$ harus dipakai bersama oleh tiga koordinat, sedangkan garis singgung memberi tiga nilai berbeda, jadi Teorema 1' tidak langsung meluas.
+1. Sesi penguji lain: telaah Teorema 6 (jangkar, konstanta $416$, $8.1$, dan $2\cdot10^5$) dan Teorema 7 (pemakaian Shapley–Folkman dan arah ketaksamaan).
+2. Tulis konstanta Teorema 6 untuk setiap $\rho>0$ tetap. Periksa apakah radius juga sukar dihampiri.
+3. Kumpulkan minimal dua matriks keputusan terbit lagi, sebaiknya data tender, dan hitung radiusnya.
+4. Q.1: skema hampiran untuk $m$ tetap. Teorema 7 sudah memberi jawaban sebagian bila bobotnya merata.
+5. Q.5 (fuzzy): $\alpha_j$ harus dipakai bersama oleh tiga koordinat, sedangkan garis singgung memberi tiga nilai berbeda, jadi Teorema 1' tidak langsung meluas.
