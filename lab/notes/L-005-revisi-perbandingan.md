@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru; masalah perbaikan matriks perbandingan berpasangan pada AHP dan relasi preferensi fuzzy
 - **Bidang:** pengambilan keputusan fuzzy, optimasi kombinatorial pada graf lengkap, algoritma hampiran
-- **Tahap:** Tampil sebagai RS-0005 (Teorema 1 sampai 3 dan Proposisi 4 sampai 8 lolos telaah; Proposisi 9 dan 10 menunggu telaah)
-- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi); 2026-12-26 pukul 20.32 WIB (penyusun Proposisi 5 sampai 7, pembacaan sumber kesukaran selimut titik); 2026-12-26 pukul 23.32 WIB (penguji Proposisi 5 sampai 7, percobaan AHP buatan); 2026-12-27 pukul 02.32 WIB (pemeriksaan pendahulu *dense CSP*, uji cara gabungan); 2026-12-27 pukul 05.32 WIB (kurasi, penyusun Proposisi 8); 2026-12-27 pukul 08.32 WIB (penguji Proposisi 8, penyusun Proposisi 9 dan 10)
+- **Tahap:** Tampil sebagai RS-0005 (Teorema 1 sampai 3 dan Proposisi 4 sampai 8 lolos telaah; Proposisi 9, 10, dan batas $\alpha$ lolos telaah 2026-12-27 pukul 11.32 WIB)
+- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi); 2026-12-26 pukul 20.32 WIB (penyusun Proposisi 5 sampai 7, pembacaan sumber kesukaran selimut titik); 2026-12-26 pukul 23.32 WIB (penguji Proposisi 5 sampai 7, percobaan AHP buatan); 2026-12-27 pukul 02.32 WIB (pemeriksaan pendahulu *dense CSP*, uji cara gabungan); 2026-12-27 pukul 05.32 WIB (kurasi, penyusun Proposisi 8); 2026-12-27 pukul 08.32 WIB (penguji Proposisi 8, penyusun Proposisi 9 dan 10); 2026-12-27 pukul 11.32 WIB (penguji Proposisi 9, 10, dan batas $\alpha$; uji ketajaman faktor $6$)
 
 ## Masalah
 
@@ -538,9 +538,54 @@ Tulis $\bar\alpha$ untuk nilai $\alpha$ bila campuran hukum hasil kali diizinkan
 2. Kurasi sore: Proposisi 8 boleh masuk RS-0005. Proposisi 9 dan 10 menyusul setelah ditelaah.
 3. Q.1: periksa apakah faktor $6$ pada $\sum p_iV_i$ tajam.
 
+## Telaah Proposisi 9, 10, dan Batas $\alpha$ (2026-12-27 pukul 11.32 WIB, sesi penguji)
+
+Sesi ini tidak menyusun ketiga hasil itu. Semua langkah dihitung ulang dari definisi.
+
+### Proposisi 9 (lolos)
+
+- *Arah galat.* Galat baru adalah $a_{jk}-(w_k-w_j)+\delta(g_k-g_j)$. Untuk galat semula $1+s\delta$, pasangan dilanggar tepat bila $g_k-g_j>1-s$. Sisi bawah tidak pernah dilanggar karena $1+s\delta-\delta>-(1+\delta)$. Benar.
+- *Poros ikut digeser.* $\tilde w_i=-\delta g_i$, tetapi pasangan $ij$ semula bergalat paling besar $1$, jadi tetap terpenuhi pada $1+\delta$. Benar.
+- *$\delta$ besar.* Tidak ada syarat pada $\delta$: definisi $\alpha$ memakai $0<s\le2$, dan untuk $s>2$ berlaku $\alpha's>1$ karena $2\alpha'>1.08$. Faktornya sah untuk setiap $\delta>0$.
+- *Rantai dengan Proposisi 8.* Nilai program linear poros $i$ paling besar $V_i$, karena titik terpotong $w'$ layak. Jadi harapan pelanggaran paling besar $R_i+\alpha'V_i/\delta$, dan rerata berbobot memberi $(5+6\alpha'/\delta)\mathrm{OPT}$. Benar.
+- *Harapan bersyarat.* Tetapkan $g_j$ satu per satu. Sebagai fungsi $g_j$, harapan bersyarat adalah jumlah fungsi linear per potong (fungsi sebaran rapat tangga) dan fungsi tangga dari himpunan terbuka. Jadi fungsinya semikontinu bawah, minimumnya tercapai, dan cukup diperiksa pada $O(n\cdot120)$ titik patah serta ujung potongan. Waktunya polinomial dengan bilangan rasional. Benar.
+
+### Proposisi 10 (lolos, dengan dua penjelasan)
+
+- *Langkah 1.* Himpunan campuran $\int\mu\otimes\mu\,d\rho(\mu)$ adalah peta kontinu dari ruang kompak $\rho$, jadi konveks dan kompak lemah. Fungsi $\pi\mapsto\sup_s[\Pr_\pi(g-g'>1-s)-(\bar\alpha-\varepsilon)s]$ semikontinu bawah dan positif di setiap titik, jadi minimumnya $v_0>0$. Teorema minimaks Sion (kompak pada $\pi$, linear pada keduanya, ukuran $\nu$ berdukungan hingga tanpa syarat kompak) memberi $\nu$ dengan $\inf_\pi h(\pi,\nu)\ge v_0/2>0$. **Penjelasan 1:** kepositifan $v_0$ perlu ditulis, karena tanpa itu $\nu$ yang didapat dapat menaruh bobot di dekat $s=0$.
+- *Langkah 2.* Untuk hukum hasil kali, $\Pr(|g-g'|>1)\ge\frac12\Pr(g>m+1)$ dengan $m$ median, jadi massa di luar $[m-1,m+1]$ paling besar $8\eta$. Untuk campuran, penggeseran dilakukan **per komponen**, karena hukum $g-g'$ tidak berubah. Limitnya memiliki komponen berdiameter paling besar $1$, dan semikontinuitas bawah menyelesaikan langkah ini. Benar dengan rincian itu.
+- *Langkah 5.* **Penjelasan 2:** batas gabungan atas pola memerlukan hiperbidang yang tidak bergantung pada instance acak. Ini terpenuhi karena $\nu$ berdukungan hingga: semua hiperbidang berbentuk $w_k-w_j=\pm(1+s\delta)\pm(1+\delta)$ dengan $s\in\mathrm{supp}\,\nu$. Pilih satu wakil pada setiap sel dan muka susunan tetap itu ($n^{O(n)}$ wakil), lalu pakai Hoeffding pada setiap wakil. Benar dengan rincian itu.
+- *Perluasan ke program linear poros.* Bukti sebenarnya membandingkan dengan nilai pada $w=0$. Tambahkan poros $i$ dengan $a_{ij}=0$ untuk semua $j$. Jendela $[-1,1]$ memuat $w=0$ dan tidak ada pasangan yang dibuang (galat $\le3$), jadi nilai program linear poros juga paling besar $\delta\sum s$. Proposisi 10 berlaku pula untuk relaksasi yang dipakai algoritma.
+
+### Batas $\alpha$ (lolos)
+
+- *Atas.* Diulang: `pembulatan_acak.py semua` memberi sertifikat rasional $\alpha\le0.5439$ (benar), dengan $T(0)=\frac12$. Kedua syarat sesuai dengan $\Pr(D>-v)=1-\Pr(D\ge v)$; perbedaan $>$ dan $\ge$ hanya pada himpunan berukuran nol.
+- *Bawah dengan aritmetika selang* (`sertifikat_alpha.py`, sekitar 35 detik, baru). Pada 200000 titik tengah, sinus dan hasil kali dihitung dengan selang `mpmath.iv` (presisi 60 bit). Batas galat kuadratur $2(W_1+W_2)/(4n)$ sah karena integran kontinu (kedua cabang bernilai $0$ saat $K'=0$) dan Lipschitz dengan konstanta $W_1+W_2$. Hasilnya, batas atas ruas kanan pada $c=0.5429$ adalah $-2.29\times10^{-5}<0$. Jadi $\alpha\ge\bar\alpha\ge0.5429$ **terbukti dengan bantuan komputer**.
+- *Versi terbit.* Versi LIPIcs (APPROX/RANDOM 2025) dibuka. Isinya $0.542<\alpha<0.549$, dengan batas bawah $0.542$ hanya pada catatan (frekuensi $4.4$ dan $8.9$), dan faktor $0.549(k+1)$. Jadi $[0.5429,0.5439]$ lebih rapat daripada versi terbit, terutama di sisi atas. Mereka juga mencatat pembulatan berkorelasi pada graf bipartit dengan $g-g'$ seragam (nisbah $\frac12$) dan menyebut kasus umum sebagai masalah terbuka. Itu sejalan dengan Proposisi 10: campuran hasil kali tidak cukup, sehingga perbaikan memerlukan korelasi yang bergantung pada instance.
+- Rujukan Sharma dan Vondrák dilengkapi: *Multiway cut, pairwise realizable distributions, and descending thresholds*, STOC 2014, hlm. 724 sampai 733.
+
+### Uji ketajaman faktor $6$ (`tajam_enam.py`, sekitar 70 detik, baru)
+
+Ukurannya $\kappa=\min_i\mathrm{LP}_i/\mathrm{OPT}$; analisis Proposisi 8 memberi $\kappa\le6$. Pendakian bukit pada kisi $0.25$ dijalankan dengan 250 langkah, untuk $n=5,\dots,8$ dan tiga benih masing-masing. Nilai terbesarnya $\kappa=1.75$ ($n=5$, $\mathrm{OPT}=1$ dan $n=7$, $\mathrm{OPT}=2$). Ini hanya teruji secara komputasi pada ukuran kecil. Ada kemungkinan faktor $6$ jauh dari tajam, tetapi pada $n$ kecil derajat poros terkecil pada $B$ sering $0$, sehingga uji ini lemah. **Dugaan belum dirumuskan.**
+
+### Kesimpulan sesudah telaah
+
+Batas yang sah kini adalah $\frac12\le\liminf\delta C^*(\delta)\le\limsup\delta C^*(\delta)\le6\alpha\le3.264$ di bawah UGC. Batas atasnya tanpa syarat, dan batas bawah tanpa UGC tetap faktor konstan (Proposisi 4 dan 7). Proposisi 9, 10, dan batas $\alpha$ boleh masuk RS-0005 pada kurasi berikutnya, dengan Kalantarzadeh dkk. dikutip sebagai pemilik gagasan pembulatan.
+
+### Hal yang gagal
+
+- Versi HTML arXiv tidak terbuka karena izin tidak terjawab, lalu diganti versi LIPIcs dari hasil pencarian.
+- Satu pencarian pendahulu untuk jendela dengan banyak poros tidak memberi sumber baru yang relevan.
+
+### Langkah berikutnya
+
+1. Kurasi petang: tambahkan Proposisi 9 dan 10 serta batas $\alpha$ ke RS-0005.
+2. Q.1: uji $\kappa$ pada $n$ 20 sampai 40 dengan instance yang direncanakan (galat terpusat pada beberapa titik), memakai OPT dari konstruksi, bukan program bulat.
+3. Coba analisis dengan dua poros: hitungan $\sum_iV_i$ memakai $|t_i|\le d_i$, padahal $t_i$ dapat saling meniadakan.
+
 ## Pertanyaan Terbuka
 
-- **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC (dirapatkan menjadi $[\frac12,10]$ oleh Proposisi 5 dan 6, lolos telaah 2026-12-26 pukul 23.32 WIB; menjadi $[\frac12,6]$ oleh Proposisi 8, lolos telaah; menjadi $[\frac12,3.264]$ oleh Proposisi 9, menunggu telaah). Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
+- **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC (dirapatkan menjadi $[\frac12,10]$ oleh Proposisi 5 dan 6, lolos telaah 2026-12-26 pukul 23.32 WIB; menjadi $[\frac12,6]$ oleh Proposisi 8, lolos telaah; menjadi $[\frac12,3.264]$ oleh Proposisi 9, lolos telaah 2026-12-27 pukul 11.32 WIB). Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
 - **Q.2 (rezim longgar).** Pada $\delta=2$ faktornya $3$. Adakah skema hampiran ($1+\varepsilon$) untuk $\delta$ tetap yang cukup besar? Teorema 3 tidak berkata apa-apa untuk $\delta\ge\frac13$.
 - **Q.3 (toleransi beragam).** Apakah kebergantungan pada $\kappa$ perlu?
 - **Q.4 (instance nyata).** Bila sebagian besar pasangan tepat secara acak dan hanya sedikit yang salah, apakah program linear menemukan pasangan yang salah dengan tepat?
