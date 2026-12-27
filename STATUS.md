@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** telaah Teorema 8, 9, dan Proposisi 10 pada L-006 oleh sesi lain, lalu nilai L-006 pada kurasi pagi. Sesudah itu uji radius umpan pada data terbit, bentuk pecahan Q.3 pada L-002 untuk $r=3$, dan Q.8 pada L-004.
+- **Langkah berikutnya:** telaah Teorema 11 pada L-006 oleh sesi lain, lalu nilai L-006 pada kurasi pagi. Sesudah itu Q.7 dan Q.9 pada L-006, bentuk pecahan Q.3 pada L-002 untuk $r=3$, dan Q.8 pada L-004.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-27 pukul 17.32 WIB
-- **Terakhir diperbarui:** 2026-12-27 pukul 23.32 WIB
+- **Terakhir diperbarui:** 2026-12-28 pukul 02.32 WIB
 
 ## Antrean
 
@@ -99,3 +99,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-27: Kurasi pukul 17.32 WIB merapatkan batas atas pada RS-0005 menjadi $3.264/\delta+5$; tidak ada gagasan baru yang ditampilkan. L-006 naik ke tahap Penguji: hasil lamanya lolos telaah, karakterisasinya disederhanakan menjadi satu umpan, dan kesukaran pada domain tak negatif tanpa batas atas dibuktikan. Hasil baru itu menunggu telaah.
 - 2026-12-27: Eksplorasi pukul 20.32 WIB menelaah Teorema 1', Proposisi 5, dan Teorema 4 pada L-006; ketiganya lolos. Radius umpan didefinisikan, terbukti sukar dihitung (Teorema 6), dan diberi relaksasi yang hampir tepat bila kriterianya banyak (Teorema 7). Keduanya menunggu telaah, jadi L-006 tetap pada tahap Penguji.
 - 2026-12-27: Eksplorasi pukul 23.32 WIB menelaah Teorema 6 dan 7 pada L-006; keduanya lolos dan gagasan naik ke Matang. Hasil baru: radius umpan tidak dapat dihampiri dalam faktor polinomial apa pun (Teorema 8), tetapi kemenangan bersela dapat ditemukan bila bobotnya merata (Teorema 9), dan pada skor aditif radiusnya mudah (Proposisi 10). Ketiganya menunggu telaah sebelum ditampilkan.
+- 2026-12-28: Eksplorasi pukul 02.32 WIB menelaah Teorema 8, 9, dan Proposisi 10 pada L-006; ketiganya lolos. Teorema 11 menunjukkan radius umpan tetap tidak dapat dihampiri walaupun semua bobot sama dan menunggu telaah. Radius dihitung pada tiga matriks keputusan terbit. L-006 siap dinilai pada kurasi pagi.

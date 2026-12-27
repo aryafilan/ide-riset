@@ -1,0 +1,33 @@
+Wang-Luo | urutan A3:0.500 A2:0.450 A4:0.438 A1:0.386
+   A2 radius 0.4261 sampai 0.4264 rho_j [0.43 0.   0.43 0.  ]
+   A4 radius 0.4947 sampai 0.4954 rho_j [0.5 0.5 0.5 0. ]
+   A1 radius 1.0582 sampai 1.0602 rho_j [0.   1.06 1.06 1.06]
+Pesawat | urutan A2:0.586 A4:0.496 A3:0.483 A1:0.363
+   A4 radius 0.3158 sampai 0.3161 rho_j [0.32 0.32 0.  ]
+   A3 radius 0.4442 sampai 0.4456 rho_j [0.45 0.26 0.  ]
+   A1 tidak dapat dimenangkan
+Pemasok RECA | urutan A:0.813 T:0.705 D:0.627 F:0.583 U:0.472 S:0.464 R:0.381
+   T radius 0.8678 sampai 0.8688 rho_j [0.87 0.   0.   0.   0.87 0.87]
+   D radius 1.3671 sampai 1.3694 rho_j [1.37 0.   0.   0.   1.37 0.  ]
+   F tidak dapat dimenangkan
+   U radius 3.2794 sampai 3.2878 rho_j [3.28 3.29 0.   0.   0.   3.29]
+   S tidak dapat dimenangkan
+   R tidak dapat dimenangkan
+Pemasok G2M | urutan A:0.765 T:0.682 D:0.629 F:0.540 U:0.486 S:0.436 R:0.365
+   T radius 0.5554 sampai 0.5561 rho_j [0.56 0.   0.   0.   0.56 0.56]
+   D radius 0.8173 sampai 0.8182 rho_j [0.82 0.   0.   0.   0.82 0.  ]
+   F tidak dapat dimenangkan
+   U radius 2.2435 sampai 2.2498 rho_j [2.25 2.25 0.   0.   0.   2.25]
+   S tidak dapat dimenangkan
+   R tidak dapat dimenangkan
+Pemasok LOPCOW | urutan A:0.685 D:0.669 T:0.650 U:0.518 F:0.468 S:0.410 R:0.284
+   D radius 0.0737 sampai 0.0738 rho_j [0.07 0.   0.   0.   0.07 0.  ]
+   T radius 0.3179 sampai 0.3198 rho_j [0.   0.04 0.   0.   0.07 0.32]
+   U radius 1.4728 sampai 1.4752 rho_j [1.48 1.48 0.19 0.   0.   1.48]
+   F tidak dapat dimenangkan
+   S tidak dapat dimenangkan
+   R tidak dapat dimenangkan
+eksak: Wang-Luo A2 menang dengan umpan [18.84, 40.0, 39.99, 70.0]
+eksak: Wang-Luo A1 menang dengan umpan [24.0, 29.3, 35.51, 37.9]
+eksak: Pesawat A4 menang dengan umpan [1.576, 1116.0, 18000.0]
+eksak: Pesawat A3 menang dengan umpan [1.485, 1188.0, 18000.0]

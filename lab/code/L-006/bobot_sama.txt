@@ -1,0 +1,4 @@
+identitas N-M'=sum(1-s) benar
+instance ya 148 menang (eksak); instance tidak 92 tanpa penyangkal; sela terbaik/D^2 = -0.1874
+jangkar: 60000 titik, 7304 lolos; (2-A1-A2)K/n terbesar 6.51 (batas 30); kappa*P/n terbesar 8.54 (batas 12)
+galat linearisasi / (11.5 Lambda n) terbesar 0.559
