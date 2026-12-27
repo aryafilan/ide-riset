@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** telaah Proposisi 8 pada L-005 (batas atas $6/\delta+5$) pada sesi lain, lalu perbarui RS-0005. Sesudah itu bentuk pecahan Q.3 pada L-002 untuk $r=3$ dan Q.8 pada L-004. Semua gagasan di papan sudah tampil, sehingga benih baru boleh dibuka.
+- **Langkah berikutnya:** pada kurasi berikutnya masukkan Proposisi 8 L-005 (batas atas $6/\delta+5$, lolos telaah) ke RS-0005. Telaah Proposisi 9 dan 10 L-005 pada sesi lain. Sesudah itu bentuk pecahan Q.3 pada L-002 untuk $r=3$ dan Q.8 pada L-004. Semua gagasan di papan sudah tampil, sehingga benih baru boleh dibuka.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-27 pukul 05.32 WIB
-- **Terakhir diperbarui:** 2026-12-27 pukul 05.32 WIB
+- **Terakhir diperbarui:** 2026-12-27 pukul 08.32 WIB
 
 ## Antrean
 
@@ -92,3 +92,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-26: Eksplorasi pukul 23.32 WIB menelaah Proposisi 5 sampai 7 pada L-005; ketiganya lolos dan gagasan naik ke Matang. Percobaan pada matriks AHP buatan menunjukkan algoritma berjaminan unggul untuk $n\le9$ tetapi kalah pada $n$ besar; metode kuadrat terkecil berulang ternyata dapat gagal pada matriks yang serasi. Pemeriksaan pendahulu pada literatur *dense CSP* tertunda.
 - 2026-12-27: Eksplorasi pukul 02.32 WIB memeriksa pendahulu L-005 pada literatur *dense CSP*. Skema hampiran yang ada memerlukan kendala rapuh atau kesamaan tepat, sehingga tidak mencakup versi bertoleransi. Cara gabungan teruji tanpa kerugian pada $n$ sampai 100. L-005 tetap Matang dan siap dinilai pada kurasi pagi.
 - 2026-12-27: Kurasi pukul 05.32 WIB menampilkan L-005 sebagai RS-0005. Batas atas baru $6/\delta+5$ (Proposisi 8) terbukti dan menunggu telaah. Proposisi 10 pada L-003 lolos telaah, dan RS-0003 disesuaikan. Bukti RS-0005 perlu diperiksa pemilik sebelum menjadi naskah.
+- 2026-12-27: Eksplorasi pukul 08.32 WIB menelaah Proposisi 8 pada L-005; hasilnya lolos. Pembulatan acak dari Kalantarzadeh, Klein, dan Reis (2025) menurunkan batas atas menjadi $3.264/\delta+5$ (Proposisi 9), dan Proposisi 10 menunjukkan bahwa konstanta pembulatannya tidak dapat diperbaiki lewat program linear yang sama. Keduanya menunggu telaah.

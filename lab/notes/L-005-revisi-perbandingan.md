@@ -2,8 +2,8 @@
 
 - **Asal:** gagasan baru; masalah perbaikan matriks perbandingan berpasangan pada AHP dan relasi preferensi fuzzy
 - **Bidang:** pengambilan keputusan fuzzy, optimasi kombinatorial pada graf lengkap, algoritma hampiran
-- **Tahap:** Tampil sebagai RS-0005 (Teorema 1 sampai 3 dan Proposisi 4 sampai 7 lolos telaah; Proposisi 8 menunggu telaah)
-- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi); 2026-12-26 pukul 20.32 WIB (penyusun Proposisi 5 sampai 7, pembacaan sumber kesukaran selimut titik); 2026-12-26 pukul 23.32 WIB (penguji Proposisi 5 sampai 7, percobaan AHP buatan); 2026-12-27 pukul 02.32 WIB (pemeriksaan pendahulu *dense CSP*, uji cara gabungan); 2026-12-27 pukul 05.32 WIB (kurasi, penyusun Proposisi 8)
+- **Tahap:** Tampil sebagai RS-0005 (Teorema 1 sampai 3 dan Proposisi 4 sampai 8 lolos telaah; Proposisi 9 dan 10 menunggu telaah)
+- **Sesi:** 2026-12-26 pukul 11.32 WIB (penyusun); 2026-12-26 pukul 14.32 WIB (penguji Teorema 1 sampai 3, penyusun Proposisi 4); 2026-12-26 pukul 17.32 WIB (penguji Proposisi 4, kurasi); 2026-12-26 pukul 20.32 WIB (penyusun Proposisi 5 sampai 7, pembacaan sumber kesukaran selimut titik); 2026-12-26 pukul 23.32 WIB (penguji Proposisi 5 sampai 7, percobaan AHP buatan); 2026-12-27 pukul 02.32 WIB (pemeriksaan pendahulu *dense CSP*, uji cara gabungan); 2026-12-27 pukul 05.32 WIB (kurasi, penyusun Proposisi 8); 2026-12-27 pukul 08.32 WIB (penguji Proposisi 8, penyusun Proposisi 9 dan 10)
 
 ## Masalah
 
@@ -414,7 +414,7 @@ Istilah yang dipakai: *violated difference constraints complete graph tolerance 
 
 (1) Enam sesi sebelumnya, tiga di antaranya memuat telaah: terpenuhi. (2) Celah bertahan setelah tiga kali pencarian ulang. (3) Teorema 3 dan Proposisi 6 memakai Svensson sebagai bahan, tetapi gagasan jendela tidak ada di sana; skema *dense CSP* tidak berlaku karena kendalanya tidak rapuh. (4) Kontribusi minimum tanpa UGC tersedia. (5) Langkah pertama jelas. (6) Batas atas dan bawah berorde sama untuk masalah yang wajar, dengan kontras tajam terhadap versi tepat, ditambah percobaan yang melaporkan kekalahan: layak. **Tampil sebagai RS-0005.** Hasil Proposisi 8 di bawah ditandai belum ditelaah.
 
-### Proposisi 8 (batas atas $6/\delta+5$; terbukti, menunggu telaah)
+### Proposisi 8 (batas atas $6/\delta+5$; terbukti, lolos telaah 2026-12-27 pukul 08.32 WIB)
 
 *Untuk setiap $\delta>0$, algoritma Teorema 2 adalah hampiran-$(\frac6\delta+5,\,1+\delta)$.* Untuk $\delta<0.8$ ini lebih baik daripada $10/\delta$. Algoritmanya tidak berubah; hanya buktinya yang baru.
 
@@ -458,9 +458,89 @@ Jadi $X_P=2a-F$ dan $X_{P^c}=2(n-a)-F$. Karena $|c|\le1$, $nF\le(n-a)X_P+a\,X_{P
 2. Q.1: konstanta kini di $[\frac12,6]$. Periksa apakah analisis algoritma tajam pada $6$, dan coba pembulatan ambang acak.
 3. Percobaan pada matriks AHP terbit.
 
+## Telaah Proposisi 8 dan Pembulatan Acak (2026-12-27 pukul 08.32 WIB, sesi penguji)
+
+### Proposisi 8 (lolos)
+
+Sesi ini tidak menyusun Proposisi 8. Semua langkah dihitung ulang, termasuk empat butir yang diminta.
+
+- *(a) $jk\notin B$ dengan $ij,ik\in B$.* Bila tandanya sama, $E=\tilde D_{jk}$ dan $y\le2=1+\sigma_{ij}c_{ik}$. Bila tandanya berlawanan, ambil $\sigma_{ij}=1,\sigma_{ik}=-1$: $E\le3-1-1=1$ dan $E\ge e_{jk}\ge-1$, jadi $y=0=1+\sigma_{ij}c_{ik}$. Pasangan ini terhitung dua kali (sekali untuk setiap ujung) dengan suku tak negatif, jadi hitungannya hanya longgar.
+- *(b) $E<-1$ pada $jk\in B$, $\sigma_{jk}=1$.* Karena $e_{jk}>1$, salah satu dari $c_{ik}-e_{ik}<0$ atau $c_{ij}-e_{ij}>0$ harus berlaku, jadi $c_{ik}-c_{ij}\ge0$. Dari $\tilde D_{jk}\ge-3$ diperoleh $y\le2-(c_{ik}-c_{ij})\le2+(c_{ik}-c_{ij})$.
+- *(c) Titik tetap.* Bila $x_i=0$ maka $|m_i|\ge2$, padahal $|m_i|\le\frac{2(n-1)}n<2$. Jadi $x_i=0$ tidak pernah terjadi. Penskalaan sah karena $m$ homogen berderajat satu terhadap $x$.
+- *(d) Angka $5$.* Tidak ditemukan cara membuangnya: batas kelebihan $1+\sigma_{ij}c_{ik}$ dapat bernilai $0$ pada pasangan buangan. Angka ini tidak berpengaruh pada limit $\delta\to0$.
+- *Rerata.* $\sum_ip_ic_{ik}=-Y_k$, sehingga suku $\sigma_{jk}(c_{ik}-c_{ij})$ berjumlah $\sum_jt_jY_j$. Benar.
+
+### Pendahulu untuk pembulatan acak
+
+[Kalantarzadeh, Klein, Reis, *A Randomized Rounding Approach for DAG Edge Deletion* (APPROX/RANDOM 2025)](https://arxiv.org/html/2507.07943v1) memberi setiap titik label bebas berhukum $\mu$ pada $[0,1]$ untuk membulatkan program linear DED($k$). Hukum seragam memberi $2-\sqrt2$, dan rapat $\frac23+\frac{23}3(1-2x)^{22}$ memberi $0.549$. Mereka mendefinisikan konstanta
+$$\alpha=\inf_\mu\sup_{0<s\le2}\frac{\Pr[g-g'>1-s]}s,\qquad g,g'\sim\mu\text{ saling bebas},$$
+dan membuktikan $0.539<\alpha<0.549$ (dengan $0.542$ pada catatan). Artikel ini sudah tercatat pada sesi 2026-12-26, tetapi isi pembulatannya baru dibaca sekarang. Jadi **gagasan pembulatan dan masalah ekstremal ini milik mereka** dan wajib dikutip. [*Multiway Cut, Pairwise Realizable Distributions, and Descending Thresholds* (arXiv 1309.2729)](https://arxiv.org/pdf/1309.2729) (nama penulis belum dicatat; lengkapi sebelum mengutip) memuat fakta umum bahwa pasangan yang dapat direalisasikan untuk semua $k$ adalah campuran hukum hasil kali simetris.
+
+### Proposisi 9 (batas atas $6\alpha/\delta+5$; terbukti, menunggu telaah)
+
+*Untuk setiap $\delta>0$ ada algoritma polinomial hampiran-$(\frac{6\alpha'}\delta+5,\,1+\delta)$ untuk setiap $\alpha'>\alpha$. Dengan $\alpha\le0.5439$, faktornya paling besar $\frac{3.264}\delta+5$.*
+
+*Bukti.* Selesaikan program linear seperti pada Proposisi 8, dan misalkan $w$ solusinya. Ganti $w_j$ dengan $\tilde w_j=w_j-\delta g_j$, dengan $g_j\in[0,1]$ saling bebas berhukum $\mu$. Ambil pasangan dengan $|a_{jk}-(w_k-w_j)|=1+s\delta$; menurut simetri, misalkan nilainya positif. Galat barunya $1+s\delta+\delta(g_k-g_j)$.
+
+- Karena $|g_k-g_j|\le1$, galat itu tidak pernah kurang dari $-(1+\delta)$, dan pasangan yang semula terpenuhi pada toleransi $1$ tetap terpenuhi pada toleransi $1+\delta$. Ini mencakup semua pasangan yang memuat poros.
+- Pasangan dengan $s>0$ dilanggar tepat bila $g_k-g_j>1-s$, dengan peluang paling besar $\alpha's$ (untuk $s>2$ batas ini lebih besar daripada $1$).
+
+Harapan banyak pelanggaran pada pasangan tersisa paling besar $\alpha'\,\mathrm{LP}/\delta$, padahal pembulatan ambang hanya memberi $\mathrm{LP}/\delta$. Sisanya sama dengan langkah 5 Proposisi 8. Hukum berapat tangga rasional membuat peluang bersyarat dapat dihitung, jadi metode harapan bersyarat menghilangkan keacakan. $\square$
+
+**Akibat.** Di bawah UGC, $\delta\,C^*(\delta)$ berada pada $[\frac12,\,3.264]$ dalam limit $\delta\to0$. Jarak konstanta turun dari $12$ menjadi sekitar $6.5$. Dengan angka terbit $0.549$ saja diperoleh $3.294$.
+
+### Batas $\alpha$ yang lebih rapat (terbukti dengan bantuan komputer, menunggu telaah)
+
+$$0.5429\le\alpha\le0.5439.$$
+
+- *Atas.* Rapat tangga dengan 120 sel (`hukum_pembulatan.json`). Fungsi $T(u)=\Pr[g-g'>u]$ kuadratik per sel. Kedua syarat $T(u)\le\alpha(1-u)$ dan $1-T(u)\le\alpha(1+u)$ diperiksa pada setiap sel dengan bilangan rasional.
+- *Bawah.* Untuk $K(u)=\sum_iw_i\cos(t_iu)$ dengan $w_i\ge0$ berlaku $0\le\mathbb E K(g-g')=K(0)+2\int_0^1K'(u)T(u)\,du$. Masukkan $T\le\alpha(1-u)$ bila $K'>0$ dan $T\ge\max(0,1-\alpha(1+u))$ bila $K'<0$. Lima frekuensi memberi $\alpha\ge0.54295$. Kuadratur memakai batas galat Lipschitz, tetapi dihitung dengan titik mengambang, bukan aritmetika selang.
+
+Batas bawah juga berlaku untuk campuran hukum hasil kali, karena syarat Fourier linear. Cara ini menghaluskan bukti Kalantarzadeh dkk., bukan metode baru.
+
+### Proposisi 10 (konstanta $\alpha$ tidak dapat dihindari lewat program linear; terbukti, menunggu telaah)
+
+Tulis $\bar\alpha$ untuk nilai $\alpha$ bila campuran hukum hasil kali diizinkan, jadi $0.5429\le\bar\alpha\le\alpha\le0.5439$.
+
+*Untuk setiap $\varepsilon>0$ dan $\delta>0$ ada instance lengkap dengan nilai program linear global $L=\min_w\sum(|a_{jk}-(w_k-w_j)|-1)^+>0$ sehingga setiap $w$ melanggar paling sedikit $(\bar\alpha-\varepsilon)L/\delta$ pasangan pada toleransi $1+\delta$.*
+
+*Bukti.*
+
+1. *Dualitas.* Himpunan hukum $(g,g')$ berupa campuran hasil kali pada $[0,1]$ konveks dan kompak lemah. Peluang himpunan terbuka semikontinu bawah. Teorema minimaks memberi ukuran peluang $\nu$ berdukungan hingga pada $(0,2]$ dengan $\mathbb E_\nu\Pr[g-g'>1-s]\ge(\bar\alpha-\varepsilon)\,\mathbb E_\nu s$ untuk setiap hukum itu.
+2. *Hukum tak terbatas.* Tambahkan massa besar pada $s=0$. Massa ini gratis pada $\mathbb E s$. Bila $\Pr[g-g'>1]\ge\eta$, massa itu sudah membuat ruas kiri cukup besar. Bila kurang dari $\eta$, hukum $g$ setelah digeser hampir seluruhnya berada pada selang sepanjang $2$. Untuk $\eta\to0$ setiap limitnya berada pada selang sepanjang $1$, dan semikontinuitas bawah mengembalikan langkah 1 dengan kerugian $o(1)$.
+3. *Instance.* Untuk setiap pasangan, pilih arah secara acak dan $s\sim\nu$, lalu $a_{jk}=\pm(1+s\delta)$. Pada $w=0$ jumlah kelebihannya $\delta\sum s$, jadi $L\le(1+o(1))\delta\binom n2\mathbb E_\nu s$.
+4. *Untuk $w$ tetap*, harapan pelanggaran paling sedikit $\binom n2\mathbb E_\nu\Pr[g-g'>1-s]-O(n)$, dengan $g$ berhukum empiris $-w/\delta$. Menurut Hoeffding, peluang menyimpang sebesar $\varepsilon n^2$ paling besar $e^{-c\varepsilon^2n^2}$.
+5. *Untuk semua $w$*, pola pelanggaran ditentukan oleh $O(n^2)$ hiperbidang di $\mathbb R^n$, jadi hanya ada $n^{O(n)}$ pola. Batas gabungan menyelesaikan bukti. $L>0$ karena $w$ tanpa kelebihan akan melanggar $0$ pasangan. $\square$
+
+**Arti.** Setiap pembulatan yang hanya dibandingkan dengan nilai program linear berhenti pada $\bar\alpha$. Ini **bukan** batas bawah untuk $C^*(\delta)$, karena $\mathrm{OPT}$ pada instance itu sendiri besar. Perbaikan berikutnya harus datang dari faktor $6$ pada penghitungan poros atau dari relaksasi yang lebih kuat.
+
+### Uji
+
+- `pembulatan_acak.py semua` (sekitar 2 detik): kedua sertifikat lolos. Pada 102 solusi program linear ($6\le n\le12$), rerata 4000 pembulatan tidak melampaui $0.5439\,\mathrm{LP}/\delta$ di luar galat simpangan ($4$ galat baku; nisbah terbesar $0.5457$). Jumlah pelanggaran pembulatan ambang $369$, sedangkan yang terbaik dari 4000 percobaan acak $250$. Pembandingan ini tidak setara dalam jumlah percobaan.
+- `celah_pembulatan.py` (sekitar 4 detik): pada instance Proposisi 10, pencarian lokal memberi nisbah pelanggaran terhadap nilai pada $w=0$ sebesar $0.415$, $0.470$, dan $0.489$ untuk $n=100,300,600$. Ketiganya cocok dengan pola $0.54-1.25/\sqrt n$. Nilai ini batas atas bagi minimum, jadi hanya pendukung, bukan bukti.
+
+### Yang perlu diperiksa penguji
+
+1. Proposisi 9: kesahihan untuk $\delta$ besar, dan kelayakan harapan bersyarat dengan rapat tangga.
+2. Proposisi 10 langkah 1 dan 2: pemakaian teorema minimaks dan limit $\eta\to0$.
+3. Batas bawah $\alpha$: ulangi dengan aritmetika selang.
+4. Tanyakan apakah $0.5429\le\alpha\le0.5439$ sudah ada pada versi lebih baru artikel Kalantarzadeh dkk.
+
+### Hal yang gagal
+
+- Pembulatan ke kisi berukuran $\delta$ dengan geseran bersama tidak menolong: posisi $a_{jk}$ terhadap kisi dapat dipilih lawan, sehingga nisbahnya tetap $1$.
+- Hukum diskret pada $\{0,\frac12,1\}$ gagal karena $\Pr[g-g'=1]>0$ membuat nisbahnya tak terbatas pada $s\to0$.
+- Konstanta $\frac12$ akan tercapai bila $g-g'$ seragam pada $[-1,1]$, tetapi ini mustahil karena fungsi karakteristiknya bernilai negatif.
+
+### Langkah berikutnya
+
+1. Telaah Proposisi 9 dan 10 serta batas $\alpha$ pada sesi lain.
+2. Kurasi sore: Proposisi 8 boleh masuk RS-0005. Proposisi 9 dan 10 menyusul setelah ditelaah.
+3. Q.1: periksa apakah faktor $6$ pada $\sum p_iV_i$ tajam.
+
 ## Pertanyaan Terbuka
 
-- **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC (dirapatkan menjadi $[\frac12,10]$ oleh Proposisi 5 dan 6, lolos telaah 2026-12-26 pukul 23.32 WIB; menjadi $[\frac12,6]$ oleh Proposisi 8, menunggu telaah). Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
+- **Q.1 (konstanta).** Tentukan $\lim_{\delta\to0}\delta\,C^*(\delta)$, yang berada pada $[\frac13,12]$ di bawah UGC (dirapatkan menjadi $[\frac12,10]$ oleh Proposisi 5 dan 6, lolos telaah 2026-12-26 pukul 23.32 WIB; menjadi $[\frac12,6]$ oleh Proposisi 8, lolos telaah; menjadi $[\frac12,3.264]$ oleh Proposisi 9, menunggu telaah). Faktor $3$ dari poros mungkin dapat dihilangkan dengan memakai beberapa poros. Belum ada dugaan.
 - **Q.2 (rezim longgar).** Pada $\delta=2$ faktornya $3$. Adakah skema hampiran ($1+\varepsilon$) untuk $\delta$ tetap yang cukup besar? Teorema 3 tidak berkata apa-apa untuk $\delta\ge\frac13$.
 - **Q.3 (toleransi beragam).** Apakah kebergantungan pada $\kappa$ perlu?
 - **Q.4 (instance nyata).** Bila sebagian besar pasangan tepat secara acak dan hanya sedikit yang salah, apakah program linear menemukan pasangan yang salah dengan tepat?
