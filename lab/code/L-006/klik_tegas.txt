@@ -1,0 +1,16 @@
+fuzzy U=inf c=0.02 | ya 15, k*sela terkecil 1.50e-03 | tidak 18, k*sela terbaik 1.50e-03 | biner k=2 terbaik -1.25e-02 | pelanggaran 18
+fuzzy U=inf c=0.001 | ya 15, k*sela terkecil 7.50e-05 | tidak 18, k*sela terbaik -1.30e-03 | biner k=2 terbaik -1.25e-02 | pelanggaran 0
+fuzzy U=inf c=0.0001 | ya 15, k*sela terkecil 7.50e-06 | tidak 18, k*sela terbaik -1.62e-03 | biner k=2 terbaik -1.25e-02 | pelanggaran 0
+fuzzy U=3 c=0.02 | ya 15, k*sela terkecil 1.50e-03 | tidak 18, k*sela terbaik 1.50e-03 | biner k=2 terbaik -8.33e-03 | pelanggaran 18
+fuzzy U=3 c=0.001 | ya 15, k*sela terkecil 7.50e-05 | tidak 18, k*sela terbaik -4.38e-04 | biner k=2 terbaik -8.33e-03 | pelanggaran 0
+fuzzy U=3 c=0.0001 | ya 15, k*sela terkecil 7.50e-06 | tidak 18, k*sela terbaik -7.17e-04 | biner k=2 terbaik -8.33e-03 | pelanggaran 0
+tegas rho=1 c=0.001 | ya 15, k*sela terkecil 1.00e-03 | tidak 18, k*sela terbaik 8.67e-04 | biner k=2 terbaik -1.45e-03 | pelanggaran 18
+tegas rho=1 c=0.0001 | ya 15, k*sela terkecil 1.00e-04 | tidak 18, k*sela terbaik 4.30e-05 | biner k=2 terbaik -1.45e-03 | pelanggaran 10
+tegas rho=1 c=3e-05 | ya 15, k*sela terkecil 3.00e-05 | tidak 18, k*sela terbaik -1.93e-05 | biner k=2 terbaik -1.45e-03 | pelanggaran 0
+tegas rho=1 c=1e-05 | ya 15, k*sela terkecil 1.00e-05 | tidak 18, k*sela terbaik -3.93e-05 | biner k=2 terbaik -1.45e-03 | pelanggaran 0
+tegas rho=1 c=1e-06 | ya 15, k*sela terkecil 1.00e-06 | tidak 18, k*sela terbaik -4.82e-05 | biner k=2 terbaik -1.45e-03 | pelanggaran 0
+tegas rho=1/4 c=0.001 | ya 15, k*sela terkecil 6.07e-04 | tidak 18, k*sela terbaik 9.61e-04 | biner k=2 terbaik -6.09e-04 | pelanggaran 18
+tegas rho=1/4 c=0.0001 | ya 15, k*sela terkecil 1.00e-04 | tidak 18, k*sela terbaik 8.88e-05 | biner k=2 terbaik -6.09e-04 | pelanggaran 18
+tegas rho=1/4 c=3e-05 | ya 15, k*sela terkecil 3.00e-05 | tidak 18, k*sela terbaik 2.16e-05 | biner k=2 terbaik -6.09e-04 | pelanggaran 18
+tegas rho=1/4 c=1e-05 | ya 15, k*sela terkecil 1.00e-05 | tidak 18, k*sela terbaik 2.50e-06 | biner k=2 terbaik -6.09e-04 | pelanggaran 10
+tegas rho=1/4 c=1e-06 | ya 15, k*sela terkecil 1.00e-06 | tidak 18, k*sela terbaik -6.31e-06 | biner k=2 terbaik -6.09e-04 | pelanggaran 0

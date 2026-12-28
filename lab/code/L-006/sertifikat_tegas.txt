@@ -1,0 +1,6 @@
+rho=1 mu*=0.244780 t2 (p,F,R,G)=[0.8, 0.676392, 0.717945, 0.766299] A/K=[17.3625, 14.1848, 14.303, 16.0308]
+   dekat: batas bawah selang (lam_F-1/4, lam_R, laju B2 di a, laju B2 di 1) = [0.13939, 0.7988, 0.01899, 0.01285]
+   jauh : (banyak selang, sup H/K terbesar) = (14, -0.0062792833244807835)
+rho=1/4 mu*=0.236857 t2 (p,F,R,G)=[0.8, 0.666731, 0.723076, 0.76583] A/K=[17.31, 14.2085, 14.3482, 15.9733]
+   dekat: batas bawah selang (lam_F-1/4, lam_R, laju B2 di a, laju B2 di 1) = [0.13027, 0.79967, 0.01243, 0.0099]
+   jauh : (banyak selang, sup H/K terbesar) = (14, -0.01623306024852484)
