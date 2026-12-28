@@ -196,7 +196,7 @@
       "potential": "Karakterisasi lewat program linear yang tidak bergantung pada bobot, peta kesukaran menurut sela kemenangan, dan radius umpan sebagai ukuran ketahanan.",
       "contribution": "Satu umpan jelek selalu cukup pada data tegas, sedangkan satu lawan fuzzy sudah membuat fuzzy TOPSIS baku NP-hard kuat. Kemenangan dengan sela tetap $\\varepsilon$ selalu dapat ditemukan dalam waktu polinomial.",
       "exploration": [
-        "Batas kesukaran pada data tegas untuk setiap radius",
+        "Radius umpan pada normalisasi vektor",
         "Radius bila umpan juga boleh menaikkan nilai terbaik",
         "Skema hampiran untuk banyak alternatif yang tetap"
       ],
@@ -218,7 +218,43 @@
       "labels": [],
       "checked": "2026-12-28",
       "created": "2026-12-28",
-      "updated": "2026-12-28"
+      "updated": "2026-12-29"
+    },
+    {
+      "id": "RS-0007",
+      "title": "Perubahan Paling Sedikit agar Relasi Menjadi Transitif",
+      "slug": "perubahan-minimum-relasi-transitif",
+      "path": "ideas/RS-0007-perubahan-minimum-relasi-transitif.md",
+      "summary": "Data tentang urutan atau kemiripan sering tidak transitif. Berapa busur atau nilai paling sedikit yang harus diubah, dan seberapa baik jumlah itu dapat dihampiri?",
+      "object": "Digraf dan relasi fuzzy pada $n$ titik, dengan syarat transitif terhadap suatu t-norm $T$.",
+      "importance": "Keberadaan algoritma hampiran untuk versi digraf dinyatakan terbuka oleh Weller dkk. pada 2012. Pada artikel yang diperiksa, pertanyaan itu belum terjawab, dan peran t-norm belum dibahas.",
+      "potential": "Rasio konstan untuk digraf dan urutan parsial, batas bawah yang menyertainya, serta jaminan untuk relasi fuzzy yang ditentukan oleh struktur t-norm.",
+      "contribution": "Algoritma deterministik berasio $2$ untuk penghapusan dan $4$ untuk penyuntingan. Pada relasi fuzzy simetris berskala berhingga, rasionya hanya bergantung pada blok terbesar t-norm.",
+      "exploration": [
+        "Rasio tepat algoritma penyuntingan di antara $3$ dan $4$",
+        "Rasio konstan pada relasi berarah dengan t-norm minimum",
+        "Percobaan pada digraf nyata dan matriks kemiripan"
+      ],
+      "related": [],
+      "tags": [
+        "digraf transitif",
+        "algoritma hampiran",
+        "relasi fuzzy",
+        "t-norm",
+        "pembulatan program linear",
+        "urutan parsial"
+      ],
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "fuzzy"
+      ],
+      "status": "ready",
+      "labels": [],
+      "checked": "2026-12-29",
+      "created": "2026-12-29",
+      "updated": "2026-12-29"
     }
   ]
 }

@@ -1,0 +1,5 @@
+m=2 biaya det=6 acak=6 rumus=6 titik LP=4.000 rasio=1.500 OPT=4 LP optimum=4.0
+m=3 biaya det=18 acak=18 rumus=18 titik LP=9.001 rasio=2.000 OPT=9 LP optimum=9.0
+m=5 biaya det=60 acak=60 rumus=60 titik LP=25.003 rasio=2.400 OPT=25 LP optimum=25.0
+m=8 biaya det=168 acak=168 rumus=168 titik LP=64.010 rasio=2.625 OPT=None LP optimum=None
+m=12 biaya det=396 acak=396 rumus=396 titik LP=144.024 rasio=2.750 OPT=None LP optimum=None

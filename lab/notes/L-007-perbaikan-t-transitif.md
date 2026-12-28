@@ -1,8 +1,8 @@
 # L-007: Perubahan Paling Sedikit agar Relasi Fuzzy Transitif terhadap Suatu T-Norm
 
 - **Asal:** gagasan baru, berdekatan dengan L-005 (revisi paling sedikit), tetapi objek dan syaratnya berbeda.
-- **Tahap:** Penguji. Proposisi 1, Teorema 2, Akibat 3, dan Proposisi 4 **lolos telaah**. Teorema 5 dan Akibat 6 (menjawab Dugaan 1) juga **lolos telaah** pada 2026-12-29. Teorema 7, 8, dan Proposisi 9 (rasio $2$ untuk penghapusan, rasio $4$ untuk penyuntingan) **menunggu telaah sesi lain**.
-- **Sesi:** 2026-12-28 pukul 20.32 WIB (penyusun); 2026-12-28 pukul 23.32 WIB (penguji Teorema 2, penyusun Teorema 5); 2026-12-29 pukul 02.32 WIB (penguji Teorema 5, penyusun Teorema 7 dan 8).
+- **Tahap:** Tampil sebagai RS-0007 (2026-12-29 pukul 05.32 WIB). Proposisi 1, Teorema 2, Akibat 3, dan Proposisi 4 **lolos telaah**. Teorema 5 dan Akibat 6 (menjawab Dugaan 1) juga **lolos telaah** pada 2026-12-29. Teorema 7, 8, Proposisi 9, dan Akibat 10 **lolos telaah** pada 2026-12-29 pukul 05.32 WIB. Proposisi 11 (batas bawah $3$ untuk rasio LP-PIVOT) baru dan **menunggu telaah**; hitungannya sudah dicocokkan dengan kode.
+- **Sesi:** 2026-12-28 pukul 20.32 WIB (penyusun); 2026-12-28 pukul 23.32 WIB (penguji Teorema 2, penyusun Teorema 5); 2026-12-29 pukul 02.32 WIB (penguji Teorema 5, penyusun Teorema 7 dan 8); 2026-12-29 pukul 05.32 WIB (penguji Teorema 7 dan 8, penyusun Proposisi 11, kurasi).
 
 ## Masalah
 
@@ -164,7 +164,7 @@ Semua langkah dirunut ulang dan tidak ada yang patah. Yang diperiksa khusus:
 
 Dua penjelasan ditambahkan untuk Akibat 6. Pertama, algoritma tidak mengetahui $x^*$, tetapi $x^*$ boleh dipilih sebagai penutup-$T$ (Proposisi 1), sehingga idempoten yang muncul pada $x^*$ berasal dari nilai $x$, ujung bloknya, atau $0$. Jadi tingkat dapat dihitung dari $x$ saja. Kedua, isomorfisme blok ke blok baku dianggap dapat dihitung.
 
-## Teorema 7 dan 8: Penghapusan Berasio $2$ dan Penyuntingan Berasio $4$. Terbukti, menunggu telaah
+## Teorema 7 dan 8: Penghapusan Berasio $2$ dan Penyuntingan Berasio $4$. Terbukti, lolos telaah
 
 Bagian ini menjawab Q.1 dan memperkecil konstanta $6$ pada Akibat 3. Di sini $D=(V,A)$ digraf biasa ($h=1$).
 
@@ -232,7 +232,7 @@ Kasus lain hanya memuat satu kejadian, dan suku LP-nya paling sedikit separuh bi
 
 **(f) Penutup.** Setiap pasangan diputus tepat sekali, jadi jumlah suku LP yang dipakai paling besar nilai LP. Harapan biayanya paling besar $\rho$ kali LP dengan $\rho=2$ atau $4$. Pada setiap langkah ada pivot yang biayanya tidak melebihi $\rho$ kali suku LP yang diputusnya, jadi memilih pivot itu memberi versi deterministik. $\square$
 
-**Proposisi 9 (batas untuk penghapusan). Terbukti, menunggu telaah.**
+**Proposisi 9 (batas untuk penghapusan). Terbukti, lolos telaah.**
 
 1. *Transitivity Deletion APX-hard, bahkan bila setiap busur berpasangan dengan baliknya, graf dasarnya bebas segitiga, dan derajatnya terbatas.*
 2. *Celah integralitas LP penghapusan paling sedikit $\frac32$.*
@@ -241,11 +241,40 @@ Kasus lain hanya memuat satu kejadian, dan suku LP-nya paling sedikit separuh bi
 
 (2) Pada digraf berorientasi yang graf dasarnya bebas segitiga, $d=\frac12$ pada setiap busur layak, jadi LP paling besar $\frac m2$. Relasi transitif di dalamnya adalah potongan berarah, dan ada keluarga dengan potongan terbesar $\frac m4+cm^{4/5}$ (sumber nomor 14). Jadi $\mathrm{OPT}\ge\frac34m-o(m)$. $\square$
 
-**Akibat 10 (urutan parsial terdekat). Terbukti, menunggu telaah.** *Bila hasilnya harus antisimetris, tambahkan $d_{ij}+d_{ji}\ge1$. Kedua rasio tetap berlaku.* Kedua arah tidak mungkin sama-sama di bawah $\frac12$. Bila $xy$ menjadi $+$ pada pivot $p$ dengan $x\in I$ dan $y\in O$, secara induksi $y\notin I$, jadi $yx$ diputus $-$. Bila $x$ atau $y$ sendiri pivotnya dan $xy$ masuk, $yx$ tidak masuk.
+**Akibat 10 (urutan parsial terdekat). Terbukti, lolos telaah.** *Bila hasilnya harus antisimetris, tambahkan $d_{ij}+d_{ji}\ge1$. Kedua rasio tetap berlaku.* Kedua arah tidak mungkin sama-sama di bawah $\frac12$. Bila $xy$ menjadi $+$ pada pivot $p$ dengan $x\in I$ dan $y\in O$, secara induksi $y\notin I$, jadi $yx$ diputus $-$. Bila $x$ atau $y$ sendiri pivotnya dan $xy$ masuk, $yx$ tidak masuk.
 
 **Penilaian jujur.** Program linear, ambang $\frac12$, dan pembebanan per tripel berasal dari *cluster deletion* dan *correlation clustering*. Yang baru menurut artikel yang diperiksa: versi berarahnya, dan lema keputusan yang menggantikan pembuangan klaster. Bersama Teorema 8, Teorema 7 menjawab kedua bagian pertanyaan terbuka Weller dkk. (2012). Sifat APX-hard untuk kasus umum mungkin sudah dikenal; naskah harus memeriksanya.
 
 **Hambatan untuk Dugaan 2.** Untuk $T=\min$ berarah, algoritma yang sama dapat dijalankan pada semua tingkat dengan keputusan "$x_{jk}\ge s$". Pasangan $jk$ bernilai $v$ hanya memiliki suku LP pada tingkat $v$ dan $v+1$, dan masing-masing diputus sekali. Namun, ketika $jk$ diubah pada tingkat $v$, pasangan $ij$ dan $ik$ biasanya tidak memiliki suku LP pada tingkat itu. Pembebanan per tripel karena itu gagal, dan di sinilah faktor $\log$ masuk. Bukti Dugaan 2 memerlukan pembebanan lintas tingkat.
+
+### Telaah Sesi 2026-12-29 Pukul 05.32 WIB terhadap Teorema 7, 8, Proposisi 9, dan Akibat 10
+
+Semua langkah dirunut ulang dan tidak ada yang patah.
+
+- *Lema (a).* Berlaku setelah diperjelas: lihat keputusan $+$ **terakhir** di antara $ij$ dan $jk$. Pasangan yang satunya masuk segera sesudah keputusan itu, jadi butir 3 memaksa ujungnya ikut berada di $O$ atau $I$. Pasangan yang semula ditolak ambang tetapi kemudian menjadi $+$ juga tercakup.
+- *Klaim "ketiga pasangan belum diputus" pada (e).* Bila $ij$ sudah $+$ pada pivot $q$ dan $jk$ belum diputus, maka $k\in O(q)$, sehingga $ik$ sudah $+$ dan pola tidak aktif. Bila $ik$ sudah $-$ pada pivot $q$, salah satu dari $ij$ dan $jk$ ikut diputus $-$ pada pivot itu. Jadi klaimnya benar.
+- *Bobot $\alpha,\beta$.* Pemicu ganda bergantung pada keadaan, tetapi perbandingannya dilakukan per keadaan, jadi tidak ada masalah.
+- *Tabel penyuntingan.* Baris pertama: LP paling sedikit $\frac{\alpha+\beta}2$, jadi rasionya $3$, $\frac{10}3$, $4$. Baris ketiga: LP paling sedikit $\frac{\alpha+\beta}2$ dan biayanya $\beta+1$, jadi paling besar $3$. Sisanya cocok.
+- *Proposisi 9.* Siklus dua busur antara dua titik $H$ menyimpan $2$ busur, sedangkan menggantinya dengan sumber dan muara menyimpan paling sedikit $7$. Untuk butir 2, sifat pada sumber nomor 14 dapat diganti argumen acak: orientasi acak graf bebas segitiga yang potongan terbesarnya $\frac m2+o(m)$.
+- *Akibat 10.* Benar; $y\in O$ dan $x\notin O$ memutus $yx$ menjadi $-$.
+
+`telaah_lp_pivot.py` ditulis terpisah, dengan bilangan bulat dan tanpa solver: 25950 titik LP layak ($n=3,4,5$; hapus, sunting, dan parsial), semua urutan pivot. Tidak ada pelanggaran invarian, pertentangan, hasil tak transitif, atau rasio.
+
+**Pencarian ulang.** Tujuh pencarian dengan istilah baru (*closest partial order*, *poset editing*, *quasi-metric repair*, *entailment graph*, *minimal number of modified entries*) tidak menemukan pendahulu. Halaman yang dibuka: versi jurnal Weller dkk. (pertanyaan terbukanya terkonfirmasi, juga NP-lengkap pada derajat tiga), *Partial Optimality in the Preordering Problem* (tanpa rasio), [*Generalized Metric Repair on Graphs*](https://arxiv.org/pdf/1807.07619) (hanya simetris), [Garmendia dkk. (2009)](https://upcommons.upc.edu/server/api/core/bitstreams/2698b59e-df30-4105-baae-e5dba61bd6f2/content) (penutup, bukaan, dan hampiran min-transitif; tanpa ukuran banyak perubahan), dan [*Measuring and aggregating $\epsilon$-T-transitive fuzzy relations* (2026)](https://arxiv.org/pdf/2605.00045) (derajat pelanggaran). Yang gagal: tesis Weller (robots.txt tidak terbaca) dan survei *Fifty Years of Similarity Relations*.
+
+### Proposisi 11 (rasio LP-PIVOT untuk penyuntingan paling sedikit $3$). Terbukti, menunggu telaah
+
+*Untuk setiap $\epsilon>0$ ada digraf dan titik LP layak bernilai paling besar $(1+\epsilon)$ kali optimum LP sehingga LP-PIVOT, dengan urutan pivot apa pun, berbiaya paling sedikit $(3-\epsilon)\mathrm{OPT}$.*
+
+*Bukti.* Ambil digraf bipartit lengkap dua arah dengan bagian $X,Y$ berukuran $m$. Beri $d=\frac12-e$ antarbagian dan $d=1-2e$ di dalam bagian; ketaksamaan segitiga dipenuhi. Nilainya $m^2-2em^2+4em(m-1)$, yang menuju $m^2$ ketika $e\to0$.
+
+Pivot pertama $x\in X$ memiliki $I=O=Y$. Busur antara $x$ dan $Y$ dipertahankan. Semua $m(m-1)$ pasangan di dalam $Y$ ditambahkan. Untuk $x'\ne x$, semua busur antara $Y$ dan $x'$ dihapus, karena $xx'$ dan $x'x$ tidak masuk. Pasangan di dalam $X$ tetap tidak masuk, dan pivot berikutnya tidak menambah biaya. Biayanya $m(m-1)+2m(m-1)=3m(m-1)$.
+
+$\mathrm{OPT}\le m^2$, sebab menyimpan busur dari $X$ ke $Y$ saja sudah transitif. Optimum LP juga $m^2$. Untuk $x\ne x'$ dan $y$, ketaksamaan segitiga memberi $d_{xy}+d_{yx'}+(1-d_{xx'})\ge1$. Jumlahkan ketaksamaan itu atas semua $(x,x',y)$ dengan $x\ne x'$ dan semua $(y,y',x)$ dengan $y\ne y'$. Ruas kanannya $2m^2(m-1)$. Setiap busur antarbagian muncul $2(m-1)$ kali, dan setiap pasangan di dalam bagian muncul $m$ kali. Karena $m\le2(m-1)$ untuk $m\ge2$, ruas kiri paling besar $2(m-1)$ kali nilai LP. Jadi nilai LP paling sedikit $m^2$, dan $\mathrm{OPT}=m^2$. $\square$
+
+Pada contoh ini pivot pertama menanggung seluruh biaya, sedangkan suku LP yang tersisa dibayar oleh pivot berikutnya tanpa biaya. Hal yang sama terjadi pada salinan siklus tiga: biaya pivot pertama $4$ kali suku LP-nya, tetapi biaya totalnya hanya $\frac43$ kali LP. Jadi tetapan $4$ mungkin dapat diperkecil dengan pembebanan lintas pivot.
+
+`bipartit_tiga.py`: $m=2,3,5,8,12$ memberi biaya $6,18,60,168,396$, tepat $3m(m-1)$, dan $\mathrm{OPT}=m^2$ terperiksa sampai $m=5$. `salinan_besar.py` mencari pada digraf bersalinan tak hingga (2 sampai 5 kelas sama besar): penyuntingan paling besar $2.97$, menuju $3$ sesuai pembulatan kisi, dan penghapusan paling besar $2.00$. Pencarian pada 4 dan 5 kelas lemah, karena tidak menemukan kembali nilai $2.97$.
 
 ## Dugaan yang Tersisa
 
@@ -253,9 +282,9 @@ Kasus lain hanya memuat satu kejadian, dan suku LP-nya paling sedikit separuh bi
 
 **Dugaan 2 (berarah).** *Versi berarah untuk $T=\min$ memiliki rasio konstan yang tidak bergantung pada $h$.* Belum diuji. Cara Teorema 5 tidak langsung berlaku, karena $\{x\ge e_s\}$ pada versi berarah hanya prapeurutan dan tidak membagi titik ke dalam kelas.
 
-**Pertanyaan Q.1.** Terjawab oleh Teorema 7: *Transitivity Deletion* memiliki rasio $2$ (menunggu telaah).
+**Pertanyaan Q.1.** Terjawab oleh Teorema 7: *Transitivity Deletion* memiliki rasio $2$ (lolos telaah).
 
-**Pertanyaan Q.2.** Apakah rasio $4$ pada penyuntingan dapat diperkecil? Batas per tripelnya memang mendekati $4$, yaitu pada siklus $i\to j\to k\to i$ dengan $d$ mendekati $\frac12$ dan arah baliknya mendekati $1$. Namun, rasio terbesar yang teramati hanya $2$.
+**Pertanyaan Q.2.** Apakah rasio $4$ pada penyuntingan dapat diperkecil? Batas per tripelnya memang mendekati $4$, yaitu pada siklus $i\to j\to k\to i$ dengan $d$ mendekati $\frac12$ dan arah baliknya mendekati $1$. Rasio terbesar yang teramati semula hanya $2$, tetapi itu akibat ukuran kecil: Proposisi 11 memberi contoh dengan rasio menuju $3$. Jadi jawabannya untuk algoritma ini berada pada $[3,4]$.
 
 **Pertanyaan Q.3.** Apakah versi "hanya menurunkan nilai" untuk t-norm umum juga memiliki rasio yang hanya bergantung pada blok terbesar?
 
@@ -302,11 +331,11 @@ Celah LP terbesar yang teramati ialah $\frac43$. Ukuran digrafnya kecil, jadi uj
 
 ## Rencana
 
-1. Telaah Teorema 7, 8, Proposisi 9, dan Akibat 10 oleh sesi lain, terutama lema keputusan (a) dan pembagian bobot pada (e).
+1. ~~Telaah Teorema 7, 8, Proposisi 9, dan Akibat 10.~~ Selesai, 2026-12-29 pukul 05.32 WIB.
 2. Cari pendahulu untuk pemindahan dari ultrametrik ke jumlah ordinal, misalnya pada *hierarchical correlation clustering* dan ruang ultrametrik berlabel.
 3. Uji Dugaan 2 dengan mencari instance berarah untuk $\min$ yang celah program linearnya naik terhadap $h$.
 4. **Titik keputusan.** Bila Dugaan 2 gugur, hasil itu menjadi pemisahan antara versi simetris dan berarah. Bila bertahan, coba pembulatan program linear per tingkat.
-5. Kecilkan konstanta $4$ pada penyuntingan digraf (Q.2).
+5. Kecilkan konstanta $4$ pada penyuntingan digraf (Q.2) dengan pembebanan lintas pivot; batas bawahnya $3$ (Proposisi 11).
 6. Percobaan pada digraf nyata dan matriks kemiripan: PIVOT, PIVOT per blok, dan pencarian lokal, dibandingkan dengan penutup transitif, metode Garmendia dan Recasens, serta solusi eksak kecil.
 7. Jalan mundur: Teorema 7, 8, dan 2 (jawaban atas pertanyaan terbuka 2012), Proposisi 1, 4, dan 9, serta percobaan membentuk satu artikel tentang prapeurutan.
 
@@ -319,4 +348,4 @@ Celah LP terbesar yang teramati ialah $\frac43$. Ukuran digrafnya kecil, jadi uj
 
 ## Langkah Berikutnya
 
-Sesi penguji: gugurkan atau loloskan Teorema 7, 8, Proposisi 9, dan Akibat 10. Bila lolos, gagasan dapat dinilai untuk tahap Matang. Sesudah itu percobaan pada digraf nyata (langkah rencana 6) dan Dugaan 2.
+Telaah Proposisi 11, lalu coba menutup selang $[3,4]$ pada Q.2 lewat pembebanan lintas pivot atau ambang acak. Sesudah itu percobaan pada digraf nyata (langkah rencana 6) dan Dugaan 2.

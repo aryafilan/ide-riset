@@ -1,7 +1,7 @@
 # L-006: Siapa yang Dapat Dimenangkan dengan Menambah Alternatif Umpan pada TOPSIS
 
 - **Asal:** gagasan baru, berdekatan dengan PB-001 (kestabilan peringkat fuzzy TOPSIS) dan L-001 (ketahanan terhadap bobot).
-- **Tahap:** Tampil sebagai RS-0006. Teorema 1 sampai 4, 1', 6 sampai 9, 11, serta Proposisi 5 dan 10 lolos telaah. Teorema 12 (versi fuzzy) lolos telaah dan siap ditambahkan pada kurasi berikutnya. Proposisi 13, Teorema 14, dan Proposisi 15 lolos telaah dengan perbaikan kecil. Teorema 16, 17, dan Proposisi 18 lolos telaah. Teorema 17', 19, dan 20 lolos telaah; Teorema 20 siap menggantikan Teorema 19 pada RS-0006 saat kurasi berikutnya.
+- **Tahap:** Tampil sebagai RS-0006. Teorema 1 sampai 4, 1', 6 sampai 9, 11, serta Proposisi 5 dan 10 lolos telaah. Teorema 12 (versi fuzzy) lolos telaah dan siap ditambahkan pada kurasi berikutnya. Proposisi 13, Teorema 14, dan Proposisi 15 lolos telaah dengan perbaikan kecil. Teorema 16, 17, dan Proposisi 18 lolos telaah. Teorema 17', 19, dan 20 lolos telaah; Teorema 20 menggantikan Teorema 19 pada RS-0006 sejak kurasi 2026-12-29 pukul 05.32 WIB.
 - **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4); 2026-12-27 pukul 20.32 WIB (penguji Teorema 1', Proposisi 5, dan Teorema 4; penyusun Teorema 6 dan 7); 2026-12-27 pukul 23.32 WIB (penguji Teorema 6 dan 7; penyusun Teorema 8, 9, dan Proposisi 10); 2026-12-28 pukul 02.32 WIB (penguji Teorema 8, 9, dan Proposisi 10; penyusun Teorema 11 dan uji data terbit); 2026-12-28 pukul 05.32 WIB (penguji Teorema 11, kurasi, penyusun Teorema 12); 2026-12-28 pukul 08.32 WIB (penguji Teorema 12, penyusun Proposisi 13, Teorema 14, dan Proposisi 15); 2026-12-28 pukul 11.32 WIB (penguji Proposisi 13, Teorema 14, dan Proposisi 15; penyusun Teorema 16, 17, dan Proposisi 18); 2026-12-28 pukul 14.32 WIB (penguji Teorema 16, 17, dan Proposisi 18; penyusun Teorema 17' dan 19).
 
 ## Masalah
@@ -1007,7 +1007,7 @@ Kode terpisah dengan bilangan rasional (`telaah_setiap_rho.py`, `.txt`) memeriks
 ## Langkah Berikutnya
 
 1. ~~Telaah Teorema 20.~~ Lolos, 2026-12-28 pukul 20.32 WIB.
-2. Kurasi berikutnya: ganti Teorema 19 dengan Teorema 20 pada RS-0006 (butir 10, langkah rencana 4, dan pertanyaan terbuka tentang $\rho$).
+2. (Selesai, 2026-12-29.) Kurasi berikutnya: ganti Teorema 19 dengan Teorema 20 pada RS-0006 (butir 10, langkah rencana 4, dan pertanyaan terbuka tentang $\rho$).
 3. **Q.13:** dapatkah faktor $\ln\frac1\varepsilon$ pada pangkat Teorema 16 dihapus, seperti pada *Closest String*?
 4. **Q.11 (sisa):** versi eksak untuk $d$ tetap, mulai dari $d=1$.
 5. **Q.10 (sisa):** kompleksitas bila umpan harus kalah pada model Teorema 12.

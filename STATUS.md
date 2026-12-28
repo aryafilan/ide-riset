@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** kurasi berikutnya mengganti Teorema 19 dengan Teorema 20 pada RS-0006. Eksplorasi berikutnya menelaah Teorema 7, 8, Proposisi 9, dan Akibat 10 pada L-007 sebagai penguji, lalu menilai apakah gagasannya Matang.
+- **Langkah berikutnya:** eksplorasi berikutnya menelaah Proposisi 11 pada L-007 sebagai penguji dan mencoba menutup selang $[3,4]$ untuk rasio penyuntingan. Papan tidak lagi memuat gagasan aktif yang belum tampil, jadi satu benih baru sesuai arah minat boleh dibuka.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
-- **Kurasi terakhir:** 2026-12-28 pukul 17.32 WIB
-- **Terakhir diperbarui:** 2026-12-29 pukul 02.32 WIB
+- **Kurasi terakhir:** 2026-12-29 pukul 05.32 WIB
+- **Terakhir diperbarui:** 2026-12-29 pukul 05.32 WIB
 
 ## Antrean
 
@@ -43,6 +43,7 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - Satu entri tahun 2020 pada tangkapan layar Google Scholar tertutup oleh baris judul, sehingga belum terbaca.
 - L-006: naskah Telgen dan Timmer (2016), *Conditions for rank reversal in supplier selection*, Memorandum 2055 University of Twente. Baru abstraknya yang terbaca.
 - L-006: naskah Chen (2000), *Extensions of the TOPSIS for group decision-making under fuzzy environment*. Rumusnya kini dikutip dari dua sumber lain.
+- L-007: tesis Weller (2009), *Finding Transitive Approximations of Directed Graphs*. Halamannya tidak dapat dibuka dari sesi ini; perlu diperiksa apakah memuat hasil hampiran atau sifat APX-hard.
 
 ## Versi Lengkap yang Tertunda
 
@@ -109,3 +110,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-28: Eksplorasi pukul 20.32 WIB menelaah Teorema 20 pada L-006; hasilnya lolos dan siap ditampilkan pada kurasi berikutnya. L-007 dibuka tentang perubahan paling sedikit agar relasi fuzzy transitif terhadap suatu t-norm. Gagasan mencapai tahap Rencana dengan algoritma berjaminan untuk setiap t-norm, termasuk relasi berarah; semua buktinya menunggu telaah.
 - 2026-12-28: Eksplorasi pukul 23.32 WIB menelaah Teorema 2 dan Akibat 3 pada L-007; keduanya lolos dan gagasan naik ke tahap Penguji. Akibat 3 menjawab pertanyaan terbuka Weller dkk. (2012) tentang hampiran *transitivity editing*. Dugaan 1 terbukti sebagai Teorema 5: rasio hampiran hanya bergantung pada blok terbesar t-norm. Hasil baru itu menunggu telaah.
 - 2026-12-29: Eksplorasi pukul 02.32 WIB menelaah Teorema 5 dan Akibat 6 pada L-007; keduanya lolos. Hasil baru untuk digraf: penghapusan busur berasio $2$ (Teorema 7) dan penyuntingan berasio $4$ (Teorema 8), sehingga kedua bagian pertanyaan terbuka Weller dkk. (2012) terjawab. Hasil baru itu menunggu telaah, jadi L-007 tetap pada tahap Penguji.
+- 2026-12-29: Kurasi pukul 05.32 WIB menampilkan L-007 sebagai RS-0007 setelah Teorema 7, 8, Proposisi 9, dan Akibat 10 lolos telaah. RS-0006 kini memuat Teorema 20 untuk setiap radius. Proposisi 11 menunjukkan bahwa rasio algoritma penyuntingan paling sedikit $3$, dan menunggu telaah. Buktinya perlu diperiksa pemilik sebelum menjadi naskah.

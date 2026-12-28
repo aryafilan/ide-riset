@@ -90,7 +90,7 @@ Pada artikel yang diperiksa, karakterisasi alternatif yang dapat dimenangkan den
 10. *Peta sela.* Misalkan $p$ dapat menang dengan sela $\varepsilon$.
     - Untuk setiap $\varsigma\in(0,1)$ tetap, umpan dengan sela $(1-\varsigma)\varepsilon$ ditemukan dalam waktu $m^{O(\ln(1/\varepsilon)/\varepsilon^2)}\,\mathrm{poly}(n)$, untuk bobot dan letak kekaburan apa pun. Caranya: cacah kriteria yang berat, lalu bulatkan program linear pada kriteria yang ringan. Ini berlaku pada kedua model, juga untuk radius umpan.
     - Pada fuzzy TOPSIS baku, tidak ada algoritma berwaktu $f(1/\varepsilon)\,\mathrm{poly}(m,n)$ kecuali $\mathrm{FPT}=\mathrm W[1]$. Di bawah ETH, pangkat $o(1/\varepsilon)$ juga mustahil. Ini berlaku untuk domain umpan $[0,U]$ dengan $U>1$ rasional mana pun dan untuk $[0,\infty)$.
-    - Hal yang sama berlaku pada data tegas berbobot sama untuk radius $\rho=1$ dan $\rho=\frac14$. Bukti bagian ini memakai sertifikat komputer dengan aritmetika selang dan bilangan rasional, yang sudah diperiksa ulang dengan kode terpisah. Tetapan pada reduksinya sangat kecil, jadi hasil ini bersifat teoretis.
+    - Hal yang sama berlaku pada data tegas berbobot sama untuk setiap radius $\rho>0$ rasional yang tetap. Gagasan kuncinya: satu lawan memaku dua kelompok kriteria dasar pada nilai ujungnya, berapa pun skor $p$. Sesudah itu satu sertifikat aljabar memaksa setiap kriteria titik mendekati salah satu dari dua nilai. Tetapan pada reduksinya sangat kecil, jadi hasil ini bersifat teoretis.
 11. *Sedikit kriteria fuzzy.* Bila bilangan fuzzy hanya muncul pada $d$ kriteria dan bobotnya tegas, kemenangan bersela $\varepsilon$ ditemukan oleh $O(1/(\varsigma\varepsilon))^{d+1}$ program linear.
 
 **Yang hanya teruji secara komputasi.**
@@ -98,7 +98,7 @@ Pada artikel yang diperiksa, karakterisasi alternatif yang dapat dimenangkan den
 - Pada $1200000$ rentang acak tidak ada pemenang yang melanggar karakterisasi.
 - Reduksi butir 4 pada bobot sama diperiksa untuk semua graf dengan 2 sampai 4 titik. Semua 148 instance "ya" menang secara eksak, dan pada 92 instance "tidak" tidak ditemukan contoh penyangkal. Pencarian mendaki terpisah dengan salinan kriteria yang tidak seragam juga tidak menemukannya.
 - Reduksi pada butir 9 diperiksa pada graf kecil: 256 instance "ya" semuanya menang, dan pada 86 instance "tidak" pencarian lokal tidak menemukan contoh penyangkal.
-- Reduksi pada butir 10 diperiksa pada semua graf dengan 4 titik. Semua instance "ya" menang. Pada 18 instance "tidak" pencarian lokal tidak menemukan contoh penyangkal bila tetapan reduksinya cukup kecil. Bila tetapannya terlalu besar, nilai pecahan memang dapat menang, sesuai dengan syarat buktinya.
+- Reduksi pada butir 10 diperiksa pada semua graf dengan 4 titik, termasuk versi data tegas untuk $\rho=\frac14,1,4,9$. Semua instance "ya" menang. Pada 18 instance "tidak" pencarian lokal tidak menemukan contoh penyangkal bila tetapan reduksinya cukup kecil. Bila tetapannya terlalu besar, nilai pecahan memang dapat menang, sesuai dengan syarat buktinya.
 - Algoritma cabang dan batas memberi selang radius dengan celah median sekitar $0.1\%$ pada data acak. Celah terbesar yang teramati $33\%$, dan batas bawahnya masih numerik.
 
 **Radius pada data terbit.** Peringkat dihitung ulang dengan min-maks dan jarak Euclides, jadi dapat berbeda dari artikelnya. Angka matriks dibaca dari hasil ekstraksi halaman dan perlu dicocokkan dengan PDF.
@@ -117,7 +117,7 @@ Dua data pertama diambil dari [Shih, Shyur, dan Hu](https://ord.pwr.edu.pl/asset
 1. Baca naskah Telgen dan Timmer (2016). Titik keputusan: bila mereka sudah mengarakterisasi pemenang pada skor taklinear, naskah bertumpu pada kesukaran dan radius.
 2. Tulis ulang bukti dalam satu notasi. Mulai dari karakterisasi, lalu kesukaran pada $[0,\infty)$, lalu ketakterhampiran pada bobot sama.
 3. Tulis bagian fuzzy: dua program linear pada model pertama, kesukaran satu lawan fuzzy pada model baku, lalu peta sela. Cocokkan rumus baku dengan naskah asli Chen (2000). Titik keputusan: bila naskah terlalu panjang, bagian fuzzy menjadi artikel kedua.
-4. Perluas hasil butir 10 untuk data tegas ke setiap $\rho>0$. Calon jalannya satu lawan jangkar yang dekat dengan $p$ dan kelompok kriteria dasar yang cukup besar. Bila gagal, laporkan dua nilai $\rho$ yang sudah bersertifikat.
+4. Rapikan bukti butir 10 untuk data tegas dan perbesar tetapan reduksinya. Tetapan itu memburuk ketika $\rho\to0$ maupun $\rho\to\infty$, jadi nyatakan ketergantungannya pada $\rho$ secara eksplisit.
 5. Kaji banyak alternatif yang tetap. Coba pemrograman dinamis pada nilai $(N_i,M'_i)$ yang dibulatkan. Titik keputusan: bila tidak ada skema hampiran, laporkan algoritma cabang dan batas saja.
 6. Ganti batas bawah numerik dengan sertifikat rasional. Bandingkan dengan solver taklinear global, lalu hitung radius pada kumpulan matriks terbit yang lebih besar.
 7. Susun naskah beserta anjuran pencegahan dan kode pengujinya.
@@ -144,7 +144,6 @@ Pada tender dengan skor relatif, penawaran pengiring dapat mengubah pemenang tan
 
 - Bagaimana karakterisasinya pada normalisasi vektor, ketika umpan mengubah norma kolom?
 - Apakah masalahnya memiliki skema hampiran bila banyak alternatif tetap?
-- Apakah hasil kesukaran terhadap $1/\varepsilon$ pada data tegas berlaku untuk setiap $\rho>0$?
 - Dapatkah faktor $\ln(1/\varepsilon)$ pada pangkat algoritma peta sela dihapus?
 - Pada model pertama, seberapa sukar masalahnya bila data fuzzy dan umpan harus kalah?
 - Seberapa sukar memutuskan apakah suatu peringkat penuh dapat dicapai dengan umpan?
@@ -153,3 +152,4 @@ Pada tender dengan skor relatif, penawaran pengiring dapat mengubah pemenang tan
 
 - 2026-12-28: Ide dicatat setelah bukti utama ditelaah ulang dan pencarian literatur diulang.
 - 2026-12-28: Versi fuzzy, peta sela, dan syarat umpan yang harus kalah ditambahkan setelah ditelaah ulang.
+- 2026-12-29: Batas bawah peta sela pada data tegas diperluas ke setiap radius tetap, dengan bukti tanpa bantuan komputer.
