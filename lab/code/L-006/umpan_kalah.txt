@@ -1,0 +1,1 @@
+dapat dimenangkan 5014 | hanya dengan umpan yang mengungguli p 352 | contoh ([[1, 4, 10], [5, 5, 8]], 0, 0.04611371719465293)

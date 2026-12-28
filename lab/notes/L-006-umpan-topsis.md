@@ -1,8 +1,8 @@
 # L-006: Siapa yang Dapat Dimenangkan dengan Menambah Alternatif Umpan pada TOPSIS
 
 - **Asal:** gagasan baru, berdekatan dengan PB-001 (kestabilan peringkat fuzzy TOPSIS) dan L-001 (ketahanan terhadap bobot).
-- **Tahap:** Tampil sebagai RS-0006. Teorema 1 sampai 4, 1', 6 sampai 9, 11, serta Proposisi 5 dan 10 lolos telaah. Teorema 12 (versi fuzzy) **menunggu telaah sesi lain**, jadi belum boleh ditampilkan.
-- **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4); 2026-12-27 pukul 20.32 WIB (penguji Teorema 1', Proposisi 5, dan Teorema 4; penyusun Teorema 6 dan 7); 2026-12-27 pukul 23.32 WIB (penguji Teorema 6 dan 7; penyusun Teorema 8, 9, dan Proposisi 10); 2026-12-28 pukul 02.32 WIB (penguji Teorema 8, 9, dan Proposisi 10; penyusun Teorema 11 dan uji data terbit); 2026-12-28 pukul 05.32 WIB (penguji Teorema 11, kurasi, penyusun Teorema 12).
+- **Tahap:** Tampil sebagai RS-0006. Teorema 1 sampai 4, 1', 6 sampai 9, 11, serta Proposisi 5 dan 10 lolos telaah. Teorema 12 (versi fuzzy) lolos telaah dan siap ditambahkan pada kurasi berikutnya. Proposisi 13, Teorema 14, dan Proposisi 15 **menunggu telaah sesi lain**, jadi belum boleh ditampilkan.
+- **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4); 2026-12-27 pukul 20.32 WIB (penguji Teorema 1', Proposisi 5, dan Teorema 4; penyusun Teorema 6 dan 7); 2026-12-27 pukul 23.32 WIB (penguji Teorema 6 dan 7; penyusun Teorema 8, 9, dan Proposisi 10); 2026-12-28 pukul 02.32 WIB (penguji Teorema 8, 9, dan Proposisi 10; penyusun Teorema 11 dan uji data terbit); 2026-12-28 pukul 05.32 WIB (penguji Teorema 11, kurasi, penyusun Teorema 12); 2026-12-28 pukul 08.32 WIB (penguji Teorema 12, penyusun Proposisi 13, Teorema 14, dan Proposisi 15).
 
 ## Masalah
 
@@ -536,7 +536,7 @@ Semua langkah dihitung ulang dengan tangan.
 
 Tetap tertutup: naskah Telgen dan Timmer (halaman CORE gagal lagi), satu pracetak tentang TOPSIS yang konsisten (aturan aksesnya tidak terbaca), dan satu tinjauan teori TOPSIS (halaman gagal). Risiko pertama disebut pada RS-0006.
 
-### Teorema 12 (versi fuzzy, menjawab Q.5). Terbukti, menunggu telaah
+### Teorema 12 (versi fuzzy, menjawab Q.5). Terbukti, lolos telaah
 
 Setiap penilaian ialah vektor $r$ koordinat, $x_{ij}=(x_{ij1},\dots,x_{ijr})$. Untuk bilangan segitiga $r=3$; untuk trapesium $r=4$. Semua koordinat pada kriteria $j$ memakai rentang bersama $[l_j,u_j]$, dan jarak kuadratnya ialah jumlah atas koordinat dan kriteria. Bobotnya tegas. Tulis $M_j,m_j$ untuk nilai terbesar dan terkecil atas semua alternatif dan koordinat, $R_j=M_j-m_j$, serta
 $$T_{ij}=\sum_c(M_j-x_{ijc}),\qquad Q_{ij}=\sum_c(M_j-x_{ijc})^2.$$
@@ -576,11 +576,109 @@ dan nilainya $0$ di $p$ serta negatif di alternatif lain. Bila $c\ge1$, diperole
 
 - Dugaan pada sesi lalu bahwa satu $\alpha_j$ harus dipakai bersama tiga koordinat ternyata bukan halangan, melainkan bentuk yang salah. Kerucut yang tepat memakai jumlah $T$ dan jumlah kuadrat $Q$, dan ada dua kerucut.
 
+## Telaah Keenam dan Fuzzy TOPSIS Baku (2026-12-28 pukul 08.32 WIB)
+
+### Teorema 12 (lolos)
+
+- *Penguraian.* Dengan $y=M_j-x$, setiap koordinat memberi $(D-y)^2-c(y+d)^2=\text{konstanta}-2(D+cd)y+(1-c)y^2$. Tanda dan jumlah atas koordinatnya benar.
+- *Perlu, $c<1$.* $b_j=2\omega_j(D_j+cd_j)\ge2R_j\omega_j\ge2R_ja_j$ benar karena $D_j\ge R_j$ dan $0\le c<1$.
+- *Perturbasi (ii).* Menambah $\epsilon$ pada $a_j$ dan $2R_j\epsilon$ pada $b_j$ mempertahankan $b_j\ge2R_ja_j$, sehingga $l_j=M_j-\frac{b_j}{2a_j}\le m_j$. Keunggulan tegas bertahan karena alternatifnya berhingga.
+- *Kasus batas.* Bila $M'_p=0$, maka $T_p=0$ dan setiap lawan yang kalah tegas memiliki $T_{ij}>0$ pada suatu $j$. Benar.
+- *$r=1$.* Fungsi (ii) cekung dan tidak turun terhadap $y$, jadi garis singgung di $p$ memberi (i) dengan $a=0$. Benar. Contoh $(5,5,5)$ melawan $(0,5,10)$ dihitung ulang: pada $[-1,10]$ nisbahnya $\frac{108}{75}>\frac{158}{125}$.
+- *Penjelasan.* Kalimat "satu umpan $(l,l,u)$ cukup" berlaku untuk $r\ge2$. Untuk $r=1$ dengan atap naik diperlukan dua umpan.
+
+### Proposisi 13 (umpan yang harus kalah, menjawab sebagian Q.10). Terbukti, menunggu telaah
+
+Pakai model Teorema 12 dengan $W=\sum_jw_j^2$ dan misalkan $p$ menang pada rentang $(l,u)$ dengan nisbah $c=N_p/M'_p$. *Kemenangan itu dapat diwujudkan oleh umpan yang semuanya kalah dari $p$ tepat bila*
+$$c>\frac{w_j^2}{rW-w_j^2}\quad\text{untuk setiap }j\text{ dengan }u_j>M_j.$$
+
+*Bukti.* Umpan yang mencapai $u_j$ memiliki $N\ge w_j^2$, dan karena satu koordinatnya tepat di $u_j$, $M'\le rW-w_j^2$. Jadi nisbahnya paling sedikit ruas kanan. Kesamaan tercapai oleh umpan yang bernilai $u_j$ pada satu koordinat (koordinat terbesar) dan $l$ pada semua koordinat lain. Satu umpan seperti itu untuk setiap $j$ dengan atap naik, ditambah satu umpan bernilai $l$, mewujudkan $(l,u)$. $\square$
+
+*Akibat.*
+
+- **Larangan umpan unggul sungguh membatasi versi fuzzy.** Satu kriteria, $p=(1,4,10)$ dan $p'=(5,5,8)$. Di sini $M=10$, $R=9$, $(T,Q)=(15,117)$ untuk $p$ dan $(12,54)$ untuk $p'$. Bentuk (i) gagal, sedangkan (ii) menuntut $18a\le b<21a$, jadi $p$ dapat dimenangkan. Kemenangan menuntut $2\frac{D+cd}{1-c}<21$ dengan $D\ge9$, sehingga $c(d+10.5)<1.5$ dan $c<\frac17$. Umpan yang kalah menuntut $c>\frac12$. Jadi $p$ hanya menang bila umpannya mengungguli $p$.
+- **Bobot kembali berpengaruh** lewat ambang $\frac{w_j^2}{rW-w_j^2}$. Untuk bobot sama ambangnya $\frac1{rn-1}$, jadi halangan ini melemah bila kriterianya banyak.
+- Pada TOPSIS tegas halangan ini tidak pernah aktif, karena umpannya tidak perlu menaikkan atap (Teorema 1').
+
+Yang belum terjawab: kompleksitas memutuskan adanya $(l,u)$ yang memenuhi ambang itu.
+
+### Teorema 14 (fuzzy TOPSIS baku: satu lawan fuzzy sudah membuatnya sukar). Terbukti, menunggu telaah
+
+**Model.** Versi baku Chen untuk kriteria manfaat, dengan bobot tegas $1$. Bilangan segitiga tak negatif dibagi dengan $u_j$, yaitu nilai terbesar pada kriteria $j$. Titik idealnya $(1,1,1)$ dan $(0,0,0)$. Dengan $\|x\|=\sqrt{\frac13(x_1^2+x_2^2+x_3^2)}$ dan $s_j=1/u_j$,
+$$N_i=\sum_j\|s_jx_{ij}\|,\qquad M_i=\sum_j\|\mathbf 1-s_jx_{ij}\|,\qquad CC_i=\frac{N_i}{N_i+M_i}.$$
+Data asli diskalakan sehingga $M_j=1$. Umpan bernilai pada $[0,U]$ dengan $U\ge2$ atau $U=\infty$, jadi $s_j\in[\frac1U,1]$ bebas.
+
+*Bila semua alternatif tegas, keputusannya program linear. Bila tepat satu lawan memuat bilangan fuzzy dan semua alternatif lain (termasuk $p$) tegas, keputusannya NP-hard kuat. Ini berlaku pula bila semua umpan harus kalah.*
+
+**Bukti.**
+
+*Kasus tegas.* $N_i+M_i=n$, jadi $p$ mengungguli $i$ tepat bila $\sum_js_j(x_{pj}-x_{ij})>0$, yaitu linear dan homogen terhadap $s$.
+
+*Lawan fuzzy.* Misalkan $n'$ banyak kriteria, $p$ tegas, dan $E_i(s)=N_i+M_i-n'=\sum_je_{ij}(s_j)$. Setiap $e_{ij}(s)=\|sx\|+\|\mathbf 1-sx\|-1$ cembung, tak negatif, dan $e_{ij}(0)=0$; nilainya nol bila $x$ tegas dan $sx\le1$. Maka $p$ mengungguli $i$ tepat bila
+$$N_p(s)\,E_i(s)>n'\,(N_i(s)-N_p(s)).\tag{2}$$
+Fungsi cembung harus **cukup besar**, jadi $s$ terdorong ke titik ujung. Inilah sumber kesukarannya.
+
+*Konstruksi.* Reduksi dari himpunan bebas berukuran $k\ge1$ pada graf $G$ dengan $n\ge5$ titik. Ada satu kriteria dasar $0$ dan satu kriteria untuk setiap titik, jadi $n'=n+1$. Tulis $S=\frac{n+k}2$, $A=\frac12$, $g=\frac1{10}$, $\eta=\frac1{1000}$, $\eta'=\frac1{1000n'}$, dan
+$$e(s)=\tfrac s{\sqrt3}+\sqrt{1-\tfrac{2s}3+\tfrac{s^2}3}-1,\qquad E^*=n\,e(\tfrac12)+k\,(e(1)-e(\tfrac12)).$$
+- $p$ bernilai $A$ pada kriteria dasar dan $x$ pada semua kriteria titik.
+- $F$, satu-satunya yang fuzzy, bernilai $A$ pada kriteria dasar dan $(0,0,1)$ pada semua kriteria titik.
+- $x$ rasional dipilih sehingga $\Psi^*=(A+xS)E^*-n'(\frac1{\sqrt3}-x)S\in[\eta,2\eta]$. Turunan $\Psi^*$ terhadap $x$ ialah $S(E^*+n')=O(n^2)$, jadi penyebut polinomial cukup. Diperoleh $0.3<x<0.55$.
+- Lawan tegas menghasilkan kendala linear homogen berikut, dengan $t_v=s_v/s_0$: $\ t_v>\frac12-\eta'$ dan $t_v<1+\eta'$ untuk setiap $v$; $\ t_a+t_b<\frac32+\eta'$ untuk setiap sisi $ab$; $\ |\sum_vt_v-S|<\eta'$. Contohnya, kendala sisi berasal dari lawan bernilai $A-g(\frac32+\eta')$ pada kriteria dasar, $x+g$ pada $a$ dan $b$, serta $x$ pada titik lain.
+- Satu lawan bernilai $1$ pada kriteria dasar dan $0$ pada kriteria titik, supaya $M_0=1$. $F$ sudah memberi $M_v=1$.
+
+*Ya ke ya.* Dari himpunan bebas $I$ dengan $|I|=k$, ambil $s_0=1$, $s_v=1$ pada $I$, dan $s_v=\frac12$ di luarnya. Semua kendala linear dipenuhi dengan sela. Lawan terakhir memiliki $N=1<A+xS$. Pada (2) selisih kedua ruas tepat $\Psi^*\ge\eta$.
+
+*Menang ke ya.* Kendala linear berlaku untuk $t$. Karena $e$ cembung dan $e(0)=0$, berlaku $e(s_0t)\le s_0e(t)\le e(t)$. Sesudah dibagi $s_0$, syarat (2) untuk $F$ mengakibatkan
+$$\Psi(t)=\big(A+x\textstyle\sum t_v\big)\sum_ve(t_v)-n'\big(\tfrac1{\sqrt3}-x\big)\sum_vt_v>0,$$
+jadi mengecilkan $s_0$ tidak menolong. Misalkan $\ell$ tali busur $e$ dari $\frac12$ ke $1$. Pada $[\frac12,1]$ berlaku $e''=\frac{2/9}{h^3}\in[0.34,0.41]$ dengan $h=\sqrt{1-\frac{2s}3+\frac{s^2}3}$, jadi $\ell(t)-e(t)\ge0.17(t-\frac12)(1-t)$. Di luar selang itu, sejauh paling banyak $\eta'$, $e-\ell\le0.12\eta'$. Karena $\sum\ell(t_v)=E^*+2(\sum t_v-S)(e(1)-e(\frac12))$ dan $|\sum t_v-S|<\eta'$,
+$$0<\Psi(t)\le2\eta+n'\eta'+0.1\,n'^2\eta'-0.17\,(A+x\textstyle\sum t_v)\displaystyle\sum_v(t_v-\tfrac12)^+(1-t_v)^+.$$
+Dengan $A+x\sum t_v\ge0.15n'$, jumlah terakhir paling besar $\frac{0.003+0.0001n'}{0.17\cdot0.15\,n'}<0.024$. Karena $(t-\frac12)(1-t)$ paling sedikit seperempat jarak $t$ ke $\{\frac12,1\}$, jumlah jarak itu di bawah $0.1$. Bulatkan $t$ dan misalkan $\hat k$ banyak titik yang menjadi $1$. Maka $\frac12|\hat k-k|<0.1+\eta'$, jadi $\hat k=k$. Bila kedua ujung sisi $ab$ menjadi $1$, maka $t_a+t_b>1.9>\frac32+\eta'$, pertentangan. Jadi titik-titik itu himpunan bebas berukuran $k$.
+
+*Umpan kalah.* Untuk setiap $j$ pakai umpan tegas bernilai $u_j$ pada kriteria $j$ dan $0$ pada kriteria lain. Setelah dinormalkan $CC=\frac1{n'}$, sedangkan $CC_p=\frac{A+x\sum s_v}{n'}>\frac1{n'}$ pada solusi "ya". $\square$
+
+**Arti.**
+
+- *Kekaburan, bukan banyaknya kriteria atau bobot, yang membawa kesukaran.* Pada data tegas masalahnya program linear. Satu alternatif lawan yang fuzzy sudah cukup membuatnya sukar.
+- *Model baku tercakup.* Teorema 12 memakai jumlah kuadrat dan min-maks; Teorema 14 memakai rumus Chen seperti yang dikutip pada dua sumber di bawah. Bobot fuzzy umum memuat bobot $1$ sebagai kasus khusus, jadi kesukarannya ikut berlaku.
+- *Sela.* Pada instance "ya" selanya paling sedikit satu per polinomial. Jadi membedakan "menang dengan sela $\varepsilon$" dari "tidak dapat menang" tidak dapat dilakukan dalam waktu polinomial terhadap ukuran data dan $\frac1\varepsilon$, kecuali P = NP.
+
+### Proposisi 15 (kekaburan pada $p$ sendiri tidak berbahaya). Terbukti, menunggu telaah
+
+*Pada model Teorema 14 dengan bobot tegas, misalkan semua lawan tegas dan $p$ boleh fuzzy. Untuk setiap $\varepsilon>0$, $O(1/\varepsilon)$ program kerucut orde dua membedakan "$p$ dapat menang dengan sela $CC$ paling sedikit $\varepsilon$" dari "$p$ tidak dapat menang".*
+
+*Bukti.* $p$ menang tepat bila ada $\theta$ dengan $N_i(s)<\theta n'$ untuk semua $i\ne p$ dan $N_p(s)\ge\theta\,(n'+E_p(s))$. Untuk $\theta$ tetap, syarat pertama linear, sedangkan yang kedua cembung karena $N_p$ linear dan $E_p$ cembung. Bila selanya paling sedikit $\varepsilon$, selang $\theta$ yang sah memiliki panjang paling sedikit $\varepsilon$, jadi kisi berjarak $\frac\varepsilon2$ mengenai bagian dalamnya. $\square$
+
+Bersama Teorema 14, letak kekaburan menentukan kesukaran: pada $p$ mudah, pada satu lawan sukar.
+
+### Uji
+
+| Kode | Yang diperiksa | Hasil |
+| --- | --- | --- |
+| `chen_sukar.py` (`.txt`) | reduksi Teorema 14 pada semua graf 5 titik dan sebagian graf 6 titik; skor dihitung dari definisi, 40 angka | 256 instance "ya" semuanya menang (sela terkecil $3.4\cdot10^{-7}$); 86 instance "tidak" dengan $k=\alpha(G)+1$, sela terbaik pencarian lokal $-2.7\cdot10^{-4}$ |
+| `umpan_kalah.py` (`.txt`) | model Teorema 12, satu kriteria, kisi rentang | 5014 alternatif dapat dimenangkan; pada kisi itu 352 di antaranya hanya dengan umpan yang mengungguli $p$ |
+| `chen_mudah.py` (`.txt`) | Proposisi 15, 60 data acak, 99 nilai $\theta$ | tidak kalah dari pencarian acak lebih dari $1.1\cdot10^{-4}$ |
+
+Uji instance "tidak" memakai pencarian lokal, jadi bukan bukti. Angka 352 bergantung pada kisi; hanya contoh $(1,4,10)$ yang dibuktikan.
+
+### Literatur
+
+- [*A Simplified Description of Fuzzy TOPSIS* (arXiv 1205.5098)](https://arxiv.org/pdf/1205.5098): normalisasi nilai terbesar, jarak titik, dan jarak yang dijumlahkan atas kriteria. Titik idealnya diambil dari data, jadi berbeda dari Teorema 14. Tidak membahas pembalikan peringkat.
+- [Perbandingan fuzzy TOPSIS, repositori Nottingham](https://nottingham-repository.worktribe.com/index.php/OutputFile/763550): memuat rumus Chen dengan titik ideal $(1,1,1)$ dan $(0,0,0)$, sama dengan model Teorema 14. Tanpa pembalikan peringkat maupun kompleksitas.
+- [Dong dkk., *Strategic weight manipulation in multiple attribute decision making*](https://core.ac.uk/download/228196676.pdf): bobot yang dimanipulasi dan alternatifnya tetap; memakai program linear 0-1 campuran. Artikel ini sebelumnya tertutup dan kini terbaca. Bukan pendahulu, tetapi wajib dirujuk sebagai pembanding.
+- [Luukka (2011)](https://core.ac.uk/download/194604103.pdf): ukuran kemiripan pada fuzzy TOPSIS, tanpa penambahan alternatif.
+
+Lima pencarian dengan istilah *rank reversal*, *dummy alternatives*, *decoy*, dan *irrelevant alternatives* tidak memunculkan pendahulu untuk Teorema 12 atau 14. Naskah asli Chen (2000) belum dibuka; rumusnya dikutip dari dua sumber di atas.
+
+### Hal yang gagal
+
+- Rancangan awal menaruh selisih $F$ pada kriteria dasar. Selisih yang diperlukan berorde $n$, padahal nilainya terbatas pada $[0,1]$. Menyebarkannya ke kriteria titik lewat $x<\frac1{\sqrt3}$ mengatasinya.
+- Mengunci $s_0=1$ dengan jangkar seperti pada Teorema 4 ternyata tidak perlu, karena kecembungan $e$ sudah membuat $s_0=1$ pilihan terbaik.
+
 ## Langkah Berikutnya
 
-1. Sesi lain: telaah Teorema 12, terutama arah "perlu" untuk $c<1$ dan perturbasi pada (ii). Bila lolos, tambahkan ke RS-0006 pada kurasi berikutnya dan beri bidang fuzzy.
-2. **Q.10:** versi fuzzy dengan umpan yang harus tetap kalah dari $p$. Perluas pula ke jarak yang dijumlahkan per kriteria.
-3. **Q.7:** radius bila umpan juga boleh menaikkan nilai terbesar secara terbatas. Menurut Teorema 12, versi fuzzy memerlukannya.
-4. **Q.9:** apakah versi bersela tetap sukar untuk sela berorde $\frac1n$ pada bobot sama?
-5. Q.1: skema hampiran untuk $m$ tetap.
-6. Baca Telgen dan Timmer (2016) bila naskahnya tersedia.
+1. Sesi lain: telaah Teorema 14, terutama penyusutan $s_0$, konstanta pada "menang ke ya", dan selang $x$. Telaah pula Proposisi 13 dan 15.
+2. Kurasi berikutnya: tambahkan Teorema 12 ke RS-0006. Bila langkah 1 lolos, tambahkan Teorema 14 dan Proposisi 15, lalu beri bidang fuzzy.
+3. **Q.11:** pada model Teorema 14, apakah masalahnya mudah bila banyak kriteria yang fuzzy pada lawan dibatasi tetapan $d$? Untuk $\theta$ tetap, hanya $d$ peubah yang membawa kendala cembung terbalik.
+4. **Q.10 (sisa):** kompleksitas bila umpan harus kalah pada model Teorema 12.
+5. **Q.7:** radius bila umpan juga boleh menaikkan nilai terbesar secara terbatas.
+6. **Q.9** dan Q.1 seperti semula. Baca Telgen dan Timmer (2016) serta Chen (2000) bila naskahnya tersedia.

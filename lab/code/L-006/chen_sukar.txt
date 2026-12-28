@@ -1,0 +1,1 @@
+ya 256 sela terkecil 3.4014e-7 | tidak 86 sela terbaik -2.732e-04 | pelanggaran 0

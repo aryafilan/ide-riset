@@ -1,0 +1,1 @@
+data 60 | sela acak > 0.01 tetapi kisi gagal: 0 | (acak - kisi) terbesar 0.00011

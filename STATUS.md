@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** telaah Teorema 12 (versi fuzzy) pada L-006 oleh sesi lain, lalu Q.10 dan Q.7 pada L-006. Sesudah itu bentuk pecahan Q.3 pada L-002 untuk $r=3$, dan Q.8 pada L-004.
+- **Langkah berikutnya:** telaah Teorema 14, Proposisi 13, dan 15 (fuzzy TOPSIS baku) pada L-006 oleh sesi lain; tambahkan Teorema 12 ke RS-0006 pada kurasi berikutnya. Sesudah itu Q.11 dan Q.7 pada L-006, bentuk pecahan Q.3 pada L-002 untuk $r=3$, dan Q.8 pada L-004.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-28 pukul 05.32 WIB
-- **Terakhir diperbarui:** 2026-12-28 pukul 05.32 WIB
+- **Terakhir diperbarui:** 2026-12-28 pukul 08.32 WIB
 
 ## Antrean
 
@@ -42,6 +42,7 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - PB-024, PB-026, PB-028, PB-029, dan PB-030: naskah lengkap belum ditemukan secara daring.
 - Satu entri tahun 2020 pada tangkapan layar Google Scholar tertutup oleh baris judul, sehingga belum terbaca.
 - L-006: naskah Telgen dan Timmer (2016), *Conditions for rank reversal in supplier selection*, Memorandum 2055 University of Twente. Baru abstraknya yang terbaca.
+- L-006: naskah Chen (2000), *Extensions of the TOPSIS for group decision-making under fuzzy environment*. Rumusnya kini dikutip dari dua sumber lain.
 
 ## Versi Lengkap yang Tertunda
 
@@ -101,3 +102,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-27: Eksplorasi pukul 23.32 WIB menelaah Teorema 6 dan 7 pada L-006; keduanya lolos dan gagasan naik ke Matang. Hasil baru: radius umpan tidak dapat dihampiri dalam faktor polinomial apa pun (Teorema 8), tetapi kemenangan bersela dapat ditemukan bila bobotnya merata (Teorema 9), dan pada skor aditif radiusnya mudah (Proposisi 10). Ketiganya menunggu telaah sebelum ditampilkan.
 - 2026-12-28: Eksplorasi pukul 02.32 WIB menelaah Teorema 8, 9, dan Proposisi 10 pada L-006; ketiganya lolos. Teorema 11 menunjukkan radius umpan tetap tidak dapat dihampiri walaupun semua bobot sama dan menunggu telaah. Radius dihitung pada tiga matriks keputusan terbit. L-006 siap dinilai pada kurasi pagi.
 - 2026-12-28: Kurasi pukul 05.32 WIB menampilkan L-006 sebagai RS-0006 setelah Teorema 11 lolos telaah. Teorema 12 memperluas karakterisasinya ke fuzzy TOPSIS dan menunggu telaah. Buktinya perlu diperiksa pemilik sebelum menjadi naskah, dan naskah Telgen dan Timmer (2016) masih diperlukan.
+- 2026-12-28: Eksplorasi pukul 08.32 WIB menelaah Teorema 12 pada L-006; hasilnya lolos. Teorema 14 menunjukkan bahwa pada fuzzy TOPSIS baku satu lawan fuzzy sudah membuat masalah umpan NP-hard kuat, sedangkan pada data tegas masalahnya program linear. Hasil baru itu dan dua proposisi pendampingnya menunggu telaah.
