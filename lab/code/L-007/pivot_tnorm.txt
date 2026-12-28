@@ -1,0 +1,26 @@
+n=4 h=1 simetris t-norm=1 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.5000 (batas 0.5833) | maks E[biaya]/OPT=1.5000
+  R=1110 1111 1110 0101 
+n=4 h=1 berarah t-norm=1 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.5000 (batas 0.5833) | maks E[biaya]/OPT=2.0000
+  R=1010 0110 0011 0111 
+n=4 h=2 simetris t-norm=2 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.5833 (batas 0.5833) | maks E[biaya]/OPT=1.7500
+  R=2010 0222 1220 0202 
+n=4 h=2 berarah t-norm=2 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.5833 (batas 0.5833) | maks E[biaya]/OPT=2.5000
+  R=2020 2200 1122 1102 
+n=4 h=3 simetris t-norm=6 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.5833 (batas 0.5833) | maks E[biaya]/OPT=1.7500
+  R=3323 3310 2132 3023 
+n=4 h=3 berarah t-norm=6 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.5833 (batas 0.5833) | maks E[biaya]/OPT=2.9167
+  R=3333 2301 0333 0103 
+n=4 h=4 simetris t-norm=22 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.5833 (batas 0.5833) | maks E[biaya]/OPT=1.7500
+  R=4244 2420 4240 4004 
+n=4 h=4 berarah t-norm=22 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.5833 (batas 0.5833) | maks E[biaya]/OPT=2.7500
+  R=4400 3434 1040 3024 
+n=5 h=3 simetris t-norm=6 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.7833 (batas 0.7833) | maks E[biaya]/OPT=2.3500
+  R=31200 13211 22330 01333 01033 
+n=4 h=1 berarah t-norm=1 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.5000 (batas 0.5833) | maks E[biaya]/OPT=2.5000
+  R=1001 1110 1110 1111 
+n=5 h=1 simetris t-norm=1 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.6000 (batas 0.7833) | maks E[biaya]/OPT=1.8000
+  R=10101 01111 11100 01011 11011 
+n=5 h=2 simetris t-norm=2 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.7333 (batas 0.7833) | maks E[biaya]/OPT=2.2000
+  R=21012 12010 00202 11020 20202 
+n=4 h=2 berarah t-norm=2 | pelanggaran baru,balik,f,rasio,selang,hasil = 0 0 0 0 0 0 | maks E[ubah busur]=0.5833 (batas 0.5833) | maks E[biaya]/OPT=2.9167
+  R=2210 2222 1020 2022 

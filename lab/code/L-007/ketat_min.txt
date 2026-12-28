@@ -1,0 +1,6 @@
+h=1 n=3 rerata biaya/OPT = 1.00 +- 0.00 | batas 3*min(h,H_n-1.5) = 1.00
+h=2 n=6 rerata biaya/OPT = 2.50 +- 0.02 | batas 3*min(h,H_n-1.5) = 2.85
+h=3 n=15 rerata biaya/OPT = 4.28 +- 0.07 | batas 3*min(h,H_n-1.5) = 5.45
+h=4 n=42 rerata biaya/OPT = 6.14 +- 0.15 | batas 3*min(h,H_n-1.5) = 8.48
+h=5 n=123 rerata biaya/OPT = 7.89 +- 0.28 | batas 3*min(h,H_n-1.5) = 11.68
+h=6 n=366 rerata biaya/OPT = 10.73 +- 1.42 | batas 3*min(h,H_n-1.5) = 14.94

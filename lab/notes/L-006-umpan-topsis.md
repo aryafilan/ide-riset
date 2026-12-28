@@ -1,7 +1,7 @@
 # L-006: Siapa yang Dapat Dimenangkan dengan Menambah Alternatif Umpan pada TOPSIS
 
 - **Asal:** gagasan baru, berdekatan dengan PB-001 (kestabilan peringkat fuzzy TOPSIS) dan L-001 (ketahanan terhadap bobot).
-- **Tahap:** Tampil sebagai RS-0006. Teorema 1 sampai 4, 1', 6 sampai 9, 11, serta Proposisi 5 dan 10 lolos telaah. Teorema 12 (versi fuzzy) lolos telaah dan siap ditambahkan pada kurasi berikutnya. Proposisi 13, Teorema 14, dan Proposisi 15 lolos telaah dengan perbaikan kecil. Teorema 16, 17, dan Proposisi 18 lolos telaah. Teorema 17' dan 19 **menunggu telaah sesi lain**, jadi belum boleh ditampilkan.
+- **Tahap:** Tampil sebagai RS-0006. Teorema 1 sampai 4, 1', 6 sampai 9, 11, serta Proposisi 5 dan 10 lolos telaah. Teorema 12 (versi fuzzy) lolos telaah dan siap ditambahkan pada kurasi berikutnya. Proposisi 13, Teorema 14, dan Proposisi 15 lolos telaah dengan perbaikan kecil. Teorema 16, 17, dan Proposisi 18 lolos telaah. Teorema 17', 19, dan 20 lolos telaah; Teorema 20 siap menggantikan Teorema 19 pada RS-0006 saat kurasi berikutnya.
 - **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4); 2026-12-27 pukul 20.32 WIB (penguji Teorema 1', Proposisi 5, dan Teorema 4; penyusun Teorema 6 dan 7); 2026-12-27 pukul 23.32 WIB (penguji Teorema 6 dan 7; penyusun Teorema 8, 9, dan Proposisi 10); 2026-12-28 pukul 02.32 WIB (penguji Teorema 8, 9, dan Proposisi 10; penyusun Teorema 11 dan uji data terbit); 2026-12-28 pukul 05.32 WIB (penguji Teorema 11, kurasi, penyusun Teorema 12); 2026-12-28 pukul 08.32 WIB (penguji Teorema 12, penyusun Proposisi 13, Teorema 14, dan Proposisi 15); 2026-12-28 pukul 11.32 WIB (penguji Proposisi 13, Teorema 14, dan Proposisi 15; penyusun Teorema 16, 17, dan Proposisi 18); 2026-12-28 pukul 14.32 WIB (penguji Teorema 16, 17, dan Proposisi 18; penyusun Teorema 17' dan 19).
 
 ## Masalah
@@ -922,7 +922,7 @@ Pelanggaran pada $c$ besar sesuai dengan bukti, yang menuntut $c$ kecil. Semua 4
 
 *Teorema 19.* Identitas $\sum_j\psi_\mu-\frac{n'(1-\mu)}2=\frac{A_i}2(\mu-\mu_i)$, kedua persamaan $\lambda$, laju pada $B_2$, dan langkah penutup dihitung ulang; semuanya benar. Sertifikatnya diulang dengan kode terpisah (`telaah_sela.py`, `.txt`): kasus dekat dengan barisan Sturm atas fungsi rasional eksak, kasus jauh dengan 40 selang dan $\lambda$ lain. Semua syarat bertahan. Pencarian langsung atas $F,R,G$ pada $c=0$ tidak menemukan kemenangan (sela terbaik $-10^{-13}$, di titik rancangan).
 
-### Teorema 20 (setiap radius, tanpa bantuan komputer). Terbukti, menunggu telaah
+### Teorema 20 (setiap radius, tanpa bantuan komputer). Terbukti, lolos telaah
 
 *Pernyataan Teorema 19 berlaku untuk setiap $\rho>0$ rasional tetap.* Ini menjawab Q.14 dan menggantikan sertifikat komputer.
 
@@ -992,10 +992,22 @@ RS-0006 diperbarui dengan Teorema 12, 14, 16, 17', 19, serta Proposisi 13, 15, d
 - Pada pencarian lokal Teorema 17' untuk $c=10^{-4}$, solver sering tidak bergerak. Angka kecil pada baris itu bukan bukti bahwa jaraknya kecil.
 - Dua pembukaan halaman (PDF Cygan dkk. dan repositori Nottingham) gagal karena izin tidak terjawab.
 
+## Telaah Kesepuluh (2026-12-28 pukul 20.32 WIB)
+
+### Teorema 20 (lolos)
+
+- *Langkah 1 dan 2.* $\psi'_\mu(y)=(1-\mu)+2\mu y$ linear terhadap $y$, jadi cukup diperiksa di ujung: $1+\mu$ di $y=1$ dan $1-\mu(1-2a^2)$ di $y=a^2$. Keduanya positif untuk $|\mu|<1$, termasuk $\mu<0$. Penggantian $a$ dengan $a^+$ hanya menambah $O(\beta K\frac ck)=O(cL)$. Benar.
+- *Langkah 3.* $R$ bernilai nol pada $V$, sehingga $V$ menyumbang tetapan pada $N_R$. Benar.
+- *Langkah 4.* $A_p-\lambda_FA_F\ge n'(\frac12-\lambda_F)$ dan $A_R\le n'$, jadi $\lambda_R\ge\frac12-\lambda_F>0$. Fungsi per kriteria pada $V$ kuadrat dengan koefisien $\mu(\lambda_F-\frac14)>0$, sehingga selisihnya terhadap tali busur tepat $\mu(\lambda_F-\frac14)(s-a)(1-s)$. Benar.
+- *Keberadaan $f$ dan $r$.* Syaratnya $\beta>\bar\psi(\frac12)$ dan $\beta\psi_{\mu^*}(a)>\bar\psi(1)-\bar\psi(\frac12)$. Untuk $\beta\to\infty$, $\psi_{\mu^*}(a)\to1-\mu^*>0$, jadi keduanya terpenuhi. Benar.
+- *Kedudukan alternatif.* Pada setiap kelompok nilai $t=0$ dan $t=1$ sama-sama muncul, dan umpan $t_j=\frac1{s_j}\le1+\rho$ berada dalam radius. Benar.
+
+Kode terpisah dengan bilangan rasional (`telaah_setiap_rho.py`, `.txt`) memeriksa langkah 2, 4, dan keberadaan $f,r$ pada 1500 pasangan $(\rho,\mu)$ acak dengan $\rho$ dari $\frac1{40}$ sampai $200$. Tidak ada pelanggaran.
+
 ## Langkah Berikutnya
 
-1. Sesi lain: telaah Teorema 20, terutama tiga hal yang disebut di atas.
-2. Bila lolos, ganti Teorema 19 dengan Teorema 20 pada RS-0006 (butir 10, langkah rencana 4, dan pertanyaan terbuka tentang $\rho$).
+1. ~~Telaah Teorema 20.~~ Lolos, 2026-12-28 pukul 20.32 WIB.
+2. Kurasi berikutnya: ganti Teorema 19 dengan Teorema 20 pada RS-0006 (butir 10, langkah rencana 4, dan pertanyaan terbuka tentang $\rho$).
 3. **Q.13:** dapatkah faktor $\ln\frac1\varepsilon$ pada pangkat Teorema 16 dihapus, seperti pada *Closest String*?
 4. **Q.11 (sisa):** versi eksak untuk $d$ tetap, mulai dari $d=1$.
 5. **Q.10 (sisa):** kompleksitas bila umpan harus kalah pada model Teorema 12.
