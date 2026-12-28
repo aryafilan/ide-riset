@@ -1,0 +1,22 @@
+rho=1 A dekat (bebas akar, minimum 21 titik): [(True, 0.13972), (True, 0.79915), (True, 0.01955), (True, 0.01348)]
+rho=1 B jauh 40 selang (semua negatif, sup H/K terbesar): (True, -0.009068462629160612)
+rho=1 C (sela terbaik atas F,R,G pada c=0; jarak/K terbesar dari rancangan bila sela>-1e-7): (np.float64(-2.361444373377708e-13), np.float64(7.836567547876504e-06))
+rho=1/4 A dekat (bebas akar, minimum 21 titik): [(True, 0.13059), (True, 0.80002), (True, 0.01303), (True, 0.01053)]
+rho=1/4 B jauh 40 selang (semua negatif, sup H/K terbesar): (True, -0.016630154104692783)
+rho=1/4 C (sela terbaik atas F,R,G pada c=0; jarak/K terbesar dari rancangan bila sela>-1e-7): (np.float64(-1.368904989362818e-13), np.float64(0.00013707501095856577))
+17' U=1.25 c=0.01 k=3: maks (jumlah jarak)/(cL), (1-beta)k/c = [150.0, 5.785]
+17' U=1.25 c=0.001 k=3: maks (jumlah jarak)/(cL), (1-beta)k/c = [695.45, 5.825]
+17' U=1.25 c=0.001 k=10: maks (jumlah jarak)/(cL), (1-beta)k/c = [194.362, 5.825]
+17' U=1.25 c=0.0001 k=10: maks (jumlah jarak)/(cL), (1-beta)k/c = [50.0, 0.0]
+17' U=2 c=0.01 k=3: maks (jumlah jarak)/(cL), (1-beta)k/c = [118.517, 7.963]
+17' U=2 c=0.001 k=3: maks (jumlah jarak)/(cL), (1-beta)k/c = [119.0, 8.028]
+17' U=2 c=0.001 k=10: maks (jumlah jarak)/(cL), (1-beta)k/c = [60.704, 7.907]
+17' U=2 c=0.0001 k=10: maks (jumlah jarak)/(cL), (1-beta)k/c = [52.647, 0.0]
+17' U=10 c=0.01 k=3: maks (jumlah jarak)/(cL), (1-beta)k/c = [43.036, 13.426]
+17' U=10 c=0.001 k=3: maks (jumlah jarak)/(cL), (1-beta)k/c = [43.27, 13.573]
+17' U=10 c=0.001 k=10: maks (jumlah jarak)/(cL), (1-beta)k/c = [43.272, 13.483]
+17' U=10 c=0.0001 k=10: maks (jumlah jarak)/(cL), (1-beta)k/c = [16.557, 0.0]
+17' U=None c=0.01 k=3: maks (jumlah jarak)/(cL), (1-beta)k/c = [36.738, 15.65]
+17' U=None c=0.001 k=3: maks (jumlah jarak)/(cL), (1-beta)k/c = [36.957, 15.836]
+17' U=None c=0.001 k=10: maks (jumlah jarak)/(cL), (1-beta)k/c = [20.892, 15.165]
+17' U=None c=0.0001 k=10: maks (jumlah jarak)/(cL), (1-beta)k/c = [0.741, 0.0]

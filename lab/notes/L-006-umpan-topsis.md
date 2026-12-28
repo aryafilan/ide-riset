@@ -802,7 +802,7 @@ Pencacahan kriteria berat mengecilkan rugi terbesar pada bobot timpang, misalnya
 
 *Proposisi 18.* Benar untuk bobot tegas, termasuk bila bobot dikalikan ke dalam bilangan fuzzy seperti pada rumus Chen, sebab kriteria tegas tetap menyumbang tetapan pada $N_i+M_i$.
 
-### Teorema 17' (setiap batas domain, juga tanpa batas). Terbukti, menunggu telaah
+### Teorema 17' (setiap batas domain, juga tanpa batas). Terbukti, lolos telaah
 
 *Teorema 17 berlaku untuk domain umpan $[0,U]$ dengan $U>1$ rasional tetap mana pun, dan untuk domain $[0,\infty)$.* Ini menjawab bagian pertama Q.12, dan buktinya lebih pendek karena kelompok $Z$ serta kendala 1 tidak diperlukan.
 
@@ -819,7 +819,7 @@ Masukkan ke (2) dan bagi dengan $\beta$:
 $$(1-\beta)\,x(S^*+K)E^*+\tfrac19x(S^*+K+\eta)Q<\Psi^*+O(cLn')=O(cLn').$$
 Karena $(S^*+K)E^*=\Theta(n'^2)$, diperoleh $1-\beta=O(\frac ck)$ dan $Q=O(cL)$. Sisanya sama dengan Teorema 17. $\square$
 
-### Teorema 19 (TOPSIS tegas, jarak kuadrat, bobot sama). Terbukti dengan bantuan komputer, menunggu telaah
+### Teorema 19 (TOPSIS tegas, jarak kuadrat, bobot sama). Terbukti dengan bantuan komputer, lolos telaah
 
 *Pakai model radius umpan (min-maks, jarak Euclides, umpan hanya menurunkan lantai), dengan semua data tegas dan semua bobot sama. Untuk $\rho=1$ dan $\rho=\frac14$, membedakan "$p$ dapat menang pada $\rho_j\le\rho$ dengan sela $\varepsilon$" dari "$p$ tidak dapat menang pada $\rho_j\le\rho$" tidak memiliki algoritma berwaktu $f(\frac1\varepsilon)\,\mathrm{poly}(m,n)$ kecuali FPT = W[1]. Di bawah ETH, $f(\frac1\varepsilon)(mn)^{o(1/\varepsilon)}$ juga mustahil. Satu umpan yang kalah dari semua alternatif sudah cukup.*
 
@@ -908,13 +908,96 @@ Pelanggaran pada $c$ besar sesuai dengan bukti, yang menuntut $c$ kecil. Semua 4
 - Rancangan pertama Teorema 19 memakai satu kelompok $B$. Tidak ada parameter yang memenuhi syarat lokal pada pencarian acak, sehingga $B$ dipecah dua.
 - Sertifikat tunggal dengan $F$ dan $R$ untuk semua $\mu$ gagal pada $\mu$ besar bila $\rho=1$. Lawan ketiga $G$ menutupnya.
 
+## Telaah Kesembilan, Kurasi, dan Setiap Radius (2026-12-28 pukul 17.32 WIB)
+
+### Teorema 17' dan 19 (lolos)
+
+*Teorema 17'.*
+
+- *$\ell_0\le0$.* Fungsi cembung berada di atas perpanjangan tali busurnya di luar selang, jadi $0=e(0)\ge\ell(0)=\ell_0$. Benar. Karena $\beta\le1$, $K\ell_0\le\beta K\ell_0$, dan $K\ell_0+\sigma S^*=E^*$.
+- *Suku kuadrat.* $e''\ge\frac29$ memberi $\ell-e\ge\frac19(s-a)(1-s)$. Benar.
+- *Pembagian dengan $\beta$.* $\beta>0$ karena $s>0$. Semua suku yang memuat $\eta$ berorde $cLn'$. Benar.
+- *Kendala 3 dan 4* homogen terhadap $\beta$, dan $1-\beta=O(\frac ck)$ menggeser ambang per blok hanya $O(\frac{cL}k)$.
+- *Penjelasan.* Tetapan pada $Q=O(cL)$ membesar ketika $U\to1$. Untuk $U=1.25$ pencarian lokal menemukan jumlah jarak $b_v$ sampai sekitar $695\,cL$. Ini tidak melanggar bukti, tetapi $c$ harus jauh lebih kecil.
+
+*Teorema 19.* Identitas $\sum_j\psi_\mu-\frac{n'(1-\mu)}2=\frac{A_i}2(\mu-\mu_i)$, kedua persamaan $\lambda$, laju pada $B_2$, dan langkah penutup dihitung ulang; semuanya benar. Sertifikatnya diulang dengan kode terpisah (`telaah_sela.py`, `.txt`): kasus dekat dengan barisan Sturm atas fungsi rasional eksak, kasus jauh dengan 40 selang dan $\lambda$ lain. Semua syarat bertahan. Pencarian langsung atas $F,R,G$ pada $c=0$ tidak menemukan kemenangan (sela terbaik $-10^{-13}$, di titik rancangan).
+
+### Teorema 20 (setiap radius, tanpa bantuan komputer). Terbukti, menunggu telaah
+
+*Pernyataan Teorema 19 berlaku untuk setiap $\rho>0$ rasional tetap.* Ini menjawab Q.14 dan menggantikan sertifikat komputer.
+
+**Gagasan kunci.** Satu lawan $J$ memaku kelompok $B_1$ di $s=1$ dan kelompok $B_2$ di $s=a$ **untuk semua $\mu$ sekaligus**. Caranya: di titik itu nilai $y=st$ milik $J$ pada $B_1$ sama dengan nilai $y$ milik $p$ pada $B_2$, sehingga $\psi_\mu$ keduanya sama untuk $\mu$ berapa pun. Setelah $B$ terpaku, satu sertifikat aljabar dengan $F$ dan $R$ cukup untuk semua $\mu$, jadi pemisahan kasus dekat dan jauh tidak diperlukan.
+
+**Konstruksi.** Notasi seperti Teorema 19, $a=\frac1{1+\rho}\in(0,1)$. Kelompok $V$ berisi $K=kL$ kriteria; $B_1$ dan $B_2$ masing-masing $\beta K$ dengan $\beta$ bilangan bulat yang hanya bergantung pada $\rho$. Jadi $n'=(1+2\beta)K$. Titik rancangan $s^*$: separuh $V$ bernilai $1$ dan separuh $a$, $B_1$ bernilai $1$, dan $B_2$ bernilai $a$.
+
+| Alternatif | $V$ | $B_1$ | $B_2$ | Peran |
+| --- | --- | --- | --- | --- |
+| $p$ | $\frac12$ | $0$ | $1$ | |
+| $J$ | $\frac12$ | $a^+$ | $0$ | memaku $B_1$ dan $B_2$ |
+| $F$ | $1$ | $0$ | $f$ | menahan $\sum s_v$ dari bawah |
+| $R$ | $0$ | $r$ | $1$ | menahan $\sum s_v$ dari atas dan $\mu$ dari bawah |
+| pengisi | $1$ | $1$ | $1$ | memunculkan $t=1$ pada $B_1$ |
+
+Bilangan rasional $a^+=a+\Theta(\frac ck)$, $f$, dan $r$ dipilih supaya $CC$ ketiga lawan di $s^*$ lebih kecil daripada $CC_p$ sebesar $\Theta(\frac ck)$.
+
+*Pilihan itu ada.* Pada $s^*$, $\sum_jy_{pj}=K(\frac{1+a}4+\beta a)<\frac{n'}2$, jadi $\mu^*=\mu_p(s^*)>0$. Nilainya rasional karena persamaannya linear terhadap $\mu$. Ketika $\beta\to\infty$, $\mu^*\to\frac{1-a}{1-a+a^2}\in(0,1)$, sehingga $\psi_{\mu^*}(a)$ menuju tetapan positif. Tulis $\bar\psi(t)$ untuk rerata $\psi_{\mu^*}(st)$ atas $s\in\{a,1\}$. Bilangan $r$ menyelesaikan $\beta\psi_{\mu^*}(r)=\bar\psi(\frac12)$, dan $f$ menyelesaikan $\beta(\psi_{\mu^*}(a)-\psi_{\mu^*}(af))=\bar\psi(1)-\bar\psi(\frac12)$. Untuk $\beta$ cukup besar keduanya berada di $(0,1)$.
+
+*Lawan kendala* seperti pada Teorema 19: sama dengan $p$ kecuali pada blok yang terlibat, dan digeser $O(\frac1k)$ pada $B_1$ (naik) atau $B_2$ (turun).
+
+**Ya ke ya.** Klik memberi $b^a=C(u_a)$, $s=1$ pada $B_1$, dan $s=a$ pada $B_2$. Semua lawan kalah dengan sela $\Theta(\frac1k)$ untuk $c$ tetap. Pengisi memiliki $CC\le\frac{(1-a)^2}{(1-a)^2+1+a^2}<\frac12<CC_p$, jadi selanya tetap. Umpan $t_j=\frac1{s_j}$ memiliki $N=0$ dan terakhir.
+
+**Menang ke ya.** Misalkan $p$ menang dan $\mu=\mu_p$.
+
+1. *$\mu$ terbatas jauh dari $\pm1$.* Pada $B_1$ $p$ memiliki $t=0$, jadi $N_p\ge\beta K$. Pada $B_2$ $M'_p\ge a^2\beta K$. Karena $N_p+M'_p\le n'$, $CC_p$ berada di antara dua tetapan di dalam $(0,1)$.
+2. *$B$ terpaku.* Syarat (3) untuk $J$ dikurangi persamaan $p$ ialah
+$$\sum_{B_1}\psi_\mu(a^+s_j)-\sum_{B_2}\psi_\mu(s_j)>0.$$
+Turunan $\psi'_\mu(y)=(1-\mu)+2\mu y$ di antara dua tetapan positif untuk $y\in[a^2,1]$ dan $\mu$ pada langkah 1. Untuk $a^+$ diganti $a$ dan $s_j=1$ pada $B_1$, $s_j=a$ pada $B_2$, ruas kiri tepat nol **untuk setiap $\mu$**. Karena $s_j\le1$ pada $B_1$ dan $s_j\ge a$ pada $B_2$,
+$$\sum_{B_1}(1-s_j)+\sum_{B_2}(s_j-a)=O(cL).$$
+3. *$\mu\ge\mu^*-O(\frac ck)$.* $R$ bernilai nol pada $V$, jadi $CC_R$ hanya bergantung pada $B$. Menurut langkah 2, $\mu>\mu_R(s)\ge\mu_R(s^*)-O(\frac ck)$.
+4. *Sertifikat.* Ambil $H$ seperti Teorema 19 dengan $\lambda_G=0$ dan
+$$\lambda_F=\frac{\frac{1-\mu}2+\frac{(1+a)\mu}4}{(1-\mu)+(1+a)\mu},\qquad\lambda_R=\frac{A_p-\lambda_FA_F}{A_R}.$$
+$\lambda_F$ ialah rerata berbobot $\frac12$ dan $\frac14$, jadi $\frac14<\lambda_F<\frac12$, dan jarak ke kedua ujungnya terbatas dari bawah karena $\mu$ terbatas jauh dari $0$ dan $1$. Karena $(1-y)^2+y^2\in[\frac12,1]$, semua $A_i\in[\frac{n'}2,n']$. Akibatnya $\lambda_R\ge\frac12-\lambda_F>0$. **Di sinilah komputer tidak lagi diperlukan.** Seperti pada Teorema 19, $\mu$ terhapus dari $H(s^*,\mu)$, dan $H$ tidak bergantung pada banyak $s_v$ yang bernilai $1$. Pergeseran $B$ menurut langkah 2 mengubah $H$ sebesar $O(cL)$. Jadi
+$$0\le H(s,\mu)\le O(cL)-\mu(\lambda_F-\tfrac14)\sum_V(s_v-a)(1-s_v).$$
+5. *Menutup.* Jumlah jarak $b_v$ ke $\{0,1\}$ ialah $O(cL)$. Syarat (3) untuk $F$ dan $R$ bernilai $O(cL)$, sehingga $\mu=\mu^*+O(\frac ck)$. Kendala 3 dan 4 lalu memberi klik seperti pada Teorema 19. $\square$
+
+*Pemeriksaan kewajaran.* Untuk $\rho=\infty$ ($a=0$) gawai $J$ kosong, sebab $y=0$ pada $B_2$. Ini sesuai dengan Teorema 1': tanpa batas lantai masalahnya program linear. Tetapan pada bukti memburuk ketika $\rho\to\infty$ maupun $\rho\to0$.
+
+**Yang perlu ditelaah sesi lain:** langkah 2 (berlaku untuk semua $\mu$ pada langkah 1, termasuk $\mu<0$), langkah 4 ($\lambda_R$ dan pengaruh pergeseran $B$), dan keberadaan $f,r$.
+
+### Uji (`klik_setiap_rho.py`, `.txt`)
+
+Pada $c=0$, pencarian lokal dengan tiga nilai $s$ per kelompok atas $F,R,J$ tidak menemukan kemenangan untuk $\rho\in\{0.05,\frac14,1,4,9,19\}$. Calon terbaiknya berada di titik rancangan (jarak per $K$ paling besar $10^{-5}$); pada $\rho=19$ solver tidak mencapai titik itu. Nilai $\beta$ yang dipakai berturut-turut $1,1,2,9,35,148$.
+
+Reduksi klik pada semua graf 4 titik, $k=2,3,4$, $L=6$ (15 instance "ya", 18 instance "tidak", pencarian lokal 12 awal):
+
+| $\rho$ | Instance "ya" | Instance "tidak" tanpa penyangkal | Masih dimenangkan nilai pecahan |
+| --- | --- | --- | --- |
+| $\frac14$ | semua menang | $c\le10^{-5}$ | $c=10^{-4}$: 10 |
+| $1$ | semua menang | $c\le10^{-4}$ | $c=10^{-3}$: 18 |
+| $4$ | semua menang | $c\le10^{-5}$ | $c=10^{-4}$: 18 |
+| $9$ | semua menang | $c=10^{-6}$ | $c=10^{-5}$: 3 |
+
+Pada $\rho=1$ dan $\frac14$ nilai $c$ yang cukup sudah lebih besar daripada pada Teorema 19. Pencarian lokal bukan bukti.
+
+### Pencarian ulang
+
+Dua pencarian dengan istilah *manipulation*, *phantom alternative*, dan *possible winner* tidak memunculkan pendahulu. Hasil terdekat ialah [kajian kompleksitas berparameter kendali pemilu pada prosedur amandemen dan suksesif (Algorithmica, 2025)](https://link.springer.com/article/10.1007/s00453-025-01304-0): kandidat tambahannya berasal dari daftar tetap, tanpa kriteria berganda. Hanya separuh pertama halamannya terbaca. Abstrak Cygan dkk. dibuka ulang dan sesuai dengan kutipan.
+
+### Kurasi
+
+RS-0006 diperbarui dengan Teorema 12, 14, 16, 17', 19, serta Proposisi 13, 15, dan 18, dan diberi bidang fuzzy. Teorema 20 belum ditampilkan karena belum ditelaah sesi lain.
+
+### Hal yang gagal
+
+- Pada pencarian lokal Teorema 17' untuk $c=10^{-4}$, solver sering tidak bergerak. Angka kecil pada baris itu bukan bukti bahwa jaraknya kecil.
+- Dua pembukaan halaman (PDF Cygan dkk. dan repositori Nottingham) gagal karena izin tidak terjawab.
+
 ## Langkah Berikutnya
 
-1. Sesi lain: telaah Teorema 17' (langkah $\ell_0\le0$ dan pembagian dengan $\beta$) dan Teorema 19 (persamaan kedua, kasus dekat, dan kode sertifikat).
-2. Kurasi berikutnya: tambahkan Teorema 12, 14, 16, 17, serta Proposisi 13, 15, dan 18 ke RS-0006 beserta perbaikannya, lalu beri bidang fuzzy. Teorema 17' dan 19 menyusul bila lolos telaah.
-3. **Q.14:** Teorema 19 untuk setiap $\rho>0$ tetap. Calon jalan: jangkar $G$ yang cukup dekat ke $p$ dan $B$ yang cukup besar.
-4. **Q.13:** dapatkah faktor $\ln\frac1\varepsilon$ pada pangkat Teorema 16 dihapus, seperti pada *Closest String*?
-5. **Q.11 (sisa):** versi eksak untuk $d$ tetap, mulai dari $d=1$.
-6. **Q.10 (sisa):** kompleksitas bila umpan harus kalah pada model Teorema 12.
-7. **Q.7 (sisa):** radius eksak bila atap boleh naik. **Q.9** dan Q.1 seperti semula. Baca Telgen dan Timmer (2016) serta Chen (2000) bila naskahnya tersedia.
-8. Teori L-006 sudah cukup untuk satu naskah. Sesudah telaah di atas, sebaiknya eksplorasi beralih ke gagasan lain.
+1. Sesi lain: telaah Teorema 20, terutama tiga hal yang disebut di atas.
+2. Bila lolos, ganti Teorema 19 dengan Teorema 20 pada RS-0006 (butir 10, langkah rencana 4, dan pertanyaan terbuka tentang $\rho$).
+3. **Q.13:** dapatkah faktor $\ln\frac1\varepsilon$ pada pangkat Teorema 16 dihapus, seperti pada *Closest String*?
+4. **Q.11 (sisa):** versi eksak untuk $d$ tetap, mulai dari $d=1$.
+5. **Q.10 (sisa):** kompleksitas bila umpan harus kalah pada model Teorema 12.
+6. **Q.7 (sisa):** radius eksak bila atap boleh naik. **Q.9** dan Q.1 seperti semula. Baca Telgen dan Timmer (2016) serta Chen (2000) bila naskahnya tersedia.
+7. Teori L-006 sudah cukup untuk satu naskah. Sesudah telaah di atas, sebaiknya eksplorasi beralih ke gagasan lain.

@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** telaah Teorema 17' dan 19 pada L-006 oleh sesi lain; pada kurasi berikutnya tambahkan Teorema 12, 14, 16, 17, serta Proposisi 13, 15, dan 18 ke RS-0006. Sesudah itu beralih dari L-006 ke bentuk pecahan Q.3 pada L-002 untuk $r=3$, Q.8 pada L-004, atau benih baru.
+- **Langkah berikutnya:** telaah Teorema 20 pada L-006 oleh sesi lain; bila lolos, gantikan Teorema 19 pada RS-0006. Sesudah itu beralih dari L-006 ke bentuk pecahan Q.3 pada L-002 untuk $r=3$, Q.8 pada L-004, atau benih baru.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
-- **Kurasi terakhir:** 2026-12-28 pukul 05.32 WIB
-- **Terakhir diperbarui:** 2026-12-28 pukul 14.32 WIB
+- **Kurasi terakhir:** 2026-12-28 pukul 17.32 WIB
+- **Terakhir diperbarui:** 2026-12-28 pukul 17.32 WIB
 
 ## Antrean
 
@@ -105,3 +105,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-28: Eksplorasi pukul 08.32 WIB menelaah Teorema 12 pada L-006; hasilnya lolos. Teorema 14 menunjukkan bahwa pada fuzzy TOPSIS baku satu lawan fuzzy sudah membuat masalah umpan NP-hard kuat, sedangkan pada data tegas masalahnya program linear. Hasil baru itu dan dua proposisi pendampingnya menunggu telaah.
 - 2026-12-28: Eksplorasi pukul 11.32 WIB menelaah Proposisi 13, Teorema 14, dan Proposisi 15 pada L-006; ketiganya lolos dengan dua perbaikan kecil. Hasil baru memetakan pengaruh sela: untuk sela tetap masalah umpan selalu dapat diselesaikan (Teorema 16), tetapi pangkat waktunya harus tumbuh ketika sela mengecil (Teorema 17). Keduanya dan Proposisi 18 menunggu telaah.
 - 2026-12-28: Eksplorasi pukul 14.32 WIB menelaah Teorema 16, 17, dan Proposisi 18 pada L-006; ketiganya lolos. Peta sela dilengkapi: batas bawah pangkat waktu kini berlaku pada setiap domain umpan (Teorema 17') dan juga pada TOPSIS tegas berbobot sama untuk $\rho=1$ dan $\rho=\frac14$ (Teorema 19, dengan bantuan komputer). Keduanya menunggu telaah.
+- 2026-12-28: Kurasi pukul 17.32 WIB menambahkan versi fuzzy dan peta sela pada RS-0006 setelah Teorema 17' dan 19 pada L-006 lolos telaah; tidak ada gagasan baru yang ditampilkan. Teorema 20 memperluas Teorema 19 ke setiap radius tetap dengan bukti tanpa komputer dan menunggu telaah.

@@ -191,18 +191,19 @@
       "slug": "umpan-pada-topsis",
       "path": "ideas/RS-0006-umpan-pada-topsis.md",
       "summary": "Menambah satu alternatif jelek dapat mengubah pemenang TOPSIS. Alternatif mana yang dapat dimenangkan dengan cara itu, dan seberapa jauh umpannya harus menyimpang?",
-      "object": "Matriks keputusan dengan $m$ alternatif dan $n$ kriteria, normalisasi min-maks, dan alternatif umpan yang melebarkan rentang kriteria.",
+      "object": "Matriks keputusan tegas atau fuzzy dengan $m$ alternatif dan $n$ kriteria, serta alternatif umpan yang melebarkan rentang kriteria.",
       "importance": "Pembalikan peringkat biasanya ditinjau per pasangan atau lewat simulasi. Pada artikel yang diperiksa, siapa yang dapat menang dan seberapa sukar memutuskannya belum dibahas.",
-      "potential": "Karakterisasi lewat satu program linear yang tidak bergantung pada bobot, peta kesukaran menurut lantai domain, dan radius umpan sebagai ukuran ketahanan.",
-      "contribution": "Satu umpan jelek selalu cukup bila umpan mungkin, radius umpan $\\rho^*$ tidak dapat dihampiri walaupun bobotnya sama, tetapi kemenangan bersela dapat ditemukan secara efisien.",
+      "potential": "Karakterisasi lewat program linear yang tidak bergantung pada bobot, peta kesukaran menurut sela kemenangan, dan radius umpan sebagai ukuran ketahanan.",
+      "contribution": "Satu umpan jelek selalu cukup pada data tegas, sedangkan satu lawan fuzzy sudah membuat fuzzy TOPSIS baku NP-hard kuat. Kemenangan dengan sela tetap $\\varepsilon$ selalu dapat ditemukan dalam waktu polinomial.",
       "exploration": [
-        "Perluasan ke fuzzy TOPSIS dengan bilangan segitiga",
+        "Batas kesukaran pada data tegas untuk setiap radius",
         "Radius bila umpan juga boleh menaikkan nilai terbaik",
         "Skema hampiran untuk banyak alternatif yang tetap"
       ],
       "related": [],
       "tags": [
         "TOPSIS",
+        "fuzzy TOPSIS",
         "pembalikan peringkat",
         "umpan",
         "kesukaran hampiran",
@@ -210,7 +211,8 @@
       ],
       "primary_field": "optimasi",
       "fields": [
-        "optimasi"
+        "optimasi",
+        "fuzzy"
       ],
       "status": "ready",
       "labels": [],
