@@ -1,0 +1,8 @@
+tripel hapus (623549, (2.0, ((0, 0, 0, 0.5, 0, 0.5), ((0.0, 0.0), (0.0, 0.0), (0.0, 0.0), (1.0, 0.5), (0.0, 0.0), (1.0, 0.5)))))
+tripel sunting (623549, (3.9992001599680065, ((0.4999, 0.9998, 0.9998, 0.4999, 0.4999, 0.9998), ((1.0, 0.4999), (1.0, 0.00019999999999997797), (1.0, 0.00019999999999997797), (1.0, 0.4999), (1.0, 0.4999), (1.0, 0.00019999999999997797)))))
+urutan parsial hapus 4 500 det/OPT 2.0
+urutan parsial hapus 5 200 det/OPT 2.0
+urutan parsial hapus 9 60 det/OPT 1.9565
+urutan parsial sunting 4 500 det/OPT 2.0
+urutan parsial sunting 5 200 det/OPT 2.0
+urutan parsial sunting 9 60 det/OPT 2.0

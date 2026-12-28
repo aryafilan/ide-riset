@@ -1,0 +1,8 @@
+reduksi p 3 |V(H)| 2 sisa 7 rumus 7
+reduksi p 3 |V(H)| 4 sisa 16 rumus 16
+reduksi p 2 |V(H)| 5 sisa 14 rumus 14
+reduksi p 2 |V(H)| 4 sisa 11 rumus 11
+celah n 20 |A| 39 dicut 23 (batas atas 23.0 ) OPT/LP >= 0.8205
+celah n 26 |A| 64 dicut 34 (batas atas 34.0 ) OPT/LP >= 0.9375
+celah n 30 |A| 87 dicut 43 (batas atas 43.0 ) OPT/LP >= 1.0115
+celah n 36 |A| 124 dicut 64 (batas atas 64.0 ) OPT/LP >= 0.9677

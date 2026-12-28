@@ -1,8 +1,8 @@
 # L-007: Perubahan Paling Sedikit agar Relasi Fuzzy Transitif terhadap Suatu T-Norm
 
 - **Asal:** gagasan baru, berdekatan dengan L-005 (revisi paling sedikit), tetapi objek dan syaratnya berbeda.
-- **Tahap:** Penguji. Proposisi 1, Teorema 2, Akibat 3, dan Proposisi 4 **lolos telaah**. Teorema 5 dan Akibat 6 (menjawab Dugaan 1) **menunggu telaah sesi lain**.
-- **Sesi:** 2026-12-28 pukul 20.32 WIB (penyusun); 2026-12-28 pukul 23.32 WIB (penguji Teorema 2, penyusun Teorema 5).
+- **Tahap:** Penguji. Proposisi 1, Teorema 2, Akibat 3, dan Proposisi 4 **lolos telaah**. Teorema 5 dan Akibat 6 (menjawab Dugaan 1) juga **lolos telaah** pada 2026-12-29. Teorema 7, 8, dan Proposisi 9 (rasio $2$ untuk penghapusan, rasio $4$ untuk penyuntingan) **menunggu telaah sesi lain**.
+- **Sesi:** 2026-12-28 pukul 20.32 WIB (penyusun); 2026-12-28 pukul 23.32 WIB (penguji Teorema 2, penyusun Teorema 5); 2026-12-29 pukul 02.32 WIB (penguji Teorema 5, penyusun Teorema 7 dan 8).
 
 ## Masalah
 
@@ -37,7 +37,17 @@ Dibuka pada sesi 23.32 WIB:
 12. [Artikel IJFS tentang operasi asosiatif divisibel pada rantai berhingga](https://ijfs.usb.ac.ir/article_7756_3fd07989aa5b991cbabb5a2a33d7c881.pdf). Teorema 2.6 dan 2.7, dikutip dari Mayor dan Torrens (2005): t-norm divisibel pada rantai berhingga tepat jumlah ordinal blok Łukasiewicz.
 13. [*Construction of t-norms*](https://en.wikipedia.org/wiki/Construction_of_t-norms) (Wikipedia). Teorema Mostert dan Shields: t-norm kontinu ialah jumlah ordinal blok Łukasiewicz dan blok hasil kali. Naskah nanti harus merujuk buku Klement, Mesiar, dan Pap.
 
-Versi TMLR (2026) dari pendahulu nomor 8 gagal dibuka, jadi pemeriksaannya masih memakai versi arXiv.
+Dibuka pada sesi 2026-12-29:
+
+14. [*Maximal and maximum transitive relation contained in a given binary relation*](https://arxiv.org/pdf/1805.08953) dan [tesis Jha (2017)](https://libarchive.cmi.ac.in/theses/nitesh_cs2017.pdf) (terbaca 100000 dari 110671 karakter). Versi **maksimisasi** busur tersisa: rasio $\frac14$ umum dan $0.874$ bila graf dasarnya bebas segitiga (setara *Max-Dicut*). Ada digraf bebas segitiga dengan potongan berarah paling besar $\frac m4+cm^{4/5}$. Banyak busur yang dihapus tidak dihampiri.
+15. [Veldt, Gleich, dan Wirth, *Unifying Sparsest Cut, Cluster Deletion, and Modularity Clustering*](https://arxiv.org/pdf/1712.05825). Rasio $2$ untuk *cluster deletion* dengan LP, ambang $\frac12$, dan pivot. **Pendahulu utama Teorema 7** untuk kasus simetris; versi berarah tidak dibahas.
+16. [*Simple 2-approximations for bad triangle transversals* (2026)](https://arxiv.org/html/2602.04463v1). Hanya graf tak berarah; *cluster deletion* sukar dihampiri di bawah $\frac{2137}{2136}$.
+17. [*Evaluating Bivariate Causal Statements Based on Mutual Compatibility* (2026)](https://arxiv.org/pdf/2606.00278). Memakai *acyclic transitivity editing* dengan heuristik serakah tanpa jaminan. Ini contoh penerapan untuk Akibat 10.
+18. [*Approximating Transitivity in Directed Networks*](https://arxiv.org/pdf/0809.0188). Masalahnya reduksi transitif, jadi berbeda.
+
+Tesis diploma Weller (2009) gagal dibuka (robots.txt tidak terbaca).
+
+Versi TMLR (2026) dari pendahulu nomor 8 gagal dibuka (dicoba lagi pada 2026-12-29), jadi pemeriksaannya masih memakai versi arXiv.
 
 **Celah.** Pada artikel yang diperiksa, (a) versi minimisasi berarah belum memiliki jaminan hampiran, bahkan untuk digraf biasa; (b) literatur $T$-transitif dan literatur perbaikan metrik belum dihubungkan; (c) peran struktur $T$ terhadap rasio belum dibahas.
 
@@ -90,7 +100,7 @@ Padahal versi simetris $\min$ memiliki rasio $5$ (pendahulu nomor 2). Jadi struk
 - (e) $\kappa=2$ benar: satu penurunan busur $jk$ dapat dipicu oleh $(i,j,k)$ dan $(j,k,i)$ sekaligus, sedangkan kenaikan hanya oleh $(j,i,k)$. Kenaikan dan penurunan tidak mungkin diminta bersamaan karena $\mathrm{lo}\le\mathrm{hi}$.
 - Kebaruan Akibat 3: empat pencarian dengan istilah lain (*closest preorder*, *directed metric violation*, *partial order aggregation*, *transitivity editing approximation*) tidak menemukan pendahulu. Akibat 3 menjawab bagian *Transitivity Editing* dari pertanyaan terbuka pada pendahulu nomor 7. Buktinya pendek, jadi nilainya bergantung pada Teorema 5 dan percobaan.
 
-## Teorema 5: Rasio Ditentukan oleh Blok Terbesar. Terbukti, menunggu telaah
+## Teorema 5: Rasio Ditentukan oleh Blok Terbesar. Terbukti, lolos telaah
 
 T-norm divisibel pada rantai berhingga ialah jumlah ordinal blok Łukasiewicz (sumber nomor 12). Tulis idempotennya $0=e_0<e_1<\dots<e_m=h$, $\eta_s=e_s-e_{s-1}$, dan $\eta(T)=\max_s\eta_s$. Jadi $\eta(\min)=1$ dan $\eta(\text{Łukasiewicz})=h$. Semua pernyataan di bawah untuk versi **simetris**.
 
@@ -131,7 +141,7 @@ Jumlah semua suku memberi batas pada lema. $\square$
 
 Setelah $H''$ tetap, setiap induk menjadi masalah metrik berbobot $w=|A''||B''|$ dengan jarak $1,\dots,\eta_s$. Misalkan $V$ nilai terbanyak di dalam blok, dan $d^*$ metrik terbaik dengan biaya $q\le K\,\mathrm{OPT}$. Bila $d^*\ne V$ pada suatu pasangan, biayanya di sana paling sedikit $\frac w2$. Jadi $V$ berjarak paling besar $2q$ dari metrik $d^*$ menurut bobot $w$. Bobot $w$ sama dengan menyalin setiap kelas sebanyak anggotanya, dan PIVOT pada salinan itu selalu memberi hasil yang seragam per kelas. Banyak titik salinan paling besar $n$ dan setiap nilai berubah paling banyak $\eta_s-1$ kali, sehingga Teorema 2 memberi rasio $\rho=3\min\{\eta_s-1,H_n-\frac32\}$. Biaya akhirnya paling besar $q+\rho\cdot2q$. $\square$
 
-### Akibat 6 (cukup menyelesaikan bloknya). Terbukti, menunggu telaah
+### Akibat 6 (cukup menyelesaikan bloknya). Terbukti, lolos telaah
 
 *Misalkan $T$ t-norm kontinu pada $[0,1]$ atau t-norm divisibel pada rantai berhingga, dan masalah metrik pada setiap bloknya memiliki algoritma polinomial berasio $\rho$. Maka masalah untuk $T$ memiliki rasio $253(1+2\rho)$. Sebaliknya, rasio $\rho$ untuk $T$ memberi rasio $\rho$ untuk setiap bloknya.*
 
@@ -141,13 +151,113 @@ Akibatnya, *semua* t-norm kontinu memiliki hampiran berasio konstan tepat bila b
 
 **Penilaian jujur.** Konstanta $253$ tidak dioptimalkan dan jauh dari praktis. Nilainya teoretis: struktur $T$ yang menentukan kesukaran hanyalah blok terbesarnya. Yang diandalkan dari luar ialah algoritma berasio $5$ untuk ultrametrik.
 
+### Telaah Sesi 2026-12-29 terhadap Teorema 5 dan Akibat 6
+
+Semua langkah dirunut ulang dan tidak ada yang patah. Yang diperiksa khusus:
+
+- *(2) dan tetapan $\frac16$.* Nilai $v$ muncul paling sedikit $|A_0|-q$ kali dan nilai lain paling banyak $|A|-|A_0|+q$ kali, jadi $q\ge|A_0|-\frac12|A|\ge\frac16|A|$. Pasangan terurut $(j,k)$ memang hanya muncul pada satu $(A,E_A)$, termasuk bila satu kelas bertahan pada beberapa tingkat (di sana $E_A=\varnothing$).
+- *Teleskop (iii).* Benar juga bila titik $j$ dipisahkan pada tingkat yang lebih rendah; jumlahnya hanya terpotong.
+- *(iv) untuk kelas tunggal hasil pemisahan.* Bila $A''=\{j\}$, dua suku pertama bernilai nol, dan pasangan $j$ dengan sisa $A$ sudah dibayar pada biaya pemisahan.
+- *Penjepitan.* Ketaksamaan segitiga bertahan pada keempat kedudukan nilai (di atas blok, di bawah blok, dan campuran).
+- *Tetapan.* $5+(36+\frac{26}c)+(124+72c)+1=166+\frac{26}c+72c$, yaitu $252.6$ pada $c=0.6$.
+- *PIVOT pada salinan.* Jarak antarkelas tidak pernah menjadi $0$, dan salinan selalu berakhir seragam karena jarak antarsalinan tetap $0$.
+
+Dua penjelasan ditambahkan untuk Akibat 6. Pertama, algoritma tidak mengetahui $x^*$, tetapi $x^*$ boleh dipilih sebagai penutup-$T$ (Proposisi 1), sehingga idempoten yang muncul pada $x^*$ berasal dari nilai $x$, ujung bloknya, atau $0$. Jadi tingkat dapat dihitung dari $x$ saja. Kedua, isomorfisme blok ke blok baku dianggap dapat dihitung.
+
+## Teorema 7 dan 8: Penghapusan Berasio $2$ dan Penyuntingan Berasio $4$. Terbukti, menunggu telaah
+
+Bagian ini menjawab Q.1 dan memperkecil konstanta $6$ pada Akibat 3. Di sini $D=(V,A)$ digraf biasa ($h=1$).
+
+**Program linear.** Peubah $d_{ij}\in[0,1]$ untuk setiap pasangan terurut ($d_{ij}=1$ berarti tidak ada busur), dengan $d_{ik}\le d_{ij}+d_{jk}$.
+
+- *Penghapusan:* $d_{ij}=1$ untuk $ij\notin A$; minimumkan $\sum_{ij\in A}d_{ij}$.
+- *Penyuntingan:* minimumkan $\sum_{ij\in A}d_{ij}+\sum_{ij\notin A}(1-d_{ij})$.
+
+**Algoritma (LP-PIVOT dengan keputusan tetap).** Setiap pasangan terurut berstatus *belum diputus*, $+$, atau $-$. Pasangan disebut *masuk* bila berstatus $+$, atau belum diputus dan $d<\frac12$. Pada pivot $p$, tulis $O$ himpunan $k$ yang masih ada dengan $pk$ masuk, dan $I$ himpunan $k$ dengan $kp$ masuk. Lalu:
+
+1. putuskan semua pasangan yang memuat $p$ menurut status masuknya;
+2. putuskan $xy$ menjadi $+$ untuk $x\in I$, $y\in O$, $x\ne y$;
+3. putuskan $xy$ menjadi $-$ bila $x\in O,y\notin O$ atau $y\in I,x\notin I$.
+
+Buang $p$ dan ulangi. Hasilnya semua busur berstatus $+$.
+
+**Teorema 7.** *LP-PIVOT memberi hampiran berasio $2$ untuk Transitivity Deletion, dan dapat dibuat deterministik.*
+
+**Teorema 8.** *LP-PIVOT memberi hampiran berasio $4$ untuk Transitivity Editing, dan dapat dibuat deterministik.*
+
+Berbeda dengan pivot pada graf tak berarah, titik di $I\cup O$ tidak dibuang bersama $p$, karena prapeurutan tidak membagi titik ke dalam kelas. Status tetap menggantikan pembuangan itu.
+
+*Bukti.*
+
+**(a) Lema keputusan.** *Setiap pasangan diputus sekali tanpa pertentangan, dan pada setiap saat berlaku: bila $ij$ dan $jk$ masuk dan salah satunya berstatus $+$, maka $ik$ berstatus $+$.*
+
+Misalkan $ij$ menjadi $+$ pada pivot $q$, jadi $i\in I(q)$ dan $j\in O(q)$. Bila $jk$ masih masuk sesudahnya, maka $k\in O(q)$, sebab kalau tidak $jk$ diputus $-$. Jadi $ik$ diputus $+$. Kasus $jk$ berstatus $+$ setangkup.
+
+Dua macam pertentangan mungkin terjadi.
+
+- *$xy$ berstatus $-$ tetapi diminta $+$ oleh $p$,* yaitu $xp$ dan $py$ masuk. Misalkan status $-$ berasal dari $q$ dengan $x\in O(q)$, $y\notin O(q)$. Karena $xp$ tetap masuk, $p\in O(q)$. Karena $py$ tetap masuk, $y\in O(q)$. Mustahil. Sebab yang lain ($y\in I(q)$, $x\notin I(q)$) setangkup.
+- *$xy$ berstatus $+$ tetapi diminta $-$ oleh $p$,* misalnya $px$ masuk dan $py$ tidak. Menurut pernyataan di atas untuk $p,x,y$, pasangan $py$ berstatus $+$. Mustahil.
+
+Pada satu pivot, butir 2 dan 3 tidak pernah meminta hal yang berlawanan, karena $x\in I$ dan $y\in O$ pada butir 2.
+
+**(b) Hasilnya transitif.** Misalkan $ij$ dan $jk$ berakhir $+$, dan lihat pivot pertama di antara $i,j,k$. Status pasangan yang memuat pivot langsung final. Bila pivotnya $j$, maka $i\in I$ dan $k\in O$, jadi $ik$ menjadi $+$. Bila pivotnya $i$, maka $j\in O$. Karena $jk$ tidak berakhir $-$, butir 3 memaksa $k\in O$, jadi $ik$ menjadi $+$. Pivot $k$ setangkup.
+
+**(c) Penghapusan tidak menambah busur.** Bila $xp$ dan $py$ masuk, maka $d_{xy}\le d_{xp}+d_{py}<1$ (keduanya belum diputus) atau $xy$ sudah $+$. Karena $d=1$ pada bukan busur, $xy\in A$.
+
+**(d) Pasangan yang memuat pivot.** Yang belum diputus dan ditolak memiliki $d\ge\frac12$; yang diterima memiliki $1-d>\frac12$. Jadi biayanya paling besar $2$ kali suku LP-nya.
+
+**(e) Pasangan di hadapan pivot.** Lihat pola $(i,j,k)$, yaitu $ij$ dan $jk$ dengan $ik$ sebagai pembanding, dan $a=d_{ij}$, $b=d_{jk}$, $c=d_{ik}\le a+b$. Pola ini memicu tiga kejadian: pivot $i$ memutus $jk$ menjadi $-$, pivot $k$ memutus $ij$ menjadi $-$, dan pivot $j$ memutus $ik$ menjadi $+$. Menurut (a), kejadian yang memutus pasangan baru hanya muncul bila ketiga pasangannya belum diputus.
+
+Satu keputusan $-$ dapat dipicu oleh dua pola sekaligus, yaitu $jk$ oleh $(i,j,k)$ dan $(j,k,i)$ pada pivot $i$. Pada keadaan itu biaya dan suku LP-nya dibagi dua. Tulis bobotnya $\alpha,\beta\in\{\frac12,1\}$ untuk $jk$ dan $ij$. Keputusan $+$ hanya dipicu satu pola.
+
+Pivot dipilih seragam, jadi cukup dibandingkan jumlah biaya dan jumlah suku LP pada ketiga pivot dalam satu pola.
+
+*Penghapusan.* Hanya keputusan $-$ yang berbiaya.
+
+- $a,b<\frac12\le c$: biayanya $\alpha+\beta$ dan LP-nya $\alpha b+\beta a+c$, dengan $a+b\ge c\ge\frac12$. Maka $2(\alpha b+\beta a+c)\ge\min\{\alpha,\beta\}+1\ge\alpha+\beta$.
+- Tepat satu dari $a,b$ di bawah $\frac12$ dan $c\ge\frac12$: satu kejadian, dan pasangan yang diputus memiliki $d\ge\frac12$. Rasionya paling besar $2$.
+- $c<\frac12$: tidak ada biaya.
+
+*Penyuntingan.* Untuk $a,b<\frac12\le c$ rasionya paling besar:
+
+| $ij$, $jk$, $ik$ | Biaya | Suku LP (dengan $c\le a+b$) | Rasio |
+| --- | --- | --- | --- |
+| busur, busur, bukan | $\alpha+\beta+1$ | $\alpha b+\beta a+1-c$ | $3$, $\frac{10}3$, $4$ untuk $(\alpha,\beta)=(1,1),(1,\frac12),(\frac12,\frac12)$ |
+| busur, busur, busur | $\alpha+\beta$ | $\alpha b+\beta a+c$ | $2$ |
+| busur, bukan, bukan | $\beta+1$ | $\alpha(1-b)+\beta a+1-c$ | $3$ |
+| bukan, bukan, bukan | $1$ | $\alpha(1-b)+\beta(1-a)+1-c\ge\frac12$ | $2$ |
+| $ik$ busur, tepat satu lainnya busur | $\le1$ | $\ge c\ge\frac12$ | $2$ |
+
+Kasus lain hanya memuat satu kejadian, dan suku LP-nya paling sedikit separuh biayanya. Jadi rasionya paling besar $4$.
+
+**(f) Penutup.** Setiap pasangan diputus tepat sekali, jadi jumlah suku LP yang dipakai paling besar nilai LP. Harapan biayanya paling besar $\rho$ kali LP dengan $\rho=2$ atau $4$. Pada setiap langkah ada pivot yang biayanya tidak melebihi $\rho$ kali suku LP yang diputusnya, jadi memilih pivot itu memberi versi deterministik. $\square$
+
+**Proposisi 9 (batas untuk penghapusan). Terbukti, menunggu telaah.**
+
+1. *Transitivity Deletion APX-hard, bahkan bila setiap busur berpasangan dengan baliknya, graf dasarnya bebas segitiga, dan derajatnya terbatas.*
+2. *Celah integralitas LP penghapusan paling sedikit $\frac32$.*
+
+*Bukti.* (1) Ambil graf kubik $G$ dengan $m$ sisi, ganti setiap sisi dengan lintasan tiga sisi menjadi $H$, lalu beri setiap titik $H$ tiga daun, dan jadikan setiap sisi dua busur berlawanan. Karena bebas segitiga, busur tersisa $u\to w\to v$ mengharuskan $u=v$. Jadi setiap titik hanya sumber, hanya muara, atau bagian dari siklus dua busur yang terpisah. Siklus seperti itu menyimpan dua busur, sedangkan menjadikan titik $H$ di dalamnya sumber atau muara menyimpan paling sedikit tiga busur ke daunnya. Jadi busur tersisa terbanyak ialah $3|V(H)|+\mathrm{maxcut}(H)$, dan $\mathrm{maxcut}(H)=2m+\mathrm{maxcut}(G)$. Semua suku berorde $m$ dan $\mathrm{maxcut}(G)\ge\frac m2$, jadi ini reduksi-L dari *Max-Cut* pada graf kubik, yang APX-hard.
+
+(2) Pada digraf berorientasi yang graf dasarnya bebas segitiga, $d=\frac12$ pada setiap busur layak, jadi LP paling besar $\frac m2$. Relasi transitif di dalamnya adalah potongan berarah, dan ada keluarga dengan potongan terbesar $\frac m4+cm^{4/5}$ (sumber nomor 14). Jadi $\mathrm{OPT}\ge\frac34m-o(m)$. $\square$
+
+**Akibat 10 (urutan parsial terdekat). Terbukti, menunggu telaah.** *Bila hasilnya harus antisimetris, tambahkan $d_{ij}+d_{ji}\ge1$. Kedua rasio tetap berlaku.* Kedua arah tidak mungkin sama-sama di bawah $\frac12$. Bila $xy$ menjadi $+$ pada pivot $p$ dengan $x\in I$ dan $y\in O$, secara induksi $y\notin I$, jadi $yx$ diputus $-$. Bila $x$ atau $y$ sendiri pivotnya dan $xy$ masuk, $yx$ tidak masuk.
+
+**Penilaian jujur.** Program linear, ambang $\frac12$, dan pembebanan per tripel berasal dari *cluster deletion* dan *correlation clustering*. Yang baru menurut artikel yang diperiksa: versi berarahnya, dan lema keputusan yang menggantikan pembuangan klaster. Bersama Teorema 8, Teorema 7 menjawab kedua bagian pertanyaan terbuka Weller dkk. (2012). Sifat APX-hard untuk kasus umum mungkin sudah dikenal; naskah harus memeriksanya.
+
+**Hambatan untuk Dugaan 2.** Untuk $T=\min$ berarah, algoritma yang sama dapat dijalankan pada semua tingkat dengan keputusan "$x_{jk}\ge s$". Pasangan $jk$ bernilai $v$ hanya memiliki suku LP pada tingkat $v$ dan $v+1$, dan masing-masing diputus sekali. Namun, ketika $jk$ diubah pada tingkat $v$, pasangan $ij$ dan $ik$ biasanya tidak memiliki suku LP pada tingkat itu. Pembebanan per tripel karena itu gagal, dan di sinilah faktor $\log$ masuk. Bukti Dugaan 2 memerlukan pembebanan lintas tingkat.
+
 ## Dugaan yang Tersisa
 
-**Dugaan 1.** Terjawab oleh Teorema 5 (menunggu telaah).
+**Dugaan 1.** Terjawab oleh Teorema 5.
 
 **Dugaan 2 (berarah).** *Versi berarah untuk $T=\min$ memiliki rasio konstan yang tidak bergantung pada $h$.* Belum diuji. Cara Teorema 5 tidak langsung berlaku, karena $\{x\ge e_s\}$ pada versi berarah hanya prapeurutan dan tidak membagi titik ke dalam kelas.
 
-**Pertanyaan Q.1.** Apakah *Transitivity Deletion* (hanya boleh menghapus busur) juga memiliki rasio konstan? Bagian ini dari pertanyaan terbuka Weller dkk. tidak dijawab oleh Akibat 3.
+**Pertanyaan Q.1.** Terjawab oleh Teorema 7: *Transitivity Deletion* memiliki rasio $2$ (menunggu telaah).
+
+**Pertanyaan Q.2.** Apakah rasio $4$ pada penyuntingan dapat diperkecil? Batas per tripelnya memang mendekati $4$, yaitu pada siklus $i\to j\to k\to i$ dengan $d$ mendekati $\frac12$ dan arah baliknya mendekati $1$. Namun, rasio terbesar yang teramati hanya $2$.
+
+**Pertanyaan Q.3.** Apakah versi "hanya menurunkan nilai" untuk t-norm umum juga memiliki rasio yang hanya bergantung pada blok terbesar?
 
 ## Uji (2026-12-28)
 
@@ -175,23 +285,38 @@ Rentangnya kecil. Uji ini mendukung lema dan konstanta, tetapi tidak menguji Dug
 
 Pada data acak kecil, langkah perbaikan sering justru menambah biaya, terutama bila $c$ kecil dan $H$ sudah tepat. Jadi versi praktis perlu memilih yang terbaik dari kedua hasil. Hierarki pada uji ini buatan; algoritma berasio $5$ dari FOCS 2025 belum diprogram.
 
+Uji sesi 2026-12-29 untuk Teorema 7, 8, Proposisi 9, dan Akibat 10:
+
+| Berkas | Yang diperiksa | Hasil |
+| --- | --- | --- |
+| `lp_pivot_digraf.py` | 1780 digraf per versi, $n=4,5,8,12$; $\mathrm{OPT}$ eksak lewat program bilangan bulat | tidak ada keputusan bertentangan, semua hasil transitif, dan penghapusan tidak menambah busur |
+| | harapan eksak atas semua urutan pivot ($n\le5$) dan versi deterministik terhadap LP, juga pada titik LP yang tidak optimum | paling besar $2.0000$ untuk kedua versi |
+| | versi deterministik terhadap $\mathrm{OPT}$ | paling besar $2.0000$ (tercapai pada $n=4$); tepat optimum pada 1366 (hapus) dan 1420 (sunting) digraf |
+| `periksa_ambang.py` | batas per tripel pada 623549 titik kisi | hapus $2.0000$; sunting $3.9992$, jadi tetapan $4$ tajam untuk pembebanan ini |
+| | urutan parsial, 760 digraf per versi, $n=4,5,9$ | selalu antisimetris; rasio terhadap $\mathrm{OPT}$ paling besar $2.0$ |
+| `rasio_tripel.py` | pembulatan lain (peluang $1-d$, dan fungsi berbentuk kuadrat) | batas per tripelnya juga mendekati $4$, jadi tidak lebih baik daripada ambang |
+| `celah_hapus.py` | rumus reduksi pada empat graf kecil | cocok pada keempatnya |
+| | celah pada digraf acak bebas segitiga, $n\le36$ | belum terlihat ($\mathrm{OPT}$ terhadap $m/2$ paling besar $1.01$); nilai $\frac32$ hanya asimtotik |
+
+Celah LP terbesar yang teramati ialah $\frac43$. Ukuran digrafnya kecil, jadi uji ini mendukung lema tetapi belum menggambarkan mutu pada data nyata.
+
 ## Rencana
 
-1. Telaah Teorema 5 dan Akibat 6 oleh sesi lain, terutama (2), teleskop pada (iii), dan kasus kontinu.
+1. Telaah Teorema 7, 8, Proposisi 9, dan Akibat 10 oleh sesi lain, terutama lema keputusan (a) dan pembagian bobot pada (e).
 2. Cari pendahulu untuk pemindahan dari ultrametrik ke jumlah ordinal, misalnya pada *hierarchical correlation clustering* dan ruang ultrametrik berlabel.
 3. Uji Dugaan 2 dengan mencari instance berarah untuk $\min$ yang celah program linearnya naik terhadap $h$.
 4. **Titik keputusan.** Bila Dugaan 2 gugur, hasil itu menjadi pemisahan antara versi simetris dan berarah. Bila bertahan, coba pembulatan program linear per tingkat.
-5. Kecilkan konstanta $6$ pada digraf dan telaah Q.1.
+5. Kecilkan konstanta $4$ pada penyuntingan digraf (Q.2).
 6. Percobaan pada digraf nyata dan matriks kemiripan: PIVOT, PIVOT per blok, dan pencarian lokal, dibandingkan dengan penutup transitif, metode Garmendia dan Recasens, serta solusi eksak kecil.
-7. Jalan mundur: Teorema 2, Akibat 3 (jawaban atas pertanyaan terbuka 2012), Proposisi 1 dan 4, serta percobaan membentuk satu artikel tentang prapeurutan fuzzy.
+7. Jalan mundur: Teorema 7, 8, dan 2 (jawaban atas pertanyaan terbuka 2012), Proposisi 1, 4, dan 9, serta percobaan membentuk satu artikel tentang prapeurutan.
 
 ## Risiko
 
-- Penelaah dapat menilai Teorema 2 sebagai perumuman langsung. Kekuatannya bergantung pada Akibat 3 dan Teorema 5.
+- Penelaah dapat menilai Teorema 2 sebagai perumuman langsung. Kekuatannya bergantung pada Teorema 5, 7, dan 8.
 - Hampiran *transitivity editing* berasio konstan mungkin sudah ada dengan nama lain (*closest preorder*, *minimum disagreement preorder*, *transitive approximation*). Pencarian ulang pada sesi 23.32 WIB tidak menemukannya, tetapi versi TMLR dari pendahulu nomor 8 belum terbaca.
 - Konstanta $253$ besar. Penelaah dapat meminta konstanta yang lebih kecil atau bukti manfaat praktis.
 - Bidang perbaikan metrik sedang ramai (tiga pracetak terbuka dari Agustus sampai November 2026).
 
 ## Langkah Berikutnya
 
-Sesi penguji: gugurkan atau loloskan Teorema 5 dan Akibat 6, lalu uji Dugaan 2 (langkah rencana 3).
+Sesi penguji: gugurkan atau loloskan Teorema 7, 8, Proposisi 9, dan Akibat 10. Bila lolos, gagasan dapat dinilai untuk tahap Matang. Sesudah itu percobaan pada digraf nyata (langkah rencana 6) dan Dugaan 2.
