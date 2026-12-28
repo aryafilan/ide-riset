@@ -1,8 +1,8 @@
 # L-006: Siapa yang Dapat Dimenangkan dengan Menambah Alternatif Umpan pada TOPSIS
 
 - **Asal:** gagasan baru, berdekatan dengan PB-001 (kestabilan peringkat fuzzy TOPSIS) dan L-001 (ketahanan terhadap bobot).
-- **Tahap:** Tampil sebagai RS-0006. Teorema 1 sampai 4, 1', 6 sampai 9, 11, serta Proposisi 5 dan 10 lolos telaah. Teorema 12 (versi fuzzy) lolos telaah dan siap ditambahkan pada kurasi berikutnya. Proposisi 13, Teorema 14, dan Proposisi 15 **menunggu telaah sesi lain**, jadi belum boleh ditampilkan.
-- **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4); 2026-12-27 pukul 20.32 WIB (penguji Teorema 1', Proposisi 5, dan Teorema 4; penyusun Teorema 6 dan 7); 2026-12-27 pukul 23.32 WIB (penguji Teorema 6 dan 7; penyusun Teorema 8, 9, dan Proposisi 10); 2026-12-28 pukul 02.32 WIB (penguji Teorema 8, 9, dan Proposisi 10; penyusun Teorema 11 dan uji data terbit); 2026-12-28 pukul 05.32 WIB (penguji Teorema 11, kurasi, penyusun Teorema 12); 2026-12-28 pukul 08.32 WIB (penguji Teorema 12, penyusun Proposisi 13, Teorema 14, dan Proposisi 15).
+- **Tahap:** Tampil sebagai RS-0006. Teorema 1 sampai 4, 1', 6 sampai 9, 11, serta Proposisi 5 dan 10 lolos telaah. Teorema 12 (versi fuzzy) lolos telaah dan siap ditambahkan pada kurasi berikutnya. Proposisi 13, Teorema 14, dan Proposisi 15 lolos telaah dengan perbaikan kecil. Teorema 16, 17, dan Proposisi 18 **menunggu telaah sesi lain**, jadi belum boleh ditampilkan.
+- **Sesi:** 2026-12-27 pukul 14.32 WIB (penyusun); 2026-12-27 pukul 17.32 WIB (penguji Teorema 1 sampai 3, penyusun Teorema 1', Proposisi 5, dan Teorema 4); 2026-12-27 pukul 20.32 WIB (penguji Teorema 1', Proposisi 5, dan Teorema 4; penyusun Teorema 6 dan 7); 2026-12-27 pukul 23.32 WIB (penguji Teorema 6 dan 7; penyusun Teorema 8, 9, dan Proposisi 10); 2026-12-28 pukul 02.32 WIB (penguji Teorema 8, 9, dan Proposisi 10; penyusun Teorema 11 dan uji data terbit); 2026-12-28 pukul 05.32 WIB (penguji Teorema 11, kurasi, penyusun Teorema 12); 2026-12-28 pukul 08.32 WIB (penguji Teorema 12, penyusun Proposisi 13, Teorema 14, dan Proposisi 15); 2026-12-28 pukul 11.32 WIB (penguji Proposisi 13, Teorema 14, dan Proposisi 15; penyusun Teorema 16, 17, dan Proposisi 18).
 
 ## Masalah
 
@@ -587,7 +587,7 @@ dan nilainya $0$ di $p$ serta negatif di alternatif lain. Bila $c\ge1$, diperole
 - *$r=1$.* Fungsi (ii) cekung dan tidak turun terhadap $y$, jadi garis singgung di $p$ memberi (i) dengan $a=0$. Benar. Contoh $(5,5,5)$ melawan $(0,5,10)$ dihitung ulang: pada $[-1,10]$ nisbahnya $\frac{108}{75}>\frac{158}{125}$.
 - *Penjelasan.* Kalimat "satu umpan $(l,l,u)$ cukup" berlaku untuk $r\ge2$. Untuk $r=1$ dengan atap naik diperlukan dua umpan.
 
-### Proposisi 13 (umpan yang harus kalah, menjawab sebagian Q.10). Terbukti, menunggu telaah
+### Proposisi 13 (umpan yang harus kalah, menjawab sebagian Q.10). Terbukti, lolos telaah
 
 Pakai model Teorema 12 dengan $W=\sum_jw_j^2$ dan misalkan $p$ menang pada rentang $(l,u)$ dengan nisbah $c=N_p/M'_p$. *Kemenangan itu dapat diwujudkan oleh umpan yang semuanya kalah dari $p$ tepat bila*
 $$c>\frac{w_j^2}{rW-w_j^2}\quad\text{untuk setiap }j\text{ dengan }u_j>M_j.$$
@@ -602,7 +602,7 @@ $$c>\frac{w_j^2}{rW-w_j^2}\quad\text{untuk setiap }j\text{ dengan }u_j>M_j.$$
 
 Yang belum terjawab: kompleksitas memutuskan adanya $(l,u)$ yang memenuhi ambang itu.
 
-### Teorema 14 (fuzzy TOPSIS baku: satu lawan fuzzy sudah membuatnya sukar). Terbukti, menunggu telaah
+### Teorema 14 (fuzzy TOPSIS baku: satu lawan fuzzy sudah membuatnya sukar). Terbukti, lolos telaah
 
 **Model.** Versi baku Chen untuk kriteria manfaat, dengan bobot tegas $1$. Bilangan segitiga tak negatif dibagi dengan $u_j$, yaitu nilai terbesar pada kriteria $j$. Titik idealnya $(1,1,1)$ dan $(0,0,0)$. Dengan $\|x\|=\sqrt{\frac13(x_1^2+x_2^2+x_3^2)}$ dan $s_j=1/u_j$,
 $$N_i=\sum_j\|s_jx_{ij}\|,\qquad M_i=\sum_j\|\mathbf 1-s_jx_{ij}\|,\qquad CC_i=\frac{N_i}{N_i+M_i}.$$
@@ -642,7 +642,7 @@ Dengan $A+x\sum t_v\ge0.15n'$, jumlah terakhir paling besar $\frac{0.003+0.0001n
 - *Model baku tercakup.* Teorema 12 memakai jumlah kuadrat dan min-maks; Teorema 14 memakai rumus Chen seperti yang dikutip pada dua sumber di bawah. Bobot fuzzy umum memuat bobot $1$ sebagai kasus khusus, jadi kesukarannya ikut berlaku.
 - *Sela.* Pada instance "ya" selanya paling sedikit satu per polinomial. Jadi membedakan "menang dengan sela $\varepsilon$" dari "tidak dapat menang" tidak dapat dilakukan dalam waktu polinomial terhadap ukuran data dan $\frac1\varepsilon$, kecuali P = NP.
 
-### Proposisi 15 (kekaburan pada $p$ sendiri tidak berbahaya). Terbukti, menunggu telaah
+### Proposisi 15 (kekaburan pada $p$ sendiri tidak berbahaya). Terbukti, lolos telaah
 
 *Pada model Teorema 14 dengan bobot tegas, misalkan semua lawan tegas dan $p$ boleh fuzzy. Untuk setiap $\varepsilon>0$, $O(1/\varepsilon)$ program kerucut orde dua membedakan "$p$ dapat menang dengan sela $CC$ paling sedikit $\varepsilon$" dari "$p$ tidak dapat menang".*
 
@@ -674,11 +674,120 @@ Lima pencarian dengan istilah *rank reversal*, *dummy alternatives*, *decoy*, da
 - Rancangan awal menaruh selisih $F$ pada kriteria dasar. Selisih yang diperlukan berorde $n$, padahal nilainya terbatas pada $[0,1]$. Menyebarkannya ke kriteria titik lewat $x<\frac1{\sqrt3}$ mengatasinya.
 - Mengunci $s_0=1$ dengan jangkar seperti pada Teorema 4 ternyata tidak perlu, karena kecembungan $e$ sudah membuat $s_0=1$ pilihan terbaik.
 
+## Telaah Ketujuh dan Peta Sela (2026-12-28 pukul 11.32 WIB)
+
+### Proposisi 13, Teorema 14, dan Proposisi 15 (lolos)
+
+*Teorema 14.* Semua langkah dihitung ulang.
+
+- *Penyusutan $s_0$.* Benar. Kedua ruas (2) homogen terhadap $s_0$ kecuali $E_F$, dan $e(s_0t)\le s_0e(t)\le e(t)$ karena $e$ cembung, $e(0)=0$, dan $e\ge0$.
+- *Konstanta.* $h''=\frac{2}{9h^3}\in[0.342,0.408]$. Nisbah terkecil $\frac{\ell-e}{(t-1/2)(1-t)}$ ialah $0.187$ (yang dipakai $0.17$). Untuk $n\ge5$ jumlah akhirnya paling besar $0.0235$.
+- *Selang $x$.* Untuk $5\le n<400$ dan semua $k$, $x\in[0.410,0.500]$. Pada $n$ besar $x$ tetap di bawah $\frac{1/\sqrt3}{1+e(1/2)}\approx0.5$ ditambah suku yang menuju nol.
+- *Perbaikan 1: skala kendala jumlah.* Contoh pada bukti memakai $g=\frac1{10}$. Untuk kendala jumlah, $g$ harus diganti $\frac gn$, sebab $A-gS$ negatif bila $S>5$. Kode sudah memakai skala ini. Toleransi kendala jumlah boleh berupa tetapan $10^{-4}$.
+- *Perbaikan 2: umpan yang harus kalah.* Bila "kalah" berarti berada di bawah **semua** alternatif asli, lawan terakhir bermasalah: $CC$-nya $\frac{1}{n'}$, seri dengan umpan. Ganti nilainya pada kriteria titik dari $0$ menjadi $\frac1{10}$. Pada solusi "ya" $N$-nya $1+\frac S{10}>1$, dan $p$ tetap unggul karena $(x-\frac1{10})S>\frac12$. Arah "menang ke ya" tidak memakai lawan ini.
+
+*Proposisi 13.* Benar. Pada contoh $(1,4,10)$ satu kasus perlu ditambahkan: bila $d=0$ syarat umpannya kosong, tetapi saat itu $N_p\ge90$ dan $M'_p=117$, jadi $c\ge0.76>\frac17$ dan $p$ tidak menang.
+
+*Proposisi 15.* Benar. $N_p$ linear karena $\|s_jx_{pj}\|=s_j\|x_{pj}\|$, dan titik kisi berjarak paling sedikit $\frac\varepsilon4$ dari ujung selang $\theta$.
+
+### Teorema 16 (sela tetap selalu dapat diselesaikan). Terbukti, menunggu telaah
+
+**Kerangka.** Kriteria $j$ berbobot $\omega_j>0$ dengan $W=\sum_j\omega_j$. Rentangnya dinyatakan oleh parameter $\pi_j\in\Pi_j$. Skor terpisah per kriteria: $N_i=\sum_jf_{ij}(\pi_j)$ dan $M_i=\sum_jg_{ij}(\pi_j)$ dengan $f_{ij},g_{ij}\in[0,\omega_j]$, $N_i+M_i\ge\kappa W$, dan $CC_i=\frac{N_i}{N_i+M_i}$. Untuk setiap $\delta$ ada kisi $\Gamma_j\subset\Pi_j$ berukuran $K(\delta)$ yang mengubah setiap $f_{ij}$ dan $g_{ij}$ paling banyak $\delta\omega_j$. Sela kemenangan $p$ ialah $CC_p-\max_{i\ne p}CC_i$.
+
+*Bila $p$ dapat menang dengan sela $\varepsilon$, maka untuk setiap $\varsigma\in(0,1)$ algoritma deterministik berwaktu*
+$$m^{O(\ln K/\lambda^2)}\cdot\mathrm{poly}(n,K,1/\lambda),\qquad\lambda=\Theta(\varsigma\kappa\varepsilon),$$
+*menemukan umpan dengan sela paling sedikit $(1-\varsigma)\varepsilon$. Tidak ada syarat pada bobot, banyak kriteria, atau letak kekaburan.*
+
+*Bukti.* Bagi $\theta\in[0,1]$ menjadi kisi berjarak $\Theta(\varsigma\varepsilon)$. Untuk $\theta$ tetap, syarat $CC_p\ge\theta_+$ dan $CC_i\le\theta_-$ dengan $\theta_\pm=\theta\pm(1-\frac\varsigma2)\frac\varepsilon2$ berbentuk
+$$\sum_j\big[(1-\theta_+)f_{pj}-\theta_+g_{pj}\big]\ge0,\qquad\sum_j\big[(1-\theta_-)f_{ij}-\theta_-g_{ij}\big]\le0,$$
+yaitu jumlah terpisah yang setiap sukunya berentang paling besar $\omega_j$. Setiap galat $\lambda W$ pada jumlah itu mengubah $CC$ paling banyak $\frac\lambda\kappa$.
+
+*Berat.* Misalkan $\tau=\frac{2\lambda^2}{\ln2m}$ dan $H=\{j:\omega_j>\tau W\}$. Maka $|H|<\frac1\tau$. Cacah semua $K^{|H|}=m^{O(\ln K/\lambda^2)}$ penetapan kisi pada $H$.
+
+*Ringan.* Untuk kriteria lain, program linear memilih satu sebaran peluang atas $\Gamma_j$. Kemenangan bersela $\varepsilon$ memberi penyelesaian layak, yaitu sebaran titik. Pilih nilai setiap kriteria ringan secara acak dan saling bebas menurut sebaran itu. Karena $\sum_{j\notin H}\omega_j^2\le\tau W^2$, ketaksamaan Hoeffding memberi peluang gagal per kendala paling besar $e^{-2\lambda^2/\tau}=\frac1{2m}$, jadi semua $m$ kendala terpenuhi dengan galat $\lambda W$ berpeluang paling sedikit $\frac12$. Harapan bersyarat menghilangkan keacakannya. $\square$
+
+*Akibat.*
+
+- **Fuzzy TOPSIS baku, juga berbobot fuzzy.** Dengan $\pi_j=s_j\in[\frac1U,1]$, fungsinya Lipschitz dengan tetapan $1$, $\kappa=1$ (ketaksamaan segitiga), dan $K=O(\frac1\delta)$. Waktunya $m^{O(\ln(1/\varepsilon)/\varepsilon^2)}\,\mathrm{poly}(n)$ untuk $\varsigma$ tetap. Untuk $U=\infty$, titik kisi terkecil diambil positif.
+- **TOPSIS min-maks dengan jarak kuadrat (Teorema 1' sampai 12).** Dengan $\sigma=\frac{R_j}{u_j-l_j}$ dan $\pi=\frac{m_j-l_j}{u_j-l_j}$, nilai ternormalkan ialah $\pi+\sigma\frac{x-m_j}{R_j}$, jadi $K=O(\delta^{-2})$. Di sini $\omega_j=rw_j^2$, $\kappa=\frac12$, dan sela diukur pada $\frac N{N+M'}$. Lantai dan atap boleh dibatasi per kriteria.
+- **Radius bersela, termasuk atap yang ikut naik (menjawab versi bersela Q.7).** Untuk $\varepsilon$ tetap, algoritma itu menemukan rentang dengan $\rho_j\le\rho$ dan sela $(1-\varsigma)\varepsilon$ bila $p$ dapat menang pada $\rho$ dengan sela $\varepsilon$. Jadi ketakterhampiran pada Teorema 8 dan 11 seluruhnya berasal dari sela yang menuju nol.
+- **Memperkuat Teorema 9:** syarat bobot merata dan $\ln m=o(n)$ hilang bila sela tetap. Untuk bobot sama, $H$ kosong bila $n\ge\frac{\ln2m}{2\lambda^2}$, sehingga waktunya polinomial.
+
+### Teorema 17 (pangkatnya memang harus tumbuh). Terbukti, menunggu telaah
+
+*Pakai fuzzy TOPSIS baku dengan bobot sama, domain umpan $[0,2]$, dan satu lawan fuzzy. Membedakan "$p$ dapat menang dengan sela $\varepsilon$" dari "$p$ tidak dapat menang" tidak memiliki algoritma berwaktu $f(\frac1\varepsilon)\,\mathrm{poly}(m,n)$ kecuali FPT = W[1]. Dengan anggapan ETH, waktu $f(\frac1\varepsilon)\,(mn)^{o(1/\varepsilon)}$ juga mustahil. Ini berlaku pula bila semua umpan harus kalah.*
+
+Teknik kode dan gawai pemilihnya mengikuti Cygan, Lokshtanov, Pilipczuk, Pilipczuk, dan Saurabh untuk *Closest String*. Yang baru di sini ialah cara memaksa peubah kontinu menjadi biner dan menyediakan tetapan dengan sela $\Theta(\frac1k)$.
+
+*Bukti.* Reduksi dari klik-$k$ pada graf $G$ dengan $N$ titik.
+
+*Kode.* Pilih kode biner $C(1),\dots,C(N)$ dengan panjang $L=O(\log N)$, setiap kata berbobot $\frac L2$, dan jarak antarkata paling sedikit $\delta L$ dengan $\delta$ tetap. (Kode serakah digabung dengan komplemennya.) Jadi $2^L=N^{O(1)}$.
+
+*Kriteria.* Misalkan $K=kL$ dan $n'=3K$. Kelompok $V$ berisi $k$ blok sepanjang $L$; kelompok $B$ dan $Z$ masing-masing $K$ kriteria. Karena domainnya $[0,2]$ dan semua $M_j=1$, $s_j\in[\frac12,1]$. Tulis $b_v=2s_v-1\in[0,1]$, dan $S_V,S_B,S_Z$ untuk jumlah $s$ per kelompok. Tetapan $c>0$ kecil dan hanya bergantung pada $\delta$.
+
+*Alternatif.* $p$ tegas bernilai $x$ pada semua kriteria. $F$ bernilai $(0,0,1)$ pada $V$ dan $x$ pada $B\cup Z$. Lawan tegas mewujudkan kendala linear. Nilainya $x$ ditambah gangguan berorde tetapan pada blok yang terlibat dan paling besar berorde tetapan pada $B$. Tetapan pada kendala diganti dengan kelipatan $\frac{S_B}K$.
+
+1. $S_B>(2-\frac{2c}k)S_Z$. Karena $S_B\le K$ dan $S_Z\ge\frac K2$, ini memaksa $K-S_B\le\frac{cK}k=cL$ dan $S_Z-\frac K2=O(cL)$. Jadi $\frac{S_B}K$ berlaku sebagai tetapan $1$ dengan galat nisbi $\frac ck$.
+2. $|S_V-\frac34K|<cL$.
+3. Untuk setiap blok $a$ dan setiap $z\in\{0,1\}^L$ yang berjarak paling sedikit $\frac{\delta L}8$ dari semua kata kode: persetujuan $b^a$ dengan $z$ kurang dari $L-\frac{\delta L}{16}$. Persetujuan ialah $\sum_{z_v=1}b_v+\sum_{z_v=0}(1-b_v)$.
+4. Untuk setiap blok $a<a'$ dan setiap $(u,v)$ dengan $u=v$ atau $uv\notin E(G)$: persetujuan $b^a$ dengan $C(u)$ ditambah persetujuan $b^{a'}$ dengan $C(v)$ kurang dari $2L-\frac{\delta L}2$.
+5. Empat lawan bernilai $1$ pada separuh $B$ atau separuh $Z$ dan $0$ pada lainnya, supaya $M_j=1$. Kedekatannya paling besar $\frac16$, sedangkan $CC_p\approx0.34$.
+
+Terakhir, $x$ rasional dipilih supaya pada $S_V=\frac34K$ biner, $S_B=K$, $S_Z=\frac K2$ selisih kedua ruas (2) untuk $F$ bernilai $\Psi^*=\Theta(cLn')$. Untuk $c\to0$, $x\to0.453$.
+
+*Ya ke ya.* Klik $u_1,\dots,u_k$ memberi $b^a=C(u_a)$, $s=1$ pada $B$, dan $s=\frac12$ pada $Z$. Semua kendala linear terpenuhi dengan sisa $\Theta(cL)$ atau lebih, dan $F$ kalah dengan $\Psi^*$. Dibagi $n'$ (untuk $F$, dibagi $\Theta(n'^2)$), sela $CC$ paling sedikit $\Theta(\frac{cL}{kL})=\Theta(\frac ck)$.
+
+*Menang ke ya.* Misalkan $Q=\sum_{v\in V}(s_v-\frac12)(1-s_v)$. Kendala 1 dan 2 menggeser $N_p$, $E_F$, dan $S_V$ dari nilai "ya" paling banyak $O(cL)$, sedangkan $\sum e(s_v)\le\sum\ell(s_v)-0.17Q$. Maka syarat (2) untuk $F$ memberi
+$$0<\Psi^*+O(cLn')-0.17\,N_pQ,\qquad N_p\ge0.2n',$$
+sehingga $Q=O(cL)$. Jadi jumlah jarak semua $b_v$ ke $\{0,1\}$ ialah $O(cL)$, **untuk seluruh $V$ sekaligus**, dan setiap blok berjarak $O(cL)$ dari kata biner $z^a$. Persetujuan $b^a$ dengan $z^a$ paling sedikit $L-O(cL)$. Untuk $c$ kecil, kendala 3 memaksa $z^a$ berjarak kurang dari $\frac{\delta L}8$ dari suatu $C(u_a)$, yang tunggal. Bila $u_a=u_{a'}$ atau $u_au_{a'}\notin E(G)$, jumlah persetujuannya paling sedikit $2L-\frac{\delta L}4-O(cL)>2L-\frac{\delta L}2$, bertentangan dengan kendala 4. Jadi $u_1,\dots,u_k$ klik.
+
+Ukuran instance $k^{O(1)}N^{O(1)}$ dengan pangkat yang tidak bergantung pada $k$, dan $\frac1\varepsilon=\Theta(k)$. Umpan bernilai $u_j$ pada satu kriteria dan $0$ pada lainnya memiliki $CC=\frac1{n'}$, di bawah semua alternatif asli. $\square$
+
+**Peta sela untuk fuzzy TOPSIS baku.**
+
+| Sela $\varepsilon$ | Hasil |
+| --- | --- |
+| tetap | polinomial, $m^{O(\ln(1/\varepsilon)/\varepsilon^2)}$ (Teorema 16) |
+| sebagai parameter | tidak ada $f(\frac1\varepsilon)\mathrm{poly}$; pangkatnya paling sedikit $\Omega(\frac1\varepsilon)$ di bawah ETH, pada domain $[0,2]$ (Teorema 17) |
+| satu per polinomial | NP-hard kuat, juga pada domain $[0,\infty)$ (Teorema 14) |
+
+### Proposisi 18 (sedikit kriteria fuzzy, menjawab versi bersela Q.11). Terbukti, menunggu telaah
+
+*Pada fuzzy TOPSIS baku, misalkan bilangan fuzzy hanya muncul pada $d$ kriteria, pada alternatif mana pun termasuk $p$, dan bobotnya tegas. Kemenangan bersela $\varepsilon$ ditemukan dengan sela $(1-\varsigma)\varepsilon$ oleh $O\big(\frac1{\varsigma\varepsilon}\big)^{d+1}$ program linear.*
+
+*Bukti.* Untuk $\theta$ dan $s_j$ pada $d$ kriteria itu yang tetap, setiap kriteria lain menyumbang $\omega_js_jx_{ij}$ pada $N_i$ dan tepat $\omega_j$ pada $N_i+M_i$. Jadi semua syarat linear terhadap $s$ lainnya. Kisi berjarak $\Theta(\varsigma\varepsilon)$ cukup karena fungsinya Lipschitz dengan tetapan $\omega_j$. $\square$
+
+Jadi untuk $\varepsilon$ tetap masalahnya FPT terhadap $d$. Pada Teorema 17, $d=\Theta(\frac1\varepsilon\log m)$, sehingga kedua hasil itu tidak bertentangan. Versi eksak untuk $d$ tetap belum terjawab.
+
+### Uji
+
+| Kode | Yang diperiksa | Hasil |
+| --- | --- | --- |
+| `telaah_chen.py` (`.txt`) | konstanta Teorema 14; pencarian mendaki atas $t$ yang lolos kendala per titik, jumlah, dan $F$, untuk 6 nilai $n\le40$ | jumlah jarak ke $\{\frac12,1\}$ paling besar $0.0099$ (batas $0.1$); banyak titik bernilai $1$ tidak pernah berubah |
+| `skema_bersela.py` (`.txt`) | Teorema 16 pada 60 data segitiga acak, separuhnya berbobot $j^{-1.5}$, $m\le60$, $n\le40$ | rugi pembulatan (terbaik dari 200 percobaan) tidak pernah melebihi batas Hoeffding; pada 50 data sela LP positif, 33 di antaranya tetap positif sesudah pembulatan tanpa pencacahan |
+| `klik_sela.py` (`.txt`) | Teorema 17 pada semua graf 4 titik, $k=2,3,4$, $L=6$ | $c\le0.001$: 15 instance "ya" menang, 18 instance "tidak" tanpa penyangkal; semua 4096 penetapan biner untuk $k=2$ kalah |
+
+Pencacahan kriteria berat mengecilkan rugi terbesar pada bobot timpang, misalnya dari $0.094$ menjadi $0.012$ pada $n=20$, $m=15$. Uji instance "tidak" memakai pencarian lokal, jadi bukan bukti. Pada $c=0.02$ dan $c=0.005$ semua instance "tidak" justru dimenangkan oleh nilai pecahan. Ini sesuai dengan bukti, yang menuntut $c$ kecil, dan menunjukkan bahwa syarat itu bukan formalitas.
+
+### Literatur
+
+- [Cygan, Lokshtanov, Pilipczuk, Pilipczuk, dan Saurabh, *Lower bounds for approximation schemes for Closest String*](https://arxiv.org/pdf/1509.05809). **Pendahulu teknik yang wajib dirujuk.** Tidak ada EPTAS kecuali FPT = W[1], dan pangkat $o(\frac1\varepsilon)$ mustahil di bawah ETH, lewat reduksi klik dengan kode berimbang. Tanpa peubah kontinu, nisbah, atau peringkat. Artikel ini juga menyebut skema $n^{O(\log(1/\varepsilon)/\varepsilon^2)}$ milik Andoni dkk. dan $n^{O(1/\varepsilon^2)}$ milik Ma dan Sun. Bentuk Teorema 16 sejajar dengan yang pertama.
+- [Barman, *Approximating Nash Equilibria and Dense Subgraphs via an Approximate Version of Carathéodory's Theorem*](https://arxiv.org/pdf/1406.2296): skema berpangkat $\frac{\log s}{\varepsilon^2}$ untuk program bilinear atas simpleks dengan matriks jarang. Tidak mencakup jumlah terpisah dengan banyak kendala.
+- Satu pencarian tentang pembalikan peringkat fuzzy TOPSIS dan kompleksitas hanya memunculkan artikel yang sudah tercatat.
+
+**Penilaian jujur.** Teorema 16 memakai alat baku (cacah yang berat, bulatkan yang ringan), jadi nilainya terletak pada keumumannya, bukan tekniknya. Teorema 17 memakai kerangka reduksi yang sudah dikenal. Yang menarik bagi naskah ialah peta sela yang lengkap: kapan kerentanan terhadap umpan dapat diperiksa dan kapan tidak.
+
+### Hal yang gagal
+
+- Rancangan pertama Teorema 17 memaksa $s_v\ge\frac12$ lewat satu lawan per titik. Sela lawan seperti itu hanya $\Theta(\frac1{n'^2})$, terlalu kecil. Batas domain $[0,2]$ menggantikannya. Karena itu domain $[0,\infty)$ belum tercakup (Q.12).
+- Versi pertama `klik_sela.py` salah menskalakan lawan pengisi sehingga instance "ya" kalah. Sesudah diperbaiki, semuanya menang.
+
 ## Langkah Berikutnya
 
-1. Sesi lain: telaah Teorema 14, terutama penyusutan $s_0$, konstanta pada "menang ke ya", dan selang $x$. Telaah pula Proposisi 13 dan 15.
-2. Kurasi berikutnya: tambahkan Teorema 12 ke RS-0006. Bila langkah 1 lolos, tambahkan Teorema 14 dan Proposisi 15, lalu beri bidang fuzzy.
-3. **Q.11:** pada model Teorema 14, apakah masalahnya mudah bila banyak kriteria yang fuzzy pada lawan dibatasi tetapan $d$? Untuk $\theta$ tetap, hanya $d$ peubah yang membawa kendala cembung terbalik.
-4. **Q.10 (sisa):** kompleksitas bila umpan harus kalah pada model Teorema 12.
-5. **Q.7:** radius bila umpan juga boleh menaikkan nilai terbesar secara terbatas.
-6. **Q.9** dan Q.1 seperti semula. Baca Telgen dan Timmer (2016) serta Chen (2000) bila naskahnya tersedia.
+1. Sesi lain: telaah Teorema 16 (terutama $\kappa$, $\theta_\pm$, dan kisi pada domain berbatas), Teorema 17 (rantai $O(cL)$ dan kendala 1), serta Proposisi 18.
+2. Kurasi berikutnya: tambahkan Teorema 12, Teorema 14, dan Proposisi 15 ke RS-0006 beserta kedua perbaikan di atas, lalu beri bidang fuzzy. Teorema 16 dan 17 menyusul bila lolos telaah.
+3. **Q.12:** apakah Teorema 17 berlaku pada domain $[0,\infty)$, dan apakah versinya ada untuk TOPSIS tegas dengan jarak kuadrat?
+4. **Q.13:** dapatkah faktor $\ln\frac1\varepsilon$ pada pangkat Teorema 16 dihapus, seperti pada *Closest String*?
+5. **Q.11 (sisa):** versi eksak untuk $d$ tetap, mulai dari $d=1$.
+6. **Q.10 (sisa):** kompleksitas bila umpan harus kalah pada model Teorema 12.
+7. **Q.7 (sisa):** radius eksak bila atap boleh naik. **Q.9** dan Q.1 seperti semula. Baca Telgen dan Timmer (2016) serta Chen (2000) bila naskahnya tersedia.

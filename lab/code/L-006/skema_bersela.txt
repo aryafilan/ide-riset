@@ -1,0 +1,11 @@
+timpang=0 n= 8 m=15 | rugi pembulatan maks 0.0338 (tanpa cacah 0.0338) | batas Hoeffding 0.4114 | pecahan maks 4
+timpang=0 n= 8 m=60 | rugi pembulatan maks 0.0304 (tanpa cacah 0.0304) | batas Hoeffding 0.5059 | pecahan maks 5
+timpang=0 n=20 m=15 | rugi pembulatan maks 0.0095 (tanpa cacah 0.0095) | batas Hoeffding 0.2602 | pecahan maks 6
+timpang=0 n=20 m=60 | rugi pembulatan maks 0.0038 (tanpa cacah 0.0038) | batas Hoeffding 0.3199 | pecahan maks 5
+timpang=0 n=40 m=60 | rugi pembulatan maks 0.0055 (tanpa cacah 0.0055) | batas Hoeffding 0.2262 | pecahan maks 7
+timpang=1 n= 8 m=15 | rugi pembulatan maks 0.0204 (tanpa cacah 0.0314) | batas Hoeffding 0.1600 | pecahan maks 3
+timpang=1 n= 8 m=60 | rugi pembulatan maks 0.0202 (tanpa cacah 0.0349) | batas Hoeffding 0.1967 | pecahan maks 4
+timpang=1 n=20 m=15 | rugi pembulatan maks 0.0120 (tanpa cacah 0.0941) | batas Hoeffding 0.1477 | pecahan maks 3
+timpang=1 n=20 m=60 | rugi pembulatan maks 0.0022 (tanpa cacah 0.0189) | batas Hoeffding 0.1816 | pecahan maks 7
+timpang=1 n=40 m=60 | rugi pembulatan maks 0.0103 (tanpa cacah 0.0303) | batas Hoeffding 0.1725 | pecahan maks 4
+sela LP>0, sela bulat>0, total: [50 33 60] | pelanggaran batas 0

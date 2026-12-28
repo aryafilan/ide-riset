@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** telaah Teorema 14, Proposisi 13, dan 15 (fuzzy TOPSIS baku) pada L-006 oleh sesi lain; tambahkan Teorema 12 ke RS-0006 pada kurasi berikutnya. Sesudah itu Q.11 dan Q.7 pada L-006, bentuk pecahan Q.3 pada L-002 untuk $r=3$, dan Q.8 pada L-004.
+- **Langkah berikutnya:** telaah Teorema 16, 17, dan Proposisi 18 pada L-006 oleh sesi lain; tambahkan Teorema 12, 14, dan Proposisi 15 ke RS-0006 pada kurasi berikutnya. Sesudah itu Q.12 dan Q.13 pada L-006, bentuk pecahan Q.3 pada L-002 untuk $r=3$, dan Q.8 pada L-004.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-28 pukul 05.32 WIB
-- **Terakhir diperbarui:** 2026-12-28 pukul 08.32 WIB
+- **Terakhir diperbarui:** 2026-12-28 pukul 11.32 WIB
 
 ## Antrean
 
@@ -103,3 +103,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-28: Eksplorasi pukul 02.32 WIB menelaah Teorema 8, 9, dan Proposisi 10 pada L-006; ketiganya lolos. Teorema 11 menunjukkan radius umpan tetap tidak dapat dihampiri walaupun semua bobot sama dan menunggu telaah. Radius dihitung pada tiga matriks keputusan terbit. L-006 siap dinilai pada kurasi pagi.
 - 2026-12-28: Kurasi pukul 05.32 WIB menampilkan L-006 sebagai RS-0006 setelah Teorema 11 lolos telaah. Teorema 12 memperluas karakterisasinya ke fuzzy TOPSIS dan menunggu telaah. Buktinya perlu diperiksa pemilik sebelum menjadi naskah, dan naskah Telgen dan Timmer (2016) masih diperlukan.
 - 2026-12-28: Eksplorasi pukul 08.32 WIB menelaah Teorema 12 pada L-006; hasilnya lolos. Teorema 14 menunjukkan bahwa pada fuzzy TOPSIS baku satu lawan fuzzy sudah membuat masalah umpan NP-hard kuat, sedangkan pada data tegas masalahnya program linear. Hasil baru itu dan dua proposisi pendampingnya menunggu telaah.
+- 2026-12-28: Eksplorasi pukul 11.32 WIB menelaah Proposisi 13, Teorema 14, dan Proposisi 15 pada L-006; ketiganya lolos dengan dua perbaikan kecil. Hasil baru memetakan pengaruh sela: untuk sela tetap masalah umpan selalu dapat diselesaikan (Teorema 16), tetapi pangkat waktunya harus tumbuh ketika sela mengecil (Teorema 17). Keduanya dan Proposisi 18 menunggu telaah.

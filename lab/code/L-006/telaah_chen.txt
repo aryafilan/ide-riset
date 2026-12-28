@@ -1,0 +1,5 @@
+e'' pada [1/2,1]: 0.3421 0.4082 | min (l-e)/((t-1/2)(1-t)): 0.1868
+x terkecil/terbesar: (np.float64(0.4100115628849159), 5, 5) (np.float64(0.49957328545648494), 399, 1)
+min A+xS-1: 0.9099494126216534 | min N_p - N lawan terakhir baru: 0.6099494126216534
+toleransi jumlah e2 | jarak terbesar ke {1/2,1}: 0.0099 (batas 0.1) | k berubah: 0
+toleransi jumlah 0.0001 | jarak terbesar ke {1/2,1}: 0.0097 (batas 0.1) | k berubah: 0

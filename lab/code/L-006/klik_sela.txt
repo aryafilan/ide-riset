@@ -1,0 +1,4 @@
+c=0.02 | ya 15, k*sela terkecil 5.00e-04 | tidak 18, k*sela terbaik 5.00e-04 | biner diperiksa 4096, terbaik -4.17e-03 | pelanggaran 18
+c=0.005 | ya 15, k*sela terkecil 1.25e-04 | tidak 18, k*sela terbaik 1.25e-04 | biner diperiksa 4096, terbaik -4.17e-03 | pelanggaran 18
+c=0.001 | ya 15, k*sela terkecil 2.50e-05 | tidak 18, k*sela terbaik -5.03e-05 | biner diperiksa 4096, terbaik -4.17e-03 | pelanggaran 0
+c=0.0003 | ya 15, k*sela terkecil 7.50e-06 | tidak 18, k*sela terbaik -1.83e-04 | biner diperiksa 4096, terbaik -4.17e-03 | pelanggaran 0
