@@ -1,0 +1,12 @@
+sunting K=3 ikat=True rasio per tripel terbaik ~ 2.1219; kendala 368
+sunting K=4 ikat=True rasio per tripel terbaik ~ 2.3438; kendala 430
+sunting K=5 ikat=True rasio per tripel terbaik ~ 2.5000; kendala 372
+sunting K=6 ikat=True rasio per tripel terbaik ~ 2.4000; kendala 626
+sunting K=3 ikat=False rasio per tripel terbaik ~ 2.1219; kendala 686
+sunting K=4 ikat=False rasio per tripel terbaik ~ 2.0500; kendala 1960
+sunting K=5 ikat=False rasio per tripel terbaik ~ 2.5000; kendala 1830
+hapus K=3 ikat=False rasio per tripel terbaik ~ 1.5004; kendala 218
+hapus K=4 ikat=False rasio per tripel terbaik ~ 1.9996; kendala 430
+hapus K=5 ikat=False rasio per tripel terbaik ~ 1.6668; kendala 810
+hapus K=6 ikat=False rasio per tripel terbaik ~ 1.9996; kendala 1320
+hapus K=7 ikat=False rasio per tripel terbaik ~ 1.7500; kendala 736

@@ -1,0 +1,7 @@
+(1) lema keputusan, pilihan acak sembarang: 60000 jalannya, 0 pelanggaran
+(2) ketaksamaan pola pada kisi 1/120: 1476321 titik x 8 jenis x 4 bobot, nilai terbesar 0
+(3) prapeurutan 560 digraf: biaya/OPT terbesar 1.4000; harapan/suku LP satu langkah terbesar 1.5000; OPT/LP terbesar 1.3333 | tertaut lebih murah/sama/lebih mahal daripada ambang 1/2: [25, 532, 3] jumlah biaya (tertaut, 1/2, OPT): [2092, 2134, 2069]
+(3) parsial 560 digraf: biaya/OPT terbesar 1.2105; harapan/suku LP satu langkah terbesar 1.5200; OPT/LP terbesar 1.3333 | tertaut lebih murah/sama/lebih mahal daripada ambang 1/2: [40, 520, 0] jumlah biaya (tertaut, 1/2, OPT): [2417, 2546, 2405]
+(4) bipartit m=3: tertaut 9, ambang 1/2 18, OPT 9
+(4) bipartit m=5: tertaut 25, ambang 1/2 60, OPT 25
+(4) bipartit m=7: tertaut 49, ambang 1/2 126, OPT 49

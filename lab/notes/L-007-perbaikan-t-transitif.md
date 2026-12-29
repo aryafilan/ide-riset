@@ -1,8 +1,8 @@
 # L-007: Perubahan Paling Sedikit agar Relasi Fuzzy Transitif terhadap Suatu T-Norm
 
 - **Asal:** gagasan baru, berdekatan dengan L-005 (revisi paling sedikit), tetapi objek dan syaratnya berbeda.
-- **Tahap:** Tampil sebagai RS-0007 (2026-12-29 pukul 05.32 WIB). Proposisi 1, Teorema 2, Akibat 3, dan Proposisi 4 **lolos telaah**. Teorema 5 dan Akibat 6 (menjawab Dugaan 1) juga **lolos telaah** pada 2026-12-29. Teorema 7, 8, Proposisi 9, dan Akibat 10 **lolos telaah** pada 2026-12-29 pukul 05.32 WIB. Proposisi 11 (batas bawah $3$ untuk rasio LP-PIVOT) baru dan **menunggu telaah**; hitungannya sudah dicocokkan dengan kode.
-- **Sesi:** 2026-12-28 pukul 20.32 WIB (penyusun); 2026-12-28 pukul 23.32 WIB (penguji Teorema 2, penyusun Teorema 5); 2026-12-29 pukul 02.32 WIB (penguji Teorema 5, penyusun Teorema 7 dan 8); 2026-12-29 pukul 05.32 WIB (penguji Teorema 7 dan 8, penyusun Proposisi 11, kurasi).
+- **Tahap:** Tampil sebagai RS-0007 (2026-12-29 pukul 05.32 WIB). Proposisi 1, Teorema 2, Akibat 3, dan Proposisi 4 **lolos telaah**. Teorema 5 dan Akibat 6 (menjawab Dugaan 1) juga **lolos telaah** pada 2026-12-29. Teorema 7, 8, Proposisi 9, dan Akibat 10 **lolos telaah** pada 2026-12-29 pukul 05.32 WIB. Proposisi 11 **lolos telaah** pada 2026-12-29 pukul 08.32 WIB. Teorema 12 (penyuntingan berasio $3$ dengan ambang acak tertaut) dan Lema 12a baru dan **menunggu telaah**; RS-0007 belum memuatnya.
+- **Sesi:** 2026-12-28 pukul 20.32 WIB (penyusun); 2026-12-28 pukul 23.32 WIB (penguji Teorema 2, penyusun Teorema 5); 2026-12-29 pukul 02.32 WIB (penguji Teorema 5, penyusun Teorema 7 dan 8); 2026-12-29 pukul 05.32 WIB (penguji Teorema 7 dan 8, penyusun Proposisi 11, kurasi); 2026-12-29 pukul 08.32 WIB (penguji Proposisi 11, penyusun Teorema 12).
 
 ## Masalah
 
@@ -45,9 +45,16 @@ Dibuka pada sesi 2026-12-29:
 17. [*Evaluating Bivariate Causal Statements Based on Mutual Compatibility* (2026)](https://arxiv.org/pdf/2606.00278). Memakai *acyclic transitivity editing* dengan heuristik serakah tanpa jaminan. Ini contoh penerapan untuk Akibat 10.
 18. [*Approximating Transitivity in Directed Networks*](https://arxiv.org/pdf/0809.0188). Masalahnya reduksi transitif, jadi berbeda.
 
-Tesis diploma Weller (2009) gagal dibuka (robots.txt tidak terbaca).
+Dibuka pada sesi 2026-12-29 pukul 08.32 WIB:
 
-Versi TMLR (2026) dari pendahulu nomor 8 gagal dibuka (dicoba lagi pada 2026-12-29), jadi pemeriksaannya masih memakai versi arXiv.
+19. [Chawla dkk., *Near Optimal LP Rounding Algorithm for Correlation Clustering*](https://ar5iv.labs.arxiv.org/html/1412.0681) (terbaca 100000 dari 175734 karakter). Pivot dengan pilihan titik saling bebas, rasio $2.06$ pada graf lengkap; keluarga pembulatannya tidak dapat di bawah $2.025$. Graf berarah tidak dibahas.
+20. [*Improved Approximation Algorithms for Chromatic and Pseudometric-Weighted Correlation Clustering* (2025)](https://arxiv.org/html/2505.21939v2). Hanya graf tak berarah; rasio $\frac{10}3$ dan $2.15$.
+
+Tiga pencarian (*transitivity editing* dengan pembulatan LP, *closest partial order*, ambang acak berarah) tidak menemukan rasio $3$ atau pendahulu lain untuk versi minimisasi berarah.
+
+Tesis diploma Weller (2009) gagal dibuka (robots.txt tidak terbaca), juga dari alamat penulisnya pada 2026-12-29.
+
+Versi TMLR (2026) dari pendahulu nomor 8 gagal dibuka (dicoba lagi dua kali pada 2026-12-29), jadi pemeriksaannya masih memakai versi arXiv.
 
 **Celah.** Pada artikel yang diperiksa, (a) versi minimisasi berarah belum memiliki jaminan hampiran, bahkan untuk digraf biasa; (b) literatur $T$-transitif dan literatur perbaikan metrik belum dihubungkan; (c) peran struktur $T$ terhadap rasio belum dibahas.
 
@@ -262,7 +269,7 @@ Semua langkah dirunut ulang dan tidak ada yang patah.
 
 **Pencarian ulang.** Tujuh pencarian dengan istilah baru (*closest partial order*, *poset editing*, *quasi-metric repair*, *entailment graph*, *minimal number of modified entries*) tidak menemukan pendahulu. Halaman yang dibuka: versi jurnal Weller dkk. (pertanyaan terbukanya terkonfirmasi, juga NP-lengkap pada derajat tiga), *Partial Optimality in the Preordering Problem* (tanpa rasio), [*Generalized Metric Repair on Graphs*](https://arxiv.org/pdf/1807.07619) (hanya simetris), [Garmendia dkk. (2009)](https://upcommons.upc.edu/server/api/core/bitstreams/2698b59e-df30-4105-baae-e5dba61bd6f2/content) (penutup, bukaan, dan hampiran min-transitif; tanpa ukuran banyak perubahan), dan [*Measuring and aggregating $\epsilon$-T-transitive fuzzy relations* (2026)](https://arxiv.org/pdf/2605.00045) (derajat pelanggaran). Yang gagal: tesis Weller (robots.txt tidak terbaca) dan survei *Fifty Years of Similarity Relations*.
 
-### Proposisi 11 (rasio LP-PIVOT untuk penyuntingan paling sedikit $3$). Terbukti, menunggu telaah
+### Proposisi 11 (rasio LP-PIVOT untuk penyuntingan paling sedikit $3$). Terbukti, lolos telaah
 
 *Untuk setiap $\epsilon>0$ ada digraf dan titik LP layak bernilai paling besar $(1+\epsilon)$ kali optimum LP sehingga LP-PIVOT, dengan urutan pivot apa pun, berbiaya paling sedikit $(3-\epsilon)\mathrm{OPT}$.*
 
@@ -276,6 +283,90 @@ Pada contoh ini pivot pertama menanggung seluruh biaya, sedangkan suku LP yang t
 
 `bipartit_tiga.py`: $m=2,3,5,8,12$ memberi biaya $6,18,60,168,396$, tepat $3m(m-1)$, dan $\mathrm{OPT}=m^2$ terperiksa sampai $m=5$. `salinan_besar.py` mencari pada digraf bersalinan tak hingga (2 sampai 5 kelas sama besar): penyuntingan paling besar $2.97$, menuju $3$ sesuai pembulatan kisi, dan penghapusan paling besar $2.00$. Pencarian pada 4 dan 5 kelas lemah, karena tidak menemukan kembali nilai $2.97$.
 
+### Telaah Sesi 2026-12-29 Pukul 08.32 WIB terhadap Proposisi 11
+
+Semua hitungan diulang dan cocok: nilai titik LP, biaya $m(m-1)+2m(m-1)$, dan pengali pada sertifikat dual ($2(m-1)$ untuk busur antarbagian, $m$ untuk pasangan di dalam bagian). Dua penjelasan:
+
+- Titik LP pada bukti hanya hampir optimum. Bila aturan masuk diganti $d\le\frac12$, titik $d=\frac12$ antarbagian dan $d=1$ di dalam bagian memberi biaya yang sama, dan titik itu tepat optimum. Batas atas $4$ tetap berlaku untuk aturan tersebut.
+- Proposisi ini menyangkut ambang tetap $\frac12$, bukan program linearnya. Pada contoh itu celah LP bernilai $1$. Jadi pembulatan yang lebih baik masih mungkin, dan Teorema 12 memberikannya.
+
+## Teorema 12: Penyuntingan Berasio $3$ dengan Ambang Acak Tertaut. Terbukti, menunggu telaah
+
+**Lema 12a (keputusan untuk pilihan sembarang).** *Pada setiap pivot $p$, himpunan $O$ dan $I$ boleh dipilih dengan cara apa pun, asalkan pasangan berstatus $+$ masuk dan pasangan berstatus $-$ tidak masuk. Butir 1 sampai 3 pada LP-PIVOT tidak pernah bertentangan, dan hasil akhirnya transitif.*
+
+*Bukti.* Sebut pasangan *hidup* bila statusnya bukan $-$. Untuk titik yang tersisa berlaku dua invarian:
+
+- (V1) bila $ij$ dan $jk$ hidup dan salah satunya $+$, maka $ik$ berstatus $+$;
+- (V2) bila $ik$ berstatus $-$, maka $ij$ atau $jk$ berstatus $-$.
+
+*Tidak ada pertentangan.* Bila $xy$ diminta $+$, maka $xp$ dan $py$ hidup, jadi $xy$ bukan $-$ menurut (V2). Bila $xy$ berstatus $+$ dan diminta $-$ karena $x\in O$, $y\notin O$, maka $px$ hidup, sehingga $py$ berstatus $+$ menurut (V1) dan $y\in O$. Mustahil. Kasus $I$ setangkup. Satu pivot tidak mungkin meminta $+$ dan $-$ sekaligus, karena permintaan $+$ mengharuskan $x\in I$ dan $y\in O$.
+
+*Invarian bertahan.* Misalkan $ij$ baru menjadi $+$, jadi $i\in I$ dan $j\in O$. Bila $jk$ tetap hidup, $k\in O$, jadi $ik$ menjadi $+$. Kasus $jk$ baru setangkup; bila tidak ada yang baru, pakai (V1) lama. Misalkan $ik$ baru menjadi $-$ karena $i\in O$, $k\notin O$. Bila $j\in O$, maka $jk$ menjadi $-$; bila tidak, $ij$ menjadi $-$. Kasus $I$ setangkup.
+
+*Transitif.* Misalkan $ij$ dan $jk$ berakhir $+$ dan lihat pivot pertama di antara $i,j,k$. Bila pivotnya $j$, butir 2 memberi $ik$. Bila pivotnya $i$, maka $j\in O$ dan $jk$ hidup, jadi $k\in O$. Pivot $k$ setangkup. $\square$
+
+Jadi aturan masuk boleh diacak ulang pada setiap pivot dengan korelasi apa pun. Inilah kebebasan yang tidak dipakai pada Teorema 8.
+
+**Algoritma (ambang tertaut).** Selesaikan LP penyuntingan. Pada setiap langkah pilih pivot $p$ seragam dan $r$ seragam pada $[0,\frac13]\cup[\frac23,1]$. Untuk pasangan yang belum diputus, ambil
+$$O=\{k:d_{pk}<r\},\qquad I=\{k:d_{kp}<1-r\}.$$
+
+**Teorema 12.** *Algoritma ini memberi hampiran berasio harapan $3$ terhadap nilai LP untuk Transitivity Editing, dan dapat dibuat deterministik. Rasio yang sama berlaku bila hasilnya harus urutan parsial.*
+
+*Bukti.* Tulis $H(x)=\Pr[r\le x]$, yaitu $\frac32x$ pada $[0,\frac13]$, $\frac12$ pada $[\frac13,\frac23]$, dan $\frac32x-\frac12$ pada $[\frac23,1]$. Karena sebaran $r$ setangkup, $\Pr[1-r\le x]=H(x)$. Berlaku $H(x)\le\frac32x$ dan $1-H(x)\le\frac32(1-x)$.
+
+*Pasangan yang memuat pivot.* Busur ditolak dengan peluang $H(d)\le\frac32d$, dan bukan busur diterima dengan peluang $1-H(d)\le\frac32(1-d)$.
+
+*Pasangan di hadapan pivot.* Lihat pola $(i,j,k)$ dengan $a=d_{ij}$, $b=d_{jk}$, $c=d_{ik}\le a+b$, dan $A=H(a)$, $B=H(b)$, $C=H(c)$. Menurut (V1) dan (V2), pola ini hanya memutus pasangan baru bila ketiga pasangannya belum diputus. Peluang kejadiannya:
+
+- pivot $i$ memutus $jk$ menjadi $-$, yaitu $a<r\le c$: peluang $(C-A)^+$;
+- pivot $k$ memutus $ij$ menjadi $-$, yaitu $b<1-r\le c$: peluang $(C-B)^+$;
+- pivot $j$ memutus $ik$ menjadi $+$, yaitu $a<1-r$ dan $b<r$: peluang $(1-A-B)^+$.
+
+Satu keputusan $-$ dapat dipicu dua pola sekaligus. Bagian peluang yang rangkap dibagi dua, jadi dua peluang pertama mendapat bobot $\alpha,\beta\in[\frac12,1]$. Keputusan $+$ hanya dipicu satu pola. Tulis $\varphi$ untuk biaya dikurangi $3$ kali suku LP pada keputusan $-$, yaitu $\varphi=1-3d$ (busur) atau $-3(1-d)$ (bukan busur), dan $\psi$ untuk keputusan $+$ pada $ik$, yaitu $-3c$ (busur) atau $3c-2$ (bukan busur). Cukup dibuktikan
+$$F=\alpha(C-A)^+\varphi_{jk}+\beta(C-B)^+\varphi_{ij}+(1-A-B)^+\psi\le0.\tag{3}$$
+
+Sebut $x$ *rendah* bila $x<\frac13$, *tengah* bila $\frac13\le x\le\frac23$, *tinggi* bila $x>\frac23$. Pada busur, $\varphi=1-2X$ bila rendah, $\varphi\le0$ bila tengah, dan $\varphi=-2X$ bila tinggi. Pada bukan busur $\varphi\le0$; nilainya $-2(1-X)$ bila tinggi. Jadi hanya busur rendah yang memberi $\varphi>0$.
+
+**Kasus 1: $c$ tinggi.** Maka $\psi\le2C-1$, dengan kesamaan untuk bukan busur. Karena $c\le a+b$, $a$ dan $b$ tidak mungkin sama-sama rendah. Bila keduanya tidak rendah, $1-A-B\le0$ dan $F\le0$. Menurut kesetangkupan, tinggal $a$ rendah dan $b$ tidak rendah. Suku kedua terbesar bila $ij$ busur dan $\beta=1$. Suku pertama tidak positif, jadi terbesar bila $\alpha=\frac12$.
+
+*1a, $b$ tengah.* Di sini $B=\frac12$. Tulis $p=2C-1$ dan $q=1-2A$, keduanya pada $[0,1]$. Suku kedua dan ketiga berjumlah paling besar $\frac p2q+\frac q2p=pq$, dan $C-A=\frac{p+q}2$. Dari $b\ge c-a$ diperoleh $3b\ge1+p+q$. Bila $jk$ busur, $\varphi_{jk}\le-(p+q)$, jadi $F\le pq-\frac{(p+q)^2}4\le0$. Bila $jk$ bukan busur, $b\le\frac23$ memberi $\varphi_{jk}\le-1$ dan $p+q\le1$, jadi $F\le pq-\frac{p+q}4\le\frac{(p+q)^2-(p+q)}4\le0$.
+
+*1b, $b$ tinggi.* Dari $c\le a+b$ diperoleh $C\le A+B$. Karena $B\ge\frac12$, $\varphi_{jk}\le-2(1-B)$ pada kedua jenis. Jadi
+$$F\le(C-B)^+(1-2A)+(1-A-B)^+(2C-1)-(C-A)(1-B).$$
+Ruas kanan linear dalam $C$ pada $[\frac12,B]$ dan pada $[B,\min\{1,A+B\}]$, jadi cukup diperiksa ujungnya.
+
+- $C=\frac12$: nilainya $-(\frac12-A)(1-B)\le0$.
+- $C=B$: bila $A+B\ge1$ jelas; bila tidak, $1-A-B\le1-B$ dan $2B-1\le B-A$.
+- $C=A+B\le1$: nilainya tepat $-(1-2A-B)^2$.
+- $C=1$, $A+B\ge1$: nilainya $(1-B)(1-2A)-(1-A)(1-B)=-A(1-B)\le0$.
+
+**Kasus 2: $c$ tinggi dan $ik$ busur.** Tercakup Kasus 1, karena $\psi=-3c\le2C-1$.
+
+**Kasus 3: $c$ tidak tinggi.** Maka $\psi\le0$ dan $C\le\frac12$. Bila $a$ tidak rendah, $(C-A)^+=0$; suku kedua hanya mungkin positif bila $a$ rendah, jadi $F\le0$. Kasus $b$ tidak rendah setangkup. Tinggal $a,b$ rendah, dan terburuk bila $ij$, $jk$ busur dengan $\alpha=\beta=1$:
+$$F\le(C-A)^+(1-2B)+(C-B)^+(1-2A)+(1-A-B)\psi.$$
+
+*3a, $c$ rendah.* Di sini $\psi\le-2C$ untuk kedua jenis ($3c-2=2C-2\le-2C$). Bila $C\ge\max\{A,B\}$, ruas kanan paling besar $4AB-A-B\le0$, karena $A,B\le\frac12$. Bila $A\le C<B$, ruas kanan $(C-A)(1-2B)-2C(1-A-B)\le0$, karena $1-2B\le1-A-B$. Kasus $B\le C<A$ setangkup, dan bila $C<\min\{A,B\}$ jelas.
+
+*3b, $c$ tengah.* Di sini $C=\frac12$. Tulis $p=1-2A$, $q=1-2B$. Ruas kanan $pq+\frac{p+q}2\psi$. Untuk busur $\psi\le-1$, dan $pq\le\frac{p+q}2$. Untuk bukan busur $3c\le3a+3b=2A+2B$ memberi $\psi\le-(p+q)$, dan $pq\le\frac{(p+q)^2}2$.
+
+Jadi (3) berlaku. Setiap pasangan diputus tepat sekali, sehingga harapan biaya paling besar $3$ kali nilai LP.
+
+*Versi deterministik.* Untuk setiap pivot, hanya ada $O(n)$ selang $r$ dengan $(I,O)$ berbeda. Harapan (biaya dikurangi $3$ kali suku LP) atas $p$ dan $r$ tidak positif, jadi pilih $(p,r)$ yang membuatnya paling kecil.
+
+*Urutan parsial.* Tambahkan $d_{ij}+d_{ji}\ge1$. Bila $d_{pk}<r$, maka $d_{kp}\ge1-d_{pk}>1-r$, jadi $I\cap O=\varnothing$ untuk pasangan yang belum diputus; untuk yang sudah diputus, pakai induksi. Bila $xy$ menjadi $+$ dengan $x\in I$ dan $y\in O$, maka $y\notin I$, sehingga $yx$ diputus $-$. $\square$
+
+**Mengapa ambang tertaut.** Dengan $r_I=1-r_O$, pasangan $xy$ ditambahkan hanya bila $d_{xp}+d_{py}<1$, dan dipotong hanya bila $r$ jatuh di antara dua jarak yang selisihnya paling besar $d_{xy}$. Ambang $\frac12$ untuk kedua sisi adalah titik tunggal dari keluarga ini.
+
+**Mengapa $\frac13$.** Bila $r$ seragam pada seluruh $[0,1]$, rasio per tripelnya sedikit di atas $3$ (sekitar $3.05$, pada tripel siklik dengan $d$ sekitar $0.354$ dan arah baliknya dua kali lipat). Bila penyangganya lebih sempit dari $[0,\frac13]\cup[\frac23,1]$, rasionya naik karena kepadatannya terlalu besar (sekitar $4$ pada lebar $\frac14$).
+
+**Letak hasil.** Rasio penyuntingan turun $6\to4\to3$. Contoh Proposisi 11 tidak lagi buruk: ambang tertaut memberi biaya tepat $m^2=\mathrm{OPT}$ pada $m=3,5,7$. Selisih dengan celah LP yang teramati ($\frac43$) masih besar.
+
+**Dugaan 3 (teruji secara komputasi, belum terbukti).** *Tidak ada campuran ambang $(r_O,r_I)$ yang memberi rasio per tripel di bawah $3$.* Pencarian aturan terbaik lewat LP pada kepadatan bertangga dengan enam kotak (tertaut dan saling bebas) tidak layak pada $\rho=2.98$ terhadap tripel yang ditemukan (toleransi $10^{-5}$). Di antara $2.98$ dan $3$ hasilnya berubah menurut benih pencarian lawan, jadi rentang itu belum terputuskan. Ambang yang berbeda untuk busur dan bukan busur tidak membantu pada kisi $\frac15$. Pembulatan bebas per titik dengan fungsi bukan ambang belum diperiksa.
+
+**Penghapusan.** Pencarian yang sama untuk *Transitivity Deletion* kembali ke $2$ pada kisi genap ($K=2,4,6$), jadi keluarga ambang tidak memperbaiki Teorema 7. Nilai di bawah $2$ pada kisi ganjil hanya akibat kisi yang tidak memuat $d=\frac12$.
+
+**Penilaian jujur.** Pembulatan LP dengan pivot berasal dari *correlation clustering*; di sana titik dipilih saling bebas (Chawla dkk., sumber nomor 19). Yang baru menurut artikel yang diperiksa: Lema 12a, penautan $r_I=1-r_O$, dan tetapan $3$. Buktinya pendek dan sepenuhnya dapat diperiksa dengan tangan.
+
 ## Dugaan yang Tersisa
 
 **Dugaan 1.** Terjawab oleh Teorema 5.
@@ -284,7 +375,7 @@ Pada contoh ini pivot pertama menanggung seluruh biaya, sedangkan suku LP yang t
 
 **Pertanyaan Q.1.** Terjawab oleh Teorema 7: *Transitivity Deletion* memiliki rasio $2$ (lolos telaah).
 
-**Pertanyaan Q.2.** Apakah rasio $4$ pada penyuntingan dapat diperkecil? Batas per tripelnya memang mendekati $4$, yaitu pada siklus $i\to j\to k\to i$ dengan $d$ mendekati $\frac12$ dan arah baliknya mendekati $1$. Rasio terbesar yang teramati semula hanya $2$, tetapi itu akibat ukuran kecil: Proposisi 11 memberi contoh dengan rasio menuju $3$. Jadi jawabannya untuk algoritma ini berada pada $[3,4]$.
+**Pertanyaan Q.2.** Apakah rasio $4$ pada penyuntingan dapat diperkecil? Batas per tripelnya memang mendekati $4$, yaitu pada siklus $i\to j\to k\to i$ dengan $d$ mendekati $\frac12$ dan arah baliknya mendekati $1$. Rasio terbesar yang teramati semula hanya $2$, tetapi itu akibat ukuran kecil: Proposisi 11 memberi contoh dengan rasio menuju $3$. Jadi jawabannya untuk ambang $\frac12$ berada pada $[3,4]$. Untuk masalahnya sendiri, Teorema 12 memberi rasio $3$ (menunggu telaah). Pertanyaan sisanya: dapatkah rasio di bawah $3$ dicapai, dan berapa celah LP penyuntingan?
 
 **Pertanyaan Q.3.** Apakah versi "hanya menurunkan nilai" untuk t-norm umum juga memiliki rasio yang hanya bergantung pada blok terbesar?
 
@@ -327,6 +418,19 @@ Uji sesi 2026-12-29 untuk Teorema 7, 8, Proposisi 9, dan Akibat 10:
 | `celah_hapus.py` | rumus reduksi pada empat graf kecil | cocok pada keempatnya |
 | | celah pada digraf acak bebas segitiga, $n\le36$ | belum terlihat ($\mathrm{OPT}$ terhadap $m/2$ paling besar $1.01$); nilai $\frac32$ hanya asimtotik |
 
+Uji sesi 2026-12-29 pukul 08.32 WIB untuk Teorema 12:
+
+| Berkas | Yang diperiksa | Hasil |
+| --- | --- | --- |
+| `ambang_tertaut.py` | Lema 12a dengan $I,O$ acak sembarang, $n\le8$ | 60000 jalannya, tidak ada pertentangan atau hasil tak transitif |
+| | ketaksamaan (3) dengan bilangan bulat pada kisi $\frac1{120}$, semua jenis dan bobot ujung | nilai terbesar tepat $0$ pada 1476321 titik |
+| | algoritma penuh pada 560 digraf dan 560 versi parsial, $n=4,5,7,9$ | harapan satu langkah paling besar $1.52$ kali suku LP; versi deterministik paling besar $1.40$ (prapeurutan) dan $1.21$ (parsial) kali $\mathrm{OPT}$ |
+| | dibandingkan ambang $\frac12$ | lebih murah 25, sama 532, lebih mahal 3 (prapeurutan); 40, 520, 0 (parsial) |
+| `ambang_acak.cpp`, `ambang_acak.py` | aturan ambang terbaik pada kisi $d$, semua 93 keadaan tripel | lihat `ambang_acak.txt`; kisi kasar terlalu lunak |
+| `ambang_kontinu.cpp`, `ambang_kontinu.py` | lawan kontinu (pencarian mendaki) | lebar $\frac13$ memberi $2.999$; lebar $\frac12$ memberi $3.045$ |
+
+Contoh terburuk yang dikenal bagi Teorema 12 jauh di bawah $3$, jadi ketajaman $3$ hanya berlaku untuk pembebanan per tripel.
+
 Celah LP terbesar yang teramati ialah $\frac43$. Ukuran digrafnya kecil, jadi uji ini mendukung lema tetapi belum menggambarkan mutu pada data nyata.
 
 ## Rencana
@@ -335,7 +439,7 @@ Celah LP terbesar yang teramati ialah $\frac43$. Ukuran digrafnya kecil, jadi uj
 2. Cari pendahulu untuk pemindahan dari ultrametrik ke jumlah ordinal, misalnya pada *hierarchical correlation clustering* dan ruang ultrametrik berlabel.
 3. Uji Dugaan 2 dengan mencari instance berarah untuk $\min$ yang celah program linearnya naik terhadap $h$.
 4. **Titik keputusan.** Bila Dugaan 2 gugur, hasil itu menjadi pemisahan antara versi simetris dan berarah. Bila bertahan, coba pembulatan program linear per tingkat.
-5. Kecilkan konstanta $4$ pada penyuntingan digraf (Q.2) dengan pembebanan lintas pivot; batas bawahnya $3$ (Proposisi 11).
+5. ~~Kecilkan konstanta $4$ pada penyuntingan digraf (Q.2).~~ Teorema 12 memberi $3$. Lanjutannya: buktikan Dugaan 3 atau cari pembulatan lain di bawah $3$.
 6. Percobaan pada digraf nyata dan matriks kemiripan: PIVOT, PIVOT per blok, dan pencarian lokal, dibandingkan dengan penutup transitif, metode Garmendia dan Recasens, serta solusi eksak kecil.
 7. Jalan mundur: Teorema 7, 8, dan 2 (jawaban atas pertanyaan terbuka 2012), Proposisi 1, 4, dan 9, serta percobaan membentuk satu artikel tentang prapeurutan.
 
@@ -348,4 +452,7 @@ Celah LP terbesar yang teramati ialah $\frac43$. Ukuran digrafnya kecil, jadi uj
 
 ## Langkah Berikutnya
 
-Telaah Proposisi 11, lalu coba menutup selang $[3,4]$ pada Q.2 lewat pembebanan lintas pivot atau ambang acak. Sesudah itu percobaan pada digraf nyata (langkah rencana 6) dan Dugaan 2.
+1. Telaah Teorema 12 dan Lema 12a pada sesi lain, terutama kasus 1a dan 1b serta pembagian bobot $\alpha,\beta$. Bila lolos, ganti rasio $4$ dengan $3$ pada RS-0007 saat kurasi.
+2. Cari digraf yang membuat celah LP penyuntingan melebihi $\frac43$.
+3. Coba ambang tertaut pada setiap tingkat untuk Dugaan 2; Lema 12a membolehkan pilihan $I,O$ yang berkorelasi antartingkat.
+4. Percobaan pada digraf nyata (langkah rencana 6).

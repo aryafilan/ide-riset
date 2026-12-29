@@ -10,6 +10,6 @@ Catatan kerja lengkap untuk semua gagasan.
 | [L-004](notes/L-004-pewarnaan-tersarang.md) | Harga pewarnaan berjenjang pada semua potongan-$\alpha$ graf fuzzy | Tampil (RS-0004, termasuk Teorema 12 sampai 14) | Q.8 ($m\ge4$): skema bertingkat umum dan batas bawahnya |
 | [L-005](notes/L-005-revisi-perbandingan.md) | Revisi paling sedikit agar perbandingan fuzzy lengkap konsisten dalam toleransi | Tampil (RS-0005; Proposisi 8 sampai 10 dan batas $\alpha$ lolos telaah) | Q.1 (apakah faktor $6$ tajam) dan data AHP terbit; RS-0005 sudah memuat Proposisi 8 sampai 10 |
 | [L-006](notes/L-006-umpan-topsis.md) | Alternatif yang dapat dimenangkan dengan menambah umpan pada TOPSIS | Tampil (RS-0006, termasuk Teorema 12, 14, 16, 17', 20, serta Proposisi 13, 15, dan 18) | Normalisasi vektor; pertanyaan terbuka pada RS-0006 |
-| [L-007](notes/L-007-perbaikan-t-transitif.md) | Perubahan paling sedikit agar relasi fuzzy transitif terhadap suatu t-norm | Tampil (RS-0007; Teorema 2, 5, 7, 8, Proposisi 9, dan Akibat 3, 6, 10 lolos telaah; Proposisi 11 menunggu telaah) | Telaah Proposisi 11, lalu tutup selang $[3,4]$ pada Q.2 |
+| [L-007](notes/L-007-perbaikan-t-transitif.md) | Perubahan paling sedikit agar relasi fuzzy transitif terhadap suatu t-norm | Tampil (RS-0007; Teorema 2, 5, 7, 8, Proposisi 9, dan Akibat 3, 6, 10 serta Proposisi 11 lolos telaah; Teorema 12 menunggu telaah) | Telaah Teorema 12 (penyuntingan berasio $3$), lalu perbarui RS-0007 |
 
 Batas enam gagasan aktif dihitung tanpa gagasan yang sudah tampil. Saat ini tidak ada gagasan aktif yang belum tampil.
