@@ -1,8 +1,8 @@
 # L-008: Indeks Peringkat Fuzzy yang Menjaga Kemudahan Optimasi Kombinatorial
 
 - **Asal:** gagasan baru, pertemuan optimasi pada graf dan pemeringkatan bilangan fuzzy.
-- **Tahap:** Penguji. Teorema 1, 3, Proposisi 4, dan 5 lolos telaah. Teorema 2 lolos **setelah syaratnya diperbaiki**. Proposisi 6, Teorema 7, Akibat 8, dan Proposisi 9 baru dan **menunggu telaah** sesi lain.
-- **Sesi:** 2026-12-29 pukul 11.32 WIB (penyusun); 2026-12-29 pukul 14.32 WIB (penguji, lalu penyusun Proposisi 6 sampai 9).
+- **Tahap:** Penguji. Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, dan Proposisi 9 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 ternyata **sudah terbit**. Proposisi 10 sampai 13 baru dan **menunggu telaah** sesi lain.
+- **Sesi:** 2026-12-29 pukul 11.32 WIB (penyusun); 2026-12-29 pukul 14.32 WIB (penguji, lalu penyusun Proposisi 6 sampai 9); 2026-12-29 pukul 17.32 WIB (penguji Proposisi 6 sampai 9, penyusun Proposisi 10 sampai 13).
 
 ## Masalah
 
@@ -36,9 +36,9 @@ Banyak artikel menyelesaikan lintasan terpendek atau pohon merentang minimum ber
 
 ## Hasil
 
-### Teorema 1 (indeks yang aman). Terbukti, lolos telaah dengan satu penjelasan
+### Teorema 1 (indeks yang aman). Terbukti, lolos telaah; arah (2)$\Rightarrow$(3) sudah dikenal
 
-*Misalkan $F(x+t\mathbf 1)$ naik tegas terhadap $t$. Pernyataan berikut setara.*
+*Misalkan $F(x+t\mathbf 1)$ naik tegas terhadap $t$ dan $F\ge F(0)$ pada $C$. Pernyataan berikut setara.*
 
 1. *Dijkstra yang membandingkan label fuzzy dengan $F$ benar pada setiap graf berbobot di $C$ (demikian pula Kruskal).*
 2. *$F(A)\le F(B)\Rightarrow F(A+D)\le F(B+D)$ untuk semua $A,B,D\in C$.*
@@ -46,7 +46,7 @@ Banyak artikel menyelesaikan lintasan terpendek atau pohon merentang minimum ber
 
 *Mendefuzzifikasi setiap sisi lebih dahulu, lalu menjumlahkan nilai tegasnya, benar pada setiap graf jika dan hanya jika $F=\kappa L$ dengan $\kappa>0$.* (Untuk Dijkstra, $L\ge0$ pada $C$ dianggap berlaku.)
 
-*Bukti.* (3)$\Rightarrow$(1) jelas, karena masalahnya setara dengan bobot tegas $L(w_e)$.
+*Bukti.* (3)$\Rightarrow$(1) jelas, karena masalahnya setara dengan bobot tegas $L(w_e)$, dan $F\ge F(0)$ memberi $L\ge0$.
 
 (1)$\Rightarrow$(2). Andaikan $F(A)\le F(B)$ dan $F(A+D)>F(B+D)$. Ganti $B$ dengan $B+\epsilon\mathbf 1$ dengan $\epsilon$ kecil, sehingga $F(A)<F(B)$ tegas dan ketaksamaan kedua bertahan. Ambil dua sisi rangkap $A,B$ yang disusul satu sisi $D$. Kedua algoritma memilih $A$, padahal $B$ lebih baik.
 
@@ -96,7 +96,7 @@ Tulis $\delta_1=\frac{b-a}2$, $\delta_2=\frac{d-c}2$, dan $D=c+d-a-b$. Maka
 $$\bar x=\frac{a+b+c+d}4+\frac{(\delta_2-\delta_1)(\delta_2+\delta_1)}{3D},\qquad D\ge2(\delta_1+\delta_2).$$
 Jadi $\bar x$ selalu berada di antara dua indeks linear $L_1=\frac{a+b+c+d}4$ dan $L_2=\frac{2a+b+c+2d}6$. Kruskal atau Dijkstra dengan $L_2$ karena itu memberi hampiran berasio konstan, yaitu $\sup\frac{\bar x}{L_2}\big/\inf\frac{\bar x}{L_2}$. Pada kisi $\frac1{40}$ rasionya $1.1291$. Bila $a=b=0$, infimumnya tepat $4\sqrt3-6\approx0.9282$.
 
-### Proposisi 6 (syarat naik tegas pada Teorema 2 diperlukan). Terbukti, menunggu telaah
+### Proposisi 6 (syarat naik tegas pada Teorema 2 diperlukan). Terbukti, lolos telaah
 
 *Ambil $F(a,b,c,d)=h(d-a)$ dengan $h(z)=\max\{1-z,\,z-2,\,0\}$. Indeks ini semialjabar, kontinu, tidak turun sepanjang $\mathbf 1$ (bahkan tetap), dan tidak kuasi-cekung. Namun, pada lintasan yang setiap sisinya dirangkap dua, masalahnya dapat diselesaikan dalam waktu polinomial.*
 
@@ -104,7 +104,7 @@ Jadi $\bar x$ selalu berada di antara dua indeks linear $L_1=\frac{a+b+c+d}4$ da
 
 Jadi klaim "bahkan pada lintasan bersisi rangkap" pada versi pertama Teorema 2 gugur tanpa syarat naik tegas. Kesukarannya pada graf umum untuk $F$ ini tidak diketahui.
 
-### Teorema 7 (dikotomi untuk indeks yang setangkup). Terbukti, menunggu telaah
+### Teorema 7 (dikotomi untuk indeks yang setangkup). Terbukti, lolos telaah dengan satu syarat tambahan
 
 Misalkan $R$ pencerminan $x\mapsto-x$ pada bilangan fuzzy, yaitu $R(a,b,c,d)=(-d,-c,-b,-a)$. Untuk $x\in C$ dan $T$ cukup besar, $T\mathbf 1+Rx\in C$. Dua sifat yang diminta:
 
@@ -114,7 +114,7 @@ Misalkan $R$ pencerminan $x\mapsto-x$ pada bilangan fuzzy, yaitu $R(a,b,c,d)=(-d
 *Misalkan $F$ kontinu, naik tegas sepanjang $\mathbf 1$, dan memenuhi (G) serta (S).*
 
 1. *$F$ kuasi-cekung jika dan hanya jika $F=\varphi\circ L$ dengan $L$ linear dan $\varphi$ naik tegas.*
-2. *Akibatnya, bila $F$ juga semialjabar dengan koefisien aljabar, hanya ada dua kemungkinan: cara baku (Dijkstra, Kruskal) benar pada setiap graf, atau lintasan terpendek, pohon merentang, dan penugasan NP-hard. Kelas tengah pada Teorema 3 kosong.*
+2. *Akibatnya, bila $F$ juga semialjabar dengan koefisien aljabar dan $F\ge F(0)$ pada $C$, hanya ada dua kemungkinan: cara baku (Dijkstra, Kruskal) benar pada setiap graf, atau lintasan terpendek, pohon merentang, dan penugasan NP-hard. Kelas tengah pada Teorema 3 kosong.*
 
 *Bukti.* Arah "jika" jelas. Misalkan $F$ kuasi-cekung.
 
@@ -128,7 +128,7 @@ Butir 2 mengikuti butir 1, Teorema 1, dan Teorema 2. $\square$
 
 **Makna.** Sifat (S) ialah syarat lazim bahwa peringkat bilangan fuzzy dan bayangannya harus berkebalikan. Teorema 7 mengatakan bahwa indeks tak linear yang adil terhadap sisi kiri dan kanan *selalu* membuat masalahnya NP-hard. Kelas tengah hanya dapat berisi indeks yang memihak salah satu sisi, misalnya indeks bersikap risiko.
 
-### Akibat 8 (sentroid dan median luas). Terbukti, menunggu telaah
+### Akibat 8 (sentroid dan median luas). Terbukti, lolos telaah
 
 *Sentroid pada trapesium dan median luas (titik yang membagi dua luas di bawah kurva keanggotaan) pada segitiga maupun trapesium membuat ketiga masalah NP-hard.*
 
@@ -136,7 +136,7 @@ Butir 2 mengikuti butir 1, Teorema 1, dan Teorema 2. $\square$
 
 Untuk sentroid, Proposisi 4 tetap lebih baik karena reduksinya eksplisit dan berbilangan bulat. Hasil untuk median luas pada segitiga baru.
 
-### Proposisi 9 (harga linearisasi sentroid). Terbukti, menunggu telaah
+### Proposisi 9 (harga linearisasi sentroid). Terbukti, lolos telaah
 
 *Misalkan $s\approx0.722956$ akar $24s^4-80s^3+100s^2-52s+9=0$ di $(\frac12,1)$, dan*
 $$\alpha=\tfrac13,\quad\beta=\tfrac{1-2s+2s^2}3,\quad\gamma=\tfrac{1-s^2}3,\quad\delta=\tfrac{2s-s^2}3,\quad\rho^*=\frac1{2s-s^2}\approx1.083134.$$
@@ -155,6 +155,56 @@ $$\tfrac{(1-b)(1-u)}u(0,0,0,1)+(0,b,1,1)=\tfrac{1-b}u(0,0,u,1)+b\,(0,1,1,1).$$
 Terapkan $\bar x\le rL'$ pada ruas kiri dan $L'\le\bar x$ pada ruas kanan. Hasilnya batas bawah untuk $r$ yang hanya bergantung pada nilai $\bar x$ di empat titik itu. Untuk $L^*$ keempat ketaksamaan berlaku sama dengan pada $r=\rho^*$, jadi batas itu tepat $\rho^*$. $\square$
 
 Wakil $L_2$ pada Proposisi 5 berasio $1.1292$, jadi $L^*$ lebih baik. Karena $\bar x$ homogen dan monoton per komponen, versi bersela $1+\varepsilon$ juga tersedia lewat FPTAS; nilai Proposisi 9 ialah bahwa algoritma bakunya cukup diberi bobot lain.
+
+### Proposisi 10 (reduksi bulat untuk median luas pada segitiga). Terbukti, menunggu telaah
+
+*Misalkan $m(a,b,c)$ median luas bilangan segitiga, $p=(1,2,10)$, dan $v=(9,-8,0)$. Untuk $|\tau|\le\frac k{17}$ berlaku*
+$$m(kp+\tau v)=10k-6\sqrt{k^2-\tau^2}.$$
+*Jadi lintasan terpendek, pohon merentang, dan penugasan dengan indeks $m$ NP-hard untuk segitiga bulat positif.*
+
+*Bukti.* Untuk $b\le\frac{a+c}2$ berlaku $m=c-\sqrt{\frac{(c-b)(c-a)}2}$. Pada $kp+\tau v$ nilainya $c=10k$, $c-b=8(k+\tau)$, dan $c-a=9(k-\tau)$. Syarat $a\le b$ setara dengan $17\tau\le k$, dan $b\le\frac{a+c}2$ juga berlaku pada rentang itu. Sisi rangkap ke-$i$ berbobot $Mp\pm a_iv$ dengan $M=17\max a_i$; keduanya segitiga bulat positif. Jumlahnya $kp+\tau v$ dengan $k=nM$ dan $\tau=\sum\pm a_i$. Nilai $\le4k$ tercapai tepat bila $\tau=0$. $\square$
+
+### Proposisi 11 (harga linearisasi median pada segitiga). Terbukti, menunggu telaah
+
+*Tulis $h=1-\frac1{\sqrt2}$, $q=\frac1{8h}=\frac{2+\sqrt2}8$, dan*
+$$\kappa=\frac{4\bigl(1+\sqrt{4\sqrt2-\frac{11}2}\bigr)}{10-3\sqrt2}\approx0.969922,\qquad\beta=q\kappa,\quad\gamma=h\kappa,\quad\alpha=1-\beta-\gamma.$$
+*Indeks $L=\alpha a+\beta b+\gamma c\approx0.30198a+0.41394b+0.28408c$ memenuhi $L\le m\le\frac1\kappa L$ pada semua segitiga tak negatif. Rasio $\frac1\kappa\approx1.031010$ terbaik di antara semua indeks linear, bahkan pada dua sisi rangkap.*
+
+*Bukti.* Jumlah koefisien $L$ ialah $1$, jadi seperti pada Proposisi 9 cukup $a=0$, $c=1$. Di sana $m=1-\sqrt{\frac{1-b}2}$ (cembung) untuk $b\le\frac12$ dan $m=\sqrt{\frac b2}$ (cekung) untuk $b\ge\frac12$.
+
+*Batas atas $m\le qb+h$.* Karena $4qh=\frac12$, garis $qb+h$ menyinggung $\sqrt{b/2}$, yaitu di $b_r=12-8\sqrt2\approx0.6863$. Pada bagian cembung cukup diperiksa ujungnya: sama di $b=0$, dan berlaku di $b=\frac12$ menurut bagian cekung.
+
+*Batas bawah $\beta b+\gamma\le m$.* Dengan $u=\sqrt{1-b}$, garis itu menyinggung bagian cembung bila $4\beta(1-\beta-\gamma)=\frac12$, yaitu $(h+q)\kappa^2-\kappa+h=0$. Nilai $\kappa$ di atas ialah akar besarnya, dan titik singgungnya $b_l=1-\frac1{8\beta^2}\approx0.2705$. Pada bagian cekung cukup ujungnya: $b=\frac12$ menurut bagian cembung, dan di $b=1$ berlaku $\beta+\gamma\approx0.698<\frac1{\sqrt2}$.
+
+*Tidak dapat diperbaiki.* Dengan $\theta=b_l/b_r$ berlaku $(0,b_l,1)=(1-\theta)(0,0,1)+\theta(0,b_r,1)$. Indeks linear $L'$ dengan $L'\le m\le rL'$ memenuhi $r\ge\frac{(1-\theta)m(0,0,1)+\theta m(0,b_r,1)}{m(0,b_l,1)}$. Untuk $L$ ketiga ketaksamaan berlaku sama dengan, jadi nilai batas itu $\frac1\kappa$. $\square$
+
+Pada trapesium, program linear pada kisi $\frac1{80}$ memberi $1.09307$. Karena kisi hanya memuat sebagian bilangan, angka itu batas bawah; nilai tepatnya belum ditentukan.
+
+### Proposisi 12 (indeks yang ikut bergeser). Terbukti, menunggu telaah
+
+*Misalkan $F$ kontinu dan $F(x+t\mathbf 1)=F(x)+t$. Maka $F$ kuasi-cekung jika dan hanya jika $F$ cekung. Akibatnya, setiap indeks semialjabar seperti itu (berkoefisien aljabar) yang cembung tetapi tidak afin membuat ketiga masalah NP-hard.*
+
+*Bukti.* Misalkan $F$ kuasi-cekung, $s=F(x)-F(y)\ge0$, dan $z=\lambda x+(1-\lambda)y$. Titik $y+s\mathbf 1$ bernilai $F(x)$, jadi $F(z)+(1-\lambda)s=F(\lambda x+(1-\lambda)(y+s\mathbf 1))\ge F(x)$. Inilah kecekungan. Bila $F$ cembung dan juga kuasi-cekung, maka $F$ afin. Sisanya Teorema 2. $\square$
+
+**Contoh dan titik keputusan pada rencana.** Misalkan $\mu$ rata-rata dan $\sigma$ simpangan baku nilai potongan-$\alpha$ (tingkat dan sisi dipilih seragam). Nilai itu linear terhadap parameter, jadi $\sigma$ norma suatu bentuk linear dan cembung. Untuk $k>0$ yang kecil:
+
+- $\mu+k\sigma$ (menghukum ketidakpastian) selalu NP-hard;
+- $\mu-k\sigma$ (menyukai ketidakpastian) cekung, tidak linear, dan masuk kelas tengah.
+
+Jadi syarat (S) pada Teorema 7 tidak dapat dibuang begitu saja: $\mu-k\sigma$ memenuhi (G) dan naik tegas, tetapi tidak memenuhi dikotominya.
+
+### Proposisi 13 (indeks Chu dan Tsao versi asli). Terbukti, menunggu telaah
+
+Versi asli memakai $\bar y$ dari fungsi invers, bukan titik berat luas: $\bar y=\frac{a+2b+2c+d}{3(a+b+c+d)}$. Untuk segitiga $P=\bar x\bar y=\frac{(a+b+c)(a+4b+c)}{9(a+2b+c)}$, sama dengan yang dikutip monografi pada sumber nomor 11.
+
+1. *Pada segitiga, $P$ cekung, naik per komponen, dan bukan fungsi dari satu indeks linear. Jadi $P$ berada di kelas tengah: membandingkan label dengan $P$ dapat salah, tetapi matroid polinomial dan lintasan $n^{O(\log n)}$.*
+2. *Pada trapesium, $P$ membuat ketiga masalah NP-hard.*
+
+*Bukti.* Butir 1: tulis $u=a+c$. Maka $9P=u+3b-\frac{2b^2}{u+2b}$. Suku terakhir (tanpa tanda) cembung karena berbentuk kuadrat dibagi linear positif, jadi $P$ cekung. Turunannya terhadap $u$ ialah $1+\frac{2b^2}{(u+2b)^2}>0$, dan terhadap $b$ ialah $3-\frac{4b(u+b)}{(u+2b)^2}\ge2$ karena $4b(u+b)\le(u+2b)^2$. Perbandingan kedua turunan berubah, jadi himpunan arasnya bukan garis sejajar. $P$ hanya bergantung pada $(u,b)$, jadi $d=2$ pada Teorema 3.
+
+Butir 2: tulis $e=a+d$ dan $w=b+c$. Turunan $3P$ sepanjang $\mathbf 1$ bertanda sama dengan $(e+2w)(e+w)+2\bar x(e-w)$. Karena $\bar x\le d\le e$, nilainya positif di luar nol. Saksi eksak: untuk $x=(4,5,5,7)$, $y=(2,5,6,8)$, dan $z=\frac23x+\frac13y$ berlaku $P(z)<\min\{P(x),P(y)\}$. Pakai Teorema 2. $\square$
+
+Ini contoh pertama indeks terbit yang masuk kelas tengah. Untuk jarak Cheng dengan $\bar y$ yang sama, nilainya dapat **turun** bila bilangan kecil digeser ke kanan (uji di bawah). Indeks itu di luar kerangka ini, dan sifat itu sendiri sudah merugikan.
 
 ## Telaah (2026-12-29 pukul 14.32 WIB)
 
@@ -176,6 +226,28 @@ Sumber lain yang dibuka pada sesi ini:
 
 Gagal: *A Characterization of a General Class of Ranking Functions on Triangular Fuzzy Numbers* (Bohrium menampilkan halaman tantangan), artikel IJFS 10(4) (robots.txt), dan versi jurnal Mittal dan Schulz (dialihkan). Judul pertama **perlu dibaca** karena dapat bersinggungan dengan Teorema 1.
 
+## Telaah (2026-12-29 pukul 17.32 WIB)
+
+- **Teorema 1 dan Teorema 7 butir 2, satu syarat hilang.** Arah (3)$\Rightarrow$(1) untuk Dijkstra memerlukan $L\ge0$ pada $C$. Tanpa itu bobot dapat negatif. Contohnya $F=3b-a-c$ pada segitiga: naik tegas sepanjang $\mathbf 1$, memenuhi (G) dan (S), tetapi $F(0,0,1)=-1$. Perbaikannya syarat $F\ge F(0)$ pada $C$, yang wajar untuk biaya. Tanpa syarat itu Kruskal dan metode penugasan tetap benar, sedangkan lintasan sederhana terpendek NP-hard (beri semua sisi bobot yang sama dengan $L<0$, lalu masalahnya menjadi lintasan terpanjang).
+- **Proposisi 6.** Lolos.
+- **Teorema 7.** Lolos dengan syarat di atas. Langkah 2 dan 3 dirunut ulang. Kasus tepi aman: bila $L(x)$ ujung rentang $L$, nilai $\varphi$ di sana ialah limitnya dan tetap naik tegas.
+- **Akibat 8.** Lolos; kedua indeks kontinu juga di bilangan tegas karena nilainya di $[a,d]$.
+- **Proposisi 9.** Lolos. Persamaan derajat empat, ketiga tepi, dan identitas empat titik dihitung ulang dengan tangan. Koefisien $L^*$ irasional, jadi dalam praktik dipakai hampiran rasional dengan rasio $\rho^*+\varepsilon$.
+- **Pendahulu penting ditemukan.** Bab 4 monografi Ban, Coroianu, dan Grzegorzewski (sumber nomor 11) sudah membuktikan bahwa indeks yang nilainya di pendukung bilangan dan cocok dengan penjumlahan bersifat aditif (Teorema 4.2), dan bahwa indeks yang memenuhi semua aksiomanya linear (Teorema 4.4), dengan bentuk tepat untuk segitiga dan trapesium (Teorema 4.9 dan 4.11). Jadi arah (2)$\Rightarrow$(3) pada Teorema 1 **bukan hasil baru**. Yang tersisa pada Teorema 1 hanyalah hubungannya dengan kebenaran algoritma. Bagian monografi yang terbaca tidak membahas optimasi atau kompleksitas. Teorema 2, 7, dan 9 tidak tersentuh.
+- **Pemakaian nyata.** Keempat artikel lintasan atau pohon merentang fuzzy yang rumus indeksnya terbaca (sumber nomor 8, 12, 13, dan 14) memakai indeks linear, jadi algoritmanya sah. Artikel yang memakai indeks taklinear pada lintasan atau pohon merentang belum ditemukan. Ini **melemahkan alasan penerapan** dan harus dinyatakan jujur. Fuzzy simpleks dengan indeks sentroid ada (sumber nomor 15), tetapi di sana yang dibandingkan ialah biaya tereduksi.
+
+Sumber yang dibuka pada sesi ini:
+
+11. [Ban, Coroianu, dan Grzegorzewski, *Fuzzy Numbers: Approximations, Ranking and Applications*](https://ipipan.waw.pl/pliki/wydawnictwo/Monografie_cz_9_Grzegorzewski_www.pdf) (terbaca karakter 0 sampai 100000 dan 230000 sampai 330000). **Wajib dirujuk.**
+12. [Hunwisai (2022), Dijkstra dengan bilangan trapesium](https://ph02.tci-thaijo.org/index.php/rmutk/article/download/246441/167389): indeks Yager $\frac{a+b+c+d}4$, linear. Memuat data jaringan 15 titik.
+13. [Algoritma genetika untuk lintasan fuzzy (2020)](https://link.springer.com/doi/10.1007/s40747-020-00195-8): rata-rata bertingkat, linear. Halaman ini gagal dibuka pada sesi pertama.
+14. [Kumar dan Kaur, *A New Method for Solving Fuzzy Shortest Path Problems*](https://koreascience.kr/article/JAKO201222653565369.pdf): indeks linear, tanpa bukti keoptimalan.
+15. [*Solving Fuzzy Linear Programming by Using Revised Tsao's Method*](https://www.academia.edu/78541997/Solving_Fuzzy_Linear_Programming_by_Using_Revised_Tsaos_Method): $S=\bar x\bar y$ dengan fungsi invers, lalu versi perbaikan Wang dan Lee yang mendahulukan $\bar x$.
+16. [*Analytical Formulations for the Level Based Weighted Average Value*](https://arxiv.org/pdf/1810.05110): keluarga WABL, semuanya linear. Median luas (*bisector of area*) disebut sebagai cara baku tanpa rumus.
+17. [Artikel tentang peringkat berisiko tetap dan berubah](https://core.ac.uk/download/197762053.pdf): versi risiko tetap linear, versi risiko berubah tidak.
+
+Hanya metadata: [Facchinetti dan Ghiselli Ricci (2004)](https://portal.mardi4nfdi.de/wiki/Item:Q1885706) serta [Ban dan Coroianu (IPMU)](https://portal.mardi4nfdi.de/wiki/Item:Q5230067). Dibuka tanpa hasil berguna: [Barkhordari Ahmadi (2014)](https://sanad.iau.ir/ar/Journal/DownloadFile/1098484), [Verma (2022)](https://link.springer.com/content/pdf/10.1007/s12351-022-00693-2.pdf), [IntechOpen 86066](https://www.intechopen.com/chapters/86066), dan salinan lain Nguyen (2017). Gagal: artikel AAAI 10398, naskah asli Chu dan Tsao (2002), *Computational and Applied Mathematics* 45:150, ResearchGate, dan perbandingan metode di sapub.org (dialihkan).
+
 ## Letak Beberapa Indeks
 
 | Indeks | Segitiga | Trapesium |
@@ -184,7 +256,11 @@ Gagal: *A Characterization of a General Class of Ranking Functions on Triangular
 | sentroid $\bar x$ | aman | NP-hard (Proposisi 4) |
 | median luas | NP-hard (Akibat 8) | NP-hard (Akibat 8) |
 | jarak Cheng $\sqrt{\bar x^2+\bar y^2}$ | label fuzzy aman; menjumlahkan nilai tegas keliru | melanggar kuasi-cekung |
-| luas Chu dan Tsao $\bar x\bar y$ | aman ($\bar y=\frac13$) | melanggar kuasi-cekung |
+| luas Chu dan Tsao $\bar x\bar y$, $\bar y$ titik berat luas | aman ($\bar y=\frac13$) | melanggar kuasi-cekung |
+| luas Chu dan Tsao, $\bar y$ versi asli | kelas tengah (Proposisi 13) | NP-hard (Proposisi 13) |
+| jarak Cheng, $\bar y$ versi asli | di luar kerangka (dapat turun saat digeser) | di luar kerangka |
+| $\mu+k\sigma$ potongan-$\alpha$, $k>0$ kecil | NP-hard (Proposisi 12) | NP-hard (Proposisi 12) |
+| $\mu-k\sigma$ potongan-$\alpha$, $k>0$ kecil | kelas tengah | kelas tengah |
 | sentroid ditambah simpangan baku | melanggar kuasi-cekung | melanggar kuasi-cekung |
 | sentroid dikali luas kiri-kanan (Nguyen, 2017) | kuasi-cekung, tidak linear | belum diperiksa |
 
@@ -204,31 +280,38 @@ Uji sesi 14.32 WIB, `lab/code/L-008/uji_dikotomi.py`:
 - Proposisi 9: pada kisi $\frac1{400}$, $\bar x/L^*$ berada pada $[1,\,1.0831339]$. Program linear terpisah pada kisi $\frac1{60}$ memberi rasio terbaik $1.08313$. Batas bawah dari empat titik juga $1.0831339$.
 - Akibat 8: median luas melanggar kuasi-cekung pada 376 dari 60000 ruas segitiga dan 125 ruas trapesium. Sifat (S) tidak pernah gagal.
 
+Uji sesi 17.32 WIB:
+
+- `uji_median.py`: reduksi Proposisi 10 cocok pada 600 instance (166 ya, 434 tidak, $n\le9$, hitungan eksak). Pada kisi $\frac1{4000}$, $m/L$ berada pada $[1,\,1.0310101]$, dan program linear terpisah memberi $1.0310100$. Arah cekung dan cembung $\mu\mp0.2\sigma$ cocok pada 60000 ruas per tanda, dan keduanya naik per komponen.
+- `uji_indeks_asli.py`: dengan $\bar y$ versi asli, 60000 ruas segitiga tanpa pelanggaran kuasi-cekung untuk Chu dan Tsao; pada trapesium ada 270 pelanggaran. Jarak Cheng turun saat digeser pada 29 dari 60000 bilangan yang diperbesar skalanya ke $[0,1]$.
+
 ## Penilaian Jujur
 
 - Teorema 7 kini menjadi hasil utama. Pernyataannya bersih dan syaratnya lazim, tetapi buktinya pendek; nilainya bertumpu pada Teorema 2 dan pada makna bagi indeks yang dipakai orang.
-- Bagian linear pada Teorema 1 mengikuti alat baku (praurutan tertutup yang tak berubah oleh pergeseran). Teorema 3 merangkai hasil terbit. Kebaruannya terletak pada Teorema 2, pembagian kelasnya, dan penempatan indeks yang lazim.
+- Bagian linear pada Teorema 1 sudah terbit dalam bentuk aksioma (sumber nomor 11). Teorema 3 merangkai hasil terbit. Kebaruannya terletak pada Teorema 2, pembagian kelasnya, dan penempatan indeks yang lazim.
 - Kasus kuadrat pada Teorema 2 sudah dikenal (sumber nomor 3). Yang ditambahkan: *setiap* indeks yang tidak kuasi-cekung, tanpa memilih fungsinya.
 - Penelaah dapat bertanya apakah pembagian kelas ini sudah dikenal pada optimasi dwikriteria. Pencarian sesi ini tidak menemukannya, tetapi pencariannya baru sekali.
 
 ## Rencana
 
-1. Telaah Proposisi 6, Teorema 7, Akibat 8, dan Proposisi 9 pada sesi lain.
-2. Buka sumber asli paling sedikit enam indeks peringkat. Untuk setiap indeks, periksa (G), (S), dan kelinearan dengan bukti.
-3. Beri reduksi bilangan bulat yang eksplisit untuk median luas pada segitiga, setara dengan Proposisi 4.
-4. **Titik keputusan.** Bila (S) dapat dilemahkan tanpa memunculkan kelas tengah, nyatakan versi umumnya. Bila tidak, beri contoh indeks kuasi-cekung yang wajar sebagai batas ketajaman.
-5. Tentukan harga linearisasi untuk median luas dengan cara Proposisi 9.
+1. ~~Telaah Proposisi 6 sampai 9.~~ Selesai. Telaah Proposisi 10 sampai 13 pada sesi lain.
+2. Buka sumber asli paling sedikit enam indeks peringkat. Baru Yager, rata-rata bertingkat, WABL, dan bentuk Chu dan Tsao yang terbaca.
+3. ~~Reduksi bulat untuk median luas.~~ Proposisi 10.
+4. ~~**Titik keputusan** tentang (S).~~ Syarat (S) tidak dapat dibuang: $\mu-k\sigma$ (Proposisi 12) dan indeks Chu dan Tsao asli (Proposisi 13) mengisi kelas tengah.
+5. ~~Harga linearisasi median pada segitiga.~~ Proposisi 11. Versi trapesium belum tepat.
 6. Ulangi contoh dari artikel lintasan fuzzy yang memakai indeks taklinear, dan laporkan apakah jawabannya berubah.
 7. **Jalan mundur:** Proposisi 4, Teorema 7, dan Proposisi 9 membentuk artikel pendek tentang indeks sentroid.
 
 ## Risiko
 
 - Indeks yang bergantung pada seluruh himpunan alternatif (misalnya himpunan maksimum dan minimum) berada di luar kerangka ini.
-- Kelas tengah mungkin hanya berisi sedikit indeks terbit.
+- Kelas tengah mungkin hanya berisi sedikit indeks terbit; baru satu yang ditemukan (Proposisi 13).
+- Artikel terapan yang diperiksa memakai indeks linear. Bila tidak ada artikel yang memakai indeks taklinear pada masalah kombinatorial, naskah harus bertumpu pada sisi teori.
 - Kesukaran memakai bobot biner; untuk bobot kecil pemrograman dinamis cukup.
 
 ## Langkah Berikutnya
 
-1. Penguji: serang Teorema 7 langkah 2 dan 3 (kasus tepi $C$ dan aras yang terbatas), lalu Proposisi 9.
-2. Cari artikel *A Characterization of a General Class of Ranking Functions on Triangular Fuzzy Numbers* pada situs lain.
-3. Reduksi eksplisit untuk median luas pada segitiga.
+1. Penguji: serang Proposisi 10 sampai 13, dan periksa kembali syarat $F\ge F(0)$ yang baru.
+2. Baca sisa Bab 4 monografi (karakter 200000 sampai 230000 dan setelah 330000) untuk melihat apakah sifat (S) atau kuasi-cekung sudah dibahas.
+3. Cari satu artikel lintasan, pohon merentang, atau penugasan yang memakai sentroid trapesium, median, atau $\mu+k\sigma$. Ini penentu nilai terapannya.
+4. Bila langkah 1 dan 2 lolos, naikkan ke Matang dan nilai gerbang.

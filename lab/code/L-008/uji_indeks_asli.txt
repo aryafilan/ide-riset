@@ -1,0 +1,8 @@
+Chu-Tsao xbar*ybar segitiga skala 1/1 : langgar kuasi-cekung 0 kuasi-cembung 167 turun saat digeser 0 turun per komponen 0 
+Chu-Tsao xbar*ybar segitiga skala 1/12 : langgar kuasi-cekung 0 kuasi-cembung 169 turun saat digeser 0 turun per komponen 0 
+Chu-Tsao xbar*ybar trapesium skala 1/1 : langgar kuasi-cekung 125 kuasi-cembung 220 turun saat digeser 0 turun per komponen 0 (['4', '5', '5', '7'], ['2', '5', '6', '8'], '2/3')
+Chu-Tsao xbar*ybar trapesium skala 1/12 : langgar kuasi-cekung 145 kuasi-cembung 259 turun saat digeser 0 turun per komponen 0 (['5/12', '5/12', '5/12', '11/12'], ['5/12', '5/12', '2/3', '2/3'], '1/6')
+Cheng xbar^2+ybar^2 segitiga skala 1/1 : langgar kuasi-cekung 0 kuasi-cembung 0 turun saat digeser 0 turun per komponen 0 
+Cheng xbar^2+ybar^2 segitiga skala 1/12 : langgar kuasi-cekung 358 kuasi-cembung 0 turun saat digeser 8 turun per komponen 571 (['0', '1/4', '1/4', '11/12'], ['0', '1/4', '1/4', '1/4'], '1/3')
+Cheng xbar^2+ybar^2 trapesium skala 1/1 : langgar kuasi-cekung 167 kuasi-cembung 197 turun saat digeser 0 turun per komponen 0 (['1', '5', '6', '7'], ['0', '2', '2', '12'], '1/2')
+Cheng xbar^2+ybar^2 trapesium skala 1/12 : langgar kuasi-cekung 412 kuasi-cembung 163 turun saat digeser 21 turun per komponen 590 (['1/6', '1/6', '1/3', '1/2'], ['0', '1/6', '1/3', '5/12'], '5/6')

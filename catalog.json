@@ -229,9 +229,9 @@
       "object": "Digraf dan relasi fuzzy pada $n$ titik, dengan syarat transitif terhadap suatu t-norm $T$.",
       "importance": "Keberadaan algoritma hampiran untuk versi digraf dinyatakan terbuka oleh Weller dkk. pada 2012. Pada artikel yang diperiksa, pertanyaan itu belum terjawab, dan peran t-norm belum dibahas.",
       "potential": "Rasio konstan untuk digraf dan urutan parsial, batas bawah yang menyertainya, serta jaminan untuk relasi fuzzy yang ditentukan oleh struktur t-norm.",
-      "contribution": "Algoritma deterministik berasio $2$ untuk penghapusan dan $4$ untuk penyuntingan. Pada relasi fuzzy simetris berskala berhingga, rasionya hanya bergantung pada blok terbesar t-norm.",
+      "contribution": "Algoritma deterministik berasio $2$ untuk penghapusan dan $3$ untuk penyuntingan. Pada relasi fuzzy simetris berskala berhingga, rasionya hanya bergantung pada blok terbesar t-norm.",
       "exploration": [
-        "Rasio tepat algoritma penyuntingan di antara $3$ dan $4$",
+        "Rasio penyuntingan di bawah $3$ dan celah program linearnya",
         "Rasio konstan pada relasi berarah dengan t-norm minimum",
         "Percobaan pada digraf nyata dan matriks kemiripan"
       ],

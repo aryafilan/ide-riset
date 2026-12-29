@@ -1,0 +1,7 @@
+1. reduksi median segitiga: ya 166 tidak 434 salah 0
+2. segitiga: rho = 1.03101005646  alfa,beta,gamma = 0.30197585 0.41394038 0.28408377  b_l,b_r = 0.27048467 0.68629150  batas bawah = 1.03101005646
+   kisi 1/4000: min, maks = 1.0000000000841904 1.031010056459569
+   LP segitiga 1/2000: 1.0310100496500387  LP trapesium 1/80: 1.093074065703099
+3. k = -0.2 : di bawah tali busur 0  di atas 59969  tidak monoton per komponen 0
+3. k = 0.2 : di bawah tali busur 59955  di atas 0  tidak monoton per komponen 0
+4. L(0,0,1) = -1 dengan L(1,1,1) = 1

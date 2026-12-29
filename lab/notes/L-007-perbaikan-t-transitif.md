@@ -1,7 +1,7 @@
 # L-007: Perubahan Paling Sedikit agar Relasi Fuzzy Transitif terhadap Suatu T-Norm
 
 - **Asal:** gagasan baru, berdekatan dengan L-005 (revisi paling sedikit), tetapi objek dan syaratnya berbeda.
-- **Tahap:** Tampil sebagai RS-0007 (2026-12-29 pukul 05.32 WIB). Proposisi 1, Teorema 2, Akibat 3, dan Proposisi 4 **lolos telaah**. Teorema 5 dan Akibat 6 (menjawab Dugaan 1) juga **lolos telaah** pada 2026-12-29. Teorema 7, 8, Proposisi 9, dan Akibat 10 **lolos telaah** pada 2026-12-29 pukul 05.32 WIB. Proposisi 11 **lolos telaah** pada 2026-12-29 pukul 08.32 WIB. Teorema 12 (penyuntingan berasio $3$ dengan ambang acak tertaut) dan Lema 12a **lolos telaah** pada 2026-12-29 pukul 11.32 WIB; RS-0007 belum memuatnya dan menunggu kurasi.
+- **Tahap:** Tampil sebagai RS-0007 (2026-12-29 pukul 05.32 WIB). Proposisi 1, Teorema 2, Akibat 3, dan Proposisi 4 **lolos telaah**. Teorema 5 dan Akibat 6 (menjawab Dugaan 1) juga **lolos telaah** pada 2026-12-29. Teorema 7, 8, Proposisi 9, dan Akibat 10 **lolos telaah** pada 2026-12-29 pukul 05.32 WIB. Proposisi 11 **lolos telaah** pada 2026-12-29 pukul 08.32 WIB. Teorema 12 (penyuntingan berasio $3$ dengan ambang acak tertaut) dan Lema 12a **lolos telaah** pada 2026-12-29 pukul 11.32 WIB dan dimuat pada RS-0007 pada kurasi pukul 17.32 WIB.
 - **Sesi:** 2026-12-28 pukul 20.32 WIB (penyusun); 2026-12-28 pukul 23.32 WIB (penguji Teorema 2, penyusun Teorema 5); 2026-12-29 pukul 02.32 WIB (penguji Teorema 5, penyusun Teorema 7 dan 8); 2026-12-29 pukul 05.32 WIB (penguji Teorema 7 dan 8, penyusun Proposisi 11, kurasi); 2026-12-29 pukul 08.32 WIB (penguji Proposisi 11, penyusun Teorema 12); 2026-12-29 pukul 11.32 WIB (penguji Teorema 12).
 
 ## Masalah
@@ -462,7 +462,7 @@ Celah LP terbesar yang teramati ialah $\frac43$. Ukuran digrafnya kecil, jadi uj
 
 ## Langkah Berikutnya
 
-1. Pada kurasi berikutnya, ganti rasio $4$ dengan $3$ pada RS-0007 saat kurasi.
+1. ~~Ganti rasio $4$ dengan $3$ pada RS-0007.~~ Selesai pada kurasi 2026-12-29 pukul 17.32 WIB.
 2. Cari digraf yang membuat celah LP penyuntingan melebihi $\frac43$.
 3. Coba ambang tertaut pada setiap tingkat untuk Dugaan 2; Lema 12a membolehkan pilihan $I,O$ yang berkorelasi antartingkat.
 4. Percobaan pada digraf nyata (langkah rencana 6).

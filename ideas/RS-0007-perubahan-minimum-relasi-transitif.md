@@ -42,14 +42,14 @@ Pada artikel yang diperiksa, versi berarah belum memiliki jaminan hampiran untuk
 - [Maximal and Maximum Transitive Relation Contained in a Given Binary Relation](https://arxiv.org/pdf/1805.08953): menghampiri banyak busur yang tersisa, bukan banyak busur yang dihapus. Contohnya dipakai untuk celah program linear di bawah.
 - [Veldt, Gleich, dan Wirth, Unifying Sparsest Cut, Cluster Deletion, and Modularity Clustering](https://arxiv.org/pdf/1712.05825): pendahulu utama untuk rasio $2$. Grafnya tak berarah, sehingga titik terbagi ke dalam klaster.
 - [Cohen-Addad, Fan, Lee, dan de Mesmay, Fitting Metrics and Ultrametrics with Minimum Disagreements](https://arxiv.org/pdf/2208.13920): sumber algoritma pivot untuk metrik simetris. Versi berarah dan t-norm lain tidak dibahas.
-- [Handling LP-Rounding for Hierarchical Clustering and Fitting Distances by Ultrametrics (2025)](https://arxiv.org/pdf/2504.06700): rasio $5$ untuk ultrametrik, dipakai sebagai langkah awal pada butir 5.
+- [Handling LP-Rounding for Hierarchical Clustering and Fitting Distances by Ultrametrics (2025)](https://arxiv.org/pdf/2504.06700): rasio $5$ untuk ultrametrik, dipakai sebagai langkah awal pada butir 6.
 - [Bandyapadhyay dkk. (2026), How to Fix a Broken Metric](https://arxiv.org/pdf/2610.07690): rasio $O(\log\mathrm{OPT})$ untuk metrik simetris. Rasio konstan masih terbuka.
 - [Garmendia dkk. (2009), An Algorithm to Compute the Transitive Closure ... of a Fuzzy Proximity](https://upcommons.upc.edu/server/api/core/bitstreams/2698b59e-df30-4105-baae-e5dba61bd6f2/content): membangun relasi min-transitif, tanpa ukuran banyak perubahan dan tanpa jaminan.
 - [Measuring and Aggregating $\varepsilon$-T-Transitive Fuzzy Relations (2026)](https://arxiv.org/pdf/2605.00045): mengukur derajat pelanggaran terburuk, bukan perbaikan paling sedikit.
 
 ## Kontribusi yang Ditargetkan
 
-- **Utama:** rasio $2$ untuk *Transitivity Deletion* dan rasio $4$ untuk *Transitivity Editing*, keduanya deterministik. Ini menjawab pertanyaan terbuka Weller dkk. (2012).
+- **Utama:** rasio $2$ untuk *Transitivity Deletion* dan rasio $3$ untuk *Transitivity Editing*, keduanya deterministik. Ini menjawab pertanyaan terbuka Weller dkk. (2012).
 - **Utama:** untuk relasi fuzzy simetris dengan t-norm divisibel pada skala berhingga, rasionya hanya bergantung pada blok terbesar t-norm, bukan pada banyak taraf atau banyak blok.
 - **Tambahan:** algoritma pivot untuk setiap t-norm kontinu kiri, juga pada relasi berarah, dan versi yang menuntut hasil berupa urutan parsial.
 - **Minimum:** kedua rasio pada digraf, batas bawah untuk versi penghapusan, dan percobaan pembanding.
@@ -64,35 +64,43 @@ Pada artikel yang diperiksa, versi berarah belum memiliki jaminan hampiran untuk
    - Pasangan $xy$ diputus tidak ada bila $x\in O,y\notin O$, atau $y\in I,x\notin I$.
 
    Titik $p$ dibuang dan langkahnya diulang.
-2. *Rasio $2$ dan $4$.* Algoritma itu berasio $2$ untuk penghapusan dan $4$ untuk penyuntingan. Gagasan kuncinya ada dua.
+2. *Rasio $2$, dan rasio $4$ sebagai langkah awal.* Algoritma itu berasio $2$ untuk penghapusan dan $4$ untuk penyuntingan. Gagasan kuncinya ada dua.
    - *Lema keputusan.* Bila $ij$ dan $jk$ masuk dan salah satunya sudah diputus ada, maka $ik$ juga sudah diputus ada. Karena itu tidak ada keputusan yang bertentangan dan hasilnya transitif. Lema ini menggantikan pembuangan klaster, yang tidak tersedia pada digraf.
    - *Pembebanan per tripel.* Keputusan baru di hadapan pivot hanya terjadi bila ketiga pasangan pada tripelnya belum diputus. Biaya ketiga pivot lalu dibandingkan dengan suku program linearnya. Memilih pivot terbaik pada setiap langkah menghilangkan keacakan.
-3. *Urutan parsial.* Bila hasilnya harus antisimetris, tambahkan kendala $d_{ij}+d_{ji}\ge1$. Kedua rasio tetap berlaku.
-4. *Batas bawah.*
+3. *Rasio $3$ untuk penyuntingan.* Ambang tetap $\frac12$ diganti ambang acak yang tertaut. Pada setiap pivot $p$, pilih $r$ seragam pada $[0,\frac13]\cup[\frac23,1]$. Untuk pasangan yang belum diputus, ambil
+$$O=\{k:d_{pk}<r\},\qquad I=\{k:d_{kp}<1-r\}.$$
+   Algoritma ini berasio $3$ terhadap nilai program linear dan dapat dibuat deterministik, karena hanya ada $O(n)$ pilihan $r$ yang berbeda per pivot. Gagasan kuncinya ada dua.
+   - *Pilihan bebas.* Himpunan $I$ dan $O$ boleh dipilih dengan cara apa pun, asalkan sesuai dengan pasangan yang sudah diputus. Keputusannya tidak pernah bertentangan dan hasilnya tetap transitif. Karena itu kedua ambang boleh saling bergantung.
+   - *Penautan.* Dengan ambang $r$ dan $1-r$, busur $xy$ hanya ditambahkan bila $d_{xp}+d_{py}<1$. Busur hanya dipotong bila $r$ jatuh di antara dua jarak yang selisihnya paling besar $d_{xy}$. Pemeriksaan per tripel lalu tinggal beberapa kasus aljabar.
+4. *Urutan parsial.* Bila hasilnya harus antisimetris, tambahkan kendala $d_{ij}+d_{ji}\ge1$. Rasio $2$ dan $3$ tetap berlaku.
+5. *Batas bawah.*
    - *Transitivity Deletion* bersifat APX-hard, juga pada digraf berderajat terbatas yang graf dasarnya bebas segitiga. Reduksinya dari *Max-Cut* pada graf kubik.
    - Celah program linear penghapusan paling sedikit $\frac32$.
-5. *Relasi fuzzy simetris.* T-norm divisibel pada rantai berhingga tersusun dari blok Łukasiewicz. Tulis $\eta(T)$ untuk panjang blok terbesarnya, jadi $\eta(\min)=1$. Ada algoritma acak polinomial berasio harapan paling besar
+   - Dengan ambang tetap $\frac12$, rasio penyuntingan paling sedikit $3$. Contohnya digraf bipartit lengkap dua arah dengan $m$ titik per bagian, $d=\frac12-e$ antarbagian, dan $d=1-2e$ di dalam bagian. Biayanya selalu $3m(m-1)$, sedangkan $\mathrm{OPT}=m^2$. Ambang tertaut memberi biaya tepat $m^2$ pada $m=3,5,7$.
+6. *Relasi fuzzy simetris.* T-norm divisibel pada rantai berhingga tersusun dari blok Łukasiewicz. Tulis $\eta(T)$ untuk panjang blok terbesarnya, jadi $\eta(\min)=1$. Ada algoritma acak polinomial berasio harapan paling besar
 $$253\bigl(1+6\min\{\eta(T)-1,\;H_n-\tfrac32\}\bigr),$$
    dengan $H_n$ bilangan harmonik ke-$n$. Rasio itu tidak bergantung pada banyak blok. Gagasan kuncinya: nilai batas antarblok membentuk ultrametrik, dan di antara dua batas terdapat metrik. Kelas yang tergabung keliru diperbaiki dengan memisahkan titik yang barisnya menyimpang. Biaya pemisahan pada semua tingkat berteleskop, sehingga banyak blok tidak muncul.
-6. *Semua t-norm kontinu.* Rasio konstan untuk t-norm kontinu tertentu ada tepat bila rasio konstan ada pada setiap blok metriknya.
-7. *Pivot untuk setiap t-norm.* Geser setiap nilai $x_{jk}$ ke selang yang diizinkan oleh pivot acak. Rasio harapannya paling besar $c\min\{h,H_n-\frac32\}$ untuk skala dengan $h+1$ taraf, dengan $c=3$ pada relasi simetris dan $c=6$ pada relasi berarah. Untuk $T=\min$ rasio cara ini memang dapat sebesar $\frac h3$.
-
-**Yang memiliki bukti pendek tetapi belum ditelaah ulang.** Tetapan algoritma penyuntingan tidak dapat dibuktikan lebih kecil dari $3$. Contohnya digraf bipartit lengkap dua arah dengan $m$ titik per bagian, $d=\frac12-e$ antarbagian, dan $d=1-2e$ di dalam bagian. Biayanya selalu $3m(m-1)$, sedangkan nilai program linearnya mendekati $m^2=\mathrm{OPT}$ ketika $e\to0$. Hitungan ini cocok dengan kode sampai $m=12$.
+7. *Semua t-norm kontinu.* Rasio konstan untuk t-norm kontinu tertentu ada tepat bila rasio konstan ada pada setiap blok metriknya.
+8. *Pivot untuk setiap t-norm.* Geser setiap nilai $x_{jk}$ ke selang yang diizinkan oleh pivot acak. Rasio harapannya paling besar $c\min\{h,H_n-\frac32\}$ untuk skala dengan $h+1$ taraf, dengan $c=3$ pada relasi simetris dan $c=6$ pada relasi berarah. Untuk $T=\min$ rasio cara ini memang dapat sebesar $\frac h3$.
 
 **Yang hanya teruji secara komputasi.**
 
-- Pada 1780 digraf per versi dengan 4 sampai 12 titik, biaya algoritma paling besar $2\,\mathrm{OPT}$ dan sama dengan $\mathrm{OPT}$ pada sekitar 78 persen kasus. Ukuran kecil ini menutupi rasio $3$ pada contoh bipartit, yang baru tampak pada digraf lebih besar.
+- Pada 1780 digraf per versi dengan 4 sampai 12 titik, biaya algoritma berambang $\frac12$ paling besar $2\,\mathrm{OPT}$ dan sama dengan $\mathrm{OPT}$ pada sekitar 78 persen kasus. Ukuran kecil ini menutupi rasio $3$ pada contoh bipartit, yang baru tampak pada digraf lebih besar.
 - Kode terpisah memeriksa semua urutan pivot pada 25950 titik program linear layak dengan 3 sampai 5 titik. Tidak ada keputusan yang bertentangan, hasil yang tidak transitif, atau rasio yang dilanggar.
-- Pencarian pada digraf bersalinan tak hingga dengan 2 sampai 5 kelas tidak menemukan rasio di atas $3$ untuk penyuntingan.
-- Batas pada butir 7 diperiksa untuk semua t-norm pada rantai dengan 2 sampai 5 taraf dan 4 titik. Pada butir 5, 4500 relasi kecil tidak melanggar lemanya.
+- Pencarian pada digraf bersalinan tak hingga dengan 2 sampai 5 kelas tidak menemukan rasio di atas $3$ untuk ambang $\frac12$.
+- Untuk ambang tertaut, ketaksamaan per tripel berlaku pada 1476321 titik kisi. Pada 560 digraf dengan 4 sampai 9 titik, biaya versi deterministiknya paling besar $1.40\,\mathrm{OPT}$, dan $1.21\,\mathrm{OPT}$ untuk urutan parsial. Celah program linear terbesar yang teramati ialah $\frac43$.
+- Batas pada butir 8 diperiksa untuk semua t-norm pada rantai dengan 2 sampai 5 taraf dan 4 titik. Pada butir 6, 4500 relasi kecil tidak melanggar lemanya.
 
-**Yang masih dugaan.** Pada relasi berarah dengan $T=\min$, ada rasio konstan yang tidak bergantung pada banyak taraf. Dugaan ini belum diuji.
+**Yang masih dugaan.**
+
+- Pada relasi berarah dengan $T=\min$, ada rasio konstan yang tidak bergantung pada banyak taraf. Dugaan ini belum diuji.
+- Tidak ada campuran ambang $(r_O,r_I)$ yang memberi rasio per tripel di bawah $3$. Pencarian numerik mendukungnya di bawah $2.98$; rentang antara $2.98$ dan $3$ belum terputuskan.
 
 ## Rencana Pembuktian dan Komputasi
 
-1. Tulis bukti rasio $2$ dan $4$ dalam satu notasi, mulai dari lema keputusan. Hasil ini menjadi inti naskah.
-2. Perkecil jarak antara $3$ dan $4$ pada penyuntingan. Pada contoh terburuk, pivot pertama mahal tetapi pivot berikutnya hampir gratis. Karena itu cobalah pembebanan yang menjumlahkan beberapa pivot. Titik keputusan: bila gagal, laporkan selang $[3,4]$.
-3. Uji pembulatan lain, misalnya ambang acak, pada digraf bipartit lengkap dan salinannya. Digraf itu sudah menggugurkan ambang tetap di bawah rasio $3$.
+1. Tulis bukti rasio $2$ dan $3$ dalam satu notasi, mulai dari lema keputusan untuk pilihan $I$ dan $O$ sembarang. Hasil ini menjadi inti naskah.
+2. Cari digraf yang membuat celah program linear penyuntingan melebihi $\frac43$. Celah itu menentukan seberapa jauh rasio $3$ masih dapat turun.
+3. Buktikan bahwa keluarga ambang tidak dapat di bawah $3$, atau cari pembulatan lain. Karena $I$ dan $O$ boleh dipilih bebas, setiap korelasi antartitik dapat dicoba. Titik keputusan: bila keduanya gagal, laporkan rasio $3$ beserta contoh ketajaman pembebanannya.
 4. Rapikan bagian t-norm dan perkecil tetapan $253$. Titik keputusan: bila naskah terlalu panjang, bagian fuzzy menjadi artikel kedua.
 5. Uji dugaan berarah untuk $T=\min$ dengan mencari relasi yang celah program linearnya naik terhadap banyak taraf. Bila gugur, contoh itu memisahkan versi simetris dari versi berarah.
 6. Bandingkan algoritma dengan penutup transitif, pencarian lokal, dan solusi eksak pada digraf nyata serta matriks kemiripan. Laporkan juga kasus kekalahannya. Program linearnya memiliki $O(n^3)$ kendala, jadi siapkan pembangkitan kendala bertahap.
@@ -116,7 +124,7 @@ Relasi seperti "lebih umum daripada", "mendahului", atau "lebih disukai daripada
 
 ## Pertanyaan Terbuka
 
-- Berapa rasio tepat algoritma di atas pada penyuntingan? Contoh bipartit di atas menunjukkan bahwa jawabannya berada di antara $3$ dan $4$.
+- Dapatkah *Transitivity Editing* dihampiri dengan rasio di bawah $3$, dan berapa celah program linearnya?
 - Apakah relasi berarah dengan $T=\min$ memiliki rasio konstan?
 - Bila nilai hanya boleh diturunkan, apakah rasio untuk t-norm umum juga ditentukan oleh blok terbesarnya?
 - Adakah algoritma berasio konstan tanpa menyelesaikan program linear?
@@ -124,3 +132,4 @@ Relasi seperti "lebih umum daripada", "mendahului", atau "lebih disukai daripada
 ## Riwayat Revisi
 
 - 2026-12-29: Ide dicatat setelah bukti utama ditelaah ulang dan pencarian literatur diulang.
+- 2026-12-29: Rasio penyuntingan diturunkan dari $4$ menjadi $3$, dan batas bawah untuk ambang tetap ditelaah ulang.
