@@ -667,7 +667,7 @@ Uji instance "tidak" memakai pencarian lokal, jadi bukan bukti. Angka 352 bergan
 - [Dong dkk., *Strategic weight manipulation in multiple attribute decision making*](https://core.ac.uk/download/228196676.pdf): bobot yang dimanipulasi dan alternatifnya tetap; memakai program linear 0-1 campuran. Artikel ini sebelumnya tertutup dan kini terbaca. Bukan pendahulu, tetapi wajib dirujuk sebagai pembanding.
 - [Luukka (2011)](https://core.ac.uk/download/194604103.pdf): ukuran kemiripan pada fuzzy TOPSIS, tanpa penambahan alternatif.
 
-Lima pencarian dengan istilah *rank reversal*, *dummy alternatives*, *decoy*, dan *irrelevant alternatives* tidak memunculkan pendahulu untuk Teorema 12 atau 14. Naskah asli Chen (2000) belum dibuka; rumusnya dikutip dari dua sumber di atas.
+Lima pencarian dengan istilah *rank reversal*, *dummy alternatives*, *decoy*, dan *irrelevant alternatives* tidak memunculkan pendahulu untuk Teorema 12 atau 14. Naskah asli Chen (2000) dibaca pada 2026-12-29: normalisasi, titik ideal $(1,1,1)$ dan $(0,0,0)$, jarak titik sudut, dan koefisien kedekatannya sama dengan model Teorema 14.
 
 ### Hal yang gagal
 
@@ -1011,5 +1011,5 @@ Kode terpisah dengan bilangan rasional (`telaah_setiap_rho.py`, `.txt`) memeriks
 3. **Q.13:** dapatkah faktor $\ln\frac1\varepsilon$ pada pangkat Teorema 16 dihapus, seperti pada *Closest String*?
 4. **Q.11 (sisa):** versi eksak untuk $d$ tetap, mulai dari $d=1$.
 5. **Q.10 (sisa):** kompleksitas bila umpan harus kalah pada model Teorema 12.
-6. **Q.7 (sisa):** radius eksak bila atap boleh naik. **Q.9** dan Q.1 seperti semula. Baca Telgen dan Timmer (2016) serta Chen (2000) bila naskahnya tersedia.
+6. **Q.7 (sisa):** radius eksak bila atap boleh naik. **Q.9** dan Q.1 seperti semula. Baca Telgen dan Timmer (2016) bila naskahnya tersedia.
 7. Teori L-006 sudah cukup untuk satu naskah. Sesudah telaah di atas, sebaiknya eksplorasi beralih ke gagasan lain.

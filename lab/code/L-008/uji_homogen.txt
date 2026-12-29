@@ -1,0 +1,4 @@
+minor utama 36D^2: [4, 39, 108]
+T(a,b) = (a**2 + 2*a*b + 3*b**2)/(2*(a + 2*b))  selisih dengan 3b^2/(2S)-b+S/2, S=a+2b: 0
+36D^2 : langgar kuasi-cekung 397 kuasi-cembung 0 tidak naik saat digeser 0 dari 40000
+G1 : langgar kuasi-cekung 440 kuasi-cembung 0 tidak naik saat digeser 0 dari 40000

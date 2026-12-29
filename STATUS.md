@@ -3,7 +3,7 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** menelaah Proposisi 10 sampai 13 pada L-008, membaca sisa Bab 4 monografi Ban dkk., dan mencari artikel yang memakai indeks taklinear pada masalah kombinatorial. Bila lolos, L-008 dinilai pada kurasi pagi.
+- **Langkah berikutnya:** menelaah Proposisi 10 sampai 14 pada L-008, membaca sisa Bab 4 monografi Ban dkk., dan mencari artikel yang memakai indeks taklinear pada masalah kombinatorial. Bila lolos, L-008 dinilai pada kurasi pagi.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-29 pukul 17.32 WIB
 - **Terakhir diperbarui:** 2026-12-29 pukul 17.32 WIB
@@ -42,9 +42,8 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - PB-024, PB-026, PB-028, PB-029, dan PB-030: naskah lengkap belum ditemukan secara daring.
 - Satu entri tahun 2020 pada tangkapan layar Google Scholar tertutup oleh baris judul, sehingga belum terbaca.
 - L-006: naskah Telgen dan Timmer (2016), *Conditions for rank reversal in supplier selection*, Memorandum 2055 University of Twente. Baru abstraknya yang terbaca.
-- L-006: naskah Chen (2000), *Extensions of the TOPSIS for group decision-making under fuzzy environment*. Rumusnya kini dikutip dari dua sumber lain.
 - L-007: tesis Weller (2009), *Finding Transitive Approximations of Directed Graphs*. Halamannya tidak dapat dibuka dari sesi ini; perlu diperiksa apakah memuat hasil hampiran atau sifat APX-hard.
-- L-008: Henig (1985) tentang lintasan dwikriteria, Tsaggouris dan Zaroliagis (2004), *Non-additive Shortest Paths*, serta Facchinetti dan Ghiselli Ricci (2004), *A Characterization of a General Class of Ranking Functions on Triangular Fuzzy Numbers* (baru metadatanya). Chu dan Tsao (2002) serta Cheng (1998) juga diperlukan untuk memastikan rumus asli. Halamannya belum terbaca. Hassin dan Tamir (1989) baru terbaca abstraknya.
+- L-008: Tsaggouris dan Zaroliagis (2004), *Non-additive Shortest Paths*, serta Ban dan Coroianu (IPMU). Keduanya terbitan Springer dan belum dapat diunduh; tidak mendesak. Lima naskah lain sudah diterima dan dibaca.
 
 ## Versi Lengkap yang Tertunda
 
@@ -116,3 +115,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-29: Eksplorasi pukul 11.32 WIB menelaah Teorema 12 pada L-007; hasilnya lolos, jadi rasio $3$ siap masuk RS-0007 pada kurasi sore. L-008 dibuka tentang indeks peringkat fuzzy yang menjaga kemudahan optimasi kombinatorial. Gagasan mencapai tahap Rencana dengan pembagian tiga kelas indeks; semua buktinya menunggu telaah.
 - 2026-12-29: Eksplorasi pukul 14.32 WIB menelaah L-008 dan menaikkannya ke tahap Penguji. Satu syarat Teorema 2 keliru dan sudah diperbaiki. Hasil baru: indeks peringkat yang setangkup selalu linear atau membuat masalahnya NP-hard (Teorema 7), dan indeks linear terbaik untuk sentroid berasio tepat sekitar $1.0831$ (Proposisi 9). Hasil baru itu menunggu telaah.
 - 2026-12-29: Kurasi pukul 17.32 WIB menurunkan rasio penyuntingan pada RS-0007 dari $4$ menjadi $3$; tidak ada gagasan baru yang ditampilkan. L-008 ditahan: hasil lamanya lolos telaah dengan satu syarat tambahan, tetapi inti Teorema 1 ternyata sudah terbit, contoh pemakaian nyata belum ditemukan, dan Proposisi 10 sampai 13 menunggu telaah.
+- 2026-12-29: Pemilik memberikan enam naskah (Chen, Facchinetti dan Ghiselli Ricci, Chu dan Tsao, Cheng, Henig, serta Hassin dan Tamir). Rumus pada L-006 dan L-008 cocok dengan sumber aslinya. Pada L-008, dua indeks terbit untuk segitiga terbukti membuat masalahnya NP-hard (Proposisi 14, menunggu telaah), dan dua pendahulu tambahan wajib dirujuk.

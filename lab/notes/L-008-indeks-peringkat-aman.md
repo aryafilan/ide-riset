@@ -1,7 +1,7 @@
 # L-008: Indeks Peringkat Fuzzy yang Menjaga Kemudahan Optimasi Kombinatorial
 
 - **Asal:** gagasan baru, pertemuan optimasi pada graf dan pemeringkatan bilangan fuzzy.
-- **Tahap:** Penguji. Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, dan Proposisi 9 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 ternyata **sudah terbit**. Proposisi 10 sampai 13 baru dan **menunggu telaah** sesi lain.
+- **Tahap:** Penguji. Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, dan Proposisi 9 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 ternyata **sudah terbit**. Proposisi 10 sampai 14 baru dan **menunggu telaah** sesi lain.
 - **Sesi:** 2026-12-29 pukul 11.32 WIB (penyusun); 2026-12-29 pukul 14.32 WIB (penguji, lalu penyusun Proposisi 6 sampai 9); 2026-12-29 pukul 17.32 WIB (penguji Proposisi 6 sampai 9, penyusun Proposisi 10 sampai 13).
 
 ## Masalah
@@ -206,6 +206,19 @@ Butir 2: tulis $e=a+d$ dan $w=b+c$. Turunan $3P$ sepanjang $\mathbf 1$ bertanda 
 
 Ini contoh pertama indeks terbit yang masuk kelas tengah. Untuk jarak Cheng dengan $\bar y$ yang sama, nilainya dapat **turun** bila bilangan kecil digeser ke kanan (uji di bawah). Indeks itu di luar kerangka ini, dan sifat itu sendiri sudah merugikan.
 
+### Proposisi 14 (indeks homogen). Terbukti, menunggu telaah
+
+*Misalkan $F$ kontinu, $F(\lambda x)=\lambda F(x)$ untuk $\lambda\ge0$, dan $F>0$ di luar nol. Bila $F$ kuasi-cekung, maka $F$ cekung. Akibatnya, bila $F$ juga semialjabar dengan koefisien aljabar, naik tegas sepanjang $\mathbf 1$, cembung, dan tidak linear, ketiga masalah NP-hard.*
+
+*Bukti.* Untuk $x,y\ne0$ tulis $p=F(x)$ dan $q=F(y)$. Titik $\frac xp$ dan $\frac yq$ bernilai $1$, dan $\frac{x+y}{p+q}$ kombinasi konveks keduanya. Kuasi-cekung memberi $F(x+y)\ge p+q$, jadi $F$ cekung. Bila $F$ juga cembung, $F$ linear. Sisanya Teorema 2. $\square$
+
+**Dua indeks terbit pada segitiga** (keduanya dari sumber nomor 18):
+
+1. *Jarak Tran dan Duckstein ke nol:* $D=\frac16\sqrt{4a^2+12b^2+4c^2+4ac+6ab+6bc}$. Bentuk kuadratnya definit positif, jadi $D$ norma: cembung dan tidak linear. Naik per komponen dibuktikan pada sumbernya.
+2. *Sentroid diperumum dengan bobot $f(x)=x$:* $G_1=\lambda T(c,b)+(1-\lambda)T(a,b)$ dengan $T(a,b)=\frac{a^2+2ab+3b^2}{2(a+2b)}$. Dengan $S=a+2b$ berlaku $T=\frac{3b^2}{2S}-b+\frac S2$, jadi $T$ cembung dan tidak linear. Naik per komponen ialah Proposisi 4.1 pada sumbernya.
+
+Jadi keduanya membuat lintasan terpendek, pohon merentang, dan penugasan NP-hard, bahkan untuk bilangan segitiga.
+
 ## Telaah (2026-12-29 pukul 14.32 WIB)
 
 - **Teorema 1.** Lolos. Penjelasan: bagian kedua (menjumlahkan nilai tegas) hanya untuk lintasan. Pada pohon merentang banyak sisinya tetap, jadi $F=\kappa L+\kappa_0$ juga benar.
@@ -217,7 +230,7 @@ Ini contoh pertama indeks terbit yang masuk kelas tengah. Untuk jarak Cheng deng
 
 Sumber lain yang dibuka pada sesi ini:
 
-- [Hassin dan Tamir (1989)](https://iaorifors.com/paper/1100), hanya abstrak: tidak menyebut hasil kesukaran.
+- [Hassin dan Tamir (1989)](https://iaorifors.com/paper/1100), hanya abstrak: tidak menyebut hasil kesukaran (dikoreksi pada bagian Naskah dari Pemilik).
 - [Goyal dan Ravi, *An FPTAS for Minimizing a Class of Low-Rank Quasi-Concave Functions over a Convex Set*](https://www.contrib.andrew.cmu.edu/~ravi/quasi-concave-orl13.pdf): FPTAS untuk kelas tengah pada pangkat tetap; tidak memuat dikotomi.
 - [Laporan DTU 2009.16](https://backend.orbit.dtu.dk/ws/files/4050584/2009_16.pdf) tentang lintasan dengan biaya tak aditif: aturan dominasi, tanpa pembagian kelas.
 - [Nguyen (2017)](https://core.ac.uk/download/195026246.pdf), dibuka ulang: sifat bayangan (S) dibuktikan untuk indeksnya dengan $\lambda$ ditukar $1-\lambda$. Jadi (S) berlaku pada $\lambda=\frac12$ saja, untuk bilangan yang nilainya boleh negatif.
@@ -248,6 +261,18 @@ Sumber yang dibuka pada sesi ini:
 
 Hanya metadata: [Facchinetti dan Ghiselli Ricci (2004)](https://portal.mardi4nfdi.de/wiki/Item:Q1885706) serta [Ban dan Coroianu (IPMU)](https://portal.mardi4nfdi.de/wiki/Item:Q5230067). Dibuka tanpa hasil berguna: [Barkhordari Ahmadi (2014)](https://sanad.iau.ir/ar/Journal/DownloadFile/1098484), [Verma (2022)](https://link.springer.com/content/pdf/10.1007/s12351-022-00693-2.pdf), [IntechOpen 86066](https://www.intechopen.com/chapters/86066), dan salinan lain Nguyen (2017). Gagal: artikel AAAI 10398, naskah asli Chu dan Tsao (2002), *Computational and Applied Mathematics* 45:150, ResearchGate, dan perbandingan metode di sapub.org (dialihkan).
 
+## Naskah dari Pemilik (2026-12-29 malam)
+
+18. Facchinetti dan Ghiselli Ricci (2004), *Fuzzy Sets and Systems* 146, 297-312, doi 10.1016/j.fss.2003.10.023. Aksiomanya: nilai berada di pendukung, naik per komponen, dan dua syarat tentang pengaruh sebaran. Aditivitas, kuasi-cekung, pencerminan, optimasi, dan kompleksitas tidak dibahas. **Tidak mendahului** Teorema 2, 7, atau 9. Sumber ini memberi dua contoh pada Proposisi 14.
+19. Chu dan Tsao (2002), doi 10.1016/S0898-1221(01)00277-2. Rumus $S=\bar x\bar y$ dengan $\bar y$ dari fungsi invers **sama** dengan yang dipakai pada Proposisi 13.
+20. Cheng (1998), doi 10.1016/S0165-0114(96)00272-2. Rumus $R=\sqrt{\bar x^2+\bar y^2}$ **sama** dengan yang diuji. Sifat turun untuk bilangan kecil **sudah dicatat** pada sumber nomor 18: pada segitiga setangkup dengan nilai tengah di bawah $\frac14$, indeksnya turun bila $c$ naik.
+21. Henig, *European Journal of Operational Research* 25, 281-291, doi 10.1016/0377-2217(86)90092-5 (kepala halamannya tertulis 1985, hak ciptanya 1986). Pengantarnya menyatakan tanpa bukti bahwa bila fungsi utilitasnya bukan transformasi monoton dari fungsi linear, tidak ada algoritma umum yang efisien, kecuali mungkin pada beberapa kasus. **Ini pendahulu informal Teorema 7 dan wajib dirujuk.** Isinya metode untuk kasus kuasi-cekung dan kuasi-cembung; bukti kesukaran tidak ditemukan.
+22. Hassin dan Tamir (1989), doi 10.1287/moor.14.2.362 (dibaca dari pindaian). Memaksimumkan polinomial cembung atas $k$ parameter tetap pada matroid ialah polinomial, dan lintasan pada kasus cekung berwaktu subeksponensial; ini memuat inti Teorema 3 untuk dua parameter. Bagian 4.4 membuktikan bahwa **meminimumkan** fungsi cembung kuadrat pada matroid seragam NP-hard lewat Partition. Catatan lama yang hanya membaca abstraknya ("tidak menyebut hasil kesukaran") dikoreksi. Jadi teknik reduksinya bukan baru; yang baru ialah berlakunya untuk setiap indeks yang tidak kuasi-cekung.
+
+**Penjelasan tentang (S).** Chu dan Tsao menunjukkan lewat contoh bahwa indeksnya konsisten terhadap bayangan $-A$. Syarat (S) pada Teorema 7 memakai bayangan yang digeser, $T\mathbf 1+Rx$. Indeks Chu dan Tsao tidak ikut bergeser, jadi tidak memenuhi (G). Tidak ada pertentangan dengan Proposisi 13, tetapi naskah harus menyebut perbedaan ini.
+
+**Dampak.** Alasan kebaruan bertumpu pada Teorema 2 dalam bentuk umum, Teorema 7, dan harga linearisasi. Contoh indeks terbit kini lebih kuat, tetapi artikel yang memakainya pada masalah kombinatorial tetap belum ditemukan. Uji `uji_homogen.py`: pada 40000 ruas per indeks, $D$ melanggar kuasi-cekung 397 kali dan $G_1$ 440 kali; pelanggaran kuasi-cembung tidak ada.
+
 ## Letak Beberapa Indeks
 
 | Indeks | Segitiga | Trapesium |
@@ -259,12 +284,14 @@ Hanya metadata: [Facchinetti dan Ghiselli Ricci (2004)](https://portal.mardi4nfd
 | luas Chu dan Tsao $\bar x\bar y$, $\bar y$ titik berat luas | aman ($\bar y=\frac13$) | melanggar kuasi-cekung |
 | luas Chu dan Tsao, $\bar y$ versi asli | kelas tengah (Proposisi 13) | NP-hard (Proposisi 13) |
 | jarak Cheng, $\bar y$ versi asli | di luar kerangka (dapat turun saat digeser) | di luar kerangka |
+| jarak Tran dan Duckstein ke nol | NP-hard (Proposisi 14) | belum diperiksa |
+| sentroid diperumum $G_1$ | NP-hard (Proposisi 14) | belum diperiksa |
 | $\mu+k\sigma$ potongan-$\alpha$, $k>0$ kecil | NP-hard (Proposisi 12) | NP-hard (Proposisi 12) |
 | $\mu-k\sigma$ potongan-$\alpha$, $k>0$ kecil | kelas tengah | kelas tengah |
 | sentroid ditambah simpangan baku | melanggar kuasi-cekung | melanggar kuasi-cekung |
 | sentroid dikali luas kiri-kanan (Nguyen, 2017) | kuasi-cekung, tidak linear | belum diperiksa |
 
-Catatan: $\bar y$ melompat pada bilangan tegas ($\frac12$, bukan $\frac13$), jadi baris Cheng serta Chu dan Tsao hanya berlaku di luar bilangan tegas. Monotonnya sepanjang $\mathbf 1$ jelas bila $\bar x\ge0$, karena $\bar y$ tetap. Rumus indeks Cheng serta Chu dan Tsao ditulis dari pengetahuan umum; sumber aslinya belum dibuka. Baris Nguyen memakai luas trapesium sisi kiri dan kanan yang linear dan positif, dan perlu dicocokkan lagi dengan naskahnya.
+Catatan: $\bar y$ melompat pada bilangan tegas ($\frac12$, bukan $\frac13$), jadi baris Cheng serta Chu dan Tsao hanya berlaku di luar bilangan tegas. Monotonnya sepanjang $\mathbf 1$ jelas bila $\bar x\ge0$, karena $\bar y$ tetap. Rumus Cheng serta Chu dan Tsao sudah dicocokkan dengan naskah aslinya. Baris Nguyen memakai luas trapesium sisi kiri dan kanan yang linear dan positif, dan perlu dicocokkan lagi dengan naskahnya.
 
 ## Uji (2026-12-29)
 
@@ -295,7 +322,7 @@ Uji sesi 17.32 WIB:
 ## Rencana
 
 1. ~~Telaah Proposisi 6 sampai 9.~~ Selesai. Telaah Proposisi 10 sampai 13 pada sesi lain.
-2. Buka sumber asli paling sedikit enam indeks peringkat. Baru Yager, rata-rata bertingkat, WABL, dan bentuk Chu dan Tsao yang terbaca.
+2. Buka sumber asli paling sedikit enam indeks peringkat. Sudah terbaca: Yager, rata-rata bertingkat, WABL, Chu dan Tsao, Cheng, serta tinjauan Facchinetti dan Ghiselli Ricci.
 3. ~~Reduksi bulat untuk median luas.~~ Proposisi 10.
 4. ~~**Titik keputusan** tentang (S).~~ Syarat (S) tidak dapat dibuang: $\mu-k\sigma$ (Proposisi 12) dan indeks Chu dan Tsao asli (Proposisi 13) mengisi kelas tengah.
 5. ~~Harga linearisasi median pada segitiga.~~ Proposisi 11. Versi trapesium belum tepat.
@@ -311,7 +338,7 @@ Uji sesi 17.32 WIB:
 
 ## Langkah Berikutnya
 
-1. Penguji: serang Proposisi 10 sampai 13, dan periksa kembali syarat $F\ge F(0)$ yang baru.
+1. Penguji: serang Proposisi 10 sampai 14, dan periksa kembali syarat $F\ge F(0)$ yang baru.
 2. Baca sisa Bab 4 monografi (karakter 200000 sampai 230000 dan setelah 330000) untuk melihat apakah sifat (S) atau kuasi-cekung sudah dibahas.
 3. Cari satu artikel lintasan, pohon merentang, atau penugasan yang memakai sentroid trapesium, median, atau $\mu+k\sigma$. Ini penentu nilai terapannya.
 4. Bila langkah 1 dan 2 lolos, naikkan ke Matang dan nilai gerbang.
