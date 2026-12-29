@@ -61,7 +61,7 @@ Bila ragu, gagasan ditahan.
 
 ## Riwayat
 
-Halaman [riwayat.html](riwayat.html) menampilkan linimasa setiap gagasan dari `riwayat.json`. Setiap sesi eksplorasi atau kurasi yang membawa kemajuan menambah butir di akhir `entries`, satu sampai dua per gagasan yang digarap. Sesi tanpa kemajuan tidak menambah butir.
+Setiap kartu yang tampil di situs memiliki tab Riwayat berisi linimasa gagasannya sendiri, dari `riwayat.json`. Riwayat gagasan yang belum tampil tetap dicatat, lalu muncul bersama kartunya. Setiap sesi eksplorasi atau kurasi yang membawa kemajuan menambah butir di akhir `entries`, satu sampai dua per gagasan yang digarap. Sesi tanpa kemajuan tidak menambah butir.
 
 - `at`: waktu mulai sesi dalam WIB, misalnya `2026-12-29T17:32`, berurutan dari yang terlama.
 - `idea`: ID gagasan. Gagasan baru ditambahkan lebih dulu pada `ideas`, dengan `published` bernilai `null`. Isi `published` ketika gagasan tampil.

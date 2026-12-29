@@ -8,6 +8,7 @@ const byId = id => document.getElementById(id);
 const fieldOptions = byId("field-options");
 const search = byId("search"), status = byId("status"), year = byId("year");
 const cards = byId("cards"), message = byId("message"), results = byId("result-count"), stat = byId("active-stat");
+let timeline = {ideas:[],entries:[]};
 let ideas = [], records = [], entries = [], parents = new Map(), selectedField = "all", loaded = false, pinnedOnly = false, selectedLabel = "";
 const prefs=window.catalogPrefs;
 const pinFilter=byId("pinned-only");
@@ -150,6 +151,30 @@ function historyDetail(d) {
   }
   detail.append(research,development);return detail;
 }
+/* Riwayat satu judul, dari riwayat.json. Yang terbaru di atas. */
+const HISTORY_KIND={buka:"Gagasan Dibuka",temuan:"Hasil Baru",telaah:"Lolos Telaah",koreksi:"Koreksi",literatur:"Literatur",uji:"Percobaan",tampil:"Tampil di Situs"};
+function historyOf(id) {
+  const own=new Set(timeline.ideas.filter(i=>i.published && i.published.replace(/-A\d+$/,"")===id).map(i=>i.id));
+  return timeline.entries.filter(e=>own.has(e.idea)).reverse();
+}
+function timelineNode(id) {
+  const box=element("div",null,"timeline");
+  box.append(element("p","Setiap catatan menggambarkan keadaan pada waktu itu. Waktu dalam WIB.","tl-note"));
+  let current="",list=null;
+  historyOf(id).forEach(e=>{
+    const date=e.at.slice(0,10);
+    if(date!==current){
+      current=date;list=element("ol",null,"tl-list");
+      box.append(element("h3",new Date(date+"T12:00:00Z").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}),"tl-day"),list);
+    }
+    const li=element("li",null,"tl-item"),time=element("time",e.at.slice(11).replace(":",".")),body=element("div"),title=element("h4"),text=element("p"),meta=element("div",null,"tl-meta");
+    li.dataset.kind=e.kind;time.dateTime=e.at+"+07:00";
+    title.innerHTML=inline(e.title,"");text.innerHTML=inline(e.text,"");   // inline() meng-escape teksnya
+    meta.append(element("span",HISTORY_KIND[e.kind],"tl-kind"));if(e.stage)meta.append(element("span",e.stage));
+    body.append(title,text,meta);li.append(time,body);list.append(li);
+  });
+  return box;
+}
 function entryNode(entry) {
   const d=entry.data, state=statusOf(entry);
   const box=element("details",null,"history-record "+(entry.kind==="idea"?"new-record":"past-record"));box.id=d.id;
@@ -166,7 +191,14 @@ function entryNode(entry) {
   label.title={active:"Penelitian yang sedang berjalan",new:"Ide riset baru",developable:"Publikasi yang sudah memiliki arah pengembangan",completed:"Publikasi yang arah pengembangannya belum ditelaah",archived:"Ide yang sudah diarsipkan"}[state];
   row.append(title,author,fields,label,prefs.pinButton(d.id,d.title),element("span",d.summary,"history-preview"));
   prefs.bindCardSummary(row,()=>openCard(entry));
-  box.append(row,entry.kind==="idea"?ideaDetail(d):historyDetail(d));return box;
+  box.append(row,entry.kind==="idea"?ideaDetail(d):historyDetail(d));
+  const n_history=historyOf(d.id).length;
+  if(n_history){   // tampilan daftar; pada tampilan kartu riwayat ada di tab pembaca
+    const more=element("details",null,"row-timeline");more.append(element("summary","Riwayat ("+n_history+" catatan)"));
+    more.addEventListener("toggle",()=>{if(more.open && more.children.length===1){more.append(timelineNode(d.id));typeset(more);}});
+    box.append(more);
+  }
+  return box;
 }
 function refreshCounts() {
   const n=state=>entries.filter(e=>statusOf(e)===state).length;
@@ -232,7 +264,9 @@ function fetchList(path,key) {
   return fetch(path,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
     .then(data=>{if(data.schema_version!==1||!Array.isArray(data[key]))throw new Error("Format katalog tidak didukung");return data[key];});
 }
-Promise.allSettled([fetchList("catalog.json","ideas"),fetchList("publications/catalog.json","records")]).then(([a,b])=>{
+const loadTimeline=fetch("riwayat.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});
+Promise.allSettled([fetchList("catalog.json","ideas"),fetchList("publications/catalog.json","records"),loadTimeline]).then(([a,b,c])=>{
+  if(c.status==="fulfilled")timeline=c.value;   // tanpa riwayat, katalog tetap berjalan
   if(a.status==="rejected" && b.status==="rejected") {
     stat.textContent="Katalog tidak tersedia";results.textContent="Gagal memuat data";showMessage("Katalog gagal dimuat","Muat ulang halaman, atau buka datanya langsung di GitHub.",true);return;
   }
@@ -411,22 +445,28 @@ function prepareReader(kind,id,title) {
   readerBody.classList.toggle("history-reader-body",kind==="history");
   readerToc.hidden=kind==="history";
   prefs.bindPinButton(byId("reader-pin"),id,title);
-  showHistoryLink(id);
+  showTimelineTab(id);
   activeReaderHash=kind==="idea"?"#ide/"+id:"#"+id;
   readerToken++;
   return readerToken;
 }
-// Tautan ke linimasa hanya tampil bila judul itu memiliki riwayat pada riwayat.json.
-let histories=null;
-function showHistoryLink(id) {
-  const a=byId("reader-history");a.hidden=true;a.dataset.for=id;
-  histories=histories||fetch("riwayat.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{ideas:[]}).catch(()=>({ideas:[]}));
-  histories.then(d=>{
-    const found=d.ideas.find(x=>x.published && x.published.replace(/-A\d+$/,"")===id);
-    if(a.dataset.for!==id || !found)return;
-    a.href="riwayat.html#"+found.id;a.hidden=false;
-  });
+const readerTabs=byId("reader-tabs"),readerTimeline=byId("reader-timeline"),tabText=byId("tab-text"),tabHistory=byId("tab-history");
+function chooseTab(history) {
+  [[tabText,!history],[tabHistory,history]].forEach(([tab,on])=>{tab.setAttribute("aria-selected",String(on));tab.tabIndex=on?0:-1;});
+  readerLayout.hidden=history;readerTimeline.hidden=!history;
 }
+function showTimelineTab(id) {
+  const n=historyOf(id).length;
+  readerTabs.hidden=!n;tabHistory.textContent="Riwayat ("+n+")";
+  readerTimeline.replaceChildren();readerTimeline.scrollTop=0;chooseTab(false);
+  if(n){readerTimeline.append(timelineNode(id));typeset(readerTimeline);}
+}
+tabText.addEventListener("click",()=>chooseTab(false));
+tabHistory.addEventListener("click",()=>chooseTab(true));
+readerTabs.addEventListener("keydown",ev=>{
+  if(!["ArrowLeft","ArrowRight"].includes(ev.key))return;
+  ev.preventDefault();const history=readerTimeline.hidden;chooseTab(history);(history?tabHistory:tabText).focus();
+});
 function showReader() {
   if(!reader.open){lastFocus=document.activeElement;reader.showModal();}
   readerLayout.scrollTop=0;
