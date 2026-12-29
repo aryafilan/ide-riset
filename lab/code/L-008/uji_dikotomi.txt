@@ -1,0 +1,9 @@
+1. h(sebaran), algoritma polinomial meleset: 0 dari 20000
+2. s,beta,gamma,delta,rho = 0.7229564521 0.1998063864 0.1591113228 0.3077489575 1.083133915
+   3beta<1: True  3rho beta<1: True  3rho gamma<1: True  kappa>3beta: True  10s-6s^2-3>0: True
+   polinom rho: 441*R**4 - 1976*R**3 + 3200*R**2 - 2240*R + 576
+   kisi 1/400: min, maks x/L = 0.9999999999999999 1.0831339154475375
+   u,b = 0.38320918 0.31149669  batas bawah dual: 1.08313391545
+3. median luas, segitiga : langgar kuasi-cekung 376 kuasi-cembung 72 setangkup gagal 0
+3. median luas, trapesium : langgar kuasi-cekung 125 kuasi-cembung 134 setangkup gagal 0
+4. gadget segitiga cocok: 2000 dari 2000
