@@ -114,7 +114,7 @@
     {
       "id": "L-008",
       "title": "Indeks peringkat fuzzy yang aman untuk optimasi kombinatorial",
-      "published": null,
+      "published": "RS-0008",
       "note": "lab/notes/L-008-indeks-peringkat-aman.md",
       "problem": "Banyak artikel menjumlahkan bobot fuzzy, membandingkan hasilnya dengan suatu indeks peringkat, lalu tetap memakai Dijkstra, Prim, atau Kruskal. Untuk indeks yang mana cara itu benar? Bila tidak benar, seberapa sukar masalahnya?",
       "limits": [
@@ -125,8 +125,8 @@
       "open": [
         "Contoh pemakaian indeks tetap dan taklinear pada jumlah fuzzy sudah ditemukan, tetapi rumusnya masih harus dicocokkan dengan naskah aslinya.",
         "Harga linearisasi median pada bilangan trapesium.",
-        "Telaah bukti bahwa faktor terbaik pada trapesium tepat $\\frac{1+\\sqrt{17}}2$ bila hanya nilai $f=F(0,0,0,1)$ yang diketahui.",
-        "Rumus tepat faktor itu untuk $f$ di atas sekitar $0.0883$."
+        "Rumus tepat faktor terbaik pada trapesium bila hanya $f=F(0,0,0,1)$ yang diketahui dan $f$ di atas sekitar $0.0883$.",
+        "Telaah bukti klasifikasi rata-rata berbobot terurut (OWA) untuk banyak skenario tetap."
       ]
     }
   ],
@@ -2009,6 +2009,70 @@
         {
           "label": "Berikutnya",
           "text": "Telaah pada sesi lain dan pemeriksaan ketaksamaan dengan aritmetika selang."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T05:32",
+      "idea": "L-008",
+      "kind": "tampil",
+      "title": "L-008 lolos keenam syarat gerbang dan tampil sebagai RS-0008",
+      "text": "Faktor $\\frac{1+\\sqrt{17}}2$ untuk trapesium lolos telaah. Ketaksamaan satu peubah yang tadinya hanya diperiksa pada kisi kini terbukti eksak. Pencarian ulang tidak menemukan pembagian kelas indeks yang serupa.",
+      "stage": "Matang → Tampil",
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Batas bawah, batas atas, dan setiap kasus pada bukti dirunut ulang tanpa perbaikan pada pernyataannya."
+        },
+        {
+          "label": "Cara",
+          "text": "Parameter $f$ ternyata fungsi rasional dari bilangan bantu $q$. Karena itu setiap ketaksamaan menjadi soal tanda polinomial dan diperiksa eksak dengan barisan Sturm."
+        },
+        {
+          "label": "Kurasi",
+          "text": "Kartu memuat hasil yang sudah ditelaah saja. Bagian yang sudah dikenal, yaitu ciri indeks linear dan kelas tengah, dinyatakan dengan rujukannya."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Hampir semua artikel terapan yang diperiksa memakai indeks linear, jadi nilai utamanya berada pada teori. Bukti kesukarannya dapat dinilai baku karena kasus kuadrat sudah dikenal."
+        },
+        {
+          "label": "Sumber",
+          "text": "Tiga artikel tentang rata-rata berbobot terurut dan satu tentang masalah *bottleneck* fuzzy dibuka, ditambah satu abstrak dan satu artikel yang dibuka ulang. Dua halaman gagal: satu menampilkan tantangan, satu sedang tidak tersedia."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Harga linearisasi median luas pada trapesium dan hitung ulang contoh jaringan."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T05:32",
+      "idea": "L-008",
+      "kind": "temuan",
+      "title": "Klasifikasi rata-rata berbobot terurut untuk banyak skenario tetap",
+      "text": "Untuk $K$ skenario tetap, meminimumkan rata-rata berbobot terurut (OWA) mudah bila bobotnya tidak turun dari nilai terbesar ke terkecil. Bila ada bobot yang turun, lintasan terpendek, pohon merentang, dan penugasan NP-hard. Terbukti, menunggu telaah.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Asal",
+          "text": "Muncul saat mencari pendahulu: artikel yang dibuka memetakan $K=2$ dan beberapa bobot khusus, tetapi klasifikasi semua bobot untuk $K\\ge3$ tidak ditemukan."
+        },
+        {
+          "label": "Cara",
+          "text": "Bila bobotnya tidak turun, nilainya ialah minimum dari $K!$ fungsi linear, jadi cukup $K!$ masalah biasa. Bila $w_i>w_{i+1}$, titik dengan nilai seri di urutan $i$ dan $i+1$ memberi reduksi bulat dari Partition."
+        },
+        {
+          "label": "Uji",
+          "text": "Reduksi cocok pada 1185 masalah dan cara $K!$ masalah linear cocok pada 400 masalah, semuanya dengan hitungan eksak."
+        },
+        {
+          "label": "Batasan",
+          "text": "Belum ditelaah sesi lain dan belum masuk kartu. Pencarian pendahulunya baru sekali."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Telaah bukti dan cari pendahulu pada literatur *ordered median*."
         }
       ]
     }

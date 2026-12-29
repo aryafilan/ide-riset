@@ -1,0 +1,13 @@
+q pada f1: 0.474882009816119 ; f'(q)<0: -(8*q**2 + 12*q + 11)/(4*q + 3)**2
+terbukti > 0 pada [0.4748820, 0.7807770]: theta
+terbukti > 0 pada [0.4748820, 0.7807770]: q-theta
+terbukti > 0 pada [0.4748820, 0.7807770]: q-1/2+f
+terbukti > 0 pada [0.4748820, 0.7807770]: rho-2+f
+terbukti > 0 pada [0.4748820, 0.7807770]: 1-f-q
+terbukti > 0 pada [0.4748820, 0.7807770]: c*rho^2-1
+terbukti > 0 pada [0.4748820, 0.7807770]: 2.31-omega
+terbukti > 0 pada [0.4748820, 0.7807770]: 1-f>q (G/(f+qp) naik)
+omega-rho, pembilang: -16*q**5 - 24*q**4 - 8*q**3 - 4*q**2 + 11*q + 3
+banyak akar pada selang: 1
+q di f0: 0.65270038107316061625 ; f0 = 0.088269749317710803470
+omega<=rho tepat pada (0,f0] di dalam (0,f1]

@@ -11,6 +11,6 @@ Catatan kerja lengkap untuk semua gagasan.
 | [L-005](notes/L-005-revisi-perbandingan.md) | Revisi paling sedikit agar perbandingan fuzzy lengkap konsisten dalam toleransi | Tampil (RS-0005; Proposisi 8 sampai 10 dan batas $\alpha$ lolos telaah) | Q.1 (apakah faktor $6$ tajam) dan data AHP terbit; RS-0005 sudah memuat Proposisi 8 sampai 10 |
 | [L-006](notes/L-006-umpan-topsis.md) | Alternatif yang dapat dimenangkan dengan menambah umpan pada TOPSIS | Tampil (RS-0006, termasuk Teorema 12, 14, 16, 17', 20, serta Proposisi 13, 15, dan 18) | Normalisasi vektor; pertanyaan terbuka pada RS-0006 |
 | [L-007](notes/L-007-perbaikan-t-transitif.md) | Perubahan paling sedikit agar relasi fuzzy transitif terhadap suatu t-norm | Tampil (RS-0007; Teorema 2, 5, 7, 8, Proposisi 9, dan Akibat 3, 6, 10 serta Proposisi 11 dan Teorema 12 lolos telaah) | Cari digraf dengan celah LP penyuntingan di atas $\frac43$; RS-0007 sudah memuat rasio $3$ |
-| [L-008](notes/L-008-indeks-peringkat-aman.md) | Indeks peringkat fuzzy yang menjaga kemudahan optimasi kombinatorial | Matang | Nilai gerbang pada kurasi pagi (Teorema 15 dan 16 lolos telaah). Telaah Teorema 17: faktor tepat $\frac{1+\sqrt{17}}2$ bila hanya $f$ yang diketahui |
+| [L-008](notes/L-008-indeks-peringkat-aman.md) | Indeks peringkat fuzzy yang menjaga kemudahan optimasi kombinatorial | Tampil (RS-0008, termasuk Teorema 17) | Telaah Akibat 18 (OWA untuk $K$ skenario tetap); harga linearisasi median pada trapesium |
 
-Batas enam gagasan aktif dihitung tanpa gagasan yang sudah tampil. Saat ini ada satu: L-008.
+Batas enam gagasan aktif dihitung tanpa gagasan yang sudah tampil. Saat ini tidak ada, jadi sesi berikutnya boleh membuka satu benih baru.

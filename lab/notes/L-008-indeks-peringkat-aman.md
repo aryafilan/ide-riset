@@ -1,8 +1,8 @@
 # L-008: Indeks Peringkat Fuzzy yang Menjaga Kemudahan Optimasi Kombinatorial
 
 - **Asal:** gagasan baru, pertemuan optimasi pada graf dan pemeringkatan bilangan fuzzy.
-- **Tahap:** Matang. Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, Proposisi 9 sampai 14, dan Teorema 15 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 **sudah terbit**. Teorema 16 lolos telaah dengan satu perbaikan kecil (pilihan $\kappa\ge0$). Teorema 17 baru dan **menunggu telaah** sesi lain; jangan ditampilkan sebelum ditelaah.
-- **Sesi:** 2026-12-29 pukul 11.32 WIB (penyusun); 2026-12-29 pukul 14.32 WIB (penguji, lalu penyusun Proposisi 6 sampai 9); 2026-12-29 pukul 17.32 WIB (penguji Proposisi 6 sampai 9, penyusun Proposisi 10 sampai 13); 2026-12-29 pukul 20.32 WIB (penguji Proposisi 10 sampai 14, penyusun Teorema 15); 2026-12-29 pukul 23.32 WIB (penguji Teorema 15, penyusun Teorema 16); 2026-12-30 pukul 02.32 WIB (penguji Teorema 16, penyusun Teorema 17).
+- **Tahap:** Tampil (RS-0008). Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, Proposisi 9 sampai 14, dan Teorema 15 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 **sudah terbit**. Teorema 16 lolos telaah dengan satu perbaikan kecil (pilihan $\kappa\ge0$). Teorema 17 lolos telaah. Akibat 18 baru dan **menunggu telaah** sesi lain; belum ada pada kartu.
+- **Sesi:** 2026-12-29 pukul 11.32 WIB (penyusun); 2026-12-29 pukul 14.32 WIB (penguji, lalu penyusun Proposisi 6 sampai 9); 2026-12-29 pukul 17.32 WIB (penguji Proposisi 6 sampai 9, penyusun Proposisi 10 sampai 13); 2026-12-29 pukul 20.32 WIB (penguji Proposisi 10 sampai 14, penyusun Teorema 15); 2026-12-29 pukul 23.32 WIB (penguji Teorema 15, penyusun Teorema 16); 2026-12-30 pukul 02.32 WIB (penguji Teorema 16, penyusun Teorema 17); 2026-12-30 pukul 05.32 WIB (kurasi, penguji Teorema 17, penyusun Akibat 18).
 
 ## Masalah
 
@@ -306,7 +306,7 @@ $$u^2-(5-r)u+2\ge0,$$
 
 **Yang gagal.** Pencarian pada kisi dengan $f$ tetap berhenti di maksimum setempat paling besar $1.99$. Bentuk contohnya baru terlihat setelah skala $c\sim f$ dan $c\gg f$ dipisahkan.
 
-### Teorema 17 (cukup satu angka pada trapesium). Terbukti, menunggu telaah
+### Teorema 17 (cukup satu angka pada trapesium). Terbukti, lolos telaah
 
 Misalkan hanya $f=F(0,0,0,1)\in(0,\frac12]$ yang diketahui. Bobot linear $L$ harus dipilih dari $f$ saja. Tulis
 $$\rho^*(f)=\inf_L\ \sup_F\ \Bigl(\sup\tfrac FL\Bigr)\Bigl(\sup\tfrac LF\Bigr),$$
@@ -344,11 +344,26 @@ Nilai $f_0$ ialah akar $\omega(f)=\rho(f)$, dan $\omega\le\rho$ pada $(0,f_0]$. 
 
 *Butir 2.* $\rho(f)$ turun dan limitnya di $f\to0$ ialah $\frac{1+\sqrt{17}}2$. Untuk $f\ge f_1$, Teorema 15 memberi $3-2f\le3-2f_1$, dan $3-2f_1$ tepat sama dengan $\frac{1+\sqrt{17}}2$. $\square$
 
-**Yang masih bertumpu pada hitungan numerik.** Beberapa ketaksamaan satu peubah pada $(0,f_1]$, yaitu $c^*\rho^2>1$, $\omega<2.31$, $\omega\le\rho$ pada $(0,f_0]$, serta tanda $\theta$, $q-\theta$, $q-\frac12+f$, dan $\rho-2+f$, baru diperiksa pada kisi 200001 titik. Semuanya fungsi aljabar yang mulus, jadi dapat dibuktikan dengan aritmetika selang.
+**Ketaksamaan satu peubah.** Semuanya terbukti eksak. Dari ($\dagger$) diperoleh $2q^2+(1+4f)q+3f-2=0$, jadi $f=\frac{2-q-2q^2}{4q+3}$ rasional dan turun terhadap $q$. Setiap syarat menjadi tanda polinomial berkoefisien rasional pada selang $q\in[0.47488,0.78078]$ yang memuat $(0,f_1]$, dan barisan Sturm menunjukkan tidak ada akar di sana (`telaah_17_eksak.py`). Pembilang $\omega-\rho$ ialah $-16q^5-24q^4-8q^3-4q^2+11q+3$, dengan tepat satu akar $q\approx0.652700$. Akar itu memberi $f_0\approx0.0882697$.
 
 **Makna.** Pada trapesium ada tiga tingkat pengetahuan. Bila fungsi $g$ diketahui, faktornya $5-2\sqrt2\approx2.1716$. Bila hanya $f$ yang diketahui, faktornya $\frac{1+\sqrt{17}}2\approx2.5616$. Bila $f$ pun tidak diketahui, tidak ada jaminan, karena $f$ dapat sekecil apa pun. Pada segitiga, $f$ saja sudah memberi faktor $2$.
 
 **Terbuka.** Rumus $\rho^*(f)$ untuk $f>f_0$. Perhitungan LP memberi nilai yang lebih kecil daripada jaminan $\ell$, misalnya $1.916$ pada $f=0.25$.
+
+### Akibat 18 (rata-rata berbobot terurut dengan banyak skenario tetap). Terbukti, menunggu telaah
+
+Untuk $x\in\mathbb R_{\ge0}^K$ tulis $x_{(1)}\ge\dots\ge x_{(K)}$ dan $\mathrm{OWA}_w(x)=\sum_iw_ix_{(i)}$, dengan $w\ge0$ rasional, $\sum w_i=1$, dan $K$ tetap. Setiap sisi memiliki $K$ biaya skenario.
+
+1. *Bila $w_1\le\dots\le w_K$, meminimumkan $\mathrm{OWA}_w$ selesai dengan $K!$ masalah biasa berbobot tak negatif. Jadi masalahnya polinomial setiap kali versi biasanya polinomial.*
+2. *Bila $w_i>w_{i+1}$ untuk suatu $i$, lintasan terpendek, pohon merentang, dan penugasan NP-hard, bahkan untuk biaya bulat.*
+
+*Bukti.* Butir 1: menurut ketaksamaan penataan ulang, $\mathrm{OWA}_w(x)=\min_\pi\sum_jw_jx_{\pi(j)}$. Tukarkan kedua minimum.
+
+Butir 2: ambil $p_j=K-j+1$ untuk $j\ne i+1$ dan $p_{i+1}=p_i$, serta $v$ dengan $v_i=1$, $v_{i+1}=-1$, dan nol di tempat lain. Selama $|\tau|\le k$, komponen $i$ dan $i+1$ dari $kp+\tau v$ tetap menempati urutan $i$ dan $i+1$, karena jaraknya ke komponen lain paling sedikit $k$. Jadi
+$$\mathrm{OWA}_w(kp+\tau v)=k\,\mathrm{OWA}_w(p)+(w_i-w_{i+1})|\tau|.$$
+Pasangan sisi ke-$j$ berbobot $Mp\pm a_jv$ dengan $M=\max a_j$; semuanya tak negatif karena $p\ge1$. Dengan $k=nM$, nilai $k\,\mathrm{OWA}_w(p)$ tercapai tepat bila Partition berjawaban ya. Untuk pohon merentang dan penugasan, pakai graf pada Teorema 2. $\square$
+
+**Kedudukan.** Butir 2 kasus khusus Teorema 2, tetapi buktinya langsung dan bilangannya bulat. Pada sumber nomor 33, $K=2$ sudah dipetakan (batasnya $w_1=\frac12$), dan untuk $K\ge3$ yang dibuktikan sukar ialah Hurwicz serta kuantil ke-$k$ dengan $k<K$. Semuanya cocok dengan Akibat 18. Klasifikasi untuk semua bobot tidak ditemukan pada sumber nomor 27, 33, 34, dan 35. Butir 1 sangat sederhana dan mungkin sudah dikenal.
 
 ## Telaah (2026-12-29 pukul 14.32 WIB)
 
@@ -458,6 +473,24 @@ Sumber yang dibuka pada sesi ini:
 31. [Nayeem dan Pal (2013), *Diameter Constrained Fuzzy Minimum Spanning Tree Problem*](https://www.atlantis-press.com/article/25868438.pdf): nilai pesimistis, linear.
 32. [Tesis tentang lintasan fuzzy](https://tudr.thapar.edu/bitstreams/35559ddc-a699-41f1-9739-d01fe4cbd205/download): indeks linear $\frac{a+b+c+d}4$ pada jumlah fuzzy.
 
+## Telaah dan Kurasi (2026-12-30 pukul 05.32 WIB)
+
+- **Teorema 17, batas bawah.** Lolos. Keenam nilai $F_1$ dan $F_2$, ketiga bilangan, dan identitas $2f+2(1-f)c^*=1$ dihitung ulang. Dari sana $1+2\gamma=\rho-2\eta$ dan $c^*\rho^2<1$ memang mustahil.
+- **Teorema 17, rumus $\sup\frac F\ell$.** Lolos. Selisihnya tepat $(M-1)b$ dengan $M=\sup_p\frac{g(p)}{f+qp}\ge1$ (ambil $p=0$).
+- **Teorema 17, Kasus A.** Keempat butir lolos. Pada butir keempat, $t+\lambda=1$ dan $t+\lambda c=p$ memberi dominasi yang diminta. Suku $h^2$ dibuang ke arah yang aman, dan bila kurungnya negatif ketaksamaannya jelas.
+- **Teorema 17, Kasus B.** Lolos. $\varphi\ge\frac12$ mengikuti dari $(0,1-c,c,1)$ yang bayangan dirinya sendiri.
+- **Pencarian ulang** (delapan pencarian: indeks taklinear pada lintasan fuzzy, dikotomi kuasi-cekung, ukuran deviasi, kegagalan Dijkstra, optimasi possibilistik, wakil linear fungsi setangkup, dan dua tentang OWA) tidak menemukan pembagian kelas maupun tetapan Teorema 15 sampai 17.
+- **Gerbang.** (1) Tujuh sesi, enam di antaranya memuat telaah. (2) Celah bertahan pada pencarian ulang. (3) Teorema utama tidak terpatahkan; bagian yang sudah dikenal dipisahkan. (4) Kontribusi minimum: artikel pendek tentang sentroid dan median. (5) Langkah pertama jelas. (6) Layak menjadi artikel karena Teorema 2, 7, dan 16 bersama-sama; alasan penerapannya lemah dan itu ditulis pada kartu. **Lolos, tampil sebagai RS-0008.**
+
+Sumber yang dibuka pada sesi ini:
+
+33. [Kasperski dan Zieliński, *Combinatorial Optimization Problems with Uncertain Costs and the OWA Criterion*](https://arxiv.org/pdf/1305.5339): kesukaran dan hampiran OWA; hampiran berbobot linear berasio $w_1K$ untuk bobot tidak naik. **Wajib dirujuk.**
+34. [*Using the WOWA Operator in Robust Discrete Optimization Problems*](https://arxiv.org/pdf/1504.07863): untuk $K$ tetap hanya pseudopolinomial dan FPTAS.
+35. [*Robust Min-Max (Regret) Optimization using Ordered Weighted Averaging*](https://arxiv.org/pdf/2308.08522): masalah kontinu polinomial untuk $K$ tetap; versi kombinatorial NP-hard pada $K=2$ untuk bobot tidak naik.
+36. [Kasperski dan Zieliński, *Possibilistic Bottleneck Combinatorial Optimization Problems with Ill-known Weights*](https://cs.pwr.edu.pl/zielinski/publications/papers/ijar.pdf): tidak memakai indeks peringkat pada jumlah fuzzy.
+
+Dibuka ulang: sumber nomor 27. Hanya abstrak: [bab Springer tentang optimasi kombinatorial fuzzy dengan *gradual numbers*](https://rd.springer.com/chapter/10.1007/978-3-540-72950-1_65). Gagal: halaman Bohrium untuk *The Minimum Spanning Tree Problem with Fuzzy Costs* (tantangan) dan ECCC 2010/031 (server tidak tersedia). Judul pertama **perlu dibaca**.
+
 ## Letak Beberapa Indeks
 
 | Indeks | Segitiga | Trapesium |
@@ -512,6 +545,11 @@ Uji sesi 2026-12-30 pukul 02.32 WIB:
 - `uji_harga_f.py`: $\rho^*(f)$ dihitung sebagai masalah minimaks pada kisi, dengan $\sup_FF(x)/F(y)$ dari selubung yang tepat. Hasilnya $2.56152$ pada $f=10^{-5}$, $2.41494$ pada $f=0.05$, dan $1.916$ pada $f=0.25$. Dua nilai pertama cocok dengan $\rho(f)$. Rumus $\rho(f)$ ditemukan dari hitungan ini, lalu dibuktikan. Untuk $f>f_0$ angkanya pendekatan kisi.
 - `uji_teorema_17.py`: pada 12 nilai $f$, jaminan terburuk $\ell$ yang dihitung terpisah sama dengan $\max\{\rho(f),\omega(f)\}$ sampai enam desimal. Nilai $F_1$ dan $F_2$ serta kewajarannya cocok pada 3000 pasangan acak untuk setiap $f$ yang dicoba. Syarat bukti diperiksa pada 200001 titik.
 
+Uji sesi 2026-12-30 pukul 05.32 WIB:
+
+- `telaah_17_eksak.py`: semua ketaksamaan satu peubah pada Teorema 17 dibuktikan dengan barisan Sturm, bukan kisi.
+- `uji_owa.py`: reduksi Akibat 18 cocok pada 1185 instance (292 ya, 893 tidak, $2\le K\le5$), dan cara $K!$ masalah linear cocok pada 400 instance ($K\le4$).
+
 ## Penilaian Jujur
 
 - Teorema 15 dan 16 memberi sisi positif bagi Teorema 7: sukar diselesaikan tepat, tetapi mudah dihampiri dengan algoritma lama. Tetapannya tajam untuk segitiga ($2$) dan trapesium ($5-2\sqrt2$), dan tidak ada tetapan mulai lima parameter. Bukti Teorema 16 tidak rutin, tetapi panjang dan berisi banyak kasus.
@@ -523,7 +561,7 @@ Uji sesi 2026-12-30 pukul 02.32 WIB:
 
 ## Rencana
 
-1. ~~Telaah Proposisi 6 sampai 9.~~ Selesai. Proposisi 10 sampai 14 juga lolos. Teorema 15 dan 16 juga lolos. Telaah Teorema 17 pada sesi lain.
+1. ~~Telaah Proposisi 6 sampai 9.~~ Selesai. Proposisi 10 sampai 14 juga lolos. Teorema 15 dan 16 juga lolos. Teorema 17 juga lolos.
 2. Buka sumber asli paling sedikit enam indeks peringkat. Sudah terbaca: Yager, rata-rata bertingkat, WABL, Chu dan Tsao, Cheng, serta tinjauan Facchinetti dan Ghiselli Ricci.
 3. ~~Reduksi bulat untuk median luas.~~ Proposisi 10.
 4. ~~**Titik keputusan** tentang (S).~~ Syarat (S) tidak dapat dibuang: $\mu-k\sigma$ (Proposisi 12) dan indeks Chu dan Tsao asli (Proposisi 13) mengisi kelas tengah.
@@ -540,8 +578,8 @@ Uji sesi 2026-12-30 pukul 02.32 WIB:
 
 ## Langkah Berikutnya
 
-1. Penguji pada sesi lain: serang Teorema 17, terutama Kasus A butir keempat dan Kasus B. Ganti pemeriksaan kisi dengan aritmetika selang.
-2. Kurasi pagi 2026-12-30: nilai keenam syarat gerbang. Teorema 16 sudah lolos telaah dan boleh ditampilkan. Teorema 17 belum. Alasan penerapan harus ditulis jujur: indeks linear mendominasi praktik.
-3. Setelah pemilik memutuskan, cocokkan rumus artikel pemakaian nyata dengan PDF aslinya, lalu kerjakan butir 6 pada rencana.
-4. Terbuka: $\rho^*(f)$ untuk $f>f_0$, dan harga linearisasi median pada trapesium.
-5. Rujukan wajib: Ban dkk., Henig, Hassin dan Tamir, Cominetti dan Torrico, Berstein dkk.
+1. Penguji pada sesi lain: serang Akibat 18 dan cari pendahulunya pada literatur *ordered median* dan OWA. Bila lolos, tambahkan ke RS-0008.
+2. Setelah pemilik memutuskan, cocokkan rumus artikel pemakaian nyata dengan PDF aslinya, lalu kerjakan butir 6 pada rencana.
+3. Terbuka: $\rho^*(f)$ untuk $f>f_0$, dan harga linearisasi median pada trapesium.
+4. Baca *The Minimum Spanning Tree Problem with Fuzzy Costs* bila tersedia.
+5. Rujukan wajib: Ban dkk., Henig, Hassin dan Tamir, Cominetti dan Torrico, Berstein dkk., serta Kasperski dan Zieliński.

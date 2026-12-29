@@ -255,6 +255,42 @@
       "checked": "2026-12-29",
       "created": "2026-12-29",
       "updated": "2026-12-29"
+    },
+    {
+      "id": "RS-0008",
+      "title": "Indeks Peringkat Fuzzy yang Aman untuk Optimasi Kombinatorial",
+      "slug": "indeks-peringkat-aman",
+      "path": "ideas/RS-0008-indeks-peringkat-aman.md",
+      "summary": "Lintasan terpendek fuzzy sering diselesaikan dengan menjumlahkan bobot lalu membandingkannya lewat indeks peringkat. Untuk indeks yang mana algoritma baku tetap benar, dan seberapa sukar masalahnya bila tidak?",
+      "object": "Lintasan terpendek, pohon merentang, dan penugasan berbobot bilangan fuzzy segitiga atau trapesium, dengan indeks peringkat $F$ yang tetap.",
+      "importance": "Pada artikel yang diperiksa, indeks yang aditif sudah dicirikan dan beberapa fungsi taklinear sudah diketahui sukar. Batas antara indeks yang mudah dan yang sukar belum dinyatakan.",
+      "potential": "Pembagian kelas indeks menurut kesukaran masalahnya, dikotomi untuk indeks setangkup, dan tetapan tajam bagi algoritma baku berbobot linear.",
+      "contribution": "Indeks yang ikut bergeser dan setangkup selalu setara dengan indeks linear atau membuat masalahnya NP-hard. Meski begitu, bobot linear menjamin faktor $2$ pada segitiga dan $5-2\\sqrt2$ pada trapesium.",
+      "exploration": [
+        "Harga linearisasi median luas pada bilangan trapesium",
+        "Penerapan teorema kesukaran pada optimasi dengan banyak skenario tetap",
+        "Hitung ulang contoh jaringan yang memakai indeks taklinear"
+      ],
+      "related": [],
+      "tags": [
+        "peringkat bilangan fuzzy",
+        "lintasan terpendek",
+        "pohon merentang",
+        "NP-hard",
+        "kuasi-cekung",
+        "algoritma hampiran"
+      ],
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "fuzzy",
+        "graf"
+      ],
+      "status": "ready",
+      "labels": [],
+      "checked": "2026-12-30",
+      "created": "2026-12-30",
+      "updated": "2026-12-30"
     }
   ]
 }
