@@ -1,0 +1,2 @@
+prapeurutan : titik LP 6000 ; status 20969 ; nilai terbesar 0 ; pelanggaran 0
+parsial : titik LP 6000 ; status 14719 ; nilai terbesar 0 ; pelanggaran 0

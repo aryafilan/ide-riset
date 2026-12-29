@@ -1,0 +1,15 @@
+1. sentroid(k p+t v) - k sentroid(p) = 2*t**2/k
+2. Partition: 214 ya, 186 tidak; semua cocok
+3. banyak saksi dari 60000 ruas acak (cekung: nilai tengah < min ujung; cembung: > maks)
+   segitiga  rata-rata bertingkat (a+2b+2c+d)/6 : langgar kuasi-cekung 0 , langgar kuasi-cembung 0
+   segitiga  sentroid x : langgar kuasi-cekung 0 , langgar kuasi-cembung 0
+   segitiga  Chu-Tsao x*y : langgar kuasi-cekung 24 , langgar kuasi-cembung 0
+   segitiga  Cheng x^2+y^2 : langgar kuasi-cekung 0 , langgar kuasi-cembung 0
+   segitiga  sentroid+simpangan (apung) : langgar kuasi-cekung 947 , langgar kuasi-cembung 0
+   trapesium rata-rata bertingkat (a+2b+2c+d)/6 : langgar kuasi-cekung 0 , langgar kuasi-cembung 0
+   trapesium sentroid x : langgar kuasi-cekung 415 , langgar kuasi-cembung 411
+   trapesium Chu-Tsao x*y : langgar kuasi-cekung 391 , langgar kuasi-cembung 4140
+   trapesium Cheng x^2+y^2 : langgar kuasi-cekung 364 , langgar kuasi-cembung 405
+   trapesium sentroid+simpangan (apung) : langgar kuasi-cekung 1406 , langgar kuasi-cembung 46
+4. sentroid/L pada kisi 1/40: min 0.9282296650717703 (0, 0, 15, 40) maks 1.0480815930063136 (0, 22, 40, 40) rasio 1.129118829578967
+5. K5 acak, 300: Kruskal menurut sentroid tak optimum 23 (rasio maks 1.0091) ; menurut L 42 (1.0206)

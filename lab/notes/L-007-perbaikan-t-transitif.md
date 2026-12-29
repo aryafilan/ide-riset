@@ -1,8 +1,8 @@
 # L-007: Perubahan Paling Sedikit agar Relasi Fuzzy Transitif terhadap Suatu T-Norm
 
 - **Asal:** gagasan baru, berdekatan dengan L-005 (revisi paling sedikit), tetapi objek dan syaratnya berbeda.
-- **Tahap:** Tampil sebagai RS-0007 (2026-12-29 pukul 05.32 WIB). Proposisi 1, Teorema 2, Akibat 3, dan Proposisi 4 **lolos telaah**. Teorema 5 dan Akibat 6 (menjawab Dugaan 1) juga **lolos telaah** pada 2026-12-29. Teorema 7, 8, Proposisi 9, dan Akibat 10 **lolos telaah** pada 2026-12-29 pukul 05.32 WIB. Proposisi 11 **lolos telaah** pada 2026-12-29 pukul 08.32 WIB. Teorema 12 (penyuntingan berasio $3$ dengan ambang acak tertaut) dan Lema 12a baru dan **menunggu telaah**; RS-0007 belum memuatnya.
-- **Sesi:** 2026-12-28 pukul 20.32 WIB (penyusun); 2026-12-28 pukul 23.32 WIB (penguji Teorema 2, penyusun Teorema 5); 2026-12-29 pukul 02.32 WIB (penguji Teorema 5, penyusun Teorema 7 dan 8); 2026-12-29 pukul 05.32 WIB (penguji Teorema 7 dan 8, penyusun Proposisi 11, kurasi); 2026-12-29 pukul 08.32 WIB (penguji Proposisi 11, penyusun Teorema 12).
+- **Tahap:** Tampil sebagai RS-0007 (2026-12-29 pukul 05.32 WIB). Proposisi 1, Teorema 2, Akibat 3, dan Proposisi 4 **lolos telaah**. Teorema 5 dan Akibat 6 (menjawab Dugaan 1) juga **lolos telaah** pada 2026-12-29. Teorema 7, 8, Proposisi 9, dan Akibat 10 **lolos telaah** pada 2026-12-29 pukul 05.32 WIB. Proposisi 11 **lolos telaah** pada 2026-12-29 pukul 08.32 WIB. Teorema 12 (penyuntingan berasio $3$ dengan ambang acak tertaut) dan Lema 12a **lolos telaah** pada 2026-12-29 pukul 11.32 WIB; RS-0007 belum memuatnya dan menunggu kurasi.
+- **Sesi:** 2026-12-28 pukul 20.32 WIB (penyusun); 2026-12-28 pukul 23.32 WIB (penguji Teorema 2, penyusun Teorema 5); 2026-12-29 pukul 02.32 WIB (penguji Teorema 5, penyusun Teorema 7 dan 8); 2026-12-29 pukul 05.32 WIB (penguji Teorema 7 dan 8, penyusun Proposisi 11, kurasi); 2026-12-29 pukul 08.32 WIB (penguji Proposisi 11, penyusun Teorema 12); 2026-12-29 pukul 11.32 WIB (penguji Teorema 12).
 
 ## Masalah
 
@@ -290,7 +290,7 @@ Semua hitungan diulang dan cocok: nilai titik LP, biaya $m(m-1)+2m(m-1)$, dan pe
 - Titik LP pada bukti hanya hampir optimum. Bila aturan masuk diganti $d\le\frac12$, titik $d=\frac12$ antarbagian dan $d=1$ di dalam bagian memberi biaya yang sama, dan titik itu tepat optimum. Batas atas $4$ tetap berlaku untuk aturan tersebut.
 - Proposisi ini menyangkut ambang tetap $\frac12$, bukan program linearnya. Pada contoh itu celah LP bernilai $1$. Jadi pembulatan yang lebih baik masih mungkin, dan Teorema 12 memberikannya.
 
-## Teorema 12: Penyuntingan Berasio $3$ dengan Ambang Acak Tertaut. Terbukti, menunggu telaah
+## Teorema 12: Penyuntingan Berasio $3$ dengan Ambang Acak Tertaut. Terbukti, lolos telaah
 
 **Lema 12a (keputusan untuk pilihan sembarang).** *Pada setiap pivot $p$, himpunan $O$ dan $I$ boleh dipilih dengan cara apa pun, asalkan pasangan berstatus $+$ masuk dan pasangan berstatus $-$ tidak masuk. Butir 1 sampai 3 pada LP-PIVOT tidak pernah bertentangan, dan hasil akhirnya transitif.*
 
@@ -367,6 +367,16 @@ Jadi (3) berlaku. Setiap pasangan diputus tepat sekali, sehingga harapan biaya p
 
 **Penilaian jujur.** Pembulatan LP dengan pivot berasal dari *correlation clustering*; di sana titik dipilih saling bebas (Chawla dkk., sumber nomor 19). Yang baru menurut artikel yang diperiksa: Lema 12a, penautan $r_I=1-r_O$, dan tetapan $3$. Buktinya pendek dan sepenuhnya dapat diperiksa dengan tangan.
 
+### Telaah Sesi 2026-12-29 Pukul 11.32 WIB terhadap Teorema 12 dan Lema 12a
+
+Semua langkah dirunut ulang dengan tangan dan tidak ada yang patah. Tidak ada perbaikan yang diperlukan; tiga hal diperjelas.
+
+- *Pola yang memutus pasangan baru.* Bila $ij$ sudah $+$ dan $jk$ hidup, (V1) memaksa $k\in O$, jadi pivot $i$ tidak memotong $jk$. Bila $ik$ sudah $-$, (V2) memaksa $ij$ atau $jk$ sudah $-$. Jadi ketiga pasangan memang belum diputus, termasuk pada pemicu rangkap.
+- *Bobot $\alpha,\beta$.* Pemicu rangkap terjadi pada nilai $r$ yang sama, jadi bobotnya ialah satu dikurangi separuh bagian yang beririsan, dan selalu di $[\frac12,1]$. $F$ linear dalam $\alpha$ dan $\beta$, jadi ujungnya cukup.
+- *Kasus 1b, $C=A+B$.* Penjabaran $A(1-2A)+(1-A-B)(2A+2B-1)-B(1-B)$ memang sama dengan $-(1-2A-B)^2$. Kesamaan tercapai pada $B=1-2A$, jadi tetapan $3$ tidak dapat diperkecil untuk sebaran $r$ ini lewat pembebanan per tripel.
+
+`telaah_tertaut.py` ditulis terpisah tanpa solver: 6000 titik LP layak acak per versi pada kisi $\frac1{12}$ ($n\le6$), dengan 20969 dan 14719 status tengah. Harapan eksak satu langkah (biaya dikurangi $3$ kali suku LP) tidak pernah positif, dan nilai terbesarnya tepat $0$. Tidak ada pertentangan, hasil tak transitif, atau pelanggaran antisimetri.
+
 ## Dugaan yang Tersisa
 
 **Dugaan 1.** Terjawab oleh Teorema 5.
@@ -375,7 +385,7 @@ Jadi (3) berlaku. Setiap pasangan diputus tepat sekali, sehingga harapan biaya p
 
 **Pertanyaan Q.1.** Terjawab oleh Teorema 7: *Transitivity Deletion* memiliki rasio $2$ (lolos telaah).
 
-**Pertanyaan Q.2.** Apakah rasio $4$ pada penyuntingan dapat diperkecil? Batas per tripelnya memang mendekati $4$, yaitu pada siklus $i\to j\to k\to i$ dengan $d$ mendekati $\frac12$ dan arah baliknya mendekati $1$. Rasio terbesar yang teramati semula hanya $2$, tetapi itu akibat ukuran kecil: Proposisi 11 memberi contoh dengan rasio menuju $3$. Jadi jawabannya untuk ambang $\frac12$ berada pada $[3,4]$. Untuk masalahnya sendiri, Teorema 12 memberi rasio $3$ (menunggu telaah). Pertanyaan sisanya: dapatkah rasio di bawah $3$ dicapai, dan berapa celah LP penyuntingan?
+**Pertanyaan Q.2.** Apakah rasio $4$ pada penyuntingan dapat diperkecil? Batas per tripelnya memang mendekati $4$, yaitu pada siklus $i\to j\to k\to i$ dengan $d$ mendekati $\frac12$ dan arah baliknya mendekati $1$. Rasio terbesar yang teramati semula hanya $2$, tetapi itu akibat ukuran kecil: Proposisi 11 memberi contoh dengan rasio menuju $3$. Jadi jawabannya untuk ambang $\frac12$ berada pada $[3,4]$. Untuk masalahnya sendiri, Teorema 12 memberi rasio $3$ (lolos telaah). Pertanyaan sisanya: dapatkah rasio di bawah $3$ dicapai, dan berapa celah LP penyuntingan?
 
 **Pertanyaan Q.3.** Apakah versi "hanya menurunkan nilai" untuk t-norm umum juga memiliki rasio yang hanya bergantung pada blok terbesar?
 
@@ -452,7 +462,7 @@ Celah LP terbesar yang teramati ialah $\frac43$. Ukuran digrafnya kecil, jadi uj
 
 ## Langkah Berikutnya
 
-1. Telaah Teorema 12 dan Lema 12a pada sesi lain, terutama kasus 1a dan 1b serta pembagian bobot $\alpha,\beta$. Bila lolos, ganti rasio $4$ dengan $3$ pada RS-0007 saat kurasi.
+1. Pada kurasi berikutnya, ganti rasio $4$ dengan $3$ pada RS-0007 saat kurasi.
 2. Cari digraf yang membuat celah LP penyuntingan melebihi $\frac43$.
 3. Coba ambang tertaut pada setiap tingkat untuk Dugaan 2; Lema 12a membolehkan pilihan $I,O$ yang berkorelasi antartingkat.
 4. Percobaan pada digraf nyata (langkah rencana 6).
