@@ -119,11 +119,13 @@
       "problem": "Banyak artikel menjumlahkan bobot fuzzy, membandingkan hasilnya dengan suatu indeks peringkat, lalu tetap memakai Dijkstra, Prim, atau Kruskal. Untuk indeks yang mana cara itu benar? Bila tidak benar, seberapa sukar masalahnya?",
       "limits": [
         "Indeksnya tetap, kontinu, dan naik tegas bila bilangan digeser ke kanan. Indeks yang bergantung pada seluruh himpunan alternatif tidak tercakup.",
-        "Untuk Dijkstra, nilai indeks tidak boleh kurang dari nilainya di nol."
+        "Untuk Dijkstra, nilai indeks tidak boleh kurang dari nilainya di nol.",
+        "Jaminan faktor $2$ dan $3$ hanya untuk indeks yang naik per komponen, homogen, ikut bergeser, dan setangkup. Jaminan itu tidak berlaku mulai lima parameter."
       ],
       "open": [
-        "Contoh artikel yang memakai indeks taklinear pada masalah kombinatorial.",
-        "Harga linearisasi median pada bilangan trapesium."
+        "Contoh artikel yang memakai indeks tetap dan taklinear pada jumlah fuzzy dalam masalah kombinatorial.",
+        "Harga linearisasi median pada bilangan trapesium.",
+        "Harga linearisasi terburuk yang tepat pada trapesium; terbukti berada di antara $2$ dan $3$."
       ]
     }
   ],
@@ -1810,6 +1812,70 @@
         {
           "label": "Koreksi",
           "text": "Catatan lama menyebut Hassin dan Tamir tidak memuat hasil kesukaran, karena saat itu baru abstraknya yang terbaca."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-29T20:32",
+      "idea": "L-008",
+      "kind": "telaah",
+      "title": "Lima hasil tentang median, indeks cembung, dan indeks terbit lolos telaah",
+      "text": "Hasil tentang median luas, indeks yang ikut bergeser, indeks Chu dan Tsao, serta indeks homogen dihitung ulang dengan kode terpisah dan tidak memerlukan perbaikan.",
+      "stage": "Penguji → Matang",
+      "points": [
+        {
+          "label": "Uji",
+          "text": "Median dihitung langsung dari definisi luas, bukan dari rumus tertutup. Sebanyak 400 instance reduksi dan 60000 segitiga cocok."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Bab 4 monografi Ban, Coroianu, dan Grzegorzewski terbaca seluruhnya. Sifat pencerminan sudah ada di sana dan wajib dirujuk. Kuasi-cekung, kompleksitas, dan batas terhadap indeks linear tidak dibahas."
+        },
+        {
+          "label": "Sumber",
+          "text": "Satu artikel lintasan multitujuan (2022) membandingkan jumlah fuzzy dengan jarak taklinear. Acuannya bergantung pada pasangan yang dibandingkan, jadi cara itu di luar kerangka gagasan ini."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Artikel yang memakai indeks tetap dan taklinear pada jumlah fuzzy belum ditemukan. Pada artikel penugasan yang dibaca, peringkatnya taklinear tetapi yang dijumlahkan nilai tegasnya."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-29T20:32",
+      "idea": "L-008",
+      "kind": "temuan",
+      "title": "Pada segitiga, algoritma baku selalu berfaktor $2$ untuk indeks setangkup",
+      "text": "Dijkstra atau Kruskal cukup diberi bobot $a+(1-f)b+fc$ dengan $f=F(0,0,1)$. Faktor $2$ tidak dapat diperkecil. Pada trapesium faktornya paling besar $3$, dan mulai lima parameter tidak ada batas. Terbukti, menunggu telaah.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Batasan",
+          "text": "Berlaku untuk indeks yang naik per komponen, homogen, ikut bergeser, dan setangkup. Tanpa syarat setangkup, pada segitiga pun tidak ada batas."
+        },
+        {
+          "label": "Cara",
+          "text": "Nilai indeks dijepit dengan membandingkan bilangan terhadap bilangan tegas dan terhadap $(0,0,1)$ serta $(0,1,1)$."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Dugaan pertama, yaitu harga terburuk $\\frac{d+1}2$ untuk $d$ parameter, gugur."
+        },
+        {
+          "label": "Penyebab",
+          "text": "Rancangan dugaan itu melewatkan kendala antara suatu bilangan dan bayangannya."
+        },
+        {
+          "label": "Uji",
+          "text": "Pada 3000 indeks acak per jenis bilangan tidak ada pelanggaran. Pencarian dengan program linear memberi $1.9997$ pada segitiga dan $2.1676$ pada trapesium."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Hampiran berasio $1+\\varepsilon$ sudah tersedia bila indeksnya diketahui penuh. Nilai hasil ini ialah jaminan seragam tanpa mengubah algoritma."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Telaah pada sesi lain, lalu penilaian terhadap gerbang pada kurasi pagi."
         }
       ]
     }

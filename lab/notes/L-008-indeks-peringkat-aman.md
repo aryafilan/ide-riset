@@ -1,8 +1,8 @@
 # L-008: Indeks Peringkat Fuzzy yang Menjaga Kemudahan Optimasi Kombinatorial
 
 - **Asal:** gagasan baru, pertemuan optimasi pada graf dan pemeringkatan bilangan fuzzy.
-- **Tahap:** Penguji. Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, dan Proposisi 9 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 ternyata **sudah terbit**. Proposisi 10 sampai 14 baru dan **menunggu telaah** sesi lain.
-- **Sesi:** 2026-12-29 pukul 11.32 WIB (penyusun); 2026-12-29 pukul 14.32 WIB (penguji, lalu penyusun Proposisi 6 sampai 9); 2026-12-29 pukul 17.32 WIB (penguji Proposisi 6 sampai 9, penyusun Proposisi 10 sampai 13).
+- **Tahap:** Matang. Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, dan Proposisi 9 sampai 14 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 **sudah terbit**. Teorema 15 baru dan **menunggu telaah** sesi lain; jangan ditampilkan sebelum ditelaah.
+- **Sesi:** 2026-12-29 pukul 11.32 WIB (penyusun); 2026-12-29 pukul 14.32 WIB (penguji, lalu penyusun Proposisi 6 sampai 9); 2026-12-29 pukul 17.32 WIB (penguji Proposisi 6 sampai 9, penyusun Proposisi 10 sampai 13); 2026-12-29 pukul 20.32 WIB (penguji Proposisi 10 sampai 14, penyusun Teorema 15).
 
 ## Masalah
 
@@ -156,7 +156,7 @@ Terapkan $\bar x\le rL'$ pada ruas kiri dan $L'\le\bar x$ pada ruas kanan. Hasil
 
 Wakil $L_2$ pada Proposisi 5 berasio $1.1292$, jadi $L^*$ lebih baik. Karena $\bar x$ homogen dan monoton per komponen, versi bersela $1+\varepsilon$ juga tersedia lewat FPTAS; nilai Proposisi 9 ialah bahwa algoritma bakunya cukup diberi bobot lain.
 
-### Proposisi 10 (reduksi bulat untuk median luas pada segitiga). Terbukti, menunggu telaah
+### Proposisi 10 (reduksi bulat untuk median luas pada segitiga). Terbukti, lolos telaah
 
 *Misalkan $m(a,b,c)$ median luas bilangan segitiga, $p=(1,2,10)$, dan $v=(9,-8,0)$. Untuk $|\tau|\le\frac k{17}$ berlaku*
 $$m(kp+\tau v)=10k-6\sqrt{k^2-\tau^2}.$$
@@ -164,7 +164,7 @@ $$m(kp+\tau v)=10k-6\sqrt{k^2-\tau^2}.$$
 
 *Bukti.* Untuk $b\le\frac{a+c}2$ berlaku $m=c-\sqrt{\frac{(c-b)(c-a)}2}$. Pada $kp+\tau v$ nilainya $c=10k$, $c-b=8(k+\tau)$, dan $c-a=9(k-\tau)$. Syarat $a\le b$ setara dengan $17\tau\le k$, dan $b\le\frac{a+c}2$ juga berlaku pada rentang itu. Sisi rangkap ke-$i$ berbobot $Mp\pm a_iv$ dengan $M=17\max a_i$; keduanya segitiga bulat positif. Jumlahnya $kp+\tau v$ dengan $k=nM$ dan $\tau=\sum\pm a_i$. Nilai $\le4k$ tercapai tepat bila $\tau=0$. $\square$
 
-### Proposisi 11 (harga linearisasi median pada segitiga). Terbukti, menunggu telaah
+### Proposisi 11 (harga linearisasi median pada segitiga). Terbukti, lolos telaah
 
 *Tulis $h=1-\frac1{\sqrt2}$, $q=\frac1{8h}=\frac{2+\sqrt2}8$, dan*
 $$\kappa=\frac{4\bigl(1+\sqrt{4\sqrt2-\frac{11}2}\bigr)}{10-3\sqrt2}\approx0.969922,\qquad\beta=q\kappa,\quad\gamma=h\kappa,\quad\alpha=1-\beta-\gamma.$$
@@ -180,7 +180,7 @@ $$\kappa=\frac{4\bigl(1+\sqrt{4\sqrt2-\frac{11}2}\bigr)}{10-3\sqrt2}\approx0.969
 
 Pada trapesium, program linear pada kisi $\frac1{80}$ memberi $1.09307$. Karena kisi hanya memuat sebagian bilangan, angka itu batas bawah; nilai tepatnya belum ditentukan.
 
-### Proposisi 12 (indeks yang ikut bergeser). Terbukti, menunggu telaah
+### Proposisi 12 (indeks yang ikut bergeser). Terbukti, lolos telaah
 
 *Misalkan $F$ kontinu dan $F(x+t\mathbf 1)=F(x)+t$. Maka $F$ kuasi-cekung jika dan hanya jika $F$ cekung. Akibatnya, setiap indeks semialjabar seperti itu (berkoefisien aljabar) yang cembung tetapi tidak afin membuat ketiga masalah NP-hard.*
 
@@ -193,7 +193,7 @@ Pada trapesium, program linear pada kisi $\frac1{80}$ memberi $1.09307$. Karena 
 
 Jadi syarat (S) pada Teorema 7 tidak dapat dibuang begitu saja: $\mu-k\sigma$ memenuhi (G) dan naik tegas, tetapi tidak memenuhi dikotominya.
 
-### Proposisi 13 (indeks Chu dan Tsao versi asli). Terbukti, menunggu telaah
+### Proposisi 13 (indeks Chu dan Tsao versi asli). Terbukti, lolos telaah
 
 Versi asli memakai $\bar y$ dari fungsi invers, bukan titik berat luas: $\bar y=\frac{a+2b+2c+d}{3(a+b+c+d)}$. Untuk segitiga $P=\bar x\bar y=\frac{(a+b+c)(a+4b+c)}{9(a+2b+c)}$, sama dengan yang dikutip monografi pada sumber nomor 11.
 
@@ -206,7 +206,7 @@ Butir 2: tulis $e=a+d$ dan $w=b+c$. Turunan $3P$ sepanjang $\mathbf 1$ bertanda 
 
 Ini contoh pertama indeks terbit yang masuk kelas tengah. Untuk jarak Cheng dengan $\bar y$ yang sama, nilainya dapat **turun** bila bilangan kecil digeser ke kanan (uji di bawah). Indeks itu di luar kerangka ini, dan sifat itu sendiri sudah merugikan.
 
-### Proposisi 14 (indeks homogen). Terbukti, menunggu telaah
+### Proposisi 14 (indeks homogen). Terbukti, lolos telaah
 
 *Misalkan $F$ kontinu, $F(\lambda x)=\lambda F(x)$ untuk $\lambda\ge0$, dan $F>0$ di luar nol. Bila $F$ kuasi-cekung, maka $F$ cekung. Akibatnya, bila $F$ juga semialjabar dengan koefisien aljabar, naik tegas sepanjang $\mathbf 1$, cembung, dan tidak linear, ketiga masalah NP-hard.*
 
@@ -218,6 +218,43 @@ Ini contoh pertama indeks terbit yang masuk kelas tengah. Untuk jarak Cheng deng
 2. *Sentroid diperumum dengan bobot $f(x)=x$:* $G_1=\lambda T(c,b)+(1-\lambda)T(a,b)$ dengan $T(a,b)=\frac{a^2+2ab+3b^2}{2(a+2b)}$. Dengan $S=a+2b$ berlaku $T=\frac{3b^2}{2S}-b+\frac S2$, jadi $T$ cembung dan tidak linear. Naik per komponen ialah Proposisi 4.1 pada sumbernya.
 
 Jadi keduanya membuat lintasan terpendek, pohon merentang, dan penugasan NP-hard, bahkan untuk bilangan segitiga.
+
+### Teorema 15 (harga linearisasi semua indeks yang setangkup). Terbukti, menunggu telaah
+
+**Kelas indeks.** $C_d=\{0\le x_1\le\dots\le x_d\}$, dengan $d=3$ segitiga dan $d=4$ trapesium. Indeks $F$ *wajar* bila naik per komponen, $F(\lambda x)=\lambda F(x)$ untuk $\lambda\ge0$, dan $F(x+t\mathbf 1)=F(x)+t$. Tulis $\bar R x=T\mathbf 1+Rx$. Untuk indeks wajar, syarat (S) setara dengan $F(T\mathbf 1+Rx)=T-F(x)$: setiap $x$ senilai dengan bilangan tegas $F(x)\mathbf 1$, dan (S) memindahkan kesamaan itu ke bayangannya. Sentroid dan median luas memenuhi semuanya.
+
+**Harga.** $\pi(F)$ ialah $r$ terkecil sehingga ada $L$ linear dengan $L\le F\le rL$ pada $C_d$. Algoritma baku berbobot $L$ memberi solusi berasio paling besar $r$, karena $F(S)\le rL(S)\le rL(S^*)\le rF(S^*)$. Bila $F>0$ di luar nol, tidak ada bobot linear yang menjamin rasio lebih kecil dari $\pi(F)$, bahkan pada dua sisi rangkap.
+
+*Tulis $f=F(0,\dots,0,1)$.*
+
+1. *Bila $F$ kontinu, homogen, dan positif di luar nol, maka $\pi(F)=\sup\dfrac{\sum_iF(x_i)}{\sum_jF(y_j)}$ atas semua keluarga berhingga dengan $\sum_ix_i=\sum_jy_j\ne0$.*
+2. *(Segitiga.) Untuk setiap indeks wajar yang memenuhi (S), wakil $\hat L=a+(1-f)b+fc$ memenuhi $\frac12\hat L\le F\le\hat L$. Jadi $\pi(F)\le2$, dan tetapan $2$ tidak dapat diperkecil.*
+3. *(Trapesium.) Untuk setiap indeks wajar yang memenuhi (S), wakil $\hat L=(1-f)c+fd$ memenuhi $F\le\hat L\le(3-2f)F$. Jadi $\pi(F)\le3$. Harga terburuknya paling sedikit $2$.*
+4. *(Lima parameter atau lebih.) Tidak ada batas: untuk setiap $d\ge5$ dan setiap $K$ ada indeks wajar yang semialjabar dan memenuhi (S) dengan $\pi(F)>K$.*
+5. *(Tanpa (S).) Pada segitiga pun tidak ada batas.*
+
+*Bukti butir 1.* Bila $L\le F\le rL$, maka $\sum F(x_i)\le rL(\sum x_i)=rL(\sum y_j)\le r\sum F(y_j)$. Sebaliknya, misalkan supremumnya $r<\infty$. Tulis $p(x)=\inf\{\sum F(y_j):\sum y_j=x\}$ dan $q(x)=\sup\{\sum F(x_i):\sum x_i=x\}$. Fungsi $p$ sublinear, $q$ superlinear, dan $q\le rp$ pada kerucut $C$ yang berinterior. Teorema pemisahan memberi $L$ linear dengan $\frac qr\le L\le p$. Maka $L\le p\le F\le q\le rL$. $\square$
+
+*Bukti butir 2.* *Atas.* $(a,b,c)\le(b,b,c)=b\mathbf 1+(c-b)(0,0,1)$, jadi $F\le b+f(c-b)\le\hat L$. *Bawah.* Kedua ruas dari $\hat L\le2F$ dibandingkan setelah $a$ dikurangkan: $\hat L$ berkurang $2a$ dan $2F$ juga berkurang $2a$. Jadi cukup $a=0$. Karena $x\ge c(0,0,1)$ dan $x\ge b(0,1,1)$, berlaku $F\ge fc$ dan $F\ge bF(0,1,1)=(1-f)b$. Jumlahkan keduanya.
+
+*Tidak dapat diperkecil.* Untuk $0<f<\frac12$ ambil $F=\mathrm{median}\{b,\ (1-f)a+fc,\ fa+(1-f)c\}$. Indeks ini wajar, memenuhi (S), dan positif di luar nol. Nilainya $f$ di $(0,0,1)$, $1-f$ di $(0,1,1)$, dan $f$ di $(0,f,1)$. Karena $(0,f,1)=(1-f)(0,0,1)+f(0,1,1)$, butir 1 memberi $\pi(F)\ge\frac{2f(1-f)}f=2(1-f)$. $\square$
+
+*Bukti butir 3.* *Atas.* $x\le c\mathbf 1+(d-c)(0,0,0,1)$. *Bawah.* Menurut (S), $F(0,0,1,1)=\frac12$, jadi $F\ge\frac c2$; juga $F\ge fd$. Maka $\hat L\le2(1-f)F+F$. *Batas bawah harga.* Ganti $b$ dengan $\frac{b+c}2$ dan $c$ dengan $d$ pada contoh butir 2, lalu batasi pada $b=c$. $\square$
+
+*Bukti butir 4.* Untuk $0<g<\frac12$ ambil $f=g^2$ dan
+$$H(x)=\min\{(1-f)x_{d-1}+fx_d,\ (1-g)x_{d-2}+gx_d\},\qquad F(x)=\tfrac12\bigl(H(x)-H(Rx)\bigr).$$
+$H$ wajar, dan rata-ratanya dengan bayangannya wajar serta memenuhi (S). Suku $-H(Rx)$ hanya memuat $x_1,x_2,x_3$, jadi nol pada titik-titik berikut bila $d\ge5$. Titik $e=(0,\dots,0,1)$ bernilai $\frac f2$, $e'=(0,\dots,0,1,1)$ bernilai $\frac g2$, dan $z=(0,\dots,0,g,1)$ bernilai $\frac12\min\{(1-f)g+f,\,g\}=\frac g2$. Karena $z=(1-g)e+ge'$,
+$$\pi(F)\ge\frac g{(1-g)g^2+g^2}\ge\frac1{2g}.\qquad\square$$
+
+*Bukti butir 5.* Ambil $F=\min\{(1-f)b+fc,\ (1-g)a+gc\}$ dengan $f=g^2$ dan titik $(0,0,1)$, $(0,1,1)$, $(0,g,1)$. Hitungannya sama. $\square$
+
+**Makna.** Bersama Teorema 7: indeks wajar yang setangkup, semialjabar, dan tidak linear selalu membuat masalahnya NP-hard. Namun, pada segitiga algoritma baku tetap memberi hampiran berfaktor $2$, dan yang perlu diketahui dari $F$ hanya satu angka, yaitu $f=F(0,0,1)$. Pada trapesium faktornya $3$. Jaminan seragam itu hilang mulai lima parameter, misalnya pada bilangan fuzzy yang linear sepotong-sepotong. Proposisi 9 dan 11 adalah nilai $\pi$ untuk sentroid ($1.0831$ pada trapesium) dan median luas ($1.0310$ pada segitiga).
+
+**Batasan.** Versi berasio $1+\varepsilon$ sudah tersedia lewat FPTAS (sumber nomor 1 dan 2) bila $F$ diketahui penuh. Nilai Teorema 15 ialah jaminan yang seragam untuk semua indeks dan algoritma yang tidak berubah. Teorema pemisahan pada butir 1 baku; yang diklaim ialah tetapannya.
+
+**Yang gagal.** Dugaan pertama ialah harga terburuk $\frac{d+1}2$. Dugaan itu gugur. Rancangannya melewatkan kendala antara $x$ dan bayangannya: $F(x)$ selalu berada di antara titik tengah potongan yang terkecil dan terbesar, $\min_i\frac{x_i+x_{d+1-i}}2\le F(x)\le\max_i\frac{x_i+x_{d+1-i}}2$ (dari $x\le m\mathbf 1+Rx$ diperoleh $F(x)\le m-F(x)$). Untuk $d\ge5$ nilainya bahkan tak terbatas.
+
+**Terbuka.** Harga terburuk yang tepat untuk trapesium. Terbukti berada pada $[2,3]$; pencarian LP menemukan $2.1676$.
 
 ## Telaah (2026-12-29 pukul 14.32 WIB)
 
@@ -273,6 +310,27 @@ Hanya metadata: [Facchinetti dan Ghiselli Ricci (2004)](https://portal.mardi4nfd
 
 **Dampak.** Alasan kebaruan bertumpu pada Teorema 2 dalam bentuk umum, Teorema 7, dan harga linearisasi. Contoh indeks terbit kini lebih kuat, tetapi artikel yang memakainya pada masalah kombinatorial tetap belum ditemukan. Uji `uji_homogen.py`: pada 40000 ruas per indeks, $D$ melanggar kuasi-cekung 397 kali dan $G_1$ 440 kali; pelanggaran kuasi-cembung tidak ada.
 
+## Telaah (2026-12-29 pukul 20.32 WIB)
+
+- **Proposisi 10.** Lolos. Rumusnya cocok dengan median yang dihitung langsung dari definisi luas. Syarat $b\le\frac{a+c}2$ berlaku karena $|\tau|\le\frac k{17}<\frac{7k}{25}$.
+- **Proposisi 11.** Lolos. Kedua diskriminan, titik singgung, dan ujung-ujungnya dihitung ulang. Penjelasan: $\alpha\approx0.302>0$, jadi bobotnya tak negatif dan Dijkstra sah.
+- **Proposisi 12.** Lolos. Penjelasan: $\mu-k\sigma$ masuk Teorema 3 butir 2 karena gradien $\sigma$ terbatas, jadi untuk $k$ kecil indeksnya tetap naik per komponen.
+- **Proposisi 13.** Lolos. Identitas, turunan sepanjang $\mathbf 1$, dan saksi eksaknya dihitung ulang. Untuk $e<w$ tandanya positif karena $(e+2w)(e+w)-2e(w-e)=3e^2+ew+2w^2>0$. Nilai $P(z)=\frac{57998}{22113}\approx2.6228$, sedangkan $P(x)\approx2.6243$ dan $P(y)\approx2.6364$.
+- **Proposisi 14.** Lolos. Minor utama bentuk kuadrat $D$ ialah $4$, $39$, $108$, dan Hessian $T$ semidefinit positif. Turunan $T$ sepanjang $\mathbf 1$ ialah $\frac12+3\rho-\frac92\rho^2>0$ dengan $\rho=\frac b{a+2b}\in[0,\frac12]$.
+- **Syarat $F\ge F(0)$.** Lolos; hanya dipakai pada arah (3)$\Rightarrow$(1) untuk Dijkstra. Bagian NP-hard pada Teorema 7 tidak memerlukannya.
+- **Monografi Ban dkk.** Bab 4 kini terbaca seluruhnya. Aksioma A6 di sana memuat pencerminan, dan indeks linear yang memenuhinya sudah dicirikan (Teorema 4.8 sampai 4.11). Kuasi-cekung, optimasi, kompleksitas, dan batas terhadap indeks linear tidak dibahas. Jadi syarat (S) wajib dirujuk ke sana, sedangkan Teorema 2, 7, 9, dan 15 tidak didahului.
+- **Pencarian ulang** dengan istilah lain (rasio terburuk terhadap indeks linear, ukuran risiko koheren, fungsi agregasi berskala selang) tidak menemukan pendahulu Teorema 15. Pencariannya baru sekali.
+- **Pemakaian nyata.** Sumber nomor 23 membandingkan jumlah fuzzy pada masalah lintasan memakai jarak taklinear $D_{2,1/2}$ ke minimum per komponen. Acuannya bergantung pada pasangan yang dibandingkan, jadi cara itu **di luar kerangka** L-008. Ini menunjukkan bahwa pembandingan taklinear memang dipakai pada lintasan. Artikel yang memakai indeks *tetap* dan taklinear pada jumlah fuzzy tetap belum ditemukan. Sumber nomor 24 memakai peringkat taklinear pada penugasan, tetapi menjumlahkan nilai tegasnya.
+
+Sumber yang dibuka pada sesi ini:
+
+23. [Artikel optimasi lintasan multitujuan fuzzy dengan ripple-spreading algorithm (2022)](https://link.springer.com/article/10.1007/s40747-022-00825-3). Rumus jaraknya tidak terbaca pada halaman, tetapi rumus baku $D_{2,1/2}$ menghasilkan kembali contoh angkanya ($0.82$ dan $1.35$).
+24. [Masalah penugasan selang dwitujuan dengan peringkat *in-centre*, F1000Research 15:1683](https://f1000research.com/articles/15-1683) (terbaca karakter 0 sampai 100000).
+25. [Pohon merentang dengan bobot trapesium *neutrosophic*](https://zenodo.org/records/1410277/files/MinimumSpanningTreeInTrapezoidal.pdf): skor linear.
+26. [Tinjauan *Meaningful Aggregation Functions*](https://orbilu.uni.lu/bitstream/10993/9455/2/MeaningfulAggregationFunctions.pdf): fungsi berskala selang dan swadual; tanpa batas terhadap fungsi linear.
+
+Dibuka ulang: monografi Ban dkk. (karakter 200000 sampai 300000 dan 330000 sampai akhir). Gagal: [zenodo 1087179](https://zenodo.org/records/1087179/files/16413.pdf) (isinya tidak terbaca).
+
 ## Letak Beberapa Indeks
 
 | Indeks | Segitiga | Trapesium |
@@ -312,8 +370,14 @@ Uji sesi 17.32 WIB:
 - `uji_median.py`: reduksi Proposisi 10 cocok pada 600 instance (166 ya, 434 tidak, $n\le9$, hitungan eksak). Pada kisi $\frac1{4000}$, $m/L$ berada pada $[1,\,1.0310101]$, dan program linear terpisah memberi $1.0310100$. Arah cekung dan cembung $\mu\mp0.2\sigma$ cocok pada 60000 ruas per tanda, dan keduanya naik per komponen.
 - `uji_indeks_asli.py`: dengan $\bar y$ versi asli, 60000 ruas segitiga tanpa pelanggaran kuasi-cekung untuk Chu dan Tsao; pada trapesium ada 270 pelanggaran. Jarak Cheng turun saat digeser pada 29 dari 60000 bilangan yang diperbesar skalanya ke $[0,1]$.
 
+Uji sesi 20.32 WIB:
+
+- `telaah_10_14.py`: hitungan terpisah untuk Proposisi 10, 11, 13, dan 14; semuanya cocok (400 instance reduksi, 60000 segitiga).
+- `uji_harga_umum.py`: pada 3000 indeks wajar acak per $d$ (masing-masing 40 bilangan), $\hat L/F$ berada pada $[1,\,1.9996]$ untuk segitiga dan $[1,\,2.6086]$ untuk trapesium. Pencarian LP atas semua indeks setangkup memberi harga $1.9997$ untuk segitiga dan $2.1676$ untuk trapesium. Untuk $d=5$ dan $g=0.001$ rasionya $500.25$. Pencarian itu heuristik, jadi angkanya batas bawah.
+
 ## Penilaian Jujur
 
+- Teorema 15 memberi sisi positif bagi Teorema 7: sukar diselesaikan tepat, tetapi mudah dihampiri dengan algoritma lama. Buktinya pendek; nilainya terletak pada tetapan $2$ yang tajam dan ambang banyak parameternya.
 - Teorema 7 kini menjadi hasil utama. Pernyataannya bersih dan syaratnya lazim, tetapi buktinya pendek; nilainya bertumpu pada Teorema 2 dan pada makna bagi indeks yang dipakai orang.
 - Bagian linear pada Teorema 1 sudah terbit dalam bentuk aksioma (sumber nomor 11). Teorema 3 merangkai hasil terbit. Kebaruannya terletak pada Teorema 2, pembagian kelasnya, dan penempatan indeks yang lazim.
 - Kasus kuadrat pada Teorema 2 sudah dikenal (sumber nomor 3). Yang ditambahkan: *setiap* indeks yang tidak kuasi-cekung, tanpa memilih fungsinya.
@@ -321,7 +385,7 @@ Uji sesi 17.32 WIB:
 
 ## Rencana
 
-1. ~~Telaah Proposisi 6 sampai 9.~~ Selesai. Telaah Proposisi 10 sampai 13 pada sesi lain.
+1. ~~Telaah Proposisi 6 sampai 9.~~ Selesai. Proposisi 10 sampai 14 juga lolos. Telaah Teorema 15 pada sesi lain.
 2. Buka sumber asli paling sedikit enam indeks peringkat. Sudah terbaca: Yager, rata-rata bertingkat, WABL, Chu dan Tsao, Cheng, serta tinjauan Facchinetti dan Ghiselli Ricci.
 3. ~~Reduksi bulat untuk median luas.~~ Proposisi 10.
 4. ~~**Titik keputusan** tentang (S).~~ Syarat (S) tidak dapat dibuang: $\mu-k\sigma$ (Proposisi 12) dan indeks Chu dan Tsao asli (Proposisi 13) mengisi kelas tengah.
@@ -338,7 +402,7 @@ Uji sesi 17.32 WIB:
 
 ## Langkah Berikutnya
 
-1. Penguji: serang Proposisi 10 sampai 14, dan periksa kembali syarat $F\ge F(0)$ yang baru.
-2. Baca sisa Bab 4 monografi (karakter 200000 sampai 230000 dan setelah 330000) untuk melihat apakah sifat (S) atau kuasi-cekung sudah dibahas.
-3. Cari satu artikel lintasan, pohon merentang, atau penugasan yang memakai sentroid trapesium, median, atau $\mu+k\sigma$. Ini penentu nilai terapannya.
-4. Bila langkah 1 dan 2 lolos, naikkan ke Matang dan nilai gerbang.
+1. Penguji pada sesi lain: serang Teorema 15, terutama butir 1 (pemisahan pada kerucut) dan butir 4.
+2. Bila lolos, nilai keenam syarat gerbang pada kurasi pagi 2026-12-30. Alasan penerapan harus ditulis jujur: indeks linear mendominasi praktik.
+3. Tentukan harga terburuk yang tepat untuk trapesium.
+4. Rujukan wajib: Ban dkk., Henig, Hassin dan Tamir, Cominetti dan Torrico, Berstein dkk.

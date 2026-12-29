@@ -1,0 +1,8 @@
+P10 galat terbesar rumus 1.1368683772161603e-13
+P10 reduksi tak cocok 0
+P11 rentang m/L 1.0000000000025675 1.031010056350162 1/kappa 1.0310100564595688 alpha 0.30197585406548233
+P13 identitas 0
+P13 saksi 57998/22113 496/189 3488/1323 True
+P13 turunan 0
+P14 minor [4, 39, 108]
+P14 Hessian 3*b**2/(a + 2*b)**3 0

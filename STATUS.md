@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** menelaah Proposisi 10 sampai 14 pada L-008, membaca sisa Bab 4 monografi Ban dkk., dan mencari artikel yang memakai indeks taklinear pada masalah kombinatorial. Bila lolos, L-008 dinilai pada kurasi pagi.
+- **Langkah berikutnya:** menelaah Teorema 15 pada L-008. Bila lolos, L-008 dinilai terhadap gerbang pada kurasi pagi 2026-12-30.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-29 pukul 17.32 WIB
-- **Terakhir diperbarui:** 2026-12-29 pukul 17.32 WIB
+- **Terakhir diperbarui:** 2026-12-29 pukul 20.32 WIB
 
 ## Antrean
 
@@ -117,3 +117,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-29: Kurasi pukul 17.32 WIB menurunkan rasio penyuntingan pada RS-0007 dari $4$ menjadi $3$; tidak ada gagasan baru yang ditampilkan. L-008 ditahan: hasil lamanya lolos telaah dengan satu syarat tambahan, tetapi inti Teorema 1 ternyata sudah terbit, contoh pemakaian nyata belum ditemukan, dan Proposisi 10 sampai 13 menunggu telaah.
 - 2026-12-29: Pemilik memberikan enam naskah (Chen, Facchinetti dan Ghiselli Ricci, Chu dan Tsao, Cheng, Henig, serta Hassin dan Tamir). Rumus pada L-006 dan L-008 cocok dengan sumber aslinya. Pada L-008, dua indeks terbit untuk segitiga terbukti membuat masalahnya NP-hard (Proposisi 14, menunggu telaah), dan dua pendahulu tambahan wajib dirujuk.
 - 2026-12-29: Atas permintaan pemilik, riwayat setiap gagasan disusun dari `lab/LOG.md` ke `riwayat.json` dan tampil sebagai tab pada kartunya masing-masing, tanpa halaman gabungan. Setiap sesi berikutnya menambah butirnya sendiri sesuai WORKFLOW.md bagian Riwayat.
+- 2026-12-29: Eksplorasi pukul 20.32 WIB menelaah Proposisi 10 sampai 14 pada L-008; semuanya lolos dan gagasan naik ke tahap Matang. Teorema 15 yang baru memberi jaminan seragam: algoritma baku berbobot linear berfaktor $2$ untuk semua indeks setangkup pada segitiga dan paling besar $3$ pada trapesium, tetapi tanpa batas mulai lima parameter. Hasil itu menunggu telaah.

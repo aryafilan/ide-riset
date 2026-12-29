@@ -1,0 +1,14 @@
+Segitiga, F = median{b,(1-f)a+fc,fa+(1-f)c}: batas bawah 2(1-f)
+  f 0.1 1.8 LP semua indeks: 1.8
+  f 0.01 1.9800000000000002 LP semua indeks: 1.98
+  f 0.001 1.9980000000000002 LP semua indeks: 1.998
+Lima parameter, F=(H+H*)/2
+  g 0.1 rasio 5.2631578947368425 >= 1/(2g) = 5.0
+  g 0.01 rasio 50.251256281409816 >= 1/(2g) = 50.0
+  g 0.001 rasio 500.2501250830704 >= 1/(2g) = 500.0
+d 3 wakil/F pada 3000 indeks acak:  0.9999999999999998 1.9996071375099373
+d 4 wakil/F pada 3000 indeks acak:  1.000000000000002 2.608589188445218
+LP d 3 benih 1 harga terbesar 1.9996585712546318 ; batas terbukti 2
+LP d 3 benih 2 harga terbesar 1.9996535913669256 ; batas terbukti 2
+LP d 4 benih 1 harga terbesar 2.152878767107428 ; batas terbukti 3
+LP d 4 benih 2 harga terbesar 2.1676308798442836 ; batas terbukti 3
