@@ -1,0 +1,9 @@
+r = 2.1715728752538097
+  f 0.1 batas bawah harga 1.8544155877284287
+  f 0.01 batas bawah harga 2.1398571465012717
+  f 0.001 batas bawah harga 2.168401302378556
+  f 1e-05 batas bawah harga 2.171541159525057
+kisi 400 indeks diperiksa 1418 ; selang [kappa2,kappa1] tersempit 0.05021714144285805
+wakil pada indeks acak: wakil/F minimum 0.9949080747562882 maksimum 2.0520356469637044 (f,kappa) = (np.float64(0.005922450407618917), np.float64(0.6473847124257204))
+maks (r+1-u)u(2-u) pada [0,1] = 2.2767216143358158 < 2(r-1) = 2.3431457505076194
+min u^2+(r-5)u+2 = 1.269029326067539e-11 ; min u^2+(r-4)u+2 = 1.1715728752538097

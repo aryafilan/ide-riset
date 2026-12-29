@@ -1,0 +1,4 @@
+r = 5-2sqrt2 kappa1-kappa2 terkecil 1.914213899611994e-06
+r - 0.01 (kontrol) kappa1-kappa2 terkecil -0.012325374852479642
+r - 0.1 (kontrol) kappa1-kappa2 terkecil -0.15743753044634878
+acak 100000: terkecil 0.05926960505591827

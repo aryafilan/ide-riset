@@ -125,7 +125,8 @@
       "open": [
         "Contoh artikel yang memakai indeks tetap dan taklinear pada jumlah fuzzy dalam masalah kombinatorial.",
         "Harga linearisasi median pada bilangan trapesium.",
-        "Harga linearisasi terburuk yang tepat pada trapesium; terbukti berada di antara $2$ dan $3$."
+        "Telaah bukti bahwa harga linearisasi terburuk pada trapesium tepat $5-2\\sqrt2$.",
+        "Faktor terbaik pada trapesium bila hanya nilai $F(0,0,0,1)$ yang diketahui."
       ]
     }
   ],
@@ -1876,6 +1877,70 @@
         {
           "label": "Berikutnya",
           "text": "Telaah pada sesi lain, lalu penilaian terhadap gerbang pada kurasi pagi."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-29T23:32",
+      "idea": "L-008",
+      "kind": "telaah",
+      "title": "Jaminan seragam untuk indeks setangkup lolos telaah",
+      "text": "Kelima bagian hasil tentang harga linearisasi dirunut ulang dan tidak ada yang keliru: faktor $2$ pada segitiga, paling besar $3$ pada trapesium, dan tanpa batas mulai lima parameter.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Teorema pemisahan pada kerucut dirinci. Contoh lima parameter dihitung ulang; rasio tepatnya $\\frac1{g(2-g)}$."
+        },
+        {
+          "label": "Koreksi",
+          "text": "Satu kalimat makna diperjelas: syarat semialjabar harus dibaca dengan koefisien aljabar."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Pencarian dengan istilah lain tidak menemukan pendahulu. Yang terdekat ialah hampiran untuk kriteria OWA, dengan rasio yang bergantung pada bobotnya."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Artikel yang memakai indeks tetap dan taklinear pada jumlah fuzzy tetap belum ditemukan."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-29T23:32",
+      "idea": "L-008",
+      "kind": "temuan",
+      "title": "Harga linearisasi terburuk pada trapesium tepat $5-2\\sqrt2$",
+      "text": "Untuk setiap indeks wajar yang setangkup pada trapesium, ada bobot linear yang membuat algoritma baku berfaktor paling besar $5-2\\sqrt2\\approx2.1716$, dan tetapan itu tidak dapat diperkecil. Batas lama ialah $3$. Terbukti, menunggu telaah.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Cara",
+          "text": "Bobotnya dicari dalam keluarga satu parameter $\\kappa$. Setiap syarat linear terhadap $\\kappa$, jadi cukup ditunjukkan bahwa setiap batas bawah $\\kappa$ tidak melebihi setiap batas atasnya."
+        },
+        {
+          "label": "Temuan",
+          "text": "Kasus ketatnya mengarah ke $u^2-(5-r)u+2\\ge0$, dan dari sinilah tetapan $5-2\\sqrt2$ berasal."
+        },
+        {
+          "label": "Batasan",
+          "text": "Bobot itu memerlukan nilai $F(0,0,c,1)$ untuk semua $c$. Bila hanya $f=F(0,0,0,1)$ yang diketahui, jaminan yang terbukti tetap $3-2f$."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Pencarian pada kisi dengan $f$ tetap berhenti di maksimum setempat paling besar $1.99$. Contohnya baru terlihat setelah dua skala nilai $c$ dipisahkan."
+        },
+        {
+          "label": "Uji",
+          "text": "Contohnya memberi $2.17154$ pada $f=10^{-5}$. Pada 1418 indeks acak rasio terbesarnya $2.052$. Pencarian contoh penyangkal untuk lema kuncinya tidak menemukan pelanggaran, sedangkan konstanta yang dikurangi $0.01$ langsung gagal."
+        },
+        {
+          "label": "Koreksi",
+          "text": "Uji pertama sempat melampaui batas, sampai sekitar $2.23$. Penyebabnya galat kisi, dan kelebihan itu hilang ketika $\\kappa$ diambil di dalam selangnya."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Telaah pada sesi lain. Gagasannya sendiri dinilai terhadap gerbang pada kurasi pagi."
         }
       ]
     }

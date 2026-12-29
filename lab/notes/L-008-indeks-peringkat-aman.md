@@ -1,8 +1,8 @@
 # L-008: Indeks Peringkat Fuzzy yang Menjaga Kemudahan Optimasi Kombinatorial
 
 - **Asal:** gagasan baru, pertemuan optimasi pada graf dan pemeringkatan bilangan fuzzy.
-- **Tahap:** Matang. Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, dan Proposisi 9 sampai 14 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 **sudah terbit**. Teorema 15 baru dan **menunggu telaah** sesi lain; jangan ditampilkan sebelum ditelaah.
-- **Sesi:** 2026-12-29 pukul 11.32 WIB (penyusun); 2026-12-29 pukul 14.32 WIB (penguji, lalu penyusun Proposisi 6 sampai 9); 2026-12-29 pukul 17.32 WIB (penguji Proposisi 6 sampai 9, penyusun Proposisi 10 sampai 13); 2026-12-29 pukul 20.32 WIB (penguji Proposisi 10 sampai 14, penyusun Teorema 15).
+- **Tahap:** Matang. Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, Proposisi 9 sampai 14, dan Teorema 15 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 **sudah terbit**. Teorema 16 baru dan **menunggu telaah** sesi lain; jangan ditampilkan sebelum ditelaah.
+- **Sesi:** 2026-12-29 pukul 11.32 WIB (penyusun); 2026-12-29 pukul 14.32 WIB (penguji, lalu penyusun Proposisi 6 sampai 9); 2026-12-29 pukul 17.32 WIB (penguji Proposisi 6 sampai 9, penyusun Proposisi 10 sampai 13); 2026-12-29 pukul 20.32 WIB (penguji Proposisi 10 sampai 14, penyusun Teorema 15); 2026-12-29 pukul 23.32 WIB (penguji Teorema 15, penyusun Teorema 16).
 
 ## Masalah
 
@@ -219,7 +219,7 @@ Ini contoh pertama indeks terbit yang masuk kelas tengah. Untuk jarak Cheng deng
 
 Jadi keduanya membuat lintasan terpendek, pohon merentang, dan penugasan NP-hard, bahkan untuk bilangan segitiga.
 
-### Teorema 15 (harga linearisasi semua indeks yang setangkup). Terbukti, menunggu telaah
+### Teorema 15 (harga linearisasi semua indeks yang setangkup). Terbukti, lolos telaah; batas trapesium dirapatkan oleh Teorema 16
 
 **Kelas indeks.** $C_d=\{0\le x_1\le\dots\le x_d\}$, dengan $d=3$ segitiga dan $d=4$ trapesium. Indeks $F$ *wajar* bila naik per komponen, $F(\lambda x)=\lambda F(x)$ untuk $\lambda\ge0$, dan $F(x+t\mathbf 1)=F(x)+t$. Tulis $\bar R x=T\mathbf 1+Rx$. Untuk indeks wajar, syarat (S) setara dengan $F(T\mathbf 1+Rx)=T-F(x)$: setiap $x$ senilai dengan bilangan tegas $F(x)\mathbf 1$, dan (S) memindahkan kesamaan itu ke bayangannya. Sentroid dan median luas memenuhi semuanya.
 
@@ -254,7 +254,57 @@ $$\pi(F)\ge\frac g{(1-g)g^2+g^2}\ge\frac1{2g}.\qquad\square$$
 
 **Yang gagal.** Dugaan pertama ialah harga terburuk $\frac{d+1}2$. Dugaan itu gugur. Rancangannya melewatkan kendala antara $x$ dan bayangannya: $F(x)$ selalu berada di antara titik tengah potongan yang terkecil dan terbesar, $\min_i\frac{x_i+x_{d+1-i}}2\le F(x)\le\max_i\frac{x_i+x_{d+1-i}}2$ (dari $x\le m\mathbf 1+Rx$ diperoleh $F(x)\le m-F(x)$). Untuk $d\ge5$ nilainya bahkan tak terbatas.
 
-**Terbuka.** Harga terburuk yang tepat untuk trapesium. Terbukti berada pada $[2,3]$; pencarian LP menemukan $2.1676$.
+**Terbuka saat itu.** Harga terburuk yang tepat untuk trapesium; pencarian LP menemukan $2.1676$. Dijawab oleh Teorema 16.
+
+### Teorema 16 (harga terburuk yang tepat pada trapesium). Terbukti, menunggu telaah
+
+*Atas semua indeks wajar pada trapesium yang memenuhi (S), $\sup\pi(F)=r$ dengan $r=5-2\sqrt2\approx2.1716$.*
+
+*Wakilnya: tulis $g(c)=F(0,0,c,1)$ dan $\delta(\kappa)=\max_{0\le p\le1}(g(p)-\kappa p)$. Untuk suatu $\kappa\le1$ yang bergantung pada $g$, indeks $\ell_\kappa=(1-\delta-\kappa)b+\kappa c+\delta d$ memenuhi $F\le\ell_\kappa\le rF$.*
+
+*Bukti batas bawah.* Ambil $\kappa=\frac1{\sqrt2}$, $f$ kecil, dan $F=\mathrm{median}\{m,u,u^*\}$ dengan
+$$m=\tfrac{b+c}2,\quad u=\max\{(1-f)a+fd,\ (1-\kappa)a+\kappa c\},\quad u^*=\min\{(1-f)d+fa,\ (1-\kappa)d+\kappa b\}.$$
+$F$ wajar dan memenuhi (S), karena $u^*$ bayangan $u$ dan $m$ bayangan dirinya. Dengan $c_0=\sqrt2-1$ berlaku $F(0,0,0,1)=f$, $F(0,0,c_0,1)=1-\kappa$, $F(0,1,1,1)=1-f$, dan $F(0,(2-\sqrt2)f,\sqrt2f,1)=f$. Titik terakhir ialah kombinasi ketiga titik pertama dengan bobot $1-(4-\sqrt2)f$, $2f$, dan $(2-\sqrt2)f$. Teorema 15 butir 1 memberi
+$$\pi(F)\ge1-(4-\sqrt2)f+2(1-\kappa)+(2-\sqrt2)(1-f)\longrightarrow5-2\sqrt2\qquad(f\to0).$$
+
+*Bukti batas atas.* Tulis $f=g(0)$. Yang dipakai hanya:
+
+- (i) $g$ tidak turun, $g(c)/c$ tidak naik, dan $g(1)=\frac12$ menurut (S). Jadi $g(c)\ge\frac c2$.
+- (ii) $g(c)\le c+f$, dari $(0,0,c,1)\le c\mathbf 1+(1-c)(0,0,0,1)$.
+- (iii) $F(0,b,c,1)\ge\max\{g(c),\ \tfrac12\min(1,b+c)\}$, dari $(0,b,c,1)\ge\min(1,b+c)\cdot(0,\beta,1-\beta,1)$ dengan $\beta=\frac b{b+c}$; titik terakhir itu bayangan dirinya sendiri.
+
+*Langkah 1: $F\le\ell_\kappa$ untuk setiap $\kappa$.* Untuk $a=0$, $(0,b,c,d)\le b\mathbf 1+(d-b)(0,0,c',1)$ dengan $c'=\frac{c-b}{d-b}$. Jadi $F\le b+\delta(d-b)+\kappa(c-b)=\ell_\kappa$. Jumlah koefisien $\ell_\kappa$ ialah $1$, jadi kasus $a>0$ mengikuti dengan pergeseran. Dengan alasan yang sama, $\ell_\kappa\le rF$ cukup dibuktikan untuk $a=0$ dan $d=1$.
+
+*Langkah 2: cukup $b+c\le1$.* Bila berlaku di sana, titik $(0,0,1,1)$ memberi $\delta+\kappa\le\frac r2$. Untuk $b+c>1$ berlaku $F\ge\frac12$ dan $\ell_\kappa\le(\delta+\kappa)(1-b)+b\le\frac r2(1-b)+b\le\frac r2$.
+
+*Langkah 3: syarat yang linear dalam $\kappa$.* Karena $\delta\ge0$, $\ell_\kappa\le\delta+\kappa(c-b)+b$. Jadi cukup dicari satu $\kappa$ sehingga
+$$g(p)+b+\kappa(c-b-p)\le rF(0,b,c,1)\qquad\text{untuk semua }p\in[0,1],\ b\le c,\ b+c\le1.\tag{$*$}$$
+Bila $c-b=p$, maka $F\ge g(c)\ge g(p)$ dan $F\ge\frac{b+c}2\ge b$, jadi ($*$) benar karena $r\ge2$. Bila $c-b<p$, ($*$) meminta $\kappa\ge\kappa_2$. Bila $c-b>p$, ($*$) meminta $\kappa\le\kappa_1$. Harus ditunjukkan setiap $\kappa_2\le1$ dan setiap $\kappa_2\le$ setiap $\kappa_1$; lalu $\kappa=\sup\kappa_2$ memenuhi semuanya. Titik $(0,0,0,1)$ dengan $p=1$ menunjukkan bahwa $\kappa_2$ ada.
+
+*Langkah 4: batas untuk $\kappa_2$.* Ambil $\kappa_2$ dari titik $(b,c)$ dan titik sentuh $p=u$. Bagi semua besaran ($b,c,p,f,g,F$) dengan $g(u)$, sehingga $g(u)=1$. Maka $u\le2$, $f\ge1-u$, dan dengan $\varphi=F$ berlaku $\varphi\ge\max\{f,\min(1,\frac cu),\frac{b+c}2\}$ serta $\kappa_2=\frac{1+b-r\varphi}{u-c+b}$. Bila $\varphi\ge1$, maka $b\le\varphi$ memberi $\kappa_2\le0$. Misalkan $\varphi<1$, jadi $c\le u\varphi$. Menambah $b$ menaikkan pembilang dan penyebut sama besar, jadi menggerakkan pecahan ke arah $1$. Bila nilainya di $b$ terbesar paling besar $1$, nilai itu batas atas.
+
+- *$u\le1$.* Ambil $b=c\le u\varphi$: $\kappa_2\le k(\varphi)=\frac{1-(r-u)\varphi}u$. Fungsi $(1+\varphi)k(\varphi)$ turun dan $\varphi\ge1-u$, jadi
+$$(1+f)\kappa_2,\ (2-u)\kappa_2\ \le\ (2-u)\bigl(r+1-u-\tfrac{r-1}u\bigr)\le r-1.$$
+  Ketaksamaan terakhir setara dengan $(r+1-u)u(2-u)\le2(r-1)$; maksimum ruas kiri pada $[0,1]$ sekitar $2.2767$, sedangkan ruas kanan $2.3431$. Akibatnya $\kappa_2\le k\le k(1-u)\le1$.
+- *$u\ge1$.* Di sini $\kappa_2\le\min\{\frac1u,\frac1{1+f}\}$. Bila $c\le\varphi$, ambil $b=c=\varphi$: nilainya $\frac{1-(r-1)\varphi}u$, dan $(1+\varphi)(1-(r-1)\varphi)\le1$. Bila $\varphi<c\le u\varphi$, ambil $b=2\varphi-c$: nilainya $\frac{1-(r-2)\varphi-c}{u-2c+2\varphi}$, monoton terhadap $c$, jadi cukup ujung $c=\varphi$ (sudah) dan $c=u\varphi$. Di ujung kedua, batas $\frac1u$ setara dengan $u^2+(r-4)u+2\ge0$, yang berdiskriminan negatif. Batas $\frac1{1+\varphi}$ setara dengan $w(1-\varphi+\varphi^2)+(r-1)\varphi(1+\varphi)-\varphi\ge0$ dengan $w=u-1\ge0$, dan ini benar.
+
+*Langkah 5: $\kappa_2\le\kappa_1$.* Tulis $K=\kappa_2$; boleh dianggap $0\le K\le1$. (Bila $K<0$, ruas kiri ($*$) lebih kecil daripada pada $K=0$, karena $c-b-p>0$.) Ambil titik lain $(b,c)$ dengan titik sentuh $p=v$ dan $c-b>v$. Tulis $E=g(v)$ dan $\varphi=F(0,b,c,1)$, dengan skala yang sama. Karena $c>v$, $\varphi\ge E$. Harus ditunjukkan
+$$r\varphi-E-b-K(c-b-v)\ge0.$$
+Ruas kiri tidak naik terhadap $b$, jadi ambil $b$ terbesar.
+
+- *$c\le\varphi$:* $b=c$ memberi $r\varphi-E-c+Kv\ge(r-1)\varphi-E\ge0$.
+- *$c>\varphi$:* $b=2\varphi-c$ memberi syarat $(r-2+2K)\varphi+(1-2K)c-E+Kv\ge0$. Bila $K\le\frac12$, pakai $c\ge\varphi$: ruas kirinya paling sedikit $(r-1)\varphi-E\ge0$. Selanjutnya $K>\frac12$, jadi $c$ diambil sebesar mungkin.
+  - *$\varphi\ge1$ dan $E\le1$.* Dengan $c\le2\varphi$ dan $v\ge E-f$ (dari (ii)), ruas kirinya paling sedikit $r-2K-(1-K)E-Kf\ge r-1-K(1+f)\ge0$ menurut Langkah 4.
+  - *$\varphi\ge1$ dan $E>1$.* Maka $v>u$ dan $v\ge uE$ (dari (i)). Ruas kirinya paling sedikit $E\,(r-1-K(2-u))\ge0$ menurut Langkah 4; untuk $u\ge1$ pakai $K(2-u)\le\frac{2-u}u\le1$.
+  - *$\varphi<1$.* Maka $c\le u\varphi$, jadi $u>1$ dan $K\le\frac1u$. Dengan $E\le\varphi$, cukup $r-3+u\ge2K(u-1)$, dan ini mengikuti dari
+$$u^2-(5-r)u+2\ge0,$$
+    yang berlaku untuk semua $u$ tepat bila $5-r\le2\sqrt2$. $\square$
+
+**Letak kasus ketat.** Kesamaan terjadi hanya pada $u=\sqrt2$ dan $K=\frac1{\sqrt2}$, yaitu contoh pada batas bawah. Itulah asal tetapan $5-2\sqrt2$.
+
+**Harga informasi.** Bila yang diketahui hanya $f$, Teorema 15 memberi faktor $3-2f$. Teorema 16 memerlukan fungsi satu peubah $g(c)=F(0,0,c,1)$. Belum diketahui berapa faktor terbaik bila hanya $f$ yang diketahui.
+
+**Yang gagal.** Pencarian pada kisi dengan $f$ tetap berhenti di maksimum setempat paling besar $1.99$. Bentuk contohnya baru terlihat setelah skala $c\sim f$ dan $c\gg f$ dipisahkan.
 
 ## Telaah (2026-12-29 pukul 14.32 WIB)
 
@@ -331,6 +381,23 @@ Sumber yang dibuka pada sesi ini:
 
 Dibuka ulang: monografi Ban dkk. (karakter 200000 sampai 300000 dan 330000 sampai akhir). Gagal: [zenodo 1087179](https://zenodo.org/records/1087179/files/16413.pdf) (isinya tidak terbaca).
 
+## Telaah (2026-12-29 pukul 23.32 WIB)
+
+- **Teorema 15, awal.** Lolos. Kesetaraan (S) dengan $F(T\mathbf 1+Rx)=T-F(x)$ memakai $0\le F(x)\le x_d\le T$. Klaim "tidak ada bobot linear yang lebih baik" juga aman bila $L$ tidak positif pada suatu titik: penskalaan titik itu membuat rasionya tak terbatas.
+- **Butir 1.** Lolos. Perinciannya: $P(z)=\inf\{p(x)-\frac1rq(y):x-y=z\}$ sublinear dan berhingga pada $\mathbb R^d$ karena $P(0)\ge0$ dan $C$ berinterior. Hahn dan Banach memberi $L\le P$, yang memuat kedua ketaksamaan.
+- **Butir 2.** Lolos. $f\le\frac12$ mengikuti dari (S). Contoh median positif di luar nol karena kedua suku bukan $b$ paling sedikit $fc$.
+- **Butir 3.** Lolos, dan kini dirapatkan menjadi $5-2\sqrt2$.
+- **Butir 4.** Lolos. Rasio tepat contohnya $\frac1{g(2-g)}$. Untuk $d=5$, $x_{d-2}=x_3$ memang nol pada ketiga titik.
+- **Butir 5.** Lolos.
+- **Kalimat pada Makna.** "Semialjabar" harus dibaca "semialjabar dengan koefisien aljabar", sesuai Teorema 2.
+- **Pencarian ulang** (lima istilah lain, termasuk OWA dan hampiran linear untuk fungsi sublinear) tidak menemukan pendahulu Teorema 15 atau 16. Yang terdekat ialah sumber nomor 27: rasio untuk satu vektor bobot OWA yang tidak naik, bukan tetapan tajam untuk seluruh kelas indeks.
+- **Pemakaian nyata.** Satu pencarian lagi untuk indeks sentroid pada lintasan fuzzy hanya menghasilkan artikel yang sudah diperiksa atau skor linear yang serupa. Keberatan ini tetap terbuka.
+
+Sumber yang dibuka pada sesi ini:
+
+27. [*Approximating Multiobjective Combinatorial Optimization Problems with the OWA Criterion*](https://arxiv.org/pdf/1804.03594): merata-ratakan biaya lalu menyelesaikan masalah yang lebih kecil; rasionya bergantung pada bobot.
+28. [Artikel arXiv 2602.13506](https://arxiv.org/pdf/2602.13506) tentang fungsi monoton berkelengkungan lemah: memuat pembatasan oleh fungsi linear, tetapi tidak membahas kehomogenan, pergeseran, atau rasio terbaik.
+
 ## Letak Beberapa Indeks
 
 | Indeks | Segitiga | Trapesium |
@@ -375,9 +442,14 @@ Uji sesi 20.32 WIB:
 - `telaah_10_14.py`: hitungan terpisah untuk Proposisi 10, 11, 13, dan 14; semuanya cocok (400 instance reduksi, 60000 segitiga).
 - `uji_harga_umum.py`: pada 3000 indeks wajar acak per $d$ (masing-masing 40 bilangan), $\hat L/F$ berada pada $[1,\,1.9996]$ untuk segitiga dan $[1,\,2.6086]$ untuk trapesium. Pencarian LP atas semua indeks setangkup memberi harga $1.9997$ untuk segitiga dan $2.1676$ untuk trapesium. Untuk $d=5$ dan $g=0.001$ rasionya $500.25$. Pencarian itu heuristik, jadi angkanya batas bawah.
 
+Uji sesi 23.32 WIB:
+
+- `uji_harga_trapesium.py`: contoh batas bawah memberi $2.1684$ pada $f=10^{-3}$ dan $2.17154$ pada $f=10^{-5}$. Pada 1418 indeks setangkup acak, selang $[\kappa_2,\kappa_1]$ tidak pernah kosong (lebar terkecil $0.050$), dan wakil dengan $\kappa$ di dalam selang berasio paling besar $2.052$. Bila $\kappa$ diambil tepat di ujung kiri selang yang dihitung pada kisi, rasionya sempat $2.194$ sampai $2.23$. Itu galat kisi: $\kappa$ pada kisi sedikit terlalu kecil atau $f$ di bawah resolusinya. Nilai terkecil wakil$/F$ sebesar $0.995$ juga berasal dari $\delta$ yang dihitung pada kisi.
+- `lawan_lema_kappa.py`: pencarian contoh penyangkal untuk $\kappa_2\le\kappa_1$ dengan empat jangkar $g$ dan dua titik. Pada $r=5-2\sqrt2$ selisih terkecilnya positif, sekitar $2\cdot10^{-6}$. Sebagai kontrol, pada $r-0.01$ pencarian yang sama menemukan pelanggaran.
+
 ## Penilaian Jujur
 
-- Teorema 15 memberi sisi positif bagi Teorema 7: sukar diselesaikan tepat, tetapi mudah dihampiri dengan algoritma lama. Buktinya pendek; nilainya terletak pada tetapan $2$ yang tajam dan ambang banyak parameternya.
+- Teorema 15 dan 16 memberi sisi positif bagi Teorema 7: sukar diselesaikan tepat, tetapi mudah dihampiri dengan algoritma lama. Tetapannya tajam untuk segitiga ($2$) dan trapesium ($5-2\sqrt2$), dan tidak ada tetapan mulai lima parameter. Bukti Teorema 16 tidak rutin, tetapi panjang dan berisi banyak kasus.
 - Teorema 7 kini menjadi hasil utama. Pernyataannya bersih dan syaratnya lazim, tetapi buktinya pendek; nilainya bertumpu pada Teorema 2 dan pada makna bagi indeks yang dipakai orang.
 - Bagian linear pada Teorema 1 sudah terbit dalam bentuk aksioma (sumber nomor 11). Teorema 3 merangkai hasil terbit. Kebaruannya terletak pada Teorema 2, pembagian kelasnya, dan penempatan indeks yang lazim.
 - Kasus kuadrat pada Teorema 2 sudah dikenal (sumber nomor 3). Yang ditambahkan: *setiap* indeks yang tidak kuasi-cekung, tanpa memilih fungsinya.
@@ -385,7 +457,7 @@ Uji sesi 20.32 WIB:
 
 ## Rencana
 
-1. ~~Telaah Proposisi 6 sampai 9.~~ Selesai. Proposisi 10 sampai 14 juga lolos. Telaah Teorema 15 pada sesi lain.
+1. ~~Telaah Proposisi 6 sampai 9.~~ Selesai. Proposisi 10 sampai 14 juga lolos. Teorema 15 juga lolos. Telaah Teorema 16 pada sesi lain.
 2. Buka sumber asli paling sedikit enam indeks peringkat. Sudah terbaca: Yager, rata-rata bertingkat, WABL, Chu dan Tsao, Cheng, serta tinjauan Facchinetti dan Ghiselli Ricci.
 3. ~~Reduksi bulat untuk median luas.~~ Proposisi 10.
 4. ~~**Titik keputusan** tentang (S).~~ Syarat (S) tidak dapat dibuang: $\mu-k\sigma$ (Proposisi 12) dan indeks Chu dan Tsao asli (Proposisi 13) mengisi kelas tengah.
@@ -402,7 +474,7 @@ Uji sesi 20.32 WIB:
 
 ## Langkah Berikutnya
 
-1. Penguji pada sesi lain: serang Teorema 15, terutama butir 1 (pemisahan pada kerucut) dan butir 4.
-2. Bila lolos, nilai keenam syarat gerbang pada kurasi pagi 2026-12-30. Alasan penerapan harus ditulis jujur: indeks linear mendominasi praktik.
-3. Tentukan harga terburuk yang tepat untuk trapesium.
+1. Penguji pada sesi lain: serang Teorema 16, terutama Langkah 4 (arah gerak pecahan) dan Langkah 5 (kasus $\varphi<1$).
+2. Kurasi pagi 2026-12-30: nilai keenam syarat gerbang. Bila Teorema 16 belum ditelaah, tampilkan batas $3$ dari Teorema 15 saja. Alasan penerapan harus ditulis jujur: indeks linear mendominasi praktik.
+3. Terbuka: faktor terbaik pada trapesium bila hanya $f$ yang diketahui (terbukti paling besar $3-2f$).
 4. Rujukan wajib: Ban dkk., Henig, Hassin dan Tamir, Cominetti dan Torrico, Berstein dkk.
