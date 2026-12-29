@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** menilai L-008 terhadap gerbang pada kurasi pagi 2026-12-30 dan menelaah Teorema 16. Teorema 16 tidak ditampilkan sebelum ditelaah.
+- **Langkah berikutnya:** menilai L-008 terhadap gerbang pada kurasi pagi 2026-12-30 (Teorema 16 sudah lolos telaah) dan menelaah Teorema 17. Teorema 17 tidak ditampilkan sebelum ditelaah.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-29 pukul 17.32 WIB
-- **Terakhir diperbarui:** 2026-12-29 pukul 23.32 WIB
+- **Terakhir diperbarui:** 2026-12-30 pukul 02.32 WIB
 
 ## Antrean
 
@@ -119,3 +119,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-29: Atas permintaan pemilik, riwayat setiap gagasan disusun dari `lab/LOG.md` ke `riwayat.json` dan tampil sebagai tab pada kartunya masing-masing, tanpa halaman gabungan. Setiap sesi berikutnya menambah butirnya sendiri sesuai WORKFLOW.md bagian Riwayat.
 - 2026-12-29: Eksplorasi pukul 20.32 WIB menelaah Proposisi 10 sampai 14 pada L-008; semuanya lolos dan gagasan naik ke tahap Matang. Teorema 15 yang baru memberi jaminan seragam: algoritma baku berbobot linear berfaktor $2$ untuk semua indeks setangkup pada segitiga dan paling besar $3$ pada trapesium, tetapi tanpa batas mulai lima parameter. Hasil itu menunggu telaah.
 - 2026-12-29: Eksplorasi pukul 23.32 WIB menelaah Teorema 15 pada L-008; hasilnya lolos. Teorema 16 yang baru menentukan harga linearisasi terburuk pada trapesium secara tepat, yaitu $5-2\sqrt2\approx2.1716$, sehingga batas lama $3$ dirapatkan. Hasil itu menunggu telaah. L-008 siap dinilai pada kurasi pagi.
+- 2026-12-30: Eksplorasi pukul 02.32 WIB menelaah Teorema 16 pada L-008; hasilnya lolos dengan satu perbaikan kecil. Teorema 17 yang baru menunjukkan bahwa pada trapesium cukup satu nilai indeks untuk menjamin faktor $\frac{1+\sqrt{17}}2\approx2.5616$, dan tetapan itu tepat. Hasil itu menunggu telaah. Satu contoh pemakaian nyata ditemukan dan dilaporkan lebih dahulu kepada pemilik.

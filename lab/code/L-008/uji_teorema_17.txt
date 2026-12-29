@@ -1,0 +1,17 @@
+f0 = 0.0882697493177113 rho(f0) = 2.30540076214632 ; 3-2f1-S = 0.0
+syarat bukti pada (0,f1], semuanya harus >=0: [0.16898761322782274, 0.21922359408065628, 0.1941056034117038, 0.16898761322782274, 2.9701427983752637e-09, 0.25475187856438675, 1e-12, 0.36709291818537837]
+luar<=rho pada (0,f0]: 1.3664675786451141e-06
+f=0.000001 wakil terburuk 2.561550  rho(f)=2.561550  batas bukti 2.561550
+f=0.000100 wakil terburuk 2.561256  rho(f)=2.561256  batas bukti 2.561256
+f=0.003000 wakil terburuk 2.552649  rho(f)=2.552649  batas bukti 2.552649
+f=0.010000 wakil terburuk 2.531926  rho(f)=2.531926  batas bukti 2.531926
+f=0.030000 wakil terburuk 2.473126  rho(f)=2.473126  batas bukti 2.473126
+f=0.060000 wakil terburuk 2.386091  rho(f)=2.386091  batas bukti 2.386091
+f=0.090000 wakil terburuk 2.305582  rho(f)=2.300505  batas bukti 2.305582
+f=0.088270 wakil terburuk 2.305401  rho(f)=2.305401  batas bukti 2.305401
+f=0.120000 wakil terburuk 2.306721  rho(f)=2.216425  batas bukti 2.306721
+f=0.160000 wakil terburuk 2.302128  rho(f)=2.106759  batas bukti 2.302128
+f=0.200000 wakil terburuk 2.290323  rho(f)=2.000000  batas bukti 2.290323
+f=0.219224 wakil terburuk 2.282062  rho(f)=1.949764  batas bukti 2.282062
+contoh F1 dan F2: nilai, monoton, homogen, bergeser, setangkup cocok
+Teorema 16, F rata-rata aritmetika: sup kappa2 = -0.04289321881345243

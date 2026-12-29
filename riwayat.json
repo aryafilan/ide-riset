@@ -120,13 +120,13 @@
       "limits": [
         "Indeksnya tetap, kontinu, dan naik tegas bila bilangan digeser ke kanan. Indeks yang bergantung pada seluruh himpunan alternatif tidak tercakup.",
         "Untuk Dijkstra, nilai indeks tidak boleh kurang dari nilainya di nol.",
-        "Jaminan faktor $2$ dan $3$ hanya untuk indeks yang naik per komponen, homogen, ikut bergeser, dan setangkup. Jaminan itu tidak berlaku mulai lima parameter."
+        "Jaminan faktor $2$ pada segitiga dan $5-2\\sqrt2$ pada trapesium hanya untuk indeks yang naik per komponen, homogen, ikut bergeser, dan setangkup. Jaminan itu tidak berlaku mulai lima parameter."
       ],
       "open": [
-        "Contoh artikel yang memakai indeks tetap dan taklinear pada jumlah fuzzy dalam masalah kombinatorial.",
+        "Contoh pemakaian indeks tetap dan taklinear pada jumlah fuzzy sudah ditemukan, tetapi rumusnya masih harus dicocokkan dengan naskah aslinya.",
         "Harga linearisasi median pada bilangan trapesium.",
-        "Telaah bukti bahwa harga linearisasi terburuk pada trapesium tepat $5-2\\sqrt2$.",
-        "Faktor terbaik pada trapesium bila hanya nilai $F(0,0,0,1)$ yang diketahui."
+        "Telaah bukti bahwa faktor terbaik pada trapesium tepat $\\frac{1+\\sqrt{17}}2$ bila hanya nilai $f=F(0,0,0,1)$ yang diketahui.",
+        "Rumus tepat faktor itu untuk $f$ di atas sekitar $0.0883$."
       ]
     }
   ],
@@ -1941,6 +1941,74 @@
         {
           "label": "Berikutnya",
           "text": "Telaah pada sesi lain. Gagasannya sendiri dinilai terhadap gerbang pada kurasi pagi."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T02:32",
+      "idea": "L-008",
+      "kind": "telaah",
+      "title": "Harga terburuk $5-2\\sqrt2$ pada trapesium lolos telaah",
+      "text": "Bukti batas atas dan batas bawah dirunut ulang seluruhnya. Satu lubang kecil ditemukan dan ditutup tanpa mengubah pernyataannya.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Koreksi",
+          "text": "Bobot wakil memakai parameter $\\kappa$ yang harus tak negatif, tetapi pilihan pada bukti lama dapat negatif. Untuk rata-rata aritmetika nilainya sekitar $-0.043$. Mengambil $0$ pada kasus itu menutup lubangnya."
+        },
+        {
+          "label": "Telaah",
+          "text": "Langkah tentang arah gerak pecahan dan kasus $\\varphi<1$, yang paling dicurigai, ternyata benar."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Pencarian dengan istilah lain tidak menemukan pendahulu. Yang terdekat membahas faktor terkecil antara ukuran risiko koheren dan ukuran yang konsisten terhadap waktu."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Hampir semua artikel terapan yang diperiksa memakai indeks linear. Satu artikel dengan indeks tetap dan taklinear pada jumlah fuzzy akhirnya ditemukan; rumusnya masih harus dicocokkan dengan naskah aslinya."
+        },
+        {
+          "label": "Sumber",
+          "text": "Lima halaman dibuka: ukuran risiko dinamis, lintasan fuzzy tipe 2, pohon merentang fuzzy berkendala diameter, tesis lintasan fuzzy, dan satu artikel lintasan fuzzy."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T02:32",
+      "idea": "L-008",
+      "kind": "temuan",
+      "title": "Satu nilai indeks cukup untuk faktor $\\frac{1+\\sqrt{17}}2$ pada trapesium",
+      "text": "Bila yang diketahui hanya $f=F(0,0,0,1)$, bobot linear terbaik menjamin faktor paling besar $\\frac{1+\\sqrt{17}}2\\approx2.5616$ untuk semua indeks wajar yang setangkup, dan tetapan itu tidak dapat diperkecil. Terbukti, menunggu telaah.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Masalah",
+          "text": "Faktor $5-2\\sqrt2$ memerlukan nilai $F(0,0,c,1)$ untuk semua $c$. Berapa faktor terbaik bila hanya satu angka yang diketahui?"
+        },
+        {
+          "label": "Cara",
+          "text": "Faktor terbaik dihitung dahulu sebagai masalah minimaks pada kisi. Rumus tertutupnya dikenali dari pasangan titik yang ketat, lalu dibuktikan."
+        },
+        {
+          "label": "Temuan",
+          "text": "Untuk $f\\le f_0\\approx0.0883$ faktor terbaiknya tepat $\\frac{1-4f+\\sqrt{17-16f+16f^2}}2$. Batas bawahnya berasal dari dua indeks yang dibuat dari median."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Percobaan bukti pertama gagal pada satu kasus karena batas nilainya terlalu longgar. Batas yang memakai kedua titik sekaligus menutup kasus itu."
+        },
+        {
+          "label": "Batasan",
+          "text": "Beberapa ketaksamaan satu peubah dalam bukti baru diperiksa pada kisi 200001 titik. Rumus tepat untuk $f>f_0$ belum diketahui."
+        },
+        {
+          "label": "Uji",
+          "text": "Pada 12 nilai $f$, jaminan terburuk yang dihitung terpisah cocok dengan rumus pada bukti sampai enam desimal."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Telaah pada sesi lain dan pemeriksaan ketaksamaan dengan aritmetika selang."
         }
       ]
     }
