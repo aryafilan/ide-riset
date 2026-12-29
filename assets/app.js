@@ -151,15 +151,27 @@ function historyDetail(d) {
   }
   detail.append(research,development);return detail;
 }
-/* Riwayat satu judul, dari riwayat.json. Yang terbaru di atas. */
+/* Riwayat satu judul, dari riwayat.json, dari awal sampai yang terbaru. */
 const HISTORY_KIND={buka:"Gagasan Dibuka",temuan:"Hasil Baru",telaah:"Lolos Telaah",koreksi:"Koreksi",literatur:"Literatur",uji:"Percobaan",tampil:"Tampil di Situs"};
 function historyOf(id) {
-  const own=new Set(timeline.ideas.filter(i=>i.published && i.published.replace(/-A\d+$/,"")===id).map(i=>i.id));
-  return timeline.entries.filter(e=>own.has(e.idea)).reverse();
+  const own=new Set(storiesOf(id).map(i=>i.id));
+  return timeline.entries.filter(e=>own.has(e.idea));
 }
+function storiesOf(id) {return timeline.ideas.filter(i=>i.published && i.published.replace(/-A\d+$/,"")===id);}
+function mathText(tag,text,cls) {const n=element(tag,null,cls);n.innerHTML=inline(text,"");return n;}   // inline() meng-escape teksnya
 function timelineNode(id) {
   const box=element("div",null,"timeline");
-  box.append(element("p","Setiap catatan menggambarkan keadaan pada waktu itu. Waktu dalam WIB.","tl-note"));
+  storiesOf(id).forEach(s=>{
+    const start=element("section",null,"tl-start");
+    start.append(element("h3","Masalah yang Dikejar"),mathText("p",s.problem));
+    [["Pembatasan",s.limits],["Belum Terjawab",s.open]].forEach(([label,items])=>{
+      if(!items.length)return;
+      const list=element("ul");items.forEach(x=>list.append(mathText("li",x)));
+      start.append(element("h3",label),list);
+    });
+    box.append(start);
+  });
+  box.append(element("p","Dari awal sampai yang terbaru. Setiap catatan menggambarkan keadaan pada waktu itu dan dapat dikoreksi oleh catatan sesudahnya. Waktu dalam WIB.","tl-note"));
   let current="",list=null;
   historyOf(id).forEach(e=>{
     const date=e.at.slice(0,10);
@@ -167,11 +179,16 @@ function timelineNode(id) {
       current=date;list=element("ol",null,"tl-list");
       box.append(element("h3",new Date(date+"T12:00:00Z").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}),"tl-day"),list);
     }
-    const li=element("li",null,"tl-item"),time=element("time",e.at.slice(11).replace(":",".")),body=element("div"),title=element("h4"),text=element("p"),meta=element("div",null,"tl-meta");
+    const li=element("li",null,"tl-item"),time=element("time",e.at.slice(11).replace(":",".")),body=element("div"),meta=element("div",null,"tl-meta");
     li.dataset.kind=e.kind;time.dateTime=e.at+"+07:00";
-    title.innerHTML=inline(e.title,"");text.innerHTML=inline(e.text,"");   // inline() meng-escape teksnya
     meta.append(element("span",HISTORY_KIND[e.kind],"tl-kind"));if(e.stage)meta.append(element("span",e.stage));
-    body.append(title,text,meta);li.append(time,body);list.append(li);
+    body.append(mathText("h4",e.title),meta,mathText("p",e.text));
+    if(e.points.length){
+      const points=element("dl",null,"tl-points");let last="";
+      e.points.forEach(x=>{if(x.label!==last)points.append(element("dt",x.label));last=x.label;points.append(mathText("dd",x.text));});
+      body.append(points);
+    }
+    li.append(time,body);list.append(li);
   });
   return box;
 }

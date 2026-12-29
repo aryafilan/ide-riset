@@ -5,49 +5,126 @@
       "id": "L-001",
       "title": "Ketahanan peringkat TOPSIS terhadap semua bobot yang diizinkan",
       "published": "PB-001-A01",
-      "note": "lab/notes/L-001-ketahanan-topsis.md"
+      "note": "lab/notes/L-001-ketahanan-topsis.md",
+      "problem": "Bobot kriteria pada TOPSIS dan fuzzy TOPSIS jarang diketahui dengan pasti; yang tersedia biasanya hanya kisarannya. Apakah suatu urutan alternatif berlaku untuk semua bobot dalam kisaran itu, dan apakah suatu alternatif dapat menjadi yang terbaik untuk sedikitnya satu bobot?",
+      "limits": [
+        "Kesukaran pada TOPSIS baku muncul ketika kisaran bobot digabung dengan syarat jumlah bobot satu. Bila kisarannya ditetapkan sebelum normalisasi, masalahnya polinomial.",
+        "Banyak kriteria pada penerapan biasanya kecil, jadi hasil kesukaran tidak menghambat praktik. Nilai terapannya ada pada sertifikat."
+      ],
+      "open": [
+        "Celah pangkat antara batas bawah $1/\\varepsilon$ dan batas atas $\\log m/\\varepsilon^2$.",
+        "Uji pada lebih banyak data terbit dan banyak alternatif."
+      ]
     },
     {
       "id": "L-002",
       "title": "Klaster single linkage pada graf berbobot selang",
       "published": "PB-028-A01",
-      "note": "lab/notes/L-002-klaster-bobot-selang.md"
+      "note": "lab/notes/L-002-klaster-bobot-selang.md",
+      "problem": "Memotong $k-1$ sisi terberat pohon merentang minimum menghasilkan $k$ klaster. Bila bobot sisi hanya diketahui sebagai selang, titik mana yang pasti, mungkin, atau mustahil seklaster? Bila bobot dapat diukur sisi demi sisi, berapa pengukuran yang diperlukan untuk memastikan partisinya?",
+      "limits": [
+        "Bobot sejati semuanya berbeda dan tidak sama dengan ujung selang.",
+        "Yang dipastikan ialah partisi titik, bukan pohon merentangnya. Banyak sisi di dalam klaster memang tidak perlu diketahui.",
+        "Parameter $\\beta_k$ dapat besar pada graf padat, sehingga jaminan kasus terburuknya lemah di sana."
+      ],
+      "open": [
+        "Apakah rasio $\\beta_r+1$ berlaku untuk biaya kueri sembarang pada semua matroid? Baru kasus modular yang terbukti.",
+        "Versi acak dari rasio kueri."
+      ]
     },
     {
       "id": "L-003",
       "title": "Harga ketersarangan selimut titik pada graf fuzzy",
       "published": "RS-0003",
-      "note": "lab/notes/L-003-harga-ketersarangan.md"
+      "note": "lab/notes/L-003-harga-ketersarangan.md",
+      "problem": "Potongan-$\\alpha$ graf fuzzy membentuk barisan graf yang makin padat. Selimut titik minimum setiap potongan umumnya tidak tersarang, sehingga kumpulannya bukan himpunan fuzzy. Berapa kerugian terbesar bila selimutnya dipaksa tersarang?",
+      "limits": [
+        "Bobot titik tak negatif dan urutan sisinya sudah diketahui sejak awal.",
+        "Batas atas $2$ bukan hal baru. Yang diklaim baru ialah nilai tepat untuk $m$ taraf, ketajamannya, dan versi pecahan."
+      ],
+      "open": [
+        "Limit $f_m$ ketika banyak taraf membesar. Yang terbukti hanya $1.5988\\le\\lim f_m\\le2$."
+      ]
     },
     {
       "id": "L-004",
       "title": "Harga pewarnaan berjenjang pada graf fuzzy",
       "published": "RS-0004",
-      "note": "lab/notes/L-004-pewarnaan-tersarang.md"
+      "note": "lab/notes/L-004-pewarnaan-tersarang.md",
+      "problem": "Setiap potongan-$\\alpha$ graf fuzzy diwarnai, dan kelas warna pada taraf yang lebih ketat harus memecah kelas pada taraf sebelumnya. Contohnya jadwal ujian yang diperketat hanya dengan memecah slot. Seberapa besar tambahan warna yang harus dibayar, dan kapan harganya kecil?",
+      "limits": [
+        "Harga diukur terhadap bilangan kromatik setiap potongan.",
+        "Nama *nested coloring* sudah dipakai untuk objek lain, jadi dipakai istilah pewarnaan berjenjang.",
+        "Hasil kesukarannya hanya menyangkut varian berkendala."
+      ],
+      "open": [
+        "Harga tepat per profil untuk empat taraf atau lebih.",
+        "Konstanta terkecil untuk relasi ekuivalensi fuzzy."
+      ]
     },
     {
       "id": "L-005",
       "title": "Revisi paling sedikit agar perbandingan fuzzy konsisten",
       "published": "RS-0005",
-      "note": "lab/notes/L-005-revisi-perbandingan.md"
+      "note": "lab/notes/L-005-revisi-perbandingan.md",
+      "problem": "Setiap pasangan dari $n$ alternatif dibandingkan, seperti pada AHP, dan setiap penilaian memiliki toleransi. Berapa penilaian paling sedikit yang harus ditanyakan ulang supaya ada satu bobot yang serasi dengan semuanya, dan seberapa baik jumlah itu dapat dihampiri bila toleransinya dilonggarkan menjadi $1+\\delta$?",
+      "limits": [
+        "Semua pasangan dinilai, dan toleransinya seragam setelah penskalaan.",
+        "Memeriksa apakah tidak ada pelanggaran sama sekali itu mudah. Yang sukar ialah meminimumkan banyak pelanggaran.",
+        "Batas bawah berorde $1/\\delta$ bersyarat pada *Unique Games Conjecture*. Tanpa itu hanya diperoleh faktor konstan."
+      ],
+      "open": [
+        "Konstanta yang tepat. Batasnya kini antara $\\frac12$ dan $3.264$ dikali $1/\\delta$.",
+        "Skema hampiran untuk toleransi yang cukup longgar.",
+        "Uji pada data AHP terbit."
+      ]
     },
     {
       "id": "L-006",
       "title": "Alternatif yang dapat dimenangkan dengan menambah umpan pada TOPSIS",
       "published": "RS-0006",
-      "note": "lab/notes/L-006-umpan-topsis.md"
+      "note": "lab/notes/L-006-umpan-topsis.md",
+      "problem": "TOPSIS menormalkan setiap kriteria memakai nilai terbesar dan terkecil, jadi menambah alternatif umpan dapat membalik peringkat. Contohnya penawaran pengiring pada tender. Alternatif mana yang dapat dijadikan pemenang dengan menambah umpan, dan seberapa sukar memutuskannya?",
+      "limits": [
+        "Normalisasi min-maks dan jarak Euclides; normalisasi vektor belum dicakup.",
+        "Umpan hanya berpengaruh lewat rentang setiap kriteria.",
+        "Naskah Telgen dan Timmer (2016) belum terbaca dan mungkin mendahului sebagian semangat karakterisasinya."
+      ],
+      "open": [
+        "Normalisasi vektor.",
+        "Kesukaran mencapai suatu peringkat penuh, bukan hanya pemenangnya."
+      ]
     },
     {
       "id": "L-007",
       "title": "Perubahan paling sedikit agar relasi menjadi transitif",
       "published": "RS-0007",
-      "note": "lab/notes/L-007-perbaikan-t-transitif.md"
+      "note": "lab/notes/L-007-perbaikan-t-transitif.md",
+      "problem": "Relasi kemiripan atau pilihan yang diisi pakar jarang transitif, dan penutup transitif dapat mengubah banyak nilai sekaligus. Berapa nilai paling sedikit yang harus diubah agar relasinya transitif, dan bagaimana mutu hampirannya bergantung pada t-norm?",
+      "limits": [
+        "Yang dihitung ialah banyak nilai yang diubah, bukan besarnya perubahan. Versi galat terbesar justru mudah.",
+        "Hasil dengan rasio yang tidak bergantung pada banyak taraf baru berlaku untuk relasi simetris."
+      ],
+      "open": [
+        "Rasio penyuntingan di bawah $3$, dan celah program linearnya.",
+        "Rasio konstan untuk relasi berarah dengan t-norm minimum.",
+        "Percobaan pada digraf nyata."
+      ]
     },
     {
       "id": "L-008",
       "title": "Indeks peringkat fuzzy yang aman untuk optimasi kombinatorial",
       "published": null,
-      "note": "lab/notes/L-008-indeks-peringkat-aman.md"
+      "note": "lab/notes/L-008-indeks-peringkat-aman.md",
+      "problem": "Banyak artikel menjumlahkan bobot fuzzy, membandingkan hasilnya dengan suatu indeks peringkat, lalu tetap memakai Dijkstra, Prim, atau Kruskal. Untuk indeks yang mana cara itu benar? Bila tidak benar, seberapa sukar masalahnya?",
+      "limits": [
+        "Indeksnya tetap, kontinu, dan naik tegas bila bilangan digeser ke kanan. Indeks yang bergantung pada seluruh himpunan alternatif tidak tercakup.",
+        "Untuk Dijkstra, nilai indeks tidak boleh kurang dari nilainya di nol."
+      ],
+      "open": [
+        "Contoh artikel yang memakai indeks taklinear pada masalah kombinatorial.",
+        "Harga linearisasi median pada bilangan trapesium."
+      ]
     }
   ],
   "entries": [
@@ -57,7 +134,8 @@
       "kind": "buka",
       "title": "Gagasan dibuka dari artikel tentang kestabilan fuzzy TOPSIS",
       "text": "Tinjauan literatur awal selesai. Pertanyaannya: apakah pemenang TOPSIS tetap menang untuk semua bobot yang diizinkan?",
-      "stage": null
+      "stage": null,
+      "points": []
     },
     {
       "at": "2026-12-22T23:32",
@@ -65,7 +143,8 @@
       "kind": "literatur",
       "title": "Literatur TOPSIS tanpa bobot ditambahkan",
       "text": "Rencana penyelesaian disusun dari hasil pembacaan itu.",
-      "stage": null
+      "stage": null,
+      "points": []
     },
     {
       "at": "2026-12-23T02:32",
@@ -73,7 +152,29 @@
       "kind": "telaah",
       "title": "Bertahan pada telaah pertama",
       "text": "Gagasan belum gugur. Empat artikel terdekat ditambahkan, dan gagasannya ditahan untuk didalami.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Kisaran satu bobot yang mempertahankan urutan tidak selalu satu selang. Pada $A=(1,0,0.6)$, $B=(0.5,0.5,0.58)$, dan bobot sebanding $(1.02,1,t)$, $A$ unggul pada $t=0.1$, kalah pada $t=1$, lalu unggul lagi pada $t=3$."
+        },
+        {
+          "label": "Temuan",
+          "text": "Memeriksa titik sudut kotak bobot tidak cukup. Ada contoh yang unggul di semua sudut tetapi kalah di dalam."
+        },
+        {
+          "label": "Uji",
+          "text": "Reduksi *Independent Set* cocok pada 300 graf acak. SLSQP dari satu titik awal meleset pada 0 sampai 5 persen soal, COBYLA pada 2 sampai 10 persen. Uji 15 kriteria tidak selesai."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Bukti kesukarannya pendek, masalah knapsack kuadratik serupa sudah dikenal sukar, dan solver lokal jarang gagal. Hasil itu saja belum cukup untuk satu artikel."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Pencarian acak gagal menemukan contoh untuk masalah titik sudut. Contohnya disusun langsung."
+        }
+      ]
     },
     {
       "at": "2026-12-23T05:32",
@@ -81,7 +182,25 @@
       "kind": "literatur",
       "title": "Tiga artikel terdekat lagi ditemukan",
       "text": "Belum ada gagasan yang cukup matang untuk ditampilkan.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Pada bobot ordinal, membandingkan dua alternatif di bawah bobot yang sama memutuskan 62 persen pasangan untuk 3 kriteria. Selang kedekatan yang dihitung terpisah hanya memutuskan 44.9 persen. Pada 10 kriteria, angkanya 35.4 lawan 16.5 persen."
+        },
+        {
+          "label": "Uji",
+          "text": "Reduksi utama cocok pada 1308 dari 1308 instance eksak. Dari 60000 pasangan, 44 lolos pada titik sudut saja tetapi gagal pada pasangannya."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Satu proposisi ternyata bukan kebaruan karena sudah ada pada karya Carosi dan Martein. Chen dan Xia (Desember 2026) juga mereduksi dari *Subset Sum*."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Dugaan bahwa dua konvensi bobot memiliki kesukaran berbeda, yaitu satu NP-hard dan satu polinomial."
+        }
+      ]
     },
     {
       "at": "2026-12-23T08:32",
@@ -89,7 +208,29 @@
       "kind": "koreksi",
       "title": "Dua bukti berlubang diperbaiki",
       "text": "Celah pada Teorema 1 dan pada reduksi *Independent Set* ditutup. Dua dugaan terbukti, tetapi bagian polinomialnya sebagian besar mengikuti hasil Hladík dkk.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Peta kesukaran untuk dua alternatif tersusun. Pada TOPSIS baku, kotak bobot berjumlah satu membuat masalahnya NP-hard. Kotak yang sama sebelum normalisasi polinomial. Pada versi *modified* TOPSIS keduanya polinomial."
+        },
+        {
+          "label": "Koreksi",
+          "text": "Bukti lama hanya memutuskan ketaksamaan tak tegas, sedangkan ketahanan pasangan memerlukan yang tegas. Lema celah menutup lubang itu."
+        },
+        {
+          "label": "Uji",
+          "text": "Lema celah pada 976 instance, reduksi pada 500 graf, dan dua algoritma pada ratusan soal di dekat margin kritis. Tidak ada jawaban salah, tetapi kasus merosot belum diuji."
+        },
+        {
+          "label": "Sumber",
+          "text": "Sembilan sumber dibuka."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Batas berhenti ditetapkan: bila skema hampiran tidak diperoleh dalam dua sesi, gagasan diturunkan menjadi catatan pendek."
+        }
+      ]
     },
     {
       "at": "2026-12-23T11:32",
@@ -97,7 +238,25 @@
       "kind": "temuan",
       "title": "Dugaan tentang skema hampiran terbukti",
       "text": "Batas bawah dan batas atas hampiran untuk banyak alternatif diperoleh. Algoritma bersertifikat dan pembanding Monte Carlo ikut disusun.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Untuk TOPSIS baku dengan banyak alternatif tetap, hampiran dapat dihitung dalam waktu polinomial terhadap $n$ dan $1/\\varepsilon$. Bila banyak alternatif ikut menjadi masukan, pangkatnya harus tumbuh sebanding dengan $1/\\varepsilon$ di bawah *Exponential Time Hypothesis*."
+        },
+        {
+          "label": "Temuan",
+          "text": "Dugaan yang menjadi syarat batas berhenti terjawab, jadi gagasan dilanjutkan."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Teknik menebak koordinat besar lalu membulatkan sisanya bukan hal baru. Kerangka Deligkas dkk. dekat, tetapi galatnya mutlak terhadap besar koefisien."
+        },
+        {
+          "label": "Sumber",
+          "text": "Sembilan sumber dibuka."
+        }
+      ]
     },
     {
       "at": "2026-12-23T14:32",
@@ -105,7 +264,25 @@
       "kind": "telaah",
       "title": "Semua hasil utama lolos telaah",
       "text": "Pencarian ulang tidak menemukan artikel yang mendahului. Karya Bernasconi dkk. (2026) dekat, tetapi tidak langsung menghasilkan Teorema 12.",
-      "stage": "Penguji → Matang"
+      "stage": "Penguji → Matang",
+      "points": [
+        {
+          "label": "Keberatan",
+          "text": "Kedalaman setiap teorema sedang. Nilai artikelnya terletak pada peta yang lengkap, bukan pada satu teorema. Dua teorema harus ditulis sebagai akibat dari Hladík dkk."
+        },
+        {
+          "label": "Temuan",
+          "text": "Kerangka Bernasconi dkk. tidak langsung menghasilkan Teorema 12 karena galatnya tidak peka terhadap besar $\\|w\\|$."
+        },
+        {
+          "label": "Uji",
+          "text": "Pada instance *Subset Sum*, banyak simpul algoritma bersertifikat tumbuh cepat bila ketelitiannya di bawah celah."
+        },
+        {
+          "label": "Batasan",
+          "text": "Uji pada data PB-001 belum dapat dilakukan karena datanya tidak terjangkau."
+        }
+      ]
     },
     {
       "at": "2026-12-23T17:32",
@@ -113,7 +290,29 @@
       "kind": "tampil",
       "title": "Tampil sebagai arah pengembangan PB-001",
       "text": "Klaim terapannya diperlunak: untuk dua alternatif, satu kali solver lokal hampir selalu menemukan pembalikan yang dilewatkan Monte Carlo.",
-      "stage": "Matang → Tampil"
+      "stage": "Matang → Tampil",
+      "points": [
+        {
+          "label": "Uji",
+          "text": "Data terbit pertama: Gaona, Guisasola, dan Baeza (2025), 4 alternatif dan 10 kriteria. Dari 84 soal pasangan diperoleh 37 pembalikan dan 47 sertifikat, paling banyak 19 simpul."
+        },
+        {
+          "label": "Uji",
+          "text": "Monte Carlo 100000 langkah melewatkan 5 dari 37 pembalikan. SLSQP menemukan semuanya, jadi Monte Carlo memang pembanding yang lemah."
+        },
+        {
+          "label": "Temuan",
+          "text": "Pada data itu, satu pasangan sudah dapat dibalik dengan kelonggaran bobot $10$ persen, sedangkan pasangan lain bertahan untuk semua kelonggaran."
+        },
+        {
+          "label": "Sumber",
+          "text": "Hezam (2026) dan Baumeister dkk. (2012) ditemukan; keduanya tidak mendahului."
+        },
+        {
+          "label": "Batasan",
+          "text": "Angkanya disalin dari halaman artikel dan perlu dicocokkan dengan PDF."
+        }
+      ]
     },
     {
       "at": "2026-12-23T20:32",
@@ -121,7 +320,33 @@
       "kind": "buka",
       "title": "Gagasan dibuka dari segmentasi citra dengan pohon merentang",
       "text": "Enam teorema tersusun. Dua dugaan awal gugur, yaitu rasio $2$ dan parameter $\\beta(G)$.",
-      "stage": "Benih → Rencana"
+      "stage": "Benih → Rencana",
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Partisi yang mungkin terjadi dicirikan oleh satu ambang $\\tau$. Akibatnya status pasti, mungkin, atau mustahil untuk semua pasangan titik dapat dihitung dalam waktu polinomial."
+        },
+        {
+          "label": "Temuan",
+          "text": "Untuk himpunan titik, pertanyaan yang sama NP-lengkap walaupun semua selangnya identik."
+        },
+        {
+          "label": "Temuan",
+          "text": "Gangguan bobot terkecil yang memisahkan dua titik memiliki rumus langsung dari bobot pohon merentang."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Rasio $2$ dari pohon merentang tidak berlaku untuk klaster: tiga sisi paralel sudah memberi rasio $3$. Parameter $\\beta(G)$ juga bukan nilai yang tepat, dan diganti $\\beta^\\circ$."
+        },
+        {
+          "label": "Uji",
+          "text": "106869 dan 169882 kasus tidak memunculkan contoh penyangkal bagi dugaan utamanya."
+        },
+        {
+          "label": "Sumber",
+          "text": "Empat belas sumber dibuka. Bobot selang di sana selalu dikaitkan dengan kepastian sisi, bukan partisi titik."
+        }
+      ]
     },
     {
       "at": "2026-12-23T23:32",
@@ -129,7 +354,29 @@
       "kind": "koreksi",
       "title": "Dugaan utama gugur, penggantinya lebih kuat",
       "text": "Contoh penyangkal berasio $\\beta+1$ ditemukan; uji lama memakai kisi yang terlalu kasar. Teorema penggantinya memberi rasio tepat $\\beta_k+1$ dan berlaku pada setiap matroid.",
-      "stage": "Rencana → Penguji"
+      "stage": "Rencana → Penguji",
+      "points": [
+        {
+          "label": "Tidak berhasil",
+          "text": "Penyangkalnya kecil: tiga titik, $\\beta$ sisi paralel berselang $(0,2)$, dan satu sisi berselang $(1,3)$. Uji lama tidak melihatnya karena setiap sel hanya memuat satu nilai."
+        },
+        {
+          "label": "Temuan",
+          "text": "Teorema pengganti: untuk $2\\le k\\le n-1$, rasio kueri terbaik tepat $\\beta_k+1$, dengan $\\beta_k$ banyak sisi terbanyak di antara dua bagian pada partisi menjadi $k+1$ bagian terhubung. Algoritmanya polinomial dan tidak perlu mengetahui $\\beta_k$."
+        },
+        {
+          "label": "Uji",
+          "text": "Sekitar satu juta instance graf dan matroid tanpa pelanggaran."
+        },
+        {
+          "label": "Pelajaran",
+          "text": "Uji lawan pada bobot selang memerlukan sedikitnya dua nilai per sel."
+        },
+        {
+          "label": "Sumber",
+          "text": "Tujuh sumber dibuka."
+        }
+      ]
     },
     {
       "at": "2026-12-24T02:32",
@@ -137,7 +384,25 @@
       "kind": "temuan",
       "title": "Batas kueri yang lebih tajam",
       "text": "Teorema rasio tepat lolos telaah. Batas baru $\\mathrm{OPT}+\\beta_r\\min\\{\\mathrm{OPT},r\\}$ diperoleh, dan menghitung $\\beta_k$ terbukti NP-sukar.",
-      "stage": "Penguji → Matang"
+      "stage": "Penguji → Matang",
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Aturan seri pada satu lema dan satu alasan pada kasus rendah diperjelas. Pencarian dengan istilah *flat*, *cocircuit*, *maximum spacing*, dan *active clustering* tidak menemukan pendahulu."
+        },
+        {
+          "label": "Temuan",
+          "text": "Rasio $\\beta_k+1$ bukan gejala pada sertifikat berukuran satu saja; rasio itu tetap tercapai untuk setiap ukuran sertifikat."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Bagian kedua dugaan tentang batas yang lebih rapat gugur oleh lintasan empat titik dengan sisi rangkap."
+        },
+        {
+          "label": "Batasan",
+          "text": "Naskah lengkap Cicalese dan Laber belum terbaca."
+        }
+      ]
     },
     {
       "at": "2026-12-24T05:32",
@@ -145,7 +410,25 @@
       "kind": "tampil",
       "title": "Tampil sebagai arah pengembangan PB-028",
       "text": "Algoritmanya memakai kueri rata-rata paling sedikit pada uji pertama, tetapi heuristik dua sisi menang pada $6\\%$ sampai $45\\%$ kasus.",
-      "stage": "Matang → Tampil"
+      "stage": "Matang → Tampil",
+      "points": [
+        {
+          "label": "Uji",
+          "text": "Pada citra dan titik buatan, algoritma ini memakai rata-rata 2.5 sampai 22.3 kueri. Heuristik dua sisi memakai 3.2 sampai 30.3, dan cara pohon merentang minimum 16.8 sampai 92.6."
+        },
+        {
+          "label": "Uji",
+          "text": "Datanya kecil dan sintetis, dan uji statistik belum dilakukan."
+        },
+        {
+          "label": "Temuan",
+          "text": "Heuristik dua sisi terbukti tidak memiliki jaminan apa pun, walaupun sering menang."
+        },
+        {
+          "label": "Telaah",
+          "text": "Dua teorema dan satu proposisi dari sesi sebelumnya lolos."
+        }
+      ]
     },
     {
       "at": "2026-12-24T08:32",
@@ -153,7 +436,29 @@
       "kind": "buka",
       "title": "Gagasan dibuka dari topik dominasi dan pewarnaan graf Flake",
       "text": "Rasio terburuk selimut titik tersarang dengan $m$ taraf ternyata sama dengan konstanta $m$-bonacci. Dugaan bahwa bintang adalah kasus terburuk versi pecahan gugur.",
-      "stage": "Benih → Rencana"
+      "stage": "Benih → Rencana",
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Rasio terburuk $m$ taraf sama dengan konstanta $m$-bonacci $\\rho_m$, misalnya $\\rho_2\\approx1.618$ dan $\\rho_3\\approx1.839$. Nilainya selalu di bawah $2$."
+        },
+        {
+          "label": "Temuan",
+          "text": "Sebagai pembanding, himpunan dominasi memiliki harga yang mendekati $4$. Harga selimut titik jadi jauh lebih kecil."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Dugaan bahwa graf bintang selalu menjadi kasus terburuk versi pecahan gugur mulai tiga taraf."
+        },
+        {
+          "label": "Asal",
+          "text": "PB-024 sendiri tidak menghasilkan arah langsung: naskahnya belum tersedia dan kelas grafnya terlalu khusus."
+        },
+        {
+          "label": "Sumber",
+          "text": "Lima belas halaman dibuka, sebagian hanya abstrak. Lin dkk. (2010) belum terbaca."
+        }
+      ]
     },
     {
       "at": "2026-12-24T11:32",
@@ -161,7 +466,25 @@
       "kind": "temuan",
       "title": "Versi pecahan menjadi program linear",
       "text": "Teorema 1 sampai 5 lolos telaah. Tesis McAulay (2012) menyisakan selang $[3/2,2]$, dan selang itu tertutup oleh Teorema 1 dan 2.",
-      "stage": "Rencana → Penguji"
+      "stage": "Rencana → Penguji",
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Setiap graf dapat diringkas menjadi graf dengan $2^m$ tipe titik, sehingga harga pecahan menjadi program linear."
+        },
+        {
+          "label": "Temuan",
+          "text": "Aturan mayoritas memberi faktor $2$ untuk jumlah berbobot."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Bukti batas atas pendek, jadi bobot artikelnya bergantung pada versi pecahan. Lin dkk. (2010) menolak akses."
+        },
+        {
+          "label": "Telaah",
+          "text": "Teorema 1 sampai 5 lolos."
+        }
+      ]
     },
     {
       "at": "2026-12-24T14:32",
@@ -169,7 +492,29 @@
       "kind": "koreksi",
       "title": "Angka lama tidak dapat diulang, diganti sertifikat baru",
       "text": "Sertifikat tersimpan memberi $f_9\\ge1.5838$ dan $f_{10}\\ge1.5988$. Artikel Lin dkk. (2010) mungkin mendahului, jadi harus dibaca dahulu.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Koreksi",
+          "text": "Angka batas bawah dari sesi sebelumnya tidak dapat diulang. Penggantinya disimpan sebagai sertifikat dan diperiksa program terpisah."
+        },
+        {
+          "label": "Temuan",
+          "text": "Baligács (2026) menyatakan versi bulat pada hutan tak berbobot masih terbuka. Hal itu tidak bertentangan dengan hasil ini."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Strategi yang hanya melihat bobot taraf mendatang tidak turun jauh di bawah $2$."
+        },
+        {
+          "label": "Batasan",
+          "text": "Bernstein dkk. menyebut kerangka Lin dkk. mencakup masalah selimut. Karena itu naskah tersebut menjadi syarat sebelum gagasan dinyatakan matang."
+        },
+        {
+          "label": "Sumber",
+          "text": "Tujuh halaman dibuka, tiga di antaranya tanpa isi."
+        }
+      ]
     },
     {
       "at": "2026-12-24T17:32",
@@ -177,7 +522,25 @@
       "kind": "temuan",
       "title": "Nilai $f_3$ terkurung dalam selang sempit",
       "text": "Terbukti $1.4236875610\\le f_3\\le1.424$ dengan bantuan komputer untuk batas atasnya.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Penalaran yang hanya memakai sifat sarang paling baik memberi batas yang menuju $4$. Batas itu memang tercapai pada himpunan dominasi, jadi hasil selimut titik tidak dapat mengikuti dari sana."
+        },
+        {
+          "label": "Temuan",
+          "text": "Nilai $f_3$ teruji sama dengan akar $128185f^3-254309f^2+90732f+16384$."
+        },
+        {
+          "label": "Batasan",
+          "text": "Pernyataan Lin dkk. baru terbaca lewat Arutyunova dan Röglin (2022)."
+        },
+        {
+          "label": "Kurasi",
+          "text": "Tidak ada yang ditampilkan karena belum ada gagasan matang."
+        }
+      ]
     },
     {
       "at": "2026-12-24T20:32",
@@ -185,7 +548,21 @@
       "kind": "koreksi",
       "title": "Kebaruannya dimulai pada $m\\ge3$",
       "text": "Untuk $m=2$, konstantanya sudah mengikuti argumen umum. Batas atas dirapatkan menjadi $f_3\\le1.4238$.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Uji",
+          "text": "Batas atas diperiksa dengan membagi simpleks menjadi segitiga: 41575 segitiga untuk $1.424$ dan 118615 segitiga untuk $1.4238$, yang terakhir sekitar 35 menit."
+        },
+        {
+          "label": "Temuan",
+          "text": "Penyelesaian basisnya teruji tetap layak pada kotak $\\pm20$ persen di sekitar titik kritis. Ini membuka jalan untuk membuktikan nilai tepatnya."
+        },
+        {
+          "label": "Batasan",
+          "text": "Satu-satunya penahan ialah naskah Lin dkk., dan itu menjadi keputusan pemilik."
+        }
+      ]
     },
     {
       "at": "2026-12-24T23:32",
@@ -193,7 +570,21 @@
       "kind": "temuan",
       "title": "Nilai tepat $f_3$ terbukti",
       "text": "$f_3$ sama dengan suatu akar persamaan kubik, dengan bantuan komputer. Untuk $m=4$ nilainya tidak dikenali sebagai bilangan aljabar berderajat kecil.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Cara",
+          "text": "Batas bawahnya memakai dual eksak. Di dalam kotak, kelayakan dan kecembungan diperiksa dengan koefisien Bernstein eksak; di luar kotak dipakai pembagian segitiga."
+        },
+        {
+          "label": "Temuan",
+          "text": "Untuk $m=4$ ditemukan maksimum lokal $1.4766465213\\dots$"
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Pencarian polinomial sampai derajat 12 tidak mengenali nilai itu."
+        }
+      ]
     },
     {
       "at": "2026-12-25T02:32",
@@ -201,7 +592,21 @@
       "kind": "telaah",
       "title": "Nilai $f_3$ lolos telaah",
       "text": "Ketiga skrip diulang dengan hasil yang sama, dan $91$ syarat diperiksa ulang. Uji strategi lain tidak menunjukkan konstanta di bawah $2$.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Uji",
+          "text": "Ketiga skrip diulang, dan syarat kelayakannya diperiksa lagi tanpa bentuk ringkas program linearnya."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Strategi yang mengingat susunan taraf memberi nilai model $1.83$ sampai $1.86$, tetapi kembali ke sekitar $2$ setelah koreksi diskretisasi. Tidak ada bukti konstanta di bawah $2$."
+        },
+        {
+          "label": "Keputusan",
+          "text": "Pencarian konstanta dihentikan setelah dua sesi tanpa kemajuan. Naskah cukup memuat selang $1.5988\\le\\lim f_m\\le2$ dan nilai-nilai kecilnya."
+        }
+      ]
     },
     {
       "at": "2026-12-25T05:32",
@@ -209,7 +614,29 @@
       "kind": "buka",
       "title": "Gagasan dibuka dari pertanyaan sisa pada L-003",
       "text": "Harga pewarnaan tersarang berorde $\\chi^{1-1/m}$. Dugaan bahwa harganya selalu $1$ untuk relasi ekuivalensi fuzzy gugur oleh contoh berharga $6/5$.",
-      "stage": "Benih → Rencana"
+      "stage": "Benih → Rencana",
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Untuk dua taraf harganya diketahui tepat."
+        },
+        {
+          "label": "Temuan",
+          "text": "Harganya di bawah $2$ untuk relasi ekuivalensi fuzzy, dan hanya logaritmik untuk graf yang memiliki urutan bersama berderajat mundur kecil."
+        },
+        {
+          "label": "Temuan",
+          "text": "Menentukan pewarnaannya dapat sukar walaupun kedua grafnya mudah diwarnai."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Barisan bilangan kromatik $(2,3,6)$ sudah memaksa harga $7/6$, jadi harga relasi ekuivalensi tidak selalu $1$."
+        },
+        {
+          "label": "Sumber",
+          "text": "Sembilan sumber terbaca, satu hanya abstrak. Muñoz dkk. belum terbuka."
+        }
+      ]
     },
     {
       "at": "2026-12-25T07:00",
@@ -217,7 +644,21 @@
       "kind": "literatur",
       "title": "Naskah Lin dkk. dibaca, gagasan tidak didahului",
       "text": "Pemilik memberikan tiga naskah. Batas atas $2$ harus dirujuk ke cara primal-dual pada naskah itu.",
-      "stage": "Penguji → Matang"
+      "stage": "Penguji → Matang",
+      "points": [
+        {
+          "label": "Sumber",
+          "text": "Dari Lin dkk. dibaca pendahuluan, kerangka umum, masalah selimut, dan penutup."
+        },
+        {
+          "label": "Temuan",
+          "text": "Kerangka mereka memang mencakup masalah ini, tetapi rasionya $4$ (deterministik) atau $e$ (acak). Contoh selimut titik mereka berbeda karena sisi yang diselimuti boleh dipilih."
+        },
+        {
+          "label": "Batasan",
+          "text": "Yang tidak ditemukan pada bagian yang dibaca: ketergantungan pada banyak taraf, konstanta $\\rho_m$, dan contoh bahwa $2$ tajam."
+        }
+      ]
     },
     {
       "at": "2026-12-25T07:00",
@@ -225,7 +666,21 @@
       "kind": "literatur",
       "title": "Cicalese dan Laber dibaca",
       "text": "Batas umum mereka lebih lemah, tetapi program linearnya memunculkan dugaan baru untuk biaya kueri sembarang.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Batas mereka dapat sebesar $p$ pada lintasan tertentu, sedangkan rasio yang benar hanya $2$."
+        },
+        {
+          "label": "Dugaan",
+          "text": "Pada setiap keadaan yang belum pasti ada himpunan berukuran paling besar $\\beta_r+1$ yang mengenai semua sertifikat. Bila benar, rasionya berlaku untuk biaya sembarang."
+        },
+        {
+          "label": "Uji",
+          "text": "Lebih dari 3500 instance kecil mendukung dugaan itu. Yang diuji baru keadaan awal."
+        }
+      ]
     },
     {
       "at": "2026-12-25T08:32",
@@ -233,7 +688,25 @@
       "kind": "telaah",
       "title": "Lima teorema pertama lolos telaah",
       "text": "Nama *nested coloring* ternyata sudah dipakai untuk objek lain, jadi naskah memerlukan nama lain.",
-      "stage": "Rencana → Matang"
+      "stage": "Rencana → Matang",
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Bukti batas bawah memerlukan satu kalimat tambahan tentang banyak potongan per kelas asli."
+        },
+        {
+          "label": "Uji",
+          "text": "Dengan pemecah SAT, konstruksi terkecil tiga taraf pada 64 titik memiliki harga antara $9/4$ dan $3$. Tiga kasus tidak selesai dalam 25 menit."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Hasil kesukarannya lemah karena hanya menyangkut varian berkendala, dan konstanta batas bawahnya longgar."
+        },
+        {
+          "label": "Sumber",
+          "text": "Empat sumber baru dibuka, termasuk Cook (2015) yang memakai nama *nested coloring* untuk objek lain."
+        }
+      ]
     },
     {
       "at": "2026-12-25T11:32",
@@ -241,7 +714,25 @@
       "kind": "temuan",
       "title": "Rasio berlaku untuk biaya sembarang pada kasus modular",
       "text": "Dugaan umumnya belum terpatahkan. Lima aturan pemilihan himpunan saksi gugur.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Kasus modular mencakup semua matroid berperingkat kecil dan graf tanpa siklus berukuran sedang."
+        },
+        {
+          "label": "Uji",
+          "text": "28.9 juta keadaan acak dan 94.6 juta evaluasi pencarian mendaki tanpa penyangkal."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Aturan rakus tampak benar pada uji acak sampai 11 elemen, tetapi pencarian mendaki menemukan ukuran sampai $\\beta_r+4$. Uji acak kecil ternyata tidak cukup."
+        },
+        {
+          "label": "Batasan",
+          "text": "Kasus umum tetap dugaan."
+        }
+      ]
     },
     {
       "at": "2026-12-25T14:32",
@@ -249,7 +740,25 @@
       "kind": "koreksi",
       "title": "Uji lama tidak sah dan diulang",
       "text": "Kode pencarian ternyata terlalu longgar. Pengulangan dengan $58$ juta evaluasi tidak menemukan contoh penyangkal, dan teorema kasus modular lolos telaah.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Koreksi",
+          "text": "Kode lama membolehkan pilihan yang seharusnya dilarang, sehingga 94.6 juta evaluasi pada sesi sebelumnya tidak sah."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Aturan leksikografis gagal mulai peringkat 3 bila tidak modular, dan bentuk dugaan yang lebih sederhana gugur pada peringkat 4."
+        },
+        {
+          "label": "Temuan",
+          "text": "Sertifikat yang saling lepas selalu menentukan flat yang sama, dan banyaknya paling besar $\\beta_r+1$."
+        },
+        {
+          "label": "Uji",
+          "text": "Teoremanya diuji mandiri dari definisi pada 211131 keadaan."
+        }
+      ]
     },
     {
       "at": "2026-12-25T17:32",
@@ -257,7 +766,21 @@
       "kind": "tampil",
       "title": "Tampil sebagai RS-0003",
       "text": "Pencarian ulang menemukan Lee dan Singla (2017) sebagai rujukan wajib. Hasilnya memberi $f_m\\le2-2^{1-m}$ untuk $m\\ge2$.",
-      "stage": "Matang → Tampil"
+      "stage": "Matang → Tampil",
+      "points": [
+        {
+          "label": "Kurasi",
+          "text": "Gagasan lolos keenam syarat gerbang."
+        },
+        {
+          "label": "Uji",
+          "text": "Tiga skrip bukti dan empat sertifikat diulang dengan hasil yang sama."
+        },
+        {
+          "label": "Sumber",
+          "text": "Delapan belas panggilan web. Satu halaman Springer menolak akses."
+        }
+      ]
     },
     {
       "at": "2026-12-25T17:32",
@@ -265,7 +788,21 @@
       "kind": "temuan",
       "title": "Konstanta tepat harga terburuk ditemukan",
       "text": "Harga terburuk untuk $m$ taraf ialah $(1/m+o(1))\\chi_m^{1-1/m}$. Karena hasil utamanya berganti, gagasan ditelaah lagi.",
-      "stage": "Matang → Penguji"
+      "stage": "Matang → Penguji",
+      "points": [
+        {
+          "label": "Masalah",
+          "text": "Batas atas dan batas bawah lama berorde sama, tetapi konstantanya jauh berbeda."
+        },
+        {
+          "label": "Temuan",
+          "text": "Konstanta yang benar $1/m$. Teorema baru ini menggantikan hasil utama yang lama."
+        },
+        {
+          "label": "Kurasi",
+          "text": "Ditahan sampai hasil utama yang baru ditelaah."
+        }
+      ]
     },
     {
       "at": "2026-12-25T20:32",
@@ -273,7 +810,25 @@
       "kind": "temuan",
       "title": "Harga terburuk tanpa batas banyak taraf",
       "text": "Bila $\\chi_m=N$ dan banyak tarafnya bebas, harga terburuknya $(1+o(1))N/\\ln N$. Teorema konstanta tepat lolos telaah.",
-      "stage": "Penguji → Matang"
+      "stage": "Penguji → Matang",
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Teorema konstanta tepat lolos dengan satu kalimat tambahan tentang riwayat tipe titik."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Upaya pertama untuk kasus banyak taraf bebas hanya memberi konstanta $1/e$."
+        },
+        {
+          "label": "Uji",
+          "text": "Pemecah SAT pada delapan profil kecil dan 4010 rantai acak tanpa pelanggaran."
+        },
+        {
+          "label": "Sumber",
+          "text": "Tiga sumber baru dibuka."
+        }
+      ]
     },
     {
       "at": "2026-12-25T23:32",
@@ -281,7 +836,21 @@
       "kind": "temuan",
       "title": "Satu rumus untuk semua banyak taraf",
       "text": "Harga terburuknya $(1+o(1))N/(1+m(N^{1/m}-1))$, dengan peralihan ketika $m$ sebanding dengan $\\ln N$.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Dua teorema dari sesi sebelumnya lolos, didukung uji mandiri pada 3010 rantai acak."
+        },
+        {
+          "label": "Temuan",
+          "text": "Dugaan tentang rumus yang seragam terhadap banyak taraf terbukti."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Dugaan tentang harga per profil, yang baru didukung uji acak."
+        }
+      ]
     },
     {
       "at": "2026-12-25T23:32",
@@ -289,7 +858,8 @@
       "kind": "telaah",
       "title": "Sifat sertifikat yang saling lepas lolos telaah",
       "text": "Banyaknya paling besar $\\beta_r+1$ pada setiap matroid. Tiga penjelasan kecil ditambahkan.",
-      "stage": null
+      "stage": null,
+      "points": []
     },
     {
       "at": "2026-12-26T02:32",
@@ -297,7 +867,21 @@
       "kind": "temuan",
       "title": "Rumus harga untuk setiap profil",
       "text": "Harga terburuk setiap profil diketahui sampai faktor $1+1/\\chi_1$. Rumus satu garis dari sesi sebelumnya lolos telaah.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Dengan $\\Phi=N/(\\chi_1+\\sum(\\chi_j/\\chi_{j-1}-1))$, harga terburuk setiap profil berada di antara $(1-o(1))\\Phi$ dan $(1+1/\\chi_1+o(1))\\Phi$."
+        },
+        {
+          "label": "Uji",
+          "text": "Pencarian terarah memberi nisbah mendekati $3/2$, sesuai rumus."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Dugaan tentang faktor yang tersisa dicatat tanpa uji."
+        }
+      ]
     },
     {
       "at": "2026-12-26T05:32",
@@ -305,7 +889,25 @@
       "kind": "tampil",
       "title": "Tampil sebagai RS-0004",
       "text": "Satu dugaan gugur pada sesi yang sama: skema bertingkat yang baru lebih murah daripada skema kelompok pada sebagian profil.",
-      "stage": "Matang → Tampil"
+      "stage": "Matang → Tampil",
+      "points": [
+        {
+          "label": "Tidak berhasil",
+          "text": "Pada profil $(2,2\\sqrt N,N)$ skema kelompok terbaik berharga $\\sqrt N$, sedangkan skema bertingkat yang baru hanya sekitar $0.7192\\sqrt N$. Batas bawahnya $\\frac23\\sqrt N$."
+        },
+        {
+          "label": "Uji",
+          "text": "Rumus per profil diuji mandiri dengan aritmetika eksak pada 11974 kasus."
+        },
+        {
+          "label": "Kurasi",
+          "text": "Delapan sesi, lima di antaranya memuat telaah. Gagasan lolos keenam syarat gerbang."
+        },
+        {
+          "label": "Sumber",
+          "text": "Enam sumber baru dibuka; dua halaman lama tidak dapat dibuka ulang."
+        }
+      ]
     },
     {
       "at": "2026-12-26T08:32",
@@ -313,7 +915,25 @@
       "kind": "temuan",
       "title": "Kasus tiga taraf selesai",
       "text": "Harga terburuk semua profil tiga taraf diketahui tepat secara asimtotik. Rantai graf hasil kali terbukti menjadi kasus terburuk setiap profil.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Karena graf hasil kali selalu menjadi kasus terburuk, harga per profil cukup dicari pada satu graf berhingga."
+        },
+        {
+          "label": "Temuan",
+          "text": "Pada tiga taraf, nisbah terhadap rumus $\\Phi$ paling besar sekitar $1.0893$, dan nilai itu tajam."
+        },
+        {
+          "label": "Batasan",
+          "text": "Untuk empat taraf atau lebih belum ada dugaan."
+        },
+        {
+          "label": "Uji",
+          "text": "Skema bertingkat diuji pada 600 rantai graf acak."
+        }
+      ]
     },
     {
       "at": "2026-12-26T11:32",
@@ -321,7 +941,8 @@
       "kind": "telaah",
       "title": "Hasil tiga taraf lolos telaah",
       "text": "Satu syarat ketercapaian ditambahkan, dan aljabarnya diperiksa secara simbolik.",
-      "stage": null
+      "stage": null,
+      "points": []
     },
     {
       "at": "2026-12-26T11:32",
@@ -329,7 +950,29 @@
       "kind": "buka",
       "title": "Gagasan dibuka: revisi penilaian pakar sesedikit mungkin",
       "text": "Dengan toleransi $\\delta$, algoritma pertama berfaktor $12/\\delta$. Batas bawahnya $1/(3\\delta)$ di bawah *Unique Games Conjecture*.",
-      "stage": "Benih → Rencana"
+      "stage": "Benih → Rencana",
+      "points": [
+        {
+          "label": "Cara",
+          "text": "Satu alternatif dipilih sebagai poros, lalu bobot lain ditentukan dari baris porosnya dengan program linear."
+        },
+        {
+          "label": "Batasan",
+          "text": "Poros sederhana hanya berjaminan pada toleransi $3$. Pada uji kecil dengan $\\delta=0.1$, nisbahnya sudah mencapai $7$."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Harapan akan faktor polilogaritmik terhadap $1/\\delta$ gugur di bawah *Unique Games Conjecture*."
+        },
+        {
+          "label": "Uji",
+          "text": "240 instance kecil dan sembilan gadget tanpa pelanggaran."
+        },
+        {
+          "label": "Sumber",
+          "text": "Sebelas halaman terbaca."
+        }
+      ]
     },
     {
       "at": "2026-12-26T14:32",
@@ -337,7 +980,25 @@
       "kind": "telaah",
       "title": "Tiga teorema pertama lolos telaah",
       "text": "Hasil baru: kesukaran berfaktor konstan berlaku tanpa *Unique Games Conjecture* untuk $\\delta<1/7$.",
-      "stage": "Rencana → Penguji"
+      "stage": "Rencana → Penguji",
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Teorema Svensson, yang menjadi bahan batas bawah, dibaca langsung dan sesuai pemakaiannya."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Jarak konstantanya masih 36 kali lipat, dan nilai terapannya bergantung pada percobaan pada matriks AHP."
+        },
+        {
+          "label": "Sumber",
+          "text": "Artikel terdekat, tentang jarak Euclides dengan pelanggaran paling sedikit (2026), menyebut versi bertoleransi sebagai pertanyaan terbuka."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Merapatkan konstanta, menjalankan percobaan, dan membuka sumber asli tentang kesukaran selimut titik."
+        }
+      ]
     },
     {
       "at": "2026-12-26T17:32",
@@ -345,7 +1006,13 @@
       "kind": "tampil",
       "title": "RS-0004 dilengkapi hasil tiga taraf",
       "text": "Skema bertingkat dan Teorema 12 sampai 14 ditambahkan setelah pencarian pendahulu diulang.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Sumber",
+          "text": "Dua kelompok istilah lain dicoba. Satu sumber baru dibuka dan tidak mendahului."
+        }
+      ]
     },
     {
       "at": "2026-12-26T17:32",
@@ -353,7 +1020,17 @@
       "kind": "telaah",
       "title": "Ditahan pada kurasi",
       "text": "Reduksi dari selimut titik lolos telaah, tetapi jarak konstantanya masih lebar dan percobaan belum ada.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Kurasi",
+          "text": "Lima syarat gerbang terpenuhi. Syarat kelayakan sebagai artikel masih meragukan."
+        },
+        {
+          "label": "Batasan",
+          "text": "Angka kesukaran $\\sqrt2$ dan $2$ untuk selimut titik belum diperiksa pada sumber aslinya."
+        }
+      ]
     },
     {
       "at": "2026-12-26T20:32",
@@ -361,7 +1038,25 @@
       "kind": "temuan",
       "title": "Jarak konstanta turun dari $36$ menjadi $20$",
       "text": "Batas atas menjadi $10/\\delta$ dan batas bawah menjadi $1/(2\\delta)$.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Cara",
+          "text": "Unsur antara pada gadget dihapus, karena busur yang dilanggar dapat ditiru dengan membuang ekornya."
+        },
+        {
+          "label": "Temuan",
+          "text": "Kesukaran tanpa *Unique Games Conjecture* kini berlaku sampai $\\delta<\\frac16$."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Memperlebar jendela poros tidak menolong karena pasangan yang salah ikut bertambah."
+        },
+        {
+          "label": "Sumber",
+          "text": "Khot dan Regev serta catatan Khot tentang teorema 2-ke-2 dibuka. Project Euclid menolak akses."
+        }
+      ]
     },
     {
       "at": "2026-12-26T23:32",
@@ -369,7 +1064,29 @@
       "kind": "uji",
       "title": "Percobaan pertama: unggul pada ukuran kecil, kalah pada ukuran besar",
       "text": "Algoritma berjaminan paling dekat ke optimum untuk $n\\le9$, tetapi kalah pada $n=50$ dan $100$. Metode kuadrat terkecil berulang dapat gagal pada matriks yang sebenarnya serasi.",
-      "stage": "Penguji → Matang"
+      "stage": "Penguji → Matang",
+      "points": [
+        {
+          "label": "Uji",
+          "text": "Matriks AHP buatan berskala Saaty. Untuk $n=9$ dengan 10 persen penilaian dirusak, total pelanggaran 30 matriks: algoritma poros 84, kuadrat terkecil biasa 190, optimum 84."
+        },
+        {
+          "label": "Uji",
+          "text": "Pada $n=50$ algoritma poros kalah, 717 lawan 636. Pada $n=100$ kalah jauh, 2031 lawan 1292."
+        },
+        {
+          "label": "Penyebab",
+          "text": "Semua galat pada baris poros ikut masuk ke solusi."
+        },
+        {
+          "label": "Temuan",
+          "text": "Ada matriks enam alternatif yang seluruh penilaiannya serasi, tetapi kuadrat terkecil berulang tetap melanggar dua pasangan. Jadi metode itu tidak memiliki faktor hampiran."
+        },
+        {
+          "label": "Batasan",
+          "text": "Datanya buatan. Matriks AHP terbit belum dicari."
+        }
+      ]
     },
     {
       "at": "2026-12-27T02:32",
@@ -377,7 +1094,29 @@
       "kind": "literatur",
       "title": "Literatur *dense CSP* tidak mendahului",
       "text": "Skema yang ada memerlukan kendala rapuh atau kesamaan tepat. Cara gabungan tidak pernah lebih buruk daripada metode terbaik pada $n$ sampai $100$.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Masalah",
+          "text": "Literatur *dense CSP* sering memiliki skema hampiran untuk masalah pada graf lengkap. Perlu dipastikan bahwa skema itu tidak sudah mencakup masalah ini."
+        },
+        {
+          "label": "Temuan",
+          "text": "Skema itu memerlukan kendala yang rapuh. Kendala bertoleransi tidak rapuh, karena bobot dapat digeser sedikit tanpa melanggar."
+        },
+        {
+          "label": "Uji",
+          "text": "Cara gabungan memilih keluaran terbaik dari tiga metode. Pada 100 alternatif pelanggarannya 1224, sama dengan metode terbaik, dan tetap berjaminan."
+        },
+        {
+          "label": "Batasan",
+          "text": "Gabungan hanya menutupi kekalahan algoritma poros pada ukuran besar, tidak memperbaikinya."
+        },
+        {
+          "label": "Sumber",
+          "text": "Karpinski dan Schudy (2009) serta Cohen-Addad dkk. dibuka."
+        }
+      ]
     },
     {
       "at": "2026-12-27T05:32",
@@ -385,7 +1124,25 @@
       "kind": "tampil",
       "title": "Tampil sebagai RS-0005",
       "text": "Batas atas turun lagi menjadi $6/\\delta+5$.",
-      "stage": "Matang → Tampil"
+      "stage": "Matang → Tampil",
+      "points": [
+        {
+          "label": "Cara",
+          "text": "Bobot optimum dipotong ke dalam jendela, dan porosnya diberi bobot lewat titik tetap Brouwer."
+        },
+        {
+          "label": "Temuan",
+          "text": "Jarak konstantanya turun dari 20 menjadi 12."
+        },
+        {
+          "label": "Uji",
+          "text": "2300 instance tanpa pelanggaran."
+        },
+        {
+          "label": "Kurasi",
+          "text": "Lolos keenam syarat gerbang. Pencarian ulang dengan tiga kelompok istilah tidak menemukan pendahulu."
+        }
+      ]
     },
     {
       "at": "2026-12-27T05:32",
@@ -393,7 +1150,8 @@
       "kind": "telaah",
       "title": "Batas umum $f_m$ lolos telaah",
       "text": "RS-0003 disesuaikan dengan hasil ini.",
-      "stage": null
+      "stage": null,
+      "points": []
     },
     {
       "at": "2026-12-27T08:32",
@@ -401,7 +1159,21 @@
       "kind": "temuan",
       "title": "Batas atas menjadi $3.264/\\delta+5$",
       "text": "Pembulatan acak dari Kalantarzadeh, Klein, dan Reis (2025) dipakai. Konstantanya tidak dapat dihindari oleh pembulatan yang hanya dibandingkan dengan program linear yang sama.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Jarak konstantanya turun lagi dari 12 menjadi sekitar 6.5."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Pembulatan ke kisi dengan geseran bersama tidak menolong, karena lawan dapat memilih letak nilainya terhadap kisi."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Konstanta ideal $\\frac12$ mustahil dicapai dengan cara ini."
+        }
+      ]
     },
     {
       "at": "2026-12-27T11:32",
@@ -409,7 +1181,21 @@
       "kind": "telaah",
       "title": "Batas konstanta lebih rapat daripada versi terbit",
       "text": "Konstanta $\\alpha$ kini berada pada $[0.5429,0.5439]$, sedangkan versi terbit menyebut $(0.542,0.549)$.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Pembulatan acak berlaku untuk setiap toleransi, dan keacakannya dapat dihilangkan."
+        },
+        {
+          "label": "Uji",
+          "text": "Batas bawah $\\alpha\\ge0.5429$ diulang dengan aritmetika selang."
+        },
+        {
+          "label": "Dugaan",
+          "text": "Uji pada sampai 8 alternatif hanya mencapai faktor $1.75$, jadi faktor $6$ mungkin jauh dari tajam. Ukurannya kecil dan ujinya lemah, sehingga dugaannya belum dirumuskan."
+        }
+      ]
     },
     {
       "at": "2026-12-27T14:32",
@@ -417,7 +1203,29 @@
       "kind": "buka",
       "title": "Gagasan dibuka: memenangkan alternatif dengan umpan",
       "text": "Tanpa batas domain, jawabannya diberikan satu program linear. Dengan domain berbatas, masalahnya NP-hard kuat.",
-      "stage": "Benih → Rencana"
+      "stage": "Benih → Rencana",
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Dua umpan yang kalah dari semua alternatif asli sudah cukup, dan bobot kriteria tidak berpengaruh pada siapa yang dapat menang."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Dugaan bahwa setiap peringkat penuh diinduksi oleh satu fungsi yang sama gugur pada enam alternatif dan dua kriteria."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Umpannya boleh sangat ekstrem sehingga mudah dikenali. Karena itu diperlukan ukuran seberapa jauh umpan harus menyimpang."
+        },
+        {
+          "label": "Uji",
+          "text": "300000 rentang acak dan 230 instance reduksi tanpa pelanggaran."
+        },
+        {
+          "label": "Sumber",
+          "text": "Delapan sumber terbaca; delapan halaman lain tidak terbuka atau kosong."
+        }
+      ]
     },
     {
       "at": "2026-12-27T17:32",
@@ -425,7 +1233,25 @@
       "kind": "temuan",
       "title": "Satu umpan yang kalah ternyata cukup",
       "text": "Karakterisasinya menjadi lebih sederhana. Lantai domain terbukti menentukan kesukaran.",
-      "stage": "Rencana → Penguji"
+      "stage": "Rencana → Penguji",
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Bila nilai terendah boleh dilewati, satu program linear cukup. Bila nilai terendah terikat, misalnya nol, masalahnya NP-hard kuat walaupun nilai tertingginya bebas."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Sisi atas dan sisi bawah semula diduga setangkup. Ternyata tidak: pencerminan membuat pemenang menjadi yang terakhir."
+        },
+        {
+          "label": "Koreksi",
+          "text": "Uji pertama melaporkan 75 pelanggaran. Semuanya akibat toleransi solver, dan sah setelah diperiksa dengan bilangan rasional."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Karakterisasinya saja lebih mirip catatan singkat. Yang masih kurang ialah algoritma, ukuran ketahanan, dan data."
+        }
+      ]
     },
     {
       "at": "2026-12-27T17:32",
@@ -433,7 +1259,8 @@
       "kind": "tampil",
       "title": "RS-0005 memuat batas atas $3.264/\\delta+5$",
       "text": "Proposisi 8 sampai 10 ditambahkan setelah lolos telaah.",
-      "stage": null
+      "stage": null,
+      "points": []
     },
     {
       "at": "2026-12-27T20:32",
@@ -441,7 +1268,25 @@
       "kind": "temuan",
       "title": "Radius umpan didefinisikan",
       "text": "Menghitungnya NP-hard kuat, tetapi relaksasinya hampir tepat bila kriterianya banyak. Satu konstanta pada bukti lama diperbaiki.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Definisi",
+          "text": "Radius umpan ialah pelebaran rentang terkecil yang cukup untuk memenangkan suatu alternatif. Radius $0.5$ berarti cukup satu penawaran yang pada setiap kriteria paling jauh setengah lebar rentang di bawah nilai terburuk."
+        },
+        {
+          "label": "Temuan",
+          "text": "Relaksasi cembungnya salah paling banyak pada sejumlah kriteria yang sama dengan banyak alternatif."
+        },
+        {
+          "label": "Uji",
+          "text": "Celah antara batas bawah dan batas atas radius bermedian sekitar $0.1$ persen. Versi pertama algoritmanya masih bercelah sampai 46 persen."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Jangkar dari bukti sebelumnya tidak dapat dipakai bila yang bergerak nilai terendahnya."
+        }
+      ]
     },
     {
       "at": "2026-12-27T23:32",
@@ -449,7 +1294,21 @@
       "kind": "temuan",
       "title": "Radius umpan tidak dapat dihampiri",
       "text": "Tidak ada faktor polinomial yang dapat dicapai kecuali $\\mathrm P=\\mathrm{NP}$. Pada skor aditif, radiusnya justru mudah.",
-      "stage": "Penguji → Matang"
+      "stage": "Penguji → Matang",
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Bila kemenangannya memiliki sela dan bobotnya merata, umpannya dapat ditemukan dengan program linear dan pembulatan acak."
+        },
+        {
+          "label": "Uji",
+          "text": "185 instance yang seharusnya menang terbukti menang secara eksak. Pada 115 instance sebaliknya tidak ditemukan penyangkal."
+        },
+        {
+          "label": "Sumber",
+          "text": "Dua pendahulu yang wajib dirujuk ditemukan: Telgen dan Schotanus, serta Menton tentang *normalized range voting*. Keduanya tidak mendahului."
+        }
+      ]
     },
     {
       "at": "2026-12-28T02:32",
@@ -457,7 +1316,29 @@
       "kind": "temuan",
       "title": "Bobot yang sama pun tidak menolong",
       "text": "Radius tetap tidak dapat dihampiri. Pada data pemasok terbit, pemenangnya jatuh dengan pelebaran rentang $7.4\\%$ pada satu vektor bobot.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Kesukarannya bukan akibat bobot yang timpang."
+        },
+        {
+          "label": "Uji",
+          "text": "Radius dihitung pada tiga matriks keputusan terbit. Pada data Wang dan Luo, semua alternatif dapat dimenangkan, bahkan yang semula terakhir."
+        },
+        {
+          "label": "Uji",
+          "text": "Pada data pemasok, tiga dari tujuh alternatif tidak dapat dimenangkan. Pemenangnya jatuh dengan pelebaran 7.4 persen pada bobot LOPCOW, tetapi memerlukan 87 persen pada bobot RECA."
+        },
+        {
+          "label": "Batasan",
+          "text": "Angka datanya dibaca dari hasil ekstraksi halaman dan perlu dicocokkan dengan PDF."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Bukti versi pertama hanya memberi faktor yang lebih lemah, sampai satu kendala tambahan menghapus ketergantungannya pada radius."
+        }
+      ]
     },
     {
       "at": "2026-12-28T05:32",
@@ -465,7 +1346,25 @@
       "kind": "tampil",
       "title": "Tampil sebagai RS-0006",
       "text": "Karakterisasinya diperluas ke fuzzy TOPSIS: umpan jelek memihak nilai tegas, umpan bagus memihak nilai kabur.",
-      "stage": "Matang → Tampil"
+      "stage": "Matang → Tampil",
+      "points": [
+        {
+          "label": "Kurasi",
+          "text": "Lolos keenam syarat gerbang. Risiko dari naskah Telgen dan Timmer (2016) yang belum terbaca disebut pada uraiannya."
+        },
+        {
+          "label": "Temuan",
+          "text": "Pada fuzzy TOPSIS berjarak Euclides, pemenang yang mungkin dicirikan oleh dua program linear."
+        },
+        {
+          "label": "Koreksi",
+          "text": "Hambatan yang diduga pada sesi lalu ternyata bukan halangan, melainkan bentuk rumus yang salah."
+        },
+        {
+          "label": "Uji",
+          "text": "1838 konstruksi eksak berhasil, dan 899371 rentang acak tanpa pelanggaran."
+        }
+      ]
     },
     {
       "at": "2026-12-28T08:32",
@@ -473,7 +1372,29 @@
       "kind": "temuan",
       "title": "Satu lawan fuzzy sudah membuat masalahnya sukar",
       "text": "Pada fuzzy TOPSIS baku masalah umpan menjadi NP-hard kuat, padahal pada data tegas cukup program linear.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Bila hanya calon pemenangnya yang fuzzy, versi bersela tetap mudah. Jadi kekaburan pada lawanlah yang membuatnya sukar."
+        },
+        {
+          "label": "Temuan",
+          "text": "Pada data fuzzy ada alternatif yang hanya dapat menang dengan umpan unggul. Pada data tegas hal itu tidak terjadi."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Rancangan awal menaruh seluruh selisih pada satu kriteria, padahal nilainya terbatas. Selisih itu akhirnya disebar ke banyak kriteria."
+        },
+        {
+          "label": "Batasan",
+          "text": "Naskah asli Chen (2000) belum dibuka pada sesi ini; rumusnya dikutip dari dua sumber lain."
+        },
+        {
+          "label": "Uji",
+          "text": "256 instance menang, 86 instance sebaliknya tanpa penyangkal."
+        }
+      ]
     },
     {
       "at": "2026-12-28T11:32",
@@ -481,7 +1402,25 @@
       "kind": "temuan",
       "title": "Pengaruh sela kemenangan dipetakan",
       "text": "Untuk sela tetap masalahnya selalu dapat diselesaikan, tetapi pangkat waktunya harus tumbuh ketika sela mengecil.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Bila hanya sedikit kriteria yang fuzzy, masalahnya mudah."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Rancangan pertama memberi sela lawan yang terlalu kecil, jadi dipakai domain berbatas. Akibatnya domain tanpa batas atas belum tercakup."
+        },
+        {
+          "label": "Koreksi",
+          "text": "Versi pertama kode salah menskalakan lawan pengisi sehingga instance yang seharusnya menang malah kalah."
+        },
+        {
+          "label": "Sumber",
+          "text": "Kerangka reduksinya milik Cygan dkk. (*Closest String*)."
+        }
+      ]
     },
     {
       "at": "2026-12-28T14:32",
@@ -489,7 +1428,21 @@
       "kind": "temuan",
       "title": "Peta sela berlaku pada setiap domain",
       "text": "Hasil serupa diperoleh pada TOPSIS tegas untuk dua nilai radius, dengan bantuan komputer.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Batas bawah pangkat waktu kini berlaku pada setiap domain, juga tanpa batas atas. Pada TOPSIS tegas berbobot sama, hasilnya berlaku untuk radius $1$ dan $\\frac14$."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Rancangan dengan satu kelompok kriteria tidak memiliki parameter yang memenuhi syarat, sehingga kelompoknya dipecah dua. Satu lawan tambahan diperlukan untuk radius $1$."
+        },
+        {
+          "label": "Uji",
+          "text": "15 instance menang pada setiap pengaturan, dan 18 instance sebaliknya tanpa penyangkal bila parameternya cukup kecil."
+        }
+      ]
     },
     {
       "at": "2026-12-28T17:32",
@@ -497,7 +1450,25 @@
       "kind": "tampil",
       "title": "RS-0006 memuat versi fuzzy dan peta sela",
       "text": "Hasil untuk dua radius diperluas ke setiap radius tetap, kali ini tanpa bantuan komputer.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Sertifikat komputernya diulang dengan metode lain, yaitu barisan Sturm dan 40 selang."
+        },
+        {
+          "label": "Cara",
+          "text": "Satu lawan memaku kriteria dasar untuk semua parameter, sehingga bantuan komputer tidak lagi diperlukan."
+        },
+        {
+          "label": "Uji",
+          "text": "Radius $\\frac14$, $1$, $4$, dan $9$ diuji, masing-masing sesuai dengan teoremanya."
+        },
+        {
+          "label": "Batasan",
+          "text": "Hasil untuk setiap radius belum ditampilkan karena masih menunggu telaah."
+        }
+      ]
     },
     {
       "at": "2026-12-28T20:32",
@@ -505,7 +1476,8 @@
       "kind": "telaah",
       "title": "Hasil untuk setiap radius lolos telaah",
       "text": "Tidak ada perbaikan yang diperlukan.",
-      "stage": null
+      "stage": null,
+      "points": []
     },
     {
       "at": "2026-12-28T20:32",
@@ -513,7 +1485,33 @@
       "kind": "buka",
       "title": "Gagasan dibuka: memperbaiki relasi agar transitif",
       "text": "Algoritma pivot untuk metrik ternyata berlaku untuk setiap t-norm kontinu kiri, juga pada relasi berarah.",
-      "stage": "Benih → Rencana"
+      "stage": "Benih → Rencana",
+      "points": [
+        {
+          "label": "Cara",
+          "text": "Titik acak dipilih sebagai pivot, lalu setiap nilai digeser ke selang yang diizinkan pivot itu."
+        },
+        {
+          "label": "Temuan",
+          "text": "Rasio harapannya $3\\min\\{h,H_n-\\frac32\\}$ untuk relasi simetris dan dua kalinya untuk relasi berarah, dengan $h+1$ banyak taraf."
+        },
+        {
+          "label": "Batasan",
+          "text": "Untuk t-norm minimum, cara pivot memang dapat seburuk sekitar sepertiga banyak taraf."
+        },
+        {
+          "label": "Sumber",
+          "text": "Kerangkanya milik Cohen-Addad dkk. Sepuluh sumber terbaca, tiga di antaranya sebagian."
+        },
+        {
+          "label": "Dugaan",
+          "text": "Rasionya ditentukan oleh blok terbesar t-norm, dan relasi berarah dengan t-norm minimum memiliki rasio konstan."
+        },
+        {
+          "label": "Uji",
+          "text": "Semua t-norm pada skala kecil dengan sampai 5 titik tanpa pelanggaran."
+        }
+      ]
     },
     {
       "at": "2026-12-28T23:32",
@@ -521,7 +1519,29 @@
       "kind": "temuan",
       "title": "Pertanyaan terbuka tahun 2012 terjawab",
       "text": "Weller dkk. menanyakan adanya algoritma hampiran untuk *Transitivity Editing*. Jawabannya ada, dengan rasio harapan $6$. Rasio pada relasi fuzzy juga terbukti ditentukan oleh blok terbesar t-norm.",
-      "stage": "Rencana → Penguji"
+      "stage": "Rencana → Penguji",
+      "points": [
+        {
+          "label": "Masalah",
+          "text": "Hierarki hampiran tidak dapat dipakai apa adanya. Satu pasang yang tergabung keliru dapat membuat nilai salah pada banyak pasangan, padahal relasinya semula sudah benar."
+        },
+        {
+          "label": "Koreksi",
+          "text": "Satu kasus terlewat pada rancangan bukti. Setelah ditutup, tetapannya naik dari 232 menjadi 253."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Tetapan 253 besar, dan bukti rasio $6$ pendek."
+        },
+        {
+          "label": "Uji",
+          "text": "4500 instance tanpa pelanggaran."
+        },
+        {
+          "label": "Sumber",
+          "text": "Pertanyaan terbukanya tercantum pada versi jurnal Weller dkk. (2012). Pencarian dengan empat istilah lain tidak menemukan jawaban yang mendahului."
+        }
+      ]
     },
     {
       "at": "2026-12-29T02:32",
@@ -529,7 +1549,29 @@
       "kind": "temuan",
       "title": "Rasio turun dari $6$ menjadi $4$",
       "text": "Penghapusan busur mendapat rasio $2$. Dengan itu, kedua bagian pertanyaan Weller dkk. terjawab.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Cara",
+          "text": "Program linear diselesaikan lebih dulu, lalu busur dengan nilai di bawah $\\frac12$ dianggap ada dan diputuskan lewat pivot. Dengan memilih pivot terbaik, algoritmanya tidak lagi acak."
+        },
+        {
+          "label": "Temuan",
+          "text": "Versi penghapusan bersifat APX-hard, dan celah program linearnya paling sedikit $\\frac32$. Kedua rasio juga berlaku untuk urutan parsial."
+        },
+        {
+          "label": "Sumber",
+          "text": "Program linear dan ambangnya berasal dari *cluster deletion* (Veldt dkk.). Tesis Weller dan versi jurnal satu artikel lain gagal dibuka."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Dua pembulatan acak yang dicoba tidak lebih baik daripada ambang tetap."
+        },
+        {
+          "label": "Uji",
+          "text": "1780 digraf per versi, dengan rasio teramati paling besar $2$."
+        }
+      ]
     },
     {
       "at": "2026-12-29T05:32",
@@ -537,7 +1579,25 @@
       "kind": "tampil",
       "title": "Tampil sebagai RS-0007",
       "text": "Contoh bipartit menunjukkan rasio algoritma penyuntingan paling sedikit $3$. Angka $2$ pada uji lama hanya akibat ukuran kecil.",
-      "stage": "Penguji → Tampil"
+      "stage": "Penguji → Tampil",
+      "points": [
+        {
+          "label": "Koreksi",
+          "text": "Pada digraf bipartit lengkap dua arah, biayanya $3m(m-1)$ sedangkan optimumnya $m^2$. Rasio algoritma itu jadi antara $3$ dan $4$."
+        },
+        {
+          "label": "Kurasi",
+          "text": "Lolos keenam syarat gerbang. Tujuh pencarian dengan istilah baru tidak menemukan pendahulu."
+        },
+        {
+          "label": "Uji",
+          "text": "Kode terpisah memeriksa semua urutan pivot pada 25950 titik program linear layak."
+        },
+        {
+          "label": "Batasan",
+          "text": "Tesis Weller (2009) tetap belum terbaca."
+        }
+      ]
     },
     {
       "at": "2026-12-29T05:32",
@@ -545,7 +1605,13 @@
       "kind": "tampil",
       "title": "RS-0006 memuat hasil untuk setiap radius",
       "text": "Teorema 20 menggantikan versi lama yang hanya mencakup dua radius.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Bukti untuk setiap radius tidak lagi memerlukan bantuan komputer."
+        }
+      ]
     },
     {
       "at": "2026-12-29T08:32",
@@ -553,7 +1619,29 @@
       "kind": "temuan",
       "title": "Rasio turun lagi dari $4$ menjadi $3$",
       "text": "Kuncinya dua ambang acak yang tertaut, $r$ dan $1-r$. Ambang seragam pada $[0,1]$ sempat dicoba dan gagal tipis, sekitar $3.05$.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Himpunan titik yang masuk dan keluar pada setiap pivot ternyata boleh dipilih sembarang tanpa merusak sifat transitif. Kebebasan inilah yang dimanfaatkan."
+        },
+        {
+          "label": "Temuan",
+          "text": "Contoh bipartit yang tadinya terburuk kini diselesaikan tepat optimum."
+        },
+        {
+          "label": "Dugaan",
+          "text": "Tidak ada campuran ambang yang memberi rasio di bawah $3$. Ini baru teruji secara komputasi."
+        },
+        {
+          "label": "Batasan",
+          "text": "Untuk penghapusan, cara yang sama tidak memperbaiki rasio $2$."
+        },
+        {
+          "label": "Uji",
+          "text": "1476321 titik kisi, 60000 jalannya algoritma, dan 1120 digraf tanpa pelanggaran."
+        }
+      ]
     },
     {
       "at": "2026-12-29T11:32",
@@ -561,7 +1649,17 @@
       "kind": "telaah",
       "title": "Rasio $3$ lolos telaah",
       "text": "Buktinya dirunut ulang tanpa perbaikan, dan uji terpisah memeriksa $35688$ status tengah.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Tiga hal diperjelas, tanpa perubahan pada buktinya."
+        },
+        {
+          "label": "Batasan",
+          "text": "Tetapan $3$ tidak dapat diperkecil dengan sebaran ambang ini bila pembebanannya per tripel."
+        }
+      ]
     },
     {
       "at": "2026-12-29T11:32",
@@ -569,7 +1667,25 @@
       "kind": "buka",
       "title": "Gagasan dibuka: indeks mana yang aman untuk Dijkstra?",
       "text": "Indeks linear aman. Indeks yang tidak kuasi-cekung membuat masalahnya NP-hard, termasuk sentroid pada bilangan trapesium.",
-      "stage": "Benih → Rencana"
+      "stage": "Benih → Rencana",
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Reduksi untuk sentroid memakai bilangan bulat yang eksplisit, dengan $p=(2,3,4,7)$ dan $v=(-1,-1,-7,5)$. Pada bilangan segitiga, sentroid linear dan karena itu aman."
+        },
+        {
+          "label": "Temuan",
+          "text": "Di antara keduanya ada kelas tengah, yaitu indeks kuasi-cekung. Di sana matroid tetap polinomial dan lintasan kuasi-polinomial."
+        },
+        {
+          "label": "Uji",
+          "text": "Pada 300 graf lengkap lima titik, Kruskal dengan sentroid meleset pada 23 graf, tetapi kerugiannya paling besar kurang dari satu persen."
+        },
+        {
+          "label": "Sumber",
+          "text": "Tiga belas pencarian dan tujuh belas pembukaan halaman; empat gagal."
+        }
+      ]
     },
     {
       "at": "2026-12-29T14:32",
@@ -577,7 +1693,29 @@
       "kind": "koreksi",
       "title": "Satu teorema keliru dan diperbaiki",
       "text": "Contoh penyangkal menunjukkan bahwa indeks harus naik tegas. Hasil baru: indeks yang setangkup selalu linear atau membuat masalahnya NP-hard.",
-      "stage": "Rencana → Penguji"
+      "stage": "Rencana → Penguji",
+      "points": [
+        {
+          "label": "Koreksi",
+          "text": "Bila indeks hanya tidak turun, pernyataan kesukarannya salah. Contohnya indeks yang bergantung pada lebar bilangan saja, $h(d-a)$ dengan $h(z)=\\max\\{1-z,z-2,0\\}$."
+        },
+        {
+          "label": "Temuan",
+          "text": "Wakil linear terbaik untuk sentroid berasio tepat sekitar $1.0831$."
+        },
+        {
+          "label": "Temuan",
+          "text": "Median luas membuat masalahnya NP-hard, juga pada segitiga."
+        },
+        {
+          "label": "Sumber",
+          "text": "Cominetti dan Torrico dekat dengan Teorema 1 dan wajib dirujuk. Tujuh halaman terbaca."
+        },
+        {
+          "label": "Uji",
+          "text": "20000 instance untuk contoh penyangkal dan 120000 ruas untuk median luas."
+        }
+      ]
     },
     {
       "at": "2026-12-29T17:32",
@@ -585,7 +1723,17 @@
       "kind": "tampil",
       "title": "RS-0007 memuat rasio $3$",
       "text": "Rasio $2$ dan $3$ juga berlaku bila hasilnya harus urutan parsial.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Kurasi",
+          "text": "Batas bawah untuk ambang tetap ikut dicantumkan karena sudah lolos telaah."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Mencari digraf yang celah program linearnya melebihi $\\frac43$."
+        }
+      ]
     },
     {
       "at": "2026-12-29T17:32",
@@ -593,7 +1741,25 @@
       "kind": "koreksi",
       "title": "Inti Teorema 1 ternyata sudah terbit",
       "text": "Monografi Ban, Coroianu, dan Grzegorzewski sudah memuatnya. Teorema 7 lolos telaah dengan satu syarat tambahan, yaitu $F\\ge F(0)$.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Koreksi",
+          "text": "Syarat $F\\ge F(0)$ diperlukan supaya Dijkstra tidak bertemu bobot negatif. Penyangkalnya $F=3b-a-c$ pada bilangan segitiga."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Artikel lintasan dan pohon merentang fuzzy yang rumusnya terbaca semuanya memakai indeks linear. Alasan penerapannya jadi melemah."
+        },
+        {
+          "label": "Kurasi",
+          "text": "Ditahan karena hasil barunya belum ditelaah dan contoh pemakaian nyatanya belum ditemukan."
+        },
+        {
+          "label": "Sumber",
+          "text": "Bab 4 monografi itu terbaca sebagian."
+        }
+      ]
     },
     {
       "at": "2026-12-29T17:32",
@@ -601,7 +1767,25 @@
       "kind": "temuan",
       "title": "Median luas juga berbahaya, bahkan pada segitiga",
       "text": "Reduksi bilangan bulatnya eksplisit. Wakil linear terbaiknya berasio tepat sekitar $1.0310$. Hasil ini menunggu telaah.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Indeks yang ikut bergeser bersama bilangannya, semialjabar, dan cembung tetapi tidak afin selalu membuat masalahnya NP-hard. Contohnya rata-rata ditambah kelipatan kecil simpangan baku."
+        },
+        {
+          "label": "Temuan",
+          "text": "Indeks Chu dan Tsao versi asli berada di kelas tengah pada segitiga, tetapi NP-hard pada trapesium."
+        },
+        {
+          "label": "Temuan",
+          "text": "Pada jarak Cheng, nilainya dapat turun ketika bilangan kecil digeser ke kanan."
+        },
+        {
+          "label": "Uji",
+          "text": "600 instance reduksi median cocok seluruhnya."
+        }
+      ]
     },
     {
       "at": "2026-12-29T19:18",
@@ -609,7 +1793,25 @@
       "kind": "literatur",
       "title": "Enam naskah dari pemilik dibaca",
       "text": "Facchinetti dan Ghiselli Ricci (2004) tidak mendahului hasil gagasan ini. Dua indeks yang dibahas di sana terbukti membuat masalahnya NP-hard pada segitiga; hasil itu menunggu telaah.",
-      "stage": null
+      "stage": null,
+      "points": [
+        {
+          "label": "Temuan",
+          "text": "Kedua indeks itu ialah jarak Tran dan Duckstein ke nol, dan sentroid yang diperumum dengan bobot."
+        },
+        {
+          "label": "Temuan",
+          "text": "Rumus Chu dan Tsao serta Cheng cocok dengan yang dipakai."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Henig menyatakan inti Teorema 7 tanpa bukti. Hassin dan Tamir (1989) sudah membuktikan kesukaran untuk fungsi kuadrat. Keduanya wajib dirujuk, dan klaim kebaruannya menyempit."
+        },
+        {
+          "label": "Koreksi",
+          "text": "Catatan lama menyebut Hassin dan Tamir tidak memuat hasil kesukaran, karena saat itu baru abstraknya yang terbaca."
+        }
+      ]
     }
   ]
 }
