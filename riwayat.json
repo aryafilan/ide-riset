@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "ideas": [
+    {
+      "id": "L-001",
+      "title": "Ketahanan peringkat TOPSIS terhadap semua bobot yang diizinkan",
+      "published": "PB-001-A01",
+      "note": "lab/notes/L-001-ketahanan-topsis.md"
+    },
+    {
+      "id": "L-002",
+      "title": "Klaster single linkage pada graf berbobot selang",
+      "published": "PB-028-A01",
+      "note": "lab/notes/L-002-klaster-bobot-selang.md"
+    },
+    {
+      "id": "L-003",
+      "title": "Harga ketersarangan selimut titik pada graf fuzzy",
+      "published": "RS-0003",
+      "note": "lab/notes/L-003-harga-ketersarangan.md"
+    },
+    {
+      "id": "L-004",
+      "title": "Harga pewarnaan berjenjang pada graf fuzzy",
+      "published": "RS-0004",
+      "note": "lab/notes/L-004-pewarnaan-tersarang.md"
+    },
+    {
+      "id": "L-005",
+      "title": "Revisi paling sedikit agar perbandingan fuzzy konsisten",
+      "published": "RS-0005",
+      "note": "lab/notes/L-005-revisi-perbandingan.md"
+    },
+    {
+      "id": "L-006",
+      "title": "Alternatif yang dapat dimenangkan dengan menambah umpan pada TOPSIS",
+      "published": "RS-0006",
+      "note": "lab/notes/L-006-umpan-topsis.md"
+    },
+    {
+      "id": "L-007",
+      "title": "Perubahan paling sedikit agar relasi menjadi transitif",
+      "published": "RS-0007",
+      "note": "lab/notes/L-007-perbaikan-t-transitif.md"
+    },
+    {
+      "id": "L-008",
+      "title": "Indeks peringkat fuzzy yang aman untuk optimasi kombinatorial",
+      "published": null,
+      "note": "lab/notes/L-008-indeks-peringkat-aman.md"
+    }
+  ],
+  "entries": [
+    {
+      "at": "2026-12-22T20:32",
+      "idea": "L-001",
+      "kind": "buka",
+      "title": "Gagasan dibuka dari artikel tentang kestabilan fuzzy TOPSIS",
+      "text": "Tinjauan literatur awal selesai. Pertanyaannya: apakah pemenang TOPSIS tetap menang untuk semua bobot yang diizinkan?",
+      "stage": null
+    },
+    {
+      "at": "2026-12-22T23:32",
+      "idea": "L-001",
+      "kind": "literatur",
+      "title": "Literatur TOPSIS tanpa bobot ditambahkan",
+      "text": "Rencana penyelesaian disusun dari hasil pembacaan itu.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-23T02:32",
+      "idea": "L-001",
+      "kind": "telaah",
+      "title": "Bertahan pada telaah pertama",
+      "text": "Gagasan belum gugur. Empat artikel terdekat ditambahkan, dan gagasannya ditahan untuk didalami.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-23T05:32",
+      "idea": "L-001",
+      "kind": "literatur",
+      "title": "Tiga artikel terdekat lagi ditemukan",
+      "text": "Belum ada gagasan yang cukup matang untuk ditampilkan.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-23T08:32",
+      "idea": "L-001",
+      "kind": "koreksi",
+      "title": "Dua bukti berlubang diperbaiki",
+      "text": "Celah pada Teorema 1 dan pada reduksi *Independent Set* ditutup. Dua dugaan terbukti, tetapi bagian polinomialnya sebagian besar mengikuti hasil Hladík dkk.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-23T11:32",
+      "idea": "L-001",
+      "kind": "temuan",
+      "title": "Dugaan tentang skema hampiran terbukti",
+      "text": "Batas bawah dan batas atas hampiran untuk banyak alternatif diperoleh. Algoritma bersertifikat dan pembanding Monte Carlo ikut disusun.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-23T14:32",
+      "idea": "L-001",
+      "kind": "telaah",
+      "title": "Semua hasil utama lolos telaah",
+      "text": "Pencarian ulang tidak menemukan artikel yang mendahului. Karya Bernasconi dkk. (2026) dekat, tetapi tidak langsung menghasilkan Teorema 12.",
+      "stage": "Penguji → Matang"
+    },
+    {
+      "at": "2026-12-23T17:32",
+      "idea": "L-001",
+      "kind": "tampil",
+      "title": "Tampil sebagai arah pengembangan PB-001",
+      "text": "Klaim terapannya diperlunak: untuk dua alternatif, satu kali solver lokal hampir selalu menemukan pembalikan yang dilewatkan Monte Carlo.",
+      "stage": "Matang → Tampil"
+    },
+    {
+      "at": "2026-12-23T20:32",
+      "idea": "L-002",
+      "kind": "buka",
+      "title": "Gagasan dibuka dari segmentasi citra dengan pohon merentang",
+      "text": "Enam teorema tersusun. Dua dugaan awal gugur, yaitu rasio $2$ dan parameter $\\beta(G)$.",
+      "stage": "Benih → Rencana"
+    },
+    {
+      "at": "2026-12-23T23:32",
+      "idea": "L-002",
+      "kind": "koreksi",
+      "title": "Dugaan utama gugur, penggantinya lebih kuat",
+      "text": "Contoh penyangkal berasio $\\beta+1$ ditemukan; uji lama memakai kisi yang terlalu kasar. Teorema penggantinya memberi rasio tepat $\\beta_k+1$ dan berlaku pada setiap matroid.",
+      "stage": "Rencana → Penguji"
+    },
+    {
+      "at": "2026-12-24T02:32",
+      "idea": "L-002",
+      "kind": "temuan",
+      "title": "Batas kueri yang lebih tajam",
+      "text": "Teorema rasio tepat lolos telaah. Batas baru $\\mathrm{OPT}+\\beta_r\\min\\{\\mathrm{OPT},r\\}$ diperoleh, dan menghitung $\\beta_k$ terbukti NP-sukar.",
+      "stage": "Penguji → Matang"
+    },
+    {
+      "at": "2026-12-24T05:32",
+      "idea": "L-002",
+      "kind": "tampil",
+      "title": "Tampil sebagai arah pengembangan PB-028",
+      "text": "Algoritmanya memakai kueri rata-rata paling sedikit pada uji pertama, tetapi heuristik dua sisi menang pada $6\\%$ sampai $45\\%$ kasus.",
+      "stage": "Matang → Tampil"
+    },
+    {
+      "at": "2026-12-24T08:32",
+      "idea": "L-003",
+      "kind": "buka",
+      "title": "Gagasan dibuka dari topik dominasi dan pewarnaan graf Flake",
+      "text": "Rasio terburuk selimut titik tersarang dengan $m$ taraf ternyata sama dengan konstanta $m$-bonacci. Dugaan bahwa bintang adalah kasus terburuk versi pecahan gugur.",
+      "stage": "Benih → Rencana"
+    },
+    {
+      "at": "2026-12-24T11:32",
+      "idea": "L-003",
+      "kind": "temuan",
+      "title": "Versi pecahan menjadi program linear",
+      "text": "Teorema 1 sampai 5 lolos telaah. Tesis McAulay (2012) menyisakan selang $[3/2,2]$, dan selang itu tertutup oleh Teorema 1 dan 2.",
+      "stage": "Rencana → Penguji"
+    },
+    {
+      "at": "2026-12-24T14:32",
+      "idea": "L-003",
+      "kind": "koreksi",
+      "title": "Angka lama tidak dapat diulang, diganti sertifikat baru",
+      "text": "Sertifikat tersimpan memberi $f_9\\ge1.5838$ dan $f_{10}\\ge1.5988$. Artikel Lin dkk. (2010) mungkin mendahului, jadi harus dibaca dahulu.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-24T17:32",
+      "idea": "L-003",
+      "kind": "temuan",
+      "title": "Nilai $f_3$ terkurung dalam selang sempit",
+      "text": "Terbukti $1.4236875610\\le f_3\\le1.424$ dengan bantuan komputer untuk batas atasnya.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-24T20:32",
+      "idea": "L-003",
+      "kind": "koreksi",
+      "title": "Kebaruannya dimulai pada $m\\ge3$",
+      "text": "Untuk $m=2$, konstantanya sudah mengikuti argumen umum. Batas atas dirapatkan menjadi $f_3\\le1.4238$.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-24T23:32",
+      "idea": "L-003",
+      "kind": "temuan",
+      "title": "Nilai tepat $f_3$ terbukti",
+      "text": "$f_3$ sama dengan suatu akar persamaan kubik, dengan bantuan komputer. Untuk $m=4$ nilainya tidak dikenali sebagai bilangan aljabar berderajat kecil.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-25T02:32",
+      "idea": "L-003",
+      "kind": "telaah",
+      "title": "Nilai $f_3$ lolos telaah",
+      "text": "Ketiga skrip diulang dengan hasil yang sama, dan $91$ syarat diperiksa ulang. Uji strategi lain tidak menunjukkan konstanta di bawah $2$.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-25T05:32",
+      "idea": "L-004",
+      "kind": "buka",
+      "title": "Gagasan dibuka dari pertanyaan sisa pada L-003",
+      "text": "Harga pewarnaan tersarang berorde $\\chi^{1-1/m}$. Dugaan bahwa harganya selalu $1$ untuk relasi ekuivalensi fuzzy gugur oleh contoh berharga $6/5$.",
+      "stage": "Benih → Rencana"
+    },
+    {
+      "at": "2026-12-25T07:00",
+      "idea": "L-003",
+      "kind": "literatur",
+      "title": "Naskah Lin dkk. dibaca, gagasan tidak didahului",
+      "text": "Pemilik memberikan tiga naskah. Batas atas $2$ harus dirujuk ke cara primal-dual pada naskah itu.",
+      "stage": "Penguji → Matang"
+    },
+    {
+      "at": "2026-12-25T07:00",
+      "idea": "L-002",
+      "kind": "literatur",
+      "title": "Cicalese dan Laber dibaca",
+      "text": "Batas umum mereka lebih lemah, tetapi program linearnya memunculkan dugaan baru untuk biaya kueri sembarang.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-25T08:32",
+      "idea": "L-004",
+      "kind": "telaah",
+      "title": "Lima teorema pertama lolos telaah",
+      "text": "Nama *nested coloring* ternyata sudah dipakai untuk objek lain, jadi naskah memerlukan nama lain.",
+      "stage": "Rencana → Matang"
+    },
+    {
+      "at": "2026-12-25T11:32",
+      "idea": "L-002",
+      "kind": "temuan",
+      "title": "Rasio berlaku untuk biaya sembarang pada kasus modular",
+      "text": "Dugaan umumnya belum terpatahkan. Lima aturan pemilihan himpunan saksi gugur.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-25T14:32",
+      "idea": "L-002",
+      "kind": "koreksi",
+      "title": "Uji lama tidak sah dan diulang",
+      "text": "Kode pencarian ternyata terlalu longgar. Pengulangan dengan $58$ juta evaluasi tidak menemukan contoh penyangkal, dan teorema kasus modular lolos telaah.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-25T17:32",
+      "idea": "L-003",
+      "kind": "tampil",
+      "title": "Tampil sebagai RS-0003",
+      "text": "Pencarian ulang menemukan Lee dan Singla (2017) sebagai rujukan wajib. Hasilnya memberi $f_m\\le2-2^{1-m}$ untuk $m\\ge2$.",
+      "stage": "Matang → Tampil"
+    },
+    {
+      "at": "2026-12-25T17:32",
+      "idea": "L-004",
+      "kind": "temuan",
+      "title": "Konstanta tepat harga terburuk ditemukan",
+      "text": "Harga terburuk untuk $m$ taraf ialah $(1/m+o(1))\\chi_m^{1-1/m}$. Karena hasil utamanya berganti, gagasan ditelaah lagi.",
+      "stage": "Matang → Penguji"
+    },
+    {
+      "at": "2026-12-25T20:32",
+      "idea": "L-004",
+      "kind": "temuan",
+      "title": "Harga terburuk tanpa batas banyak taraf",
+      "text": "Bila $\\chi_m=N$ dan banyak tarafnya bebas, harga terburuknya $(1+o(1))N/\\ln N$. Teorema konstanta tepat lolos telaah.",
+      "stage": "Penguji → Matang"
+    },
+    {
+      "at": "2026-12-25T23:32",
+      "idea": "L-004",
+      "kind": "temuan",
+      "title": "Satu rumus untuk semua banyak taraf",
+      "text": "Harga terburuknya $(1+o(1))N/(1+m(N^{1/m}-1))$, dengan peralihan ketika $m$ sebanding dengan $\\ln N$.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-25T23:32",
+      "idea": "L-002",
+      "kind": "telaah",
+      "title": "Sifat sertifikat yang saling lepas lolos telaah",
+      "text": "Banyaknya paling besar $\\beta_r+1$ pada setiap matroid. Tiga penjelasan kecil ditambahkan.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-26T02:32",
+      "idea": "L-004",
+      "kind": "temuan",
+      "title": "Rumus harga untuk setiap profil",
+      "text": "Harga terburuk setiap profil diketahui sampai faktor $1+1/\\chi_1$. Rumus satu garis dari sesi sebelumnya lolos telaah.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-26T05:32",
+      "idea": "L-004",
+      "kind": "tampil",
+      "title": "Tampil sebagai RS-0004",
+      "text": "Satu dugaan gugur pada sesi yang sama: skema bertingkat yang baru lebih murah daripada skema kelompok pada sebagian profil.",
+      "stage": "Matang → Tampil"
+    },
+    {
+      "at": "2026-12-26T08:32",
+      "idea": "L-004",
+      "kind": "temuan",
+      "title": "Kasus tiga taraf selesai",
+      "text": "Harga terburuk semua profil tiga taraf diketahui tepat secara asimtotik. Rantai graf hasil kali terbukti menjadi kasus terburuk setiap profil.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-26T11:32",
+      "idea": "L-004",
+      "kind": "telaah",
+      "title": "Hasil tiga taraf lolos telaah",
+      "text": "Satu syarat ketercapaian ditambahkan, dan aljabarnya diperiksa secara simbolik.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-26T11:32",
+      "idea": "L-005",
+      "kind": "buka",
+      "title": "Gagasan dibuka: revisi penilaian pakar sesedikit mungkin",
+      "text": "Dengan toleransi $\\delta$, algoritma pertama berfaktor $12/\\delta$. Batas bawahnya $1/(3\\delta)$ di bawah *Unique Games Conjecture*.",
+      "stage": "Benih → Rencana"
+    },
+    {
+      "at": "2026-12-26T14:32",
+      "idea": "L-005",
+      "kind": "telaah",
+      "title": "Tiga teorema pertama lolos telaah",
+      "text": "Hasil baru: kesukaran berfaktor konstan berlaku tanpa *Unique Games Conjecture* untuk $\\delta<1/7$.",
+      "stage": "Rencana → Penguji"
+    },
+    {
+      "at": "2026-12-26T17:32",
+      "idea": "L-004",
+      "kind": "tampil",
+      "title": "RS-0004 dilengkapi hasil tiga taraf",
+      "text": "Skema bertingkat dan Teorema 12 sampai 14 ditambahkan setelah pencarian pendahulu diulang.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-26T17:32",
+      "idea": "L-005",
+      "kind": "telaah",
+      "title": "Ditahan pada kurasi",
+      "text": "Reduksi dari selimut titik lolos telaah, tetapi jarak konstantanya masih lebar dan percobaan belum ada.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-26T20:32",
+      "idea": "L-005",
+      "kind": "temuan",
+      "title": "Jarak konstanta turun dari $36$ menjadi $20$",
+      "text": "Batas atas menjadi $10/\\delta$ dan batas bawah menjadi $1/(2\\delta)$.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-26T23:32",
+      "idea": "L-005",
+      "kind": "uji",
+      "title": "Percobaan pertama: unggul pada ukuran kecil, kalah pada ukuran besar",
+      "text": "Algoritma berjaminan paling dekat ke optimum untuk $n\\le9$, tetapi kalah pada $n=50$ dan $100$. Metode kuadrat terkecil berulang dapat gagal pada matriks yang sebenarnya serasi.",
+      "stage": "Penguji → Matang"
+    },
+    {
+      "at": "2026-12-27T02:32",
+      "idea": "L-005",
+      "kind": "literatur",
+      "title": "Literatur *dense CSP* tidak mendahului",
+      "text": "Skema yang ada memerlukan kendala rapuh atau kesamaan tepat. Cara gabungan tidak pernah lebih buruk daripada metode terbaik pada $n$ sampai $100$.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-27T05:32",
+      "idea": "L-005",
+      "kind": "tampil",
+      "title": "Tampil sebagai RS-0005",
+      "text": "Batas atas turun lagi menjadi $6/\\delta+5$.",
+      "stage": "Matang → Tampil"
+    },
+    {
+      "at": "2026-12-27T05:32",
+      "idea": "L-003",
+      "kind": "telaah",
+      "title": "Batas umum $f_m$ lolos telaah",
+      "text": "RS-0003 disesuaikan dengan hasil ini.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-27T08:32",
+      "idea": "L-005",
+      "kind": "temuan",
+      "title": "Batas atas menjadi $3.264/\\delta+5$",
+      "text": "Pembulatan acak dari Kalantarzadeh, Klein, dan Reis (2025) dipakai. Konstantanya tidak dapat dihindari oleh pembulatan yang hanya dibandingkan dengan program linear yang sama.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-27T11:32",
+      "idea": "L-005",
+      "kind": "telaah",
+      "title": "Batas konstanta lebih rapat daripada versi terbit",
+      "text": "Konstanta $\\alpha$ kini berada pada $[0.5429,0.5439]$, sedangkan versi terbit menyebut $(0.542,0.549)$.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-27T14:32",
+      "idea": "L-006",
+      "kind": "buka",
+      "title": "Gagasan dibuka: memenangkan alternatif dengan umpan",
+      "text": "Tanpa batas domain, jawabannya diberikan satu program linear. Dengan domain berbatas, masalahnya NP-hard kuat.",
+      "stage": "Benih → Rencana"
+    },
+    {
+      "at": "2026-12-27T17:32",
+      "idea": "L-006",
+      "kind": "temuan",
+      "title": "Satu umpan yang kalah ternyata cukup",
+      "text": "Karakterisasinya menjadi lebih sederhana. Lantai domain terbukti menentukan kesukaran.",
+      "stage": "Rencana → Penguji"
+    },
+    {
+      "at": "2026-12-27T17:32",
+      "idea": "L-005",
+      "kind": "tampil",
+      "title": "RS-0005 memuat batas atas $3.264/\\delta+5$",
+      "text": "Proposisi 8 sampai 10 ditambahkan setelah lolos telaah.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-27T20:32",
+      "idea": "L-006",
+      "kind": "temuan",
+      "title": "Radius umpan didefinisikan",
+      "text": "Menghitungnya NP-hard kuat, tetapi relaksasinya hampir tepat bila kriterianya banyak. Satu konstanta pada bukti lama diperbaiki.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-27T23:32",
+      "idea": "L-006",
+      "kind": "temuan",
+      "title": "Radius umpan tidak dapat dihampiri",
+      "text": "Tidak ada faktor polinomial yang dapat dicapai kecuali $\\mathrm P=\\mathrm{NP}$. Pada skor aditif, radiusnya justru mudah.",
+      "stage": "Penguji → Matang"
+    },
+    {
+      "at": "2026-12-28T02:32",
+      "idea": "L-006",
+      "kind": "temuan",
+      "title": "Bobot yang sama pun tidak menolong",
+      "text": "Radius tetap tidak dapat dihampiri. Pada data pemasok terbit, pemenangnya jatuh dengan pelebaran rentang $7.4\\%$ pada satu vektor bobot.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-28T05:32",
+      "idea": "L-006",
+      "kind": "tampil",
+      "title": "Tampil sebagai RS-0006",
+      "text": "Karakterisasinya diperluas ke fuzzy TOPSIS: umpan jelek memihak nilai tegas, umpan bagus memihak nilai kabur.",
+      "stage": "Matang → Tampil"
+    },
+    {
+      "at": "2026-12-28T08:32",
+      "idea": "L-006",
+      "kind": "temuan",
+      "title": "Satu lawan fuzzy sudah membuat masalahnya sukar",
+      "text": "Pada fuzzy TOPSIS baku masalah umpan menjadi NP-hard kuat, padahal pada data tegas cukup program linear.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-28T11:32",
+      "idea": "L-006",
+      "kind": "temuan",
+      "title": "Pengaruh sela kemenangan dipetakan",
+      "text": "Untuk sela tetap masalahnya selalu dapat diselesaikan, tetapi pangkat waktunya harus tumbuh ketika sela mengecil.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-28T14:32",
+      "idea": "L-006",
+      "kind": "temuan",
+      "title": "Peta sela berlaku pada setiap domain",
+      "text": "Hasil serupa diperoleh pada TOPSIS tegas untuk dua nilai radius, dengan bantuan komputer.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-28T17:32",
+      "idea": "L-006",
+      "kind": "tampil",
+      "title": "RS-0006 memuat versi fuzzy dan peta sela",
+      "text": "Hasil untuk dua radius diperluas ke setiap radius tetap, kali ini tanpa bantuan komputer.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-28T20:32",
+      "idea": "L-006",
+      "kind": "telaah",
+      "title": "Hasil untuk setiap radius lolos telaah",
+      "text": "Tidak ada perbaikan yang diperlukan.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-28T20:32",
+      "idea": "L-007",
+      "kind": "buka",
+      "title": "Gagasan dibuka: memperbaiki relasi agar transitif",
+      "text": "Algoritma pivot untuk metrik ternyata berlaku untuk setiap t-norm kontinu kiri, juga pada relasi berarah.",
+      "stage": "Benih → Rencana"
+    },
+    {
+      "at": "2026-12-28T23:32",
+      "idea": "L-007",
+      "kind": "temuan",
+      "title": "Pertanyaan terbuka tahun 2012 terjawab",
+      "text": "Weller dkk. menanyakan adanya algoritma hampiran untuk *Transitivity Editing*. Jawabannya ada, dengan rasio harapan $6$. Rasio pada relasi fuzzy juga terbukti ditentukan oleh blok terbesar t-norm.",
+      "stage": "Rencana → Penguji"
+    },
+    {
+      "at": "2026-12-29T02:32",
+      "idea": "L-007",
+      "kind": "temuan",
+      "title": "Rasio turun dari $6$ menjadi $4$",
+      "text": "Penghapusan busur mendapat rasio $2$. Dengan itu, kedua bagian pertanyaan Weller dkk. terjawab.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-29T05:32",
+      "idea": "L-007",
+      "kind": "tampil",
+      "title": "Tampil sebagai RS-0007",
+      "text": "Contoh bipartit menunjukkan rasio algoritma penyuntingan paling sedikit $3$. Angka $2$ pada uji lama hanya akibat ukuran kecil.",
+      "stage": "Penguji → Tampil"
+    },
+    {
+      "at": "2026-12-29T05:32",
+      "idea": "L-006",
+      "kind": "tampil",
+      "title": "RS-0006 memuat hasil untuk setiap radius",
+      "text": "Teorema 20 menggantikan versi lama yang hanya mencakup dua radius.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-29T08:32",
+      "idea": "L-007",
+      "kind": "temuan",
+      "title": "Rasio turun lagi dari $4$ menjadi $3$",
+      "text": "Kuncinya dua ambang acak yang tertaut, $r$ dan $1-r$. Ambang seragam pada $[0,1]$ sempat dicoba dan gagal tipis, sekitar $3.05$.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-29T11:32",
+      "idea": "L-007",
+      "kind": "telaah",
+      "title": "Rasio $3$ lolos telaah",
+      "text": "Buktinya dirunut ulang tanpa perbaikan, dan uji terpisah memeriksa $35688$ status tengah.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-29T11:32",
+      "idea": "L-008",
+      "kind": "buka",
+      "title": "Gagasan dibuka: indeks mana yang aman untuk Dijkstra?",
+      "text": "Indeks linear aman. Indeks yang tidak kuasi-cekung membuat masalahnya NP-hard, termasuk sentroid pada bilangan trapesium.",
+      "stage": "Benih → Rencana"
+    },
+    {
+      "at": "2026-12-29T14:32",
+      "idea": "L-008",
+      "kind": "koreksi",
+      "title": "Satu teorema keliru dan diperbaiki",
+      "text": "Contoh penyangkal menunjukkan bahwa indeks harus naik tegas. Hasil baru: indeks yang setangkup selalu linear atau membuat masalahnya NP-hard.",
+      "stage": "Rencana → Penguji"
+    },
+    {
+      "at": "2026-12-29T17:32",
+      "idea": "L-007",
+      "kind": "tampil",
+      "title": "RS-0007 memuat rasio $3$",
+      "text": "Rasio $2$ dan $3$ juga berlaku bila hasilnya harus urutan parsial.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-29T17:32",
+      "idea": "L-008",
+      "kind": "koreksi",
+      "title": "Inti Teorema 1 ternyata sudah terbit",
+      "text": "Monografi Ban, Coroianu, dan Grzegorzewski sudah memuatnya. Teorema 7 lolos telaah dengan satu syarat tambahan, yaitu $F\\ge F(0)$.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-29T17:32",
+      "idea": "L-008",
+      "kind": "temuan",
+      "title": "Median luas juga berbahaya, bahkan pada segitiga",
+      "text": "Reduksi bilangan bulatnya eksplisit. Wakil linear terbaiknya berasio tepat sekitar $1.0310$. Hasil ini menunggu telaah.",
+      "stage": null
+    },
+    {
+      "at": "2026-12-29T19:18",
+      "idea": "L-008",
+      "kind": "literatur",
+      "title": "Enam naskah dari pemilik dibaca",
+      "text": "Facchinetti dan Ghiselli Ricci (2004) tidak mendahului hasil gagasan ini. Dua indeks yang dibahas di sana terbukti membuat masalahnya NP-hard pada segitiga; hasil itu menunggu telaah.",
+      "stage": null
+    }
+  ]
+}

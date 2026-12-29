@@ -33,7 +33,7 @@ Catatan kerja disimpan di `lab/`. Bedakan selalu yang terbukti, yang hanya teruj
 2. Ikuti alur eksplorasi dan kurasi pada WORKFLOW.md.
 3. Verifikasi rujukan dan komputasi sesuai panduan mutu.
 4. Jalankan `python3 scripts/validate.py` sampai lolos.
-5. Perbarui STATUS.md, commit semua perubahan bersama, `git pull --rebase origin main`, lalu push ke `main`. Jangan force-push.
+5. Tambahkan butir pada `riwayat.json` (lihat WORKFLOW.md bagian Riwayat), perbarui STATUS.md, commit semua perubahan bersama, `git pull --rebase origin main`, lalu push ke `main`. Jangan force-push.
 
 ID bersifat tetap: publikasi `PB-001`, arah `PB-001-A01`, ide `RS-0001`. ID yang dihapus tidak dipakai ulang. Arah yang gugur diberi status `closed` dan `closed_reason`, bukan dihapus.
 

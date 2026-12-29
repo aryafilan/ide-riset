@@ -411,9 +411,21 @@ function prepareReader(kind,id,title) {
   readerBody.classList.toggle("history-reader-body",kind==="history");
   readerToc.hidden=kind==="history";
   prefs.bindPinButton(byId("reader-pin"),id,title);
+  showHistoryLink(id);
   activeReaderHash=kind==="idea"?"#ide/"+id:"#"+id;
   readerToken++;
   return readerToken;
+}
+// Tautan ke linimasa hanya tampil bila judul itu memiliki riwayat pada riwayat.json.
+let histories=null;
+function showHistoryLink(id) {
+  const a=byId("reader-history");a.hidden=true;a.dataset.for=id;
+  histories=histories||fetch("riwayat.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{ideas:[]}).catch(()=>({ideas:[]}));
+  histories.then(d=>{
+    const found=d.ideas.find(x=>x.published && x.published.replace(/-A\d+$/,"")===id);
+    if(a.dataset.for!==id || !found)return;
+    a.href="riwayat.html#"+found.id;a.hidden=false;
+  });
 }
 function showReader() {
   if(!reader.open){lastFocus=document.activeElement;reader.showModal();}

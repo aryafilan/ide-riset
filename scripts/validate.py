@@ -16,6 +16,7 @@ IDEA = {"id", "title", "slug", "path", "primary_field", "fields", "summary", "ob
 HEADINGS = ("Sekilas", "Masalah Penelitian", "Celah Riset", "Artikel Terdekat", "Kontribusi yang Ditargetkan",
             "Bukti Awal", "Rencana Pembuktian dan Komputasi", "Relevansi Penerapan", "Risiko dan Jalan Mundur",
             "Calon Jurnal", "Pertanyaan Terbuka", "Riwayat Revisi")
+HISTORY_KINDS = {"buka", "temuan", "telaah", "koreksi", "literatur", "uji", "tampil"}
 errors = []
 
 def check(ok, msg):
@@ -103,9 +104,22 @@ def main():
         check("YYYY-MM-DD" not in t and "RS-0000" not in t, f"{p}: sisa template")
     for f in (ROOT / "ideas").glob("RS-*.md"):
         check(f.relative_to(ROOT).as_posix() in paths, f"{f.name}: belum masuk katalog")
+    h = json.loads((ROOT / "riwayat.json").read_text(encoding="utf-8"))
+    known = {i["id"] for i in h["ideas"]}; last = ""
+    for i in h["ideas"]:
+        check(set(i) == {"id", "title", "published", "note"} and re.fullmatch(r"L-\d{3}", i["id"]) and text(i["title"]), f"riwayat {i.get('id')}: kunci salah")
+        check((ROOT / i["note"]).is_file(), f"riwayat {i['id']}: catatan tidak ada")
+        check(i["published"] is None or i["published"] in seen, f"riwayat {i['id']}: published tidak dikenal")
+    for n, e in enumerate(h["entries"], 1):
+        p = f"riwayat butir {n}"
+        if not check(set(e) == {"at", "idea", "kind", "title", "text", "stage"}, f"{p}: kunci salah"): continue
+        check(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d", e["at"]) and e["at"] >= last, f"{p}: waktu salah atau tidak berurutan"); last = e["at"]
+        check(e["idea"] in known and e["kind"] in HISTORY_KINDS and text(e["title"]) and text(e["text"]), f"{p}: isi salah")
+        check(len(e["title"]) <= 90 and len(e["text"]) <= 420, f"{p}: terlalu panjang")
+        no_raw_math(p, e, ("title", "text"))
     if errors:
         print("\n".join("ERROR: " + e for e in errors), file=sys.stderr); return 1
-    print(f"Valid: {len(pubs)} publikasi, {ext_n} arah pengembangan, {len(ideas)} ide riset.")
+    print(f"Valid: {len(pubs)} publikasi, {ext_n} arah pengembangan, {len(ideas)} ide riset, {len(h['entries'])} butir riwayat.")
     return 0
 
 if __name__ == "__main__":

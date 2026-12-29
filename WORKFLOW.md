@@ -59,6 +59,19 @@ Gagasan tampil di situs hanya bila semua ini benar:
 
 Bila ragu, gagasan ditahan.
 
+## Riwayat
+
+Halaman [riwayat.html](riwayat.html) menampilkan linimasa setiap gagasan dari `riwayat.json`. Setiap sesi eksplorasi atau kurasi yang membawa kemajuan menambah butir di akhir `entries`, satu sampai dua per gagasan yang digarap. Sesi tanpa kemajuan tidak menambah butir.
+
+- `at`: waktu mulai sesi dalam WIB, misalnya `2026-12-29T17:32`, berurutan dari yang terlama.
+- `idea`: ID gagasan. Gagasan baru ditambahkan lebih dulu pada `ideas`, dengan `published` bernilai `null`. Isi `published` ketika gagasan tampil.
+- `kind`: `buka`, `temuan`, `telaah`, `koreksi`, `literatur`, `uji`, atau `tampil`. Contoh penyangkal, bukti yang keliru, dan gagasan yang gugur dicatat sebagai `koreksi`.
+- `title`: temuan pokoknya dalam satu kalimat pendek, paling banyak 90 karakter.
+- `text`: satu sampai tiga kalimat yang dapat dipahami tanpa membuka catatan kerja, paling banyak 420 karakter. Sebut bila hasilnya menunggu telaah, masih dugaan, atau hanya teruji secara komputasi.
+- `stage`: perpindahan tahap, misalnya `Rencana → Penguji`, atau `null`.
+
+Butir lama tidak diubah. Bila isinya ternyata keliru, tambahkan butir `koreksi`.
+
 ## Kurasi
 
 Dilakukan pada slot pukul 06.00 dan 18.00 WIB. Paling banyak dua gagasan tampil per slot, dan nol adalah hal biasa. Pengembangan karya lama masuk `extensions` pada `publications/catalog.json`. Gagasan baru masuk `ideas/` dengan status `ready`. Yang ditampilkan adalah versi lengkap sesuai AGENTS.md bagian 3.

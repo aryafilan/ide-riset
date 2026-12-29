@@ -337,3 +337,9 @@ body:has(dialog[open]) { overflow: hidden; }
 @supports (overflow: clip) { .reader, .reader-shell { overflow: clip; } }   /* clip juga menolak penggeseran lewat skrip */
 .reader-head h2 { margin: 0; }
 .reader-head .reader-dates { margin-top: 4px; }
+
+/* Tautan ke halaman Riwayat Gagasan. */
+.title-side { display: flex; align-items: center; gap: 14px; }
+.page-link { color: var(--green); font-size: .86rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.page-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.reader-btn.reader-history { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; }
