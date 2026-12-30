@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** menelaah Lema 5, Teorema 6, Proposisi 7, Teorema 8, dan Akibat 9 pada L-009 sebagai penguji. Pada kurasi sore, Akibat 18 (L-008) dapat ditambahkan ke RS-0008.
+- **Langkah berikutnya:** pada kurasi sore, menelaah Teorema 10 dan 11 pada L-009, lalu menilai L-009 terhadap gerbang. Akibat 18 (L-008) dapat ditambahkan ke RS-0008.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-30 pukul 05.32 WIB
-- **Terakhir diperbarui:** 2026-12-30 pukul 11.32 WIB
+- **Terakhir diperbarui:** 2026-12-30 pukul 14.32 WIB
 
 ## Antrean
 
@@ -124,3 +124,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-30: Kurasi pukul 05.32 WIB menampilkan L-008 sebagai RS-0008 setelah Teorema 17 lolos telaah dan pencarian literatur diulang. Akibat 18 yang baru mengklasifikasikan rata-rata berbobot terurut (OWA) untuk banyak skenario tetap; hasil itu menunggu telaah dan belum ada pada kartu. Buktinya perlu diperiksa pemilik sebelum menjadi naskah.
 - 2026-12-30: Eksplorasi pukul 08.32 WIB menelaah Akibat 18 pada L-008; hasilnya lolos. L-009 dibuka dari PB-025 tentang penempatan bobot pada titik graf supaya jumlah lingkungannya hampir sama. Gagasan mencapai tahap Rencana dengan batas bawah spektral, batas atas berjaminan yang cocok sampai faktor $\sqrt{\log r}$, dan hasil kesukaran untuk graf tak teratur; semua buktinya menunggu telaah.
 - 2026-12-30: Eksplorasi pukul 11.32 WIB menelaah Teorema 1 sampai 3 pada L-009; ketiganya lolos dan gagasan naik ke tahap Penguji. Dua pertanyaan terbukanya terjawab: faktor logaritma pada batas atas hilang lewat hasil Komlós 2026, sehingga orde terburuknya tepat $\Theta(n\sqrt r)$, dan kesukaran menghampiri kini berlaku pada graf bipartit teratur dengan celah $c\sqrt r$. Semua hasil baru menunggu telaah.
+- 2026-12-30: Eksplorasi pukul 14.32 WIB menelaah Lema 5 sampai Akibat 9 pada L-009; semuanya lolos dan gagasan naik ke Matang. Hasil baru: kesukaran pada graf teratur kini berlaku untuk semua derajat yang cukup besar (Teorema 10), dan konstanta batas atas untuk label $1,\dots,n$ turun dari $55.2$ menjadi $9.77$ (Teorema 11). Keduanya menunggu telaah. Kesukaran untuk label $1,\dots,n$ tetap terbuka.

@@ -136,14 +136,13 @@
       "problem": "Pelabelan ajaib menuntut jumlah label tetangga tepat sama di setiap titik. Bila itu mustahil, seberapa kecil selisih terbesarnya dapat dibuat, dan dapatkah penempatan yang baik ditemukan dengan cepat? Pada turnamen tak lengkap, ini berarti menyamakan total kekuatan lawan.",
       "limits": [
         "Batas atas tanpa logaritma bergantung pada hasil Komlós tahun 2026 yang masih pracetak.",
-        "Kesukaran pada graf teratur terbukti untuk derajat berbentuk $T2^{k-1}$ dengan $T$ tetap, dan untuk kekuatan $\\pm1$ atau kekuatan bulat dalam dua gugus yang berjauhan.",
-        "Konstanta batas atas masih jauh lebih besar daripada konstanta batas bawah."
+        "Kesukaran pada graf teratur terbukti untuk derajat yang cukup besar, dan untuk kekuatan $\\pm1$ atau kekuatan bulat dalam dua gugus yang berjauhan. Perluasan ke semua derajat besar menunggu telaah.",
+        "Konstanta batas atas untuk label $1,\\dots,n$ sekitar $9.77$ (menunggu telaah), sedangkan konstanta batas bawah sekitar $0.577$."
       ],
       "open": [
         "Kesukaran untuk label $1,\\dots,n$.",
         "Berapa sebaran terkecil pada graf teratur acak?",
-        "Berapa konstanta terbaik di depan $n\\sqrt r$?",
-        "Apakah kesukaran pada graf teratur berlaku untuk semua derajat yang cukup besar?"
+        "Berapa konstanta terbaik di depan $n\\sqrt r$?"
       ]
     }
   ],
@@ -2238,6 +2237,70 @@
         {
           "label": "Berikutnya",
           "text": "Telaah oleh sesi lain, lalu perluasan ke semua derajat yang cukup besar."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T14:32",
+      "idea": "L-009",
+      "kind": "telaah",
+      "title": "Orde sebaran dan kesukaran pada graf teratur lolos telaah",
+      "text": "Semua hasil sesi sebelumnya diperiksa ulang langkah demi langkah dan lolos, termasuk orde terburuk $\\Theta(n\\sqrt r)$ dan kesukaran pada graf bipartit teratur. Kebaruan dua hasil dipersempit setelah pendahulunya dibaca ulang.",
+      "stage": "Penguji → Matang",
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Pada bukti kesukaran diperiksa banyak kelas, pengisian partisi, dan banyak himpunan yang gagal. Satu rincian perlu ditulis: unsur yang tidak termuat di himpunan mana pun harus dibuang lebih dahulu."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Charikar, Newman, dan Nikolov sudah memberi celah nol lawan $\\Omega(\\sqrt t)$ bila setiap unsur berada di paling banyak $t$ himpunan. Yang baru di sini adalah keteraturan penuh pada kedua sisi."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Bansal dan Nagarajan sudah memberi pembulatan serupa yang menjaga matroid, dengan galat yang memuat faktor $\\log n$."
+        },
+        {
+          "label": "Batasan",
+          "text": "Batas atasnya tetap bergantung pada pracetak 2026. Isi artikel O'Neal dan Slater tentang ukuran sebaran yang sama belum terbaca."
+        },
+        {
+          "label": "Sumber",
+          "text": "Bansal dan Nagarajan; *Weighted Equitability and Matroid-Constrained Discrepancy* (2026); *The Komlós Problem in Matrix-Multiplication Time* (2026), sebagian terbaca."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T14:32",
+      "idea": "L-009",
+      "kind": "temuan",
+      "title": "Kesukaran berlaku untuk semua derajat besar, dan konstanta batas atas turun",
+      "text": "Kesukaran pada graf bipartit teratur kini mencakup setiap derajat yang cukup besar, bukan hanya $T2^{k-1}$. Untuk label $1,\\dots,n$, konstanta di depan $n\\sqrt r$ turun dari sekitar $55.2$ menjadi $9.77$. Keduanya terbukti dan menunggu telaah; konstantanya mengutip hasil Komlós 2026.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Cara",
+          "text": "Rancangan setangkup diganti matriks sirkulan dari residu kuadratik yang ditambah sedikit unsur pilihan. Sisa derajatnya diisi blok $2\\times2$ yang selalu seimbang dan hanya mengubah jumlah sebesar konstanta."
+        },
+        {
+          "label": "Temuan",
+          "text": "Untuk derajat ganjil sebaran nol mustahil. Yang sukar dibedakan adalah sebaran $2$, nilai terkecil yang mungkin, dari $c\\sqrt r$."
+        },
+        {
+          "label": "Cara",
+          "text": "Konstantanya turun karena dua titik yang dipasangkan berada di kelas yang sama, dan label tengah pada kelas berukuran ganjil langsung ditetapkan. Untuk label $1,\\dots,n$ cukup $\\log_2n$ kali algoritma Komlós."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Kesukaran untuk label $1,\\dots,n$ dicoba dengan kerangka titik yang memaksa label mendekati indeksnya. Cara ini memerlukan matriks teratur yang intinya hanya fungsi linear, dan keberadaannya belum diketahui."
+        },
+        {
+          "label": "Uji",
+          "text": "Matriks sirkulan diperiksa untuk $3\\le\\ell\\le600$, reduksi pada 24 instans dan 1440 pewarnaan, tanpa pelanggaran. Pembagian label diuji pada enam graf dengan penyeimbang heuristik; sebarannya $0.84$ sampai $0.96$ kali $n\\sqrt r$."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Telaah kedua hasil baru oleh sesi lain, lalu uji pada rancangan turnamen nyata."
         }
       ]
     }

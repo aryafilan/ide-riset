@@ -1,8 +1,8 @@
 # L-009: Penempatan Bobot pada Titik Graf dengan Jumlah Lingkungan Hampir Sama
 
 - **Asal:** PB-025 (*Magic Labelings of Distance at Most 2*). Pelabelan ajaib menuntut semua jumlah lingkungan tepat sama; di sini penyimpangannya diminimumkan.
-- **Tahap:** Penguji. Teorema 1 sampai 3 dan Akibat 4 lolos telaah. Lema 5, Teorema 6, Proposisi 7, Teorema 8, dan Akibat 9 terbukti dan **menunggu telaah** sesi lain.
-- **Sesi:** 2026-12-30 pukul 08.32 WIB (penyusun); 2026-12-30 pukul 11.32 WIB (penguji Teorema 1 sampai 3, penyusun Lema 5 sampai Akibat 9).
+- **Tahap:** Matang. Teorema 1 sampai 3, Akibat 4, Lema 5, Teorema 6, Proposisi 7, Teorema 8, dan Akibat 9 lolos telaah sesi yang tidak menyusunnya. Teorema 10 dan 11 terbukti dan **menunggu telaah** sesi lain.
+- **Sesi:** 2026-12-30 pukul 08.32 WIB (penyusun); 2026-12-30 pukul 11.32 WIB (penguji Teorema 1 sampai 3, penyusun Lema 5 sampai Akibat 9); 2026-12-30 pukul 14.32 WIB (penguji Lema 5 sampai Akibat 9, penyusun Teorema 10 dan 11).
 
 ## Masalah
 
@@ -38,11 +38,20 @@ Dibuka pada sesi 11.32 WIB:
 15. [Niles-Weed, Sadovsky, dan Shkrob (2026), *An Optimal Constant for Vector Balancing with Permutations*](https://arxiv.org/pdf/2610.02127): yang dipermutasi adalah koordinat setiap vektor, bukan penempatan bobot pada titik. Masalahnya berbeda.
 16. [*Quasi Neighborhood Balanced Coloring of Graphs*](https://arxiv.org/pdf/2512.24293v1): selisih merah dan biru paling besar satu; NP-lengkap untuk graf umum, tanpa hasil untuk graf teratur.
 
+Dibuka pada sesi 14.32 WIB (lewat ringkasan halaman):
+
+17. [Bansal dan Nagarajan, *Approximation-Friendly Discrepancy Rounding*](https://arxiv.org/pdf/1512.02254): pembulatan yang menjaga satu matroid, termasuk matroid partisi, dengan galat $O(\sqrt\Delta\log n)$. **Pendahulu Lema 5, wajib dirujuk.** Bijeksi tidak dibahas.
+18. [*Weighted Equitability and Matroid-Constrained Discrepancy* (2026)](https://arxiv.org/pdf/2608.13983): basis matroid dengan galat baris $2\Delta$ kali entri terbesar. Tidak ada galat berorde akar, penempatan bobot, atau kesukaran.
+19. [*The Komlós Problem in Matrix-Multiplication Time* (2026)](https://arxiv.org/pdf/2610.20995): algoritma acak dengan konstanta $99$ (sebagian halaman terbaca).
+20. [*Discrepancy Theory: An Algorithmic and Geometric Perspective* (2026)](https://arxiv.org/pdf/2608.00140): hanya seperempat pertama terbaca; di sana tidak ada penempatan bobot secara bijektif.
+
+Sumber nomor 7, 9, dan 14 dibuka ulang. Nomor 14 menyatakan kesukaran 2-2 Set Splitting dengan kemunculan paling banyak $B$, sesuai pemakaian pada Teorema 8. Graf pada bukti nomor 9 tidak dinyatakan teratur atau bipartit.
+
 **Celah.** Pada sumber yang diperiksa, keadilan yang tepat sudah banyak dibahas, tetapi belum ada batas atas atau batas bawah umum untuk sebaran, algoritma berjaminan, atau kesukaran menghampirinya bila grafnya diberikan.
 
 ## Hasil
 
-### Teorema 1 (batas spektral). Terbukti, menunggu telaah
+### Teorema 1 (batas spektral). Terbukti, lolos telaah
 
 *Misalkan $G$ teratur, $A$ matriks ketetanggaannya, dan $\sigma$ nilai mutlak terkecil dari nilai eigen $A$ pada ruang tegak lurus $\mathbf 1$. Maka $s(G,a)\ge2\sigma\,\mathrm{sd}(a)$, dengan $\mathrm{sd}$ simpangan baku populasi. Khususnya*
 $$s(G)\ge\sigma\sqrt{\frac{n^2-1}3}.$$
@@ -51,7 +60,7 @@ $$s(G)\ge\sigma\sqrt{\frac{n^2-1}3}.$$
 
 **Akibat.** Untuk setiap $r$ dengan $r-1$ pangkat prima, ada graf $r$-teratur berukuran sembarang besar dengan $s(G)\ge\sqrt{r-1}\,\sqrt{(n^2-1)/3}$: gabungan lepas graf insidensi bidang proyektif berorde $r-1$, yang nilai eigennya $\pm r$ dan $\pm\sqrt{r-1}$.
 
-### Teorema 2 (batas atas dan algoritma). Terbukti, menunggu telaah
+### Teorema 2 (batas atas dan algoritma). Terbukti, lolos telaah
 
 *Untuk setiap graf $r$-teratur ($r\ge1$) dan setiap $a$, dengan $b=\lceil\sqrt r\rceil$,*
 $$s(G,a)\le2R\left(\frac rb+b-1+\sqrt{\frac r2\ln\big(2e(r^2b+1)\big)}\right)=O(R\sqrt{r\log r}).$$
@@ -65,7 +74,7 @@ Untuk titik $v$, nilai harapan $w(v)$ berjarak paling jauh $r\frac Rb+(b-1)R$ da
 
 **Catatan (belum ditulis lengkap).** Untuk label $1,\dots,n$, membagi blok berukuran $2^k\ge\sqrt n$ menjadi pasangan pada setiap tingkat dan memakai batas Spencer pada setiap tingkat memberi $O(n\sqrt n)$. Jadi untuk $r=\Theta(n)$ faktor logaritmanya hilang. Hasil nomor 8 mungkin menghilangkannya untuk $r\ge\log^2n$; syaratnya untuk entri bertanda belum diperiksa.
 
-### Teorema 3 (kesukaran menghampiri). Terbukti dengan mengutip sumber nomor 7, menunggu telaah
+### Teorema 3 (kesukaran menghampiri). Terbukti dengan mengutip sumber nomor 7, lolos telaah
 
 *Ada konstanta $c>0$ sehingga, untuk graf dengan $n$ titik dan kekuatan $\pm1$ yang seimbang, NP-hard membedakan $s(G,a)=0$ dari $s(G,a)\ge c\sqrt n$.*
 
@@ -77,11 +86,11 @@ Untuk titik $v$, nilai harapan $w(v)$ berjarak paling jauh $r\frac Rb+(b-1)R$ da
 
 **Kedudukan.** Urutannya cocok dengan batas atas $O(\sqrt n)$ untuk kekuatan $\pm1$ (pasangkan titik, lalu batas Spencer yang konstruktif). Graf pada bukti ini **tidak teratur**, dan titik terasing dipakai secara hakiki.
 
-### Akibat 4. Terbukti, menunggu telaah
+### Akibat 4. Terbukti, lolos telaah
 
 *Pada konstruksi yang sama, $H$ memiliki pewarnaan dua warna dengan banyak tetangga merah dan biru sama di setiap titik tepat bila $M$ berdiskrepansi nol. Jadi masalah pewarnaan itu NP-lengkap, dengan konstruksi berukuran linear.*
 
-### Lema 5 (pembulatan dengan jumlah kelas tepat). Terbukti, menunggu telaah
+### Lema 5 (pembulatan dengan jumlah kelas tepat). Terbukti, lolos telaah
 
 Tulis $K$ untuk konstanta Komlós: vektor-vektor bernorma Euclid paling besar $1$ selalu dapat diberi tanda sehingga jumlahnya bernorma maksimum paling besar $K$. Sumber nomor 11 membuktikannya dengan $K=36$; sumber nomor 13 menyatakan $K<6.9013$.
 
@@ -89,7 +98,7 @@ Tulis $K$ untuk konstanta Komlós: vektor-vektor bernorma Euclid paling besar $1
 
 *Bukti.* Mula-mula semua $p_u$ kelipatan $2^{-k}$ dengan $k\ge1$. Pada setiap kelas, banyak $u$ yang $2^kp_u$-nya ganjil adalah genap, karena jumlah kelasnya bulat. Pasangkan indeks itu di dalam kelasnya. Untuk pasangan $(u,u')$ ganti $p_u$ dengan $p_u+\varepsilon2^{-k}$ dan $p_{u'}$ dengan $p_{u'}-\varepsilon2^{-k}$. Jumlah kelas tetap dan nilainya tetap di $[0,1]$. Vektor $c_u-c_{u'}$ bernorma paling besar $2$, jadi tanda yang baik menggeser jumlah paling besar $2K\cdot2^{-k}$. Sekarang semua nilainya kelipatan $2^{-(k-1)}$. Jumlahkan atas $k\ge1$ untuk memperoleh $2K$. Untuk $p$ sembarang, hampiri dengan bilangan diadik berjumlah kelas sama; banyak $x$ berhingga, jadi satu $x$ berlaku pada limitnya. $\square$
 
-### Teorema 6 (batas atas tanpa logaritma; menjawab Q.1). Terbukti dengan mengutip Komlós, menunggu telaah
+### Teorema 6 (batas atas tanpa logaritma; menjawab Q.1). Terbukti dengan mengutip Komlós, lolos telaah
 
 *Untuk setiap graf berderajat terbesar $\Delta$ dan setiap $a$, ada penempatan dengan $|w_f(v)-\deg(v)\,\bar a|\le4KR\sqrt\Delta$ di setiap titik $v$. Khususnya, untuk setiap graf $r$-teratur, $s(G,a)\le8KR\sqrt r$.*
 
@@ -101,7 +110,7 @@ Untuk turun satu taraf, belah selang setiap kelas $C$ di tengah. Misalkan $m_1$ 
 
 **Yang tidak dapat dihindari.** Untuk $a=\pm1$ seimbang dan $G$ graf insidensi hipergraf $r$-teratur $r$-seragam, $s(G,a)$ membatasi diskrepansi hipergraf itu dari atas, karena jumlah semua $w$ nol. Jadi batas $O(R\sqrt r)$ untuk semua $r$ memang setara dengan konjektur Beck dan Fiala pada kelas teratur seragam. Hasil 2026 tentang Komlós benar-benar diperlukan.
 
-### Proposisi 7 (batas bawah untuk semua derajat). Terbukti, menunggu telaah
+### Proposisi 7 (batas bawah untuk semua derajat). Terbukti, lolos telaah
 
 *Ada konstanta $c>0$ sehingga untuk setiap $r\ge1$ ada graf $r$-teratur dengan $n$ sembarang besar dan $s(G)\ge cn\sqrt r$. Untuk $r\to\infty$ konstantanya dapat dibuat mendekati $\frac1{\sqrt3}$.*
 
@@ -109,7 +118,7 @@ Untuk turun satu taraf, belah selang setiap kelas $C$ di tengah. Misalkan $m_1$ 
 
 **Kedudukan.** Teorema 6 dan Proposisi 7 menentukan orde kasus terburuk: $\max_Gs(G)=\Theta(n\sqrt r)$ untuk **setiap** $r$ (dengan $n$ sembarang besar). Celah Teorema 2 tertutup, dan kekurangan pada Akibat Teorema 1, yang hanya berlaku bila $r-1$ pangkat prima, juga tertutup.
 
-### Teorema 8 (kesukaran pada graf teratur; menjawab Q.2). Terbukti dengan mengutip sumber nomor 7 dan 14, menunggu telaah
+### Teorema 8 (kesukaran pada graf teratur; menjawab Q.2). Terbukti dengan mengutip sumber nomor 7 dan 14, lolos telaah
 
 *Ada konstanta $c>0$ dan $T$ sehingga untuk setiap $r=T2^{k-1}$, $k\ge1$, berlaku: pada graf bipartit $r$-teratur dengan kekuatan $\pm1$ yang seimbang, NP-hard membedakan $s(G,a)=0$ dari $s(G,a)\ge c\sqrt r$. Di sini $k$ boleh tetap atau tumbuh sampai $r=\Theta(n)$; pada kasus terakhir celahnya $c'\sqrt n$.*
 
@@ -127,10 +136,51 @@ Untuk turun satu taraf, belah selang setiap kelas $C$ di tengah. Misalkan $m_1$ 
 
 **Kedudukan.** Teorema 6 selalu menjamin $O(\sqrt r)$ untuk kekuatan $\pm1$. Jadi jaminan aditif itu tidak dapat diperbaiki lebih dari konstanta oleh algoritma polinomial, kecuali $\mathrm P=\mathrm{NP}$, bahkan bila sebaran nol dapat dicapai. Teorema 3 kini hanya kasus khusus yang lebih lemah.
 
-### Akibat 9. Terbukti, menunggu telaah
+### Akibat 9. Terbukti, lolos telaah
 
 1. *Pewarnaan dua warna dengan banyak tetangga merah dan biru sama di setiap titik tetap NP-lengkap pada graf bipartit $r$-teratur untuk suatu $r$ tetap.* Ini Teorema 8 dengan $k=1$. Bukti sumber nomor 9 memakai graf yang tidak teratur.
 2. *Untuk setiap $C$, meminimumkan sebaran pada graf teratur dengan kekuatan bulat positif yang **semuanya berbeda** dan berukuran polinomial tidak dapat dihampiri dalam faktor $n^C$, kecuali $\mathrm P=\mathrm{NP}$.* Pada graf Teorema 8 dengan $2m$ titik pakai $\pm(L+j)$, $1\le j\le m$. Pada kasus ya, sebarannya paling besar $2rm$. Pada kasus tidak, sebarannya paling sedikit $cL\sqrt r-rm$. Ambil $L$ polinomial yang cukup besar, lalu geser semua kekuatan; pada graf teratur geseran tidak mengubah sebaran.
+
+### Teorema 10 (kesukaran untuk semua derajat yang besar). Terbukti, menunggu telaah
+
+*Ada konstanta $c>0$, $r_0$, dan $\gamma>0$ sehingga untuk setiap $r\ge r_0$, tetap ataupun tumbuh sampai $\gamma n$, berlaku pada graf bipartit $r$-teratur dengan kekuatan $\pm1$ yang seimbang:*
+
+- *bila $r$ genap, NP-hard membedakan $s(G,a)=0$ dari $s(G,a)\ge c\sqrt r$;*
+- *bila $r$ ganjil, NP-hard membedakan $s(G,a)=2$ dari $s(G,a)\ge c\sqrt r$. Nilai $2$ adalah yang terkecil yang mungkin, karena semua $w$ ganjil dan berjumlah nol.*
+
+*Bukti.* Tulis $r=T\ell+t$ dengan $T$ dari Teorema 8 dan $0\le t<T$.
+
+**Langkah 1, pengganti rancangan Hadamard.** Untuk setiap $\ell$ yang cukup besar dibuat matriks sirkulan $0/1$ $N$ berukuran $q\times q$, $q\le2\ell+1$, dengan jumlah baris dan kolom $\ell$ dan nilai singular terkecil sedikitnya $c_1\sqrt\ell$. Ambil bilangan prima terbesar $q\le2\ell+1$ dan $D$ himpunan residu kuadratik taknol. Koefisien Fourier taktrivial $D$ bermodulus sedikitnya $\frac{\sqrt q-1}2$. Kekurangannya, $\tau=\ell-\frac{q-1}2=O(\ell^{0.525})$, diisi himpunan $S$ di luar $D$ yang dipilih satu per satu. Setiap kali, pilih $s$ yang meminimumkan $\Phi=\sum_{a\ne0}\sum_{\omega\in\{\pm1,\pm i\}}\exp(\lambda\,\mathrm{Re}\,\omega X(a))$, dengan $X$ jumlah karakter sementara. Rata-rata $e(as/q)$ atas calon yang tersisa bermodulus $\delta=O((\sqrt q+\tau)/q)$, jadi menurut lema Hoeffding ada pilihan yang memperbesar $\Phi$ paling banyak dengan faktor $\exp(\lambda\delta+\lambda^2/2)$. Dengan $\lambda=\sqrt{2\ln(4q)/\tau}$ diperoleh $|\hat S(a)|=O(\sqrt{\tau\log q}+\tau\delta)=o(\sqrt q)$. Pemilihannya deterministik dan polinomial.
+
+**Langkah 2, bagian utama.** Ulangi Teorema 8 dengan $N$ ini. Hasilnya matriks $0/1$ $M$ berukuran $n_0\times n_0$ yang $T\ell$-teratur, dengan $n_0=O(m+r)$ dan $m$ banyak himpunan asal. Pada kasus tidak, $n_0\max|Mx|^2\ge c_1^2\ell\cdot4V$ dan $V=\Omega(n_0)$, jadi $\max|Mx|\ge c_2\sqrt r$.
+
+**Langkah 3, bagian sisa.** Kolom sudah berpasangan $\{u,u'\}$ yang berlawanan warna pada kasus ya. Pasangkan pula baris ke-$i$ kelas $2j-1$ dengan baris ke-$i$ kelas $2j$, yang juga berlawanan warna. Tambahkan $\lfloor t/2\rfloor$ pencocokan sempurna antara pasangan baris dan pasangan kolom; setiap pasangan yang cocok mengisi blok $2\times2$ dengan satu. Setiap pasangan baris bertabrakan dengan paling banyak $2r$ pasangan kolom, dan sebaliknya, jadi pencocokannya ada menurut syarat Hall bila $n_0\ge8r+2t$. Bila $t$ ganjil, tambahkan satu pencocokan sempurna biasa di tempat kosong. Hasilnya matriks $0/1$ $M+M'$ yang $r$-teratur.
+
+**Kelengkapan.** Setiap blok $2\times2$ menyumbang nol pada kedua sisi. Jadi semua $w=0$ bila $r$ genap, dan semua $|w|=1$ bila $r$ ganjil.
+
+**Kesahihan.** Setiap entri $M'x$ bermodulus paling besar $t<T$, suatu **konstanta**. Jadi $\max|(M+M')x|\ge c_2\sqrt r-T\ge\frac{c_2}2\sqrt r$ bila $r\ge r_0$, dan $s\ge\max|w|$ seperti pada Teorema 8. $\square$
+
+**Kedudukan.** Pertanyaan tentang derajat pada Teorema 8 terjawab. Akibatnya, pewarnaan dengan banyak tetangga merah dan biru sama NP-lengkap pada graf bipartit $r$-teratur untuk **setiap** $r$ genap yang cukup besar, dan mustahil untuk $r$ ganjil. Akibat 9 bagian 2 juga berlaku untuk setiap $r$ genap seperti itu.
+
+### Teorema 11 (konstanta yang jauh lebih kecil). Terbukti dengan mengutip Komlós, menunggu telaah
+
+1. *Untuk setiap graf $r$-teratur dengan label $1,\dots,n$, $s(G)\le\sqrt2\,K\sqrt r\,(n+\frac12\log_2n)$. Dengan $K<6.9013$ konstantanya paling besar $9.77$, bukan lagi $55.2$. Penempatannya memerlukan paling banyak $\log_2n$ kali algoritma Komlós.*
+2. *Untuk kekuatan sembarang, $s(G,a)\le4\sqrt2\,KR\sqrt r$, dengan konstanta paling besar $39.1$.*
+
+*Bukti.* Dua titik $u,v$ yang dipasangkan selalu berada di kelas yang sama, jadi vektornya $\mathbf 1_{N(u)}-\mathbf 1_{N(v)}$. Entrinya $0,\pm1$ dengan paling banyak $2r$ entri taknol, sehingga normnya paling besar $\sqrt{2r}$, bukan $2\sqrt r$. Ini langsung memberi butir 2 dari bukti Teorema 6.
+
+Untuk butir 1 pembulatan pecahan tidak diperlukan. Semua kelas pada satu taraf berisi $m$ label berurutan dengan $m$ yang sama. Bila $m$ ganjil, satu titik langsung menerima label tengah, yang sama dengan rata-rata kelas, jadi nilainya tidak berubah. Titik yang tersisa dipasangkan; satu anggota setiap pasangan naik ke paruh atas dan yang lain turun. Nilainya berubah sebesar $\pm\frac12\lceil\frac m2\rceil\le\frac{m+1}4$. Kelas berikutnya berisi $\lfloor\frac m2\rfloor$ label. Jumlah perubahan atas semua taraf paling besar $\frac n2+\frac14\log_2n$, jadi $|w(v)-r\frac{n+1}2|\le K\sqrt{2r}(\frac n2+\frac14\log_2n)$. $\square$
+
+**Kedudukan.** Butir 1 sekaligus menghapus soal ketelitian bilangan diadik untuk label $1,\dots,n$: setiap taraf hanya satu pemanggilan algoritma penanda.
+
+## Telaah Lema 5 sampai Akibat 9 (2026-12-30 pukul 14.32 WIB, sesi penguji)
+
+- **Lema 5 lolos.** Banyak entri ganjil per kelas genap karena $2^k$ kali jumlah kelas genap untuk $k\ge1$. Entri ganjil berada di dalam $(0,1)$, jadi tidak keluar selang. Limitnya sah karena hampiran diadik dengan jumlah kelas sama selalu ada dan banyak $x$ berhingga. **Pendahulu:** sumber nomor 17 sudah memberi pembulatan serupa untuk matroid dengan galat $O(\sqrt\Delta\log n)$; yang baru hanya hilangnya logaritma.
+- **Teorema 6 lolos.** Selisih rata-rata kedua paruh paling besar panjang selang, dan pusat setiap kelas terjaga. Normnya ternyata dapat dirapatkan (Teorema 11).
+- **Proposisi 7 lolos.** Harapan koefisien $S$ adalah $-t\hat D/|{\mathbb Z_v\setminus D}|$, sesuai catatan.
+- **Teorema 8 lolos.** Yang diserang: (a) banyak kelas, $c_1\le4(b-1)+1$ dan $\frac{3T}4\ge c_1+1$ dapat dipenuhi; (b) pengisian, cukup $n_0$ kelipatan $Tq$; (c) $V=\Omega(n_0)$, benar setelah unsur yang tidak termuat di himpunan mana pun dibuang, sehingga banyak unsur asal paling besar $4m$. Butir (c) perlu ditulis pada naskah.
+- **Akibat 9 lolos.** Pada butir 2, $s\ge\max|w|$ berlaku untuk kekuatan sebelum digeser karena jumlahnya nol.
+- **Kedudukan Teorema 8 diperjelas.** Teorema 4.1 pada sumber nomor 7 sudah memuat celah $0$ lawan $\Omega(\sqrt t)$ untuk setiap $t$ di antara konstanta dan $O(N)$, bila setiap unsur berada di paling banyak $t$ himpunan. Yang baru pada Teorema 8 dan 10 adalah **keteraturan penuh pada kedua sisi**, kedua sisi yang seimbang sekaligus, dan semua derajat besar. Naskah tidak boleh mengaku menemukan celah akarnya.
 
 ## Telaah Teorema 1 sampai 3 (2026-12-30 pukul 11.32 WIB, sesi penguji)
 
@@ -147,6 +197,8 @@ Untuk turun satu taraf, belah selang setiap kelas $C$ di tengah. Misalkan $m_1$ 
 - **Batas bawah semua derajat lewat gabungan $\mathbb Z_p\times\mathbb Z_p$** (garis $y=ax+b$ dengan $a$ dan $x$ dibatasi pada $r$ nilai). Gagal: vektor yang tetap pada setiap kelompok menjadi inti, sehingga $\sigma=0$. Himpunan selisih ditambah geseran acak menggantikannya.
 - **Kesukaran untuk label $1,\dots,n$ lewat Teorema 8.** Pada kasus ya, membagi label di dalam setiap paruh sudah menimbulkan penyimpangan yang dijamin hanya sampai $O(n\sqrt r)$, seorde dengan celahnya. Karena itu Akibat 9 memerlukan dua gugus label yang berjauhan.
 - **Meratakan derajat dengan titik tambahan berkekuatan nol.** Gagal: kekuatan nol boleh dipindahkan ke kolom sehingga semua baris menjadi nol.
+
+- **Kesukaran untuk label $1,\dots,n$ lewat kerangka kaku (14.32 WIB).** Gagasannya: sebagian besar titik menjadi kerangka berindeks $i$, dan setiap himpunan kerangka berjumlah indeks nol. Bila hanya fungsi linear yang memenuhi semua himpunan itu secara hampiran, labelnya terpaksa mendekati $\pm i$. Label yang tersisa lalu berkumpul di dua jendela, di sekitar $w$ dan $-w$, dan meniru kekuatan $\pm1$. Hambatannya: pada graf teratur banyak persamaan sama dengan banyak titik. Himpunan acak memberi matriks persegi dengan banyak nilai singular kecil, dan hitungan kasar pada Q.3 menunjukkan bahwa penempatan lain yang hampir seimbang tetap ada. Himpunan geseran juga gagal karena fungsi ganjil yang mulus, misalnya $i^3$, hampir memenuhi semua persamaan. Yang diperlukan ialah matriks $0/1$ persegi yang teratur, yang intinya hanya fungsi linear dan nilai singular lainnya sedikitnya $c\sqrt r$. Keberadaannya belum diketahui. Uraian ini rancangan, bukan bukti.
 
 ## Uji (2026-12-30)
 
@@ -165,16 +217,22 @@ Untuk turun satu taraf, belah selang setiap kelas $C$ di tengah. Misalkan $m_1$ 
 | `uji_komlos.py` | Proposisi 7, $3\le r\le89$, $200$ geseran acak per $r$ | $\sigma/\sqrt r$ paling kecil $0.352$ ($r=29$), median $0.729$ |
 | | pembulatan Teorema 6 dengan penyeimbang heuristik, $r=4,8,14$, $n\le1098$, tiga jenis kekuatan | sebaran $0.30$ sampai $1.67$ kali $R\sqrt r$; geseran per taraf kira-kira berparuh |
 
+| `uji_semua_derajat.py` | matriks $N$ pada Teorema 10, setiap $3\le\ell\le600$ | nilai singular terkecil dibagi $\sqrt\ell$: paling kecil $0.155$ ($\ell=7$), untuk $\ell\ge100$ paling kecil $0.339$, median $0.616$ |
+| | reduksi Teorema 10 pada 24 instans terbelah acak, $T=4,8$, semua sisa $t$, $r$ dari $12$ sampai $39$ | matriks $0/1$ dan $r$-teratur; sebaran $0$ untuk $r$ genap dan $2$ untuk $r$ ganjil |
+| | ketaksamaan energi dan batas $M'$ pada 1440 pewarnaan | tidak ada pelanggaran |
+| | belahan Teorema 11, enam graf teratur acak, $64\le n\le512$, $4\le r\le20$, penyeimbang heuristik | penempatan selalu bijektif; sebaran $0.84$ sampai $0.96$ kali $n\sqrt r$ |
+| | jumlah koefisien Teorema 11 untuk $n<20000$ | tidak melebihi $\frac12(n+\log_2n+1)$; batas teorema, $\frac n2+\frac14\log_2n$, sedikit lebih rapat dan hanya dibuktikan |
+
 Uji Teorema 6 memakai penyeimbang heuristik, bukan algoritma Komlós terbit, jadi yang diperiksa adalah kerangka pembulatannya, bukan konstantanya. Instans kasus tidak yang sebenarnya tidak dibuat; yang diperiksa hanya ketaksamaan energinya.
 
 Pencarian lokal hanya memberi batas atas. Rumus Teorema 2 melebihi batas sepele $rR$ untuk $r$ kecil; manfaatnya baru terasa untuk $r$ sekitar ratusan. Karena batasnya tidak pernah dilampaui, uji ini belum memeriksa bagian pengacakan ulang.
 
 ## Pertanyaan dan Dugaan
 
-- **Q.1.** *Terjawab ya* (Teorema 6, menunggu telaah).
-- **Q.2.** *Terjawab ya* (Teorema 8, menunggu telaah).
+- **Q.1.** *Terjawab ya* (Teorema 6, lolos telaah).
+- **Q.2.** *Terjawab ya* (Teorema 8, lolos telaah; semua derajat besar pada Teorema 10, menunggu telaah).
 - **Q.3.** Berapa sebaran graf teratur acak? Hitungan kasar momen pertama, $n!\cdot(\Delta/(n\sqrt r))^n\approx1$, menyarankan orde $\sqrt r$, tanpa faktor $n$. Ini heuristik, bukan dugaan yang sudah diuji; pencarian lokal belum mendekati nilai itu.
-- **Q.5.** Konstanta terbaik: kini di antara $\frac1{\sqrt3}\approx0.577$ dan $8K\approx55.2$ (dengan $K<6.9013$) untuk $r$ besar.
+- **Q.5.** Konstanta terbaik: kini di antara $\frac1{\sqrt3}\approx0.577$ dan $\sqrt2K\approx9.76$ (dengan $K<6.9013$, Teorema 11) untuk $r$ besar.
 - **Q.4.** Kesukaran untuk label $1,\dots,n$ (terbuka juga pada sumber nomor 2 untuk sebaran nol).
 
 ## Penilaian Jujur
@@ -184,13 +242,14 @@ Pencarian lokal hanya memberi batas atas. Rumus Teorema 2 melebihi batas sepele 
 - Teorema 3 cukup dekat dengan hasil yang dikutip. Versi graf teratur akan jauh lebih kuat.
 - *(11.32 WIB)* Q.1 dan Q.2 terjawab, menunggu telaah. Gambaran utuhnya: orde terburuk $\Theta(R\sqrt r)$, algoritma polinomial yang mencapainya, dan bukti bahwa jaminan itu tidak dapat diperbaiki lebih dari konstanta.
 - Keberatan yang tersisa: Teorema 6 adalah akibat pendek dari hasil Komlós 2026 yang masih pracetak. Belahan menurut nilai dan Lema 5 mungkin dinilai rutin. Sumbangan yang paling mandiri adalah Teorema 8. Nilai $r$ pada Teorema 8 terbatas pada $T2^{k-1}$.
+- *(14.32 WIB)* Keterbatasan derajat itu hilang lewat Teorema 10. Celah akarnya sendiri sudah ada pada sumber nomor 7, jadi sumbangan Teorema 8 dan 10 adalah keteraturan. Hal terkuat yang masih kurang adalah kesukaran untuk label $1,\dots,n$.
 
 ## Rencana
 
 1. *(Selesai)* Telaah Teorema 1 sampai 3.
-2. Telaah Lema 5 sampai Akibat 9 pada sesi lain. **Titik keputusan:** bila Teorema 8 runtuh, kembali ke Teorema 3 dan turunkan klaimnya ke graf umum.
-3. Tulis versi algoritmis Teorema 6 dengan ketelitian diadik yang jelas dan konstanta dari algoritma terbit.
-4. Perluas Teorema 8 ke semua $r$ yang cukup besar, misalnya dengan mengganti $T$ (kelipatan $4$ lain) dan rancangan setangkup lain.
+2. *(Selesai, semuanya lolos)* Telaah Lema 5 sampai Akibat 9 pada sesi lain. **Titik keputusan:** bila Teorema 8 runtuh, kembali ke Teorema 3 dan turunkan klaimnya ke graf umum.
+3. *(Selesai untuk label $1,\dots,n$ lewat Teorema 11)* Tulis versi algoritmis Teorema 6 dengan ketelitian diadik yang jelas dan konstanta dari algoritma terbit.
+4. *(Selesai lewat Teorema 10, menunggu telaah)* Perluas Teorema 8 ke semua $r$ yang cukup besar, misalnya dengan mengganti $T$ (kelipatan $4$ lain) dan rancangan setangkup lain.
 5. Algoritma praktis: pembulatan bertingkat lalu pencarian lokal dengan sertifikat spektral, dibandingkan dengan program bilangan bulat pada anggaran yang sama untuk rancangan turnamen nyata.
 6. Q.3 untuk graf teratur acak sebagai bagian tambahan.
 7. **Jalan mundur:** Teorema 1, Teorema 2 (tanpa Komlós), Proposisi 7, dan Teorema 8 tetap membentuk artikel walaupun landasan Komlós ditarik.
@@ -203,6 +262,6 @@ Pencarian lokal hanya memberi batas atas. Rumus Teorema 2 melebihi batas sepele 
 
 ## Langkah Berikutnya
 
-1. Penguji pada sesi lain: serang Teorema 8, terutama banyak kelas ($c_1+\frac T4+1\le T$), penambahan unsur supaya banyak himpunan kelipatan $q$, dan $V=\Omega(n_0)$. Pada Lema 5 serang pemasangan bit ganjil dan limit diadik.
-2. Cari pendahulu untuk Teorema 6 pada literatur *linear discrepancy* dan rancangan percobaan dengan ukuran kelompok tetap.
-3. Kerjakan perluasan $r$ pada Teorema 8, lalu uji pada rancangan turnamen nyata.
+1. Kurasi: nilai keenam syarat gerbang. Teorema 10 dan 11 perlu ditelaah sesi lain sebelum masuk kartu. Pada Teorema 10 serang Langkah 1 (rata-rata karakter atas calon yang tersisa) dan syarat Hall.
+2. Uji algoritma Teorema 11 pada rancangan turnamen nyata, dibandingkan dengan pencarian lokal dan program bilangan bulat.
+3. Q.4: cari matriks teratur yang intinya hanya fungsi linear (lihat bagian Yang Tidak Berhasil).
