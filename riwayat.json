@@ -135,15 +135,15 @@
       "note": "lab/notes/L-009-sebaran-jumlah-lingkungan.md",
       "problem": "Pelabelan ajaib menuntut jumlah label tetangga tepat sama di setiap titik. Bila itu mustahil, seberapa kecil selisih terbesarnya dapat dibuat, dan dapatkah penempatan yang baik ditemukan dengan cepat? Pada turnamen tak lengkap, ini berarti menyamakan total kekuatan lawan.",
       "limits": [
-        "Batas spektral dan batas atasnya untuk graf teratur.",
-        "Hasil kesukaran hanya untuk graf umum dengan kekuatan $\\pm1$; grafnya tidak teratur.",
-        "Rumus batas atas baru bermanfaat bila derajatnya sekitar ratusan."
+        "Batas atas tanpa logaritma bergantung pada hasil Komlós tahun 2026 yang masih pracetak.",
+        "Kesukaran pada graf teratur terbukti untuk derajat berbentuk $T2^{k-1}$ dengan $T$ tetap, dan untuk kekuatan $\\pm1$ atau kekuatan bulat dalam dua gugus yang berjauhan.",
+        "Konstanta batas atas masih jauh lebih besar daripada konstanta batas bawah."
       ],
       "open": [
-        "Apakah faktor $\\sqrt{\\log r}$ pada batas atas dapat dihilangkan?",
-        "Apakah kesukaran menghampiri berlaku juga pada graf teratur?",
+        "Kesukaran untuk label $1,\\dots,n$.",
         "Berapa sebaran terkecil pada graf teratur acak?",
-        "Kesukaran untuk label $1,\\dots,n$."
+        "Berapa konstanta terbaik di depan $n\\sqrt r$?",
+        "Apakah kesukaran pada graf teratur berlaku untuk semua derajat yang cukup besar?"
       ]
     }
   ],
@@ -2158,6 +2158,86 @@
         {
           "label": "Berikutnya",
           "text": "Telaah oleh sesi lain, lalu versi graf teratur untuk hasil kesukarannya."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T11:32",
+      "idea": "L-009",
+      "kind": "temuan",
+      "title": "Orde sebaran terburuk kini tepat: $\\Theta(n\\sqrt r)$ untuk setiap derajat",
+      "text": "Faktor logaritma pada batas atas hilang. Setiap graf $r$-teratur memiliki penempatan dengan sebaran paling besar konstanta kali $R\\sqrt r$, untuk kekuatan sembarang berentang $R$, dan ada graf yang memerlukan orde itu. Buktinya mengutip hasil Komlós 2026 dan menunggu telaah.",
+      "stage": "Rencana → Penguji",
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Batas spektral, batas atas lama, dan hasil kesukaran pada graf umum lolos telaah."
+        },
+        {
+          "label": "Koreksi",
+          "text": "Batas bawah lama ternyata hanya berlaku bila $r-1$ pangkat prima. Himpunan selisih Singer yang ditambah geseran acak menutup kekurangan itu untuk setiap $r$."
+        },
+        {
+          "label": "Cara",
+          "text": "Kekuatan dibelah dua berulang kali menurut nilainya. Setiap belahan menentukan titik mana yang mendapat paruh atas, dan geserannya menyusut setengah pada setiap taraf."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Konjektur Komlós dibuktikan pada tahun 2026 oleh Guo, Fang, dan Lu; bukti elementer Karingula dan Lovett yang dipakai di sini. Naskahnya masih pracetak."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Percobaan pertama untuk batas bawah semua derajat, dengan garis-garis pada $\\mathbb Z_p\\times\\mathbb Z_p$, gagal karena nilai eigen terkecilnya nol."
+        },
+        {
+          "label": "Uji",
+          "text": "Batas bawah diperiksa pada $3\\le r\\le89$. Kerangka pembulatannya diuji pada $n\\le1098$ dengan penyeimbang heuristik; sebarannya $0.30$ sampai $1.67$ kali $R\\sqrt r$. Konstanta teoretisnya belum diuji."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Batas atasnya akibat pendek dari hasil Komlós, sehingga mungkin dinilai rutin."
+        },
+        {
+          "label": "Sumber",
+          "text": "Karingula dan Lovett (2026); Guo, Fang, dan Lu (2026) tentang algoritma polinomial; Akbas dan Sra (2026)."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T11:32",
+      "idea": "L-009",
+      "kind": "temuan",
+      "title": "Sebaran nol tetap sukar dibedakan dari $c\\sqrt r$ pada graf bipartit teratur",
+      "text": "Untuk kekuatan $\\pm1$ pada graf bipartit $r$-teratur, membedakan sebaran nol dari $c\\sqrt r$ terbukti NP-hard untuk derajat berbentuk $T2^{k-1}$. Jadi jaminan berorde $\\sqrt r$ tidak dapat diperbaiki lebih dari konstanta, kecuali $\\mathrm P=\\mathrm{NP}$. Menunggu telaah.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Masalah",
+          "text": "Bukti sebelumnya menghasilkan graf yang tidak teratur dan memakai titik terasing secara hakiki."
+        },
+        {
+          "label": "Cara",
+          "text": "Himpunan berempat dari masalah 2-2 Set Splitting diperbesar menjadi himpunan berukuran $T$, dilengkapi menjadi $T$ partisi penuh, lalu digabungkan menurut rancangan setangkup sehingga jumlah baris dan kolomnya sama."
+        },
+        {
+          "label": "Temuan",
+          "text": "Pewarnaan dua warna dengan banyak tetangga merah dan biru sama tetap NP-lengkap pada graf bipartit teratur."
+        },
+        {
+          "label": "Temuan",
+          "text": "Untuk kekuatan bulat yang semuanya berbeda, sebaran terkecil tidak dapat dihampiri dalam faktor polinomial apa pun."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Cara ini belum mencakup label $1,\\dots,n$, karena penyimpangan pada kasus ya dapat seorde dengan celahnya."
+        },
+        {
+          "label": "Uji",
+          "text": "Reduksi diperiksa pada 120 instans dan 4663 pewarnaan, dan satu gawai diperiksa menyeluruh, tanpa pelanggaran. Instans kasus tidak yang sebenarnya tidak dibuat."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Telaah oleh sesi lain, lalu perluasan ke semua derajat yang cukup besar."
         }
       ]
     }

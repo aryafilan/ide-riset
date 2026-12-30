@@ -1,0 +1,2 @@
+120 instans: M 0/1, r-teratur, lengkap, M^T y=0; energi dipenuhi pada 4663 pewarnaan; rasio D/batas terkecil 1.369
+gawai T=8: 65536 pewarnaan, seimbang semua 1296 , tak ada yang melanggar

@@ -1,0 +1,21 @@
+Proposisi 7: sigma/sqrt(r) terkecil, D (Singer) + s geseran acak
+r=3..89: tiga terkecil [(0.352, 29, 5), (0.364, 37, 5), (0.369, 28, 4)]  median (0.729, 64, 2)
+Teorema 6: sebaran/(R sqrt r) dengan penyeimbang heuristik
+ r=  4 n=   26 1..n       1.000  taraf=5  geseran/taraf [0.26, 0.27, 0.14, 0.07, 0.03]
+ r=  4 n=   26 geometrik  0.906  taraf=25  geseran/taraf [0.41, 0.21, 0.11, 0.05, 0.03]
+ r=  4 n=   26 acak       1.208  taraf=10  geseran/taraf [0.59, 0.22, 0.05, 0.06, 0.03]
+ r=  4 n=   78 1..n       1.279  taraf=7  geseran/taraf [0.51, 0.26, 0.13, 0.06, 0.04]
+ r=  4 n=   78 geometrik  0.563  taraf=77  geseran/taraf [0.47, 0.23, 0.12, 0.06, 0.03]
+ r=  4 n=   78 acak       1.386  taraf=17  geseran/taraf [0.58, 0.24, 0.15, 0.06, 0.03]
+ r=  8 n=  114 1..n       1.289  taraf=7  geseran/taraf [0.54, 0.26, 0.14, 0.07, 0.03]
+ r=  8 n=  114 geometrik  0.453  taraf=113  geseran/taraf [0.33, 0.16, 0.08, 0.04, 0.02]
+ r=  8 n=  114 acak       1.107  taraf=16  geseran/taraf [0.62, 0.26, 0.13, 0.06, 0.03]
+ r=  8 n=  342 1..n       1.411  taraf=9  geseran/taraf [0.53, 0.27, 0.13, 0.07, 0.03]
+ r=  8 n=  342 geometrik  0.354  taraf=341  geseran/taraf [0.34, 0.17, 0.09, 0.04, 0.02]
+ r=  8 n=  342 acak       1.458  taraf=21  geseran/taraf [0.76, 0.36, 0.14, 0.09, 0.04]
+ r= 14 n=  366 1..n       1.302  taraf=9  geseran/taraf [0.54, 0.27, 0.13, 0.07, 0.03]
+ r= 14 n=  366 geometrik  0.401  taraf=365  geseran/taraf [0.26, 0.13, 0.06, 0.03, 0.02]
+ r= 14 n=  366 acak       1.630  taraf=23  geseran/taraf [0.65, 0.29, 0.16, 0.09, 0.04]
+ r= 14 n= 1098 1..n       1.511  taraf=11  geseran/taraf [0.54, 0.27, 0.13, 0.07, 0.03]
+ r= 14 n= 1098 geometrik  0.301  taraf=1075  geseran/taraf [0.26, 0.13, 0.07, 0.03, 0.02]
+ r= 14 n= 1098 acak       1.667  taraf=27  geseran/taraf [0.7, 0.42, 0.16, 0.1, 0.04]
