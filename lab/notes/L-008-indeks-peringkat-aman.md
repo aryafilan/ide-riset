@@ -1,8 +1,8 @@
 # L-008: Indeks Peringkat Fuzzy yang Menjaga Kemudahan Optimasi Kombinatorial
 
 - **Asal:** gagasan baru, pertemuan optimasi pada graf dan pemeringkatan bilangan fuzzy.
-- **Tahap:** Tampil (RS-0008). Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, Proposisi 9 sampai 14, dan Teorema 15 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 **sudah terbit**. Teorema 16 lolos telaah dengan satu perbaikan kecil (pilihan $\kappa\ge0$). Teorema 17 lolos telaah. Akibat 18 baru dan **menunggu telaah** sesi lain; belum ada pada kartu.
-- **Sesi:** 2026-12-29 pukul 11.32 WIB (penyusun); 2026-12-29 pukul 14.32 WIB (penguji, lalu penyusun Proposisi 6 sampai 9); 2026-12-29 pukul 17.32 WIB (penguji Proposisi 6 sampai 9, penyusun Proposisi 10 sampai 13); 2026-12-29 pukul 20.32 WIB (penguji Proposisi 10 sampai 14, penyusun Teorema 15); 2026-12-29 pukul 23.32 WIB (penguji Teorema 15, penyusun Teorema 16); 2026-12-30 pukul 02.32 WIB (penguji Teorema 16, penyusun Teorema 17); 2026-12-30 pukul 05.32 WIB (kurasi, penguji Teorema 17, penyusun Akibat 18).
+- **Tahap:** Tampil (RS-0008). Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, Proposisi 9 sampai 14, dan Teorema 15 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 **sudah terbit**. Teorema 16 lolos telaah dengan satu perbaikan kecil (pilihan $\kappa\ge0$). Teorema 17 lolos telaah. Akibat 18 lolos telaah pada 2026-12-30 pukul 08.32 WIB; belum ada pada kartu.
+- **Sesi:** 2026-12-29 pukul 11.32 WIB (penyusun); 2026-12-29 pukul 14.32 WIB (penguji, lalu penyusun Proposisi 6 sampai 9); 2026-12-29 pukul 17.32 WIB (penguji Proposisi 6 sampai 9, penyusun Proposisi 10 sampai 13); 2026-12-29 pukul 20.32 WIB (penguji Proposisi 10 sampai 14, penyusun Teorema 15); 2026-12-29 pukul 23.32 WIB (penguji Teorema 15, penyusun Teorema 16); 2026-12-30 pukul 02.32 WIB (penguji Teorema 16, penyusun Teorema 17); 2026-12-30 pukul 05.32 WIB (kurasi, penguji Teorema 17, penyusun Akibat 18); 2026-12-30 pukul 08.32 WIB (penguji Akibat 18).
 
 ## Masalah
 
@@ -350,7 +350,7 @@ Nilai $f_0$ ialah akar $\omega(f)=\rho(f)$, dan $\omega\le\rho$ pada $(0,f_0]$. 
 
 **Terbuka.** Rumus $\rho^*(f)$ untuk $f>f_0$. Perhitungan LP memberi nilai yang lebih kecil daripada jaminan $\ell$, misalnya $1.916$ pada $f=0.25$.
 
-### Akibat 18 (rata-rata berbobot terurut dengan banyak skenario tetap). Terbukti, menunggu telaah
+### Akibat 18 (rata-rata berbobot terurut dengan banyak skenario tetap). Terbukti, lolos telaah
 
 Untuk $x\in\mathbb R_{\ge0}^K$ tulis $x_{(1)}\ge\dots\ge x_{(K)}$ dan $\mathrm{OWA}_w(x)=\sum_iw_ix_{(i)}$, dengan $w\ge0$ rasional, $\sum w_i=1$, dan $K$ tetap. Setiap sisi memiliki $K$ biaya skenario.
 
@@ -491,6 +491,14 @@ Sumber yang dibuka pada sesi ini:
 
 Dibuka ulang: sumber nomor 27. Hanya abstrak: [bab Springer tentang optimasi kombinatorial fuzzy dengan *gradual numbers*](https://rd.springer.com/chapter/10.1007/978-3-540-72950-1_65). Gagal: halaman Bohrium untuk *The Minimum Spanning Tree Problem with Fuzzy Costs* (tantangan) dan ECCC 2010/031 (server tidak tersedia). Judul pertama **perlu dibaca**.
 
+## Telaah (2026-12-30 pukul 08.32 WIB)
+
+Akibat 18 lolos tanpa perbaikan.
+
+- Butir 1: ketaksamaan penataan ulang dipakai pada arah yang benar, dan bobot linearnya tak negatif.
+- Butir 2: pada $p$, komponen $i-1$ berjarak $1$ dan komponen $i+2$ berjarak $2$ dari nilai seri, jadi urutannya tetap selama $|\tau|\le k$. Untuk $\tau<0$ kedua komponen bertukar tempat dan rumusnya sama. Bobot sisi tak negatif karena $p\ge1$.
+- Pendahulu: sumber nomor 33 dibuka ulang dengan pertanyaan khusus tentang $K$ tetap. Yang tertulis di sana ialah kasus $K=2$, Hurwicz, dan kuantil ke-$k$, serta hampiran untuk semua bobot. Kemudahan untuk bobot tidak turun dengan $K$ tetap yang umum dan klasifikasi semua bobot tidak ditemukan. Istilah *ordered median* belum dicari terpisah.
+
 ## Letak Beberapa Indeks
 
 | Indeks | Segitiga | Trapesium |
@@ -578,7 +586,7 @@ Uji sesi 2026-12-30 pukul 05.32 WIB:
 
 ## Langkah Berikutnya
 
-1. Penguji pada sesi lain: serang Akibat 18 dan cari pendahulunya pada literatur *ordered median* dan OWA. Bila lolos, tambahkan ke RS-0008.
+1. Akibat 18 lolos telaah. Tambahkan ke RS-0008 pada kurasi berikutnya, setelah satu pencarian dengan istilah *ordered median*.
 2. Setelah pemilik memutuskan, cocokkan rumus artikel pemakaian nyata dengan PDF aslinya, lalu kerjakan butir 6 pada rencana.
 3. Terbuka: $\rho^*(f)$ untuk $f>f_0$, dan harga linearisasi median pada trapesium.
 4. Baca *The Minimum Spanning Tree Problem with Fuzzy Costs* bila tersedia.

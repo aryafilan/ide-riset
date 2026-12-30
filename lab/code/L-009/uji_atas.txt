@@ -1,0 +1,8 @@
+Teorema 2: n r | sebaran acak-blok, batas 2x simpangan, sebaran/(n sqrt r), pengacakan ulang, batas spektral
+300 9 | 1462 6391 1.624 0 0.3
+600 16 | 3839 18337 1.6 0 4.7
+800 50 | 10121 48382 1.789 0 7.6
+1000 100 | 17314 89303 1.731 0 1.5
+1000 300 | 26275 165120 1.517 0 4.5
+batas spektral kekuatan sembarang: 60 kasus, pelanggaran 0
+Teorema 3: 130 instance berdiskrepansi nol, 270 lainnya, semua cocok

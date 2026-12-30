@@ -125,8 +125,25 @@
       "open": [
         "Contoh pemakaian indeks tetap dan taklinear pada jumlah fuzzy sudah ditemukan, tetapi rumusnya masih harus dicocokkan dengan naskah aslinya.",
         "Harga linearisasi median pada bilangan trapesium.",
-        "Rumus tepat faktor terbaik pada trapesium bila hanya $f=F(0,0,0,1)$ yang diketahui dan $f$ di atas sekitar $0.0883$.",
-        "Telaah bukti klasifikasi rata-rata berbobot terurut (OWA) untuk banyak skenario tetap."
+        "Rumus tepat faktor terbaik pada trapesium bila hanya $f=F(0,0,0,1)$ yang diketahui dan $f$ di atas sekitar $0.0883$."
+      ]
+    },
+    {
+      "id": "L-009",
+      "title": "Penempatan bobot pada titik graf dengan jumlah lingkungan hampir sama",
+      "published": null,
+      "note": "lab/notes/L-009-sebaran-jumlah-lingkungan.md",
+      "problem": "Pelabelan ajaib menuntut jumlah label tetangga tepat sama di setiap titik. Bila itu mustahil, seberapa kecil selisih terbesarnya dapat dibuat, dan dapatkah penempatan yang baik ditemukan dengan cepat? Pada turnamen tak lengkap, ini berarti menyamakan total kekuatan lawan.",
+      "limits": [
+        "Batas spektral dan batas atasnya untuk graf teratur.",
+        "Hasil kesukaran hanya untuk graf umum dengan kekuatan $\\pm1$; grafnya tidak teratur.",
+        "Rumus batas atas baru bermanfaat bila derajatnya sekitar ratusan."
+      ],
+      "open": [
+        "Apakah faktor $\\sqrt{\\log r}$ pada batas atas dapat dihilangkan?",
+        "Apakah kesukaran menghampiri berlaku juga pada graf teratur?",
+        "Berapa sebaran terkecil pada graf teratur acak?",
+        "Kesukaran untuk label $1,\\dots,n$."
       ]
     }
   ],
@@ -2073,6 +2090,74 @@
         {
           "label": "Berikutnya",
           "text": "Telaah bukti dan cari pendahulu pada literatur *ordered median*."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T08:32",
+      "idea": "L-008",
+      "kind": "telaah",
+      "title": "Klasifikasi rata-rata berbobot terurut lolos telaah",
+      "text": "Bukti bahwa OWA dengan $K$ skenario tetap mudah tepat bila bobotnya tidak turun dirunut ulang dan tidak memerlukan perbaikan. Hasilnya belum ada pada kartu.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Urutan komponen pada reduksi tetap terjaga, rumusnya sama untuk kedua tanda, dan semua bobot sisi tak negatif."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Artikel Kasperski dan Zieliński dibuka ulang khusus untuk $K$ tetap. Yang ditemukan hanya kasus $K=2$, Hurwicz, kuantil, dan hampiran, bukan klasifikasi semua bobot."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Satu pencarian lagi dengan istilah *ordered median*, lalu ditambahkan ke kartu saat kurasi."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T08:32",
+      "idea": "L-009",
+      "kind": "buka",
+      "title": "Sebaran jumlah lingkungan terburuk berorde $n\\sqrt r$ sampai faktor logaritma",
+      "text": "Untuk graf $r$-teratur dengan label $1,\\dots,n$, nilai eigen memberi batas bawah dan penempatan acak per blok memberi batas atas $O(n\\sqrt{r\\log r})$. Keduanya hampir bertemu pada kasus terburuk. Terbukti, menunggu telaah.",
+      "stage": "Benih → Rencana",
+      "points": [
+        {
+          "label": "Asal",
+          "text": "Pengembangan dari artikel *Magic Labelings of Distance at Most 2* (PB-025): syarat tepat sama diganti dengan meminimumkan selisihnya."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "O'Neal dan Slater sudah mendefinisikan ukuran sebaran yang sama; baru abstrak dan pengantarnya yang terbaca. Syarat nilai eigen $0$ untuk graf ajaib jarak juga sudah dikenal, dan batas bawah di sini adalah versi kuantitatifnya."
+        },
+        {
+          "label": "Cara",
+          "text": "Batas atas membagi titik menjadi blok berukuran sekitar $\\sqrt r$, memberi setiap blok label berlangkah sama, mengacak di dalam blok, lalu memakai lema lokal Lovász."
+        },
+        {
+          "label": "Temuan",
+          "text": "Graf insidensi bidang proyektif membuktikan bahwa orde $n\\sqrt r$ memang diperlukan untuk $r-1$ pangkat prima."
+        },
+        {
+          "label": "Temuan",
+          "text": "Untuk kekuatan $\\pm1$ pada graf umum, membedakan sebaran nol dari $c\\sqrt n$ NP-hard. Buktinya mengutip hasil kesukaran diskrepansi yang sudah terbit dan menunggu telaah."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Penggandaan titik untuk label $1,\\dots,n$ gagal karena sebarannya selalu dapat dinolkan. Dua cara membuat graf pada bukti kesukaran menjadi teratur juga gagal."
+        },
+        {
+          "label": "Uji",
+          "text": "Batas bawah diperiksa eksak pada 24 graf kecil dan 60 kasus kekuatan acak, dan reduksi pada 400 matriks kecil, tanpa pelanggaran. Pengacakan ulang pada algoritma tidak pernah diperlukan, jadi bagian itu belum teruji."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Ketiga bukti memakai alat baku. Agar layak menjadi artikel, sedikitnya satu pertanyaan terbuka perlu terjawab."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Telaah oleh sesi lain, lalu versi graf teratur untuk hasil kesukarannya."
         }
       ]
     }

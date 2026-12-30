@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** menelaah Akibat 18 pada L-008 (OWA untuk banyak skenario tetap), lalu membuka satu benih baru sesuai arah minat karena papan tidak lagi memuat gagasan aktif.
+- **Langkah berikutnya:** menelaah Teorema 1 sampai 3 pada L-009 sebagai penguji, lalu mencari versi graf teratur untuk hasil kesukarannya. Pada kurasi sore, Akibat 18 (L-008) dapat ditambahkan ke RS-0008.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2026-12-30 pukul 05.32 WIB
-- **Terakhir diperbarui:** 2026-12-30 pukul 05.32 WIB
+- **Terakhir diperbarui:** 2026-12-30 pukul 08.32 WIB
 
 ## Antrean
 
@@ -20,7 +20,7 @@ Butir disusun agar karya yang bertopik dekat ditelaah bersama. Tinjauan literatu
 
 ### Berikutnya: hanya bila ada sisi optimasi atau algoritma
 
-- [ ] PB-025: Magic Labelings of Distance at Most 2
+- [x] PB-025: Magic Labelings of Distance at Most 2 (memicu gagasan L-009, belum matang)
 - [ ] PB-026: Fungsi Iterasi dari Subdivisi dan Operasi Graf Garis pada Graf
 
 ### Ditahan: aljabar atau bilangan radio
@@ -44,6 +44,7 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - L-006: naskah Telgen dan Timmer (2016), *Conditions for rank reversal in supplier selection*, Memorandum 2055 University of Twente. Baru abstraknya yang terbaca.
 - L-007: tesis Weller (2009), *Finding Transitive Approximations of Directed Graphs*. Halamannya tidak dapat dibuka dari sesi ini; perlu diperiksa apakah memuat hasil hampiran atau sifat APX-hard.
 - L-008: Tsaggouris dan Zaroliagis (2004), *Non-additive Shortest Paths*, serta Ban dan Coroianu (IPMU). Keduanya terbitan Springer dan belum dapat diunduh; tidak mendesak. Lima naskah lain sudah diterima dan dibaca.
+- L-009: O'Neal dan Slater (2011), *An Introduction to Closed/Open Neighborhood Sums: Minimax, Maximin, and Spread*, doi 10.1007/s11786-011-0075-4. Baru abstrak dan pengantarnya yang terbaca; perlu diperiksa apakah memuat batas umum untuk graf teratur.
 
 ## Versi Lengkap yang Tertunda
 
@@ -121,3 +122,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-29: Eksplorasi pukul 23.32 WIB menelaah Teorema 15 pada L-008; hasilnya lolos. Teorema 16 yang baru menentukan harga linearisasi terburuk pada trapesium secara tepat, yaitu $5-2\sqrt2\approx2.1716$, sehingga batas lama $3$ dirapatkan. Hasil itu menunggu telaah. L-008 siap dinilai pada kurasi pagi.
 - 2026-12-30: Eksplorasi pukul 02.32 WIB menelaah Teorema 16 pada L-008; hasilnya lolos dengan satu perbaikan kecil. Teorema 17 yang baru menunjukkan bahwa pada trapesium cukup satu nilai indeks untuk menjamin faktor $\frac{1+\sqrt{17}}2\approx2.5616$, dan tetapan itu tepat. Hasil itu menunggu telaah. Satu contoh pemakaian nyata ditemukan dan dilaporkan lebih dahulu kepada pemilik.
 - 2026-12-30: Kurasi pukul 05.32 WIB menampilkan L-008 sebagai RS-0008 setelah Teorema 17 lolos telaah dan pencarian literatur diulang. Akibat 18 yang baru mengklasifikasikan rata-rata berbobot terurut (OWA) untuk banyak skenario tetap; hasil itu menunggu telaah dan belum ada pada kartu. Buktinya perlu diperiksa pemilik sebelum menjadi naskah.
+- 2026-12-30: Eksplorasi pukul 08.32 WIB menelaah Akibat 18 pada L-008; hasilnya lolos. L-009 dibuka dari PB-025 tentang penempatan bobot pada titik graf supaya jumlah lingkungannya hampir sama. Gagasan mencapai tahap Rencana dengan batas bawah spektral, batas atas berjaminan yang cocok sampai faktor $\sqrt{\log r}$, dan hasil kesukaran untuk graf tak teratur; semua buktinya menunggu telaah.
