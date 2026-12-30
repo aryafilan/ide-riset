@@ -1,8 +1,8 @@
 # L-009: Penempatan Bobot pada Titik Graf dengan Jumlah Lingkungan Hampir Sama
 
 - **Asal:** PB-025 (*Magic Labelings of Distance at Most 2*). Pelabelan ajaib menuntut semua jumlah lingkungan tepat sama; di sini penyimpangannya diminimumkan.
-- **Tahap:** Matang. Teorema 1 sampai 3, Akibat 4, Lema 5, Teorema 6, Proposisi 7, Teorema 8, dan Akibat 9 lolos telaah sesi yang tidak menyusunnya. Teorema 10 dan 11 terbukti dan **menunggu telaah** sesi lain.
-- **Sesi:** 2026-12-30 pukul 08.32 WIB (penyusun); 2026-12-30 pukul 11.32 WIB (penguji Teorema 1 sampai 3, penyusun Lema 5 sampai Akibat 9); 2026-12-30 pukul 14.32 WIB (penguji Lema 5 sampai Akibat 9, penyusun Teorema 10 dan 11).
+- **Tahap:** Tampil (RS-0009). Teorema 1 sampai 3, Akibat 4, Lema 5, Teorema 6, Proposisi 7, Teorema 8, Akibat 9, serta Teorema 10 dan 11 lolos telaah sesi yang tidak menyusunnya. Teorema 12 terbukti dan **menunggu telaah** sesi lain; belum ada pada kartu.
+- **Sesi:** 2026-12-30 pukul 08.32 WIB (penyusun); 2026-12-30 pukul 11.32 WIB (penguji Teorema 1 sampai 3, penyusun Lema 5 sampai Akibat 9); 2026-12-30 pukul 14.32 WIB (penguji Lema 5 sampai Akibat 9, penyusun Teorema 10 dan 11); 2026-12-30 pukul 17.32 WIB (kurasi, penguji Teorema 10 dan 11, penyusun Teorema 12).
 
 ## Masalah
 
@@ -141,7 +141,7 @@ Untuk turun satu taraf, belah selang setiap kelas $C$ di tengah. Misalkan $m_1$ 
 1. *Pewarnaan dua warna dengan banyak tetangga merah dan biru sama di setiap titik tetap NP-lengkap pada graf bipartit $r$-teratur untuk suatu $r$ tetap.* Ini Teorema 8 dengan $k=1$. Bukti sumber nomor 9 memakai graf yang tidak teratur.
 2. *Untuk setiap $C$, meminimumkan sebaran pada graf teratur dengan kekuatan bulat positif yang **semuanya berbeda** dan berukuran polinomial tidak dapat dihampiri dalam faktor $n^C$, kecuali $\mathrm P=\mathrm{NP}$.* Pada graf Teorema 8 dengan $2m$ titik pakai $\pm(L+j)$, $1\le j\le m$. Pada kasus ya, sebarannya paling besar $2rm$. Pada kasus tidak, sebarannya paling sedikit $cL\sqrt r-rm$. Ambil $L$ polinomial yang cukup besar, lalu geser semua kekuatan; pada graf teratur geseran tidak mengubah sebaran.
 
-### Teorema 10 (kesukaran untuk semua derajat yang besar). Terbukti, menunggu telaah
+### Teorema 10 (kesukaran untuk semua derajat yang besar). Terbukti, lolos telaah
 
 *Ada konstanta $c>0$, $r_0$, dan $\gamma>0$ sehingga untuk setiap $r\ge r_0$, tetap ataupun tumbuh sampai $\gamma n$, berlaku pada graf bipartit $r$-teratur dengan kekuatan $\pm1$ yang seimbang:*
 
@@ -162,7 +162,7 @@ Untuk turun satu taraf, belah selang setiap kelas $C$ di tengah. Misalkan $m_1$ 
 
 **Kedudukan.** Pertanyaan tentang derajat pada Teorema 8 terjawab. Akibatnya, pewarnaan dengan banyak tetangga merah dan biru sama NP-lengkap pada graf bipartit $r$-teratur untuk **setiap** $r$ genap yang cukup besar, dan mustahil untuk $r$ ganjil. Akibat 9 bagian 2 juga berlaku untuk setiap $r$ genap seperti itu.
 
-### Teorema 11 (konstanta yang jauh lebih kecil). Terbukti dengan mengutip Komlós, menunggu telaah
+### Teorema 11 (konstanta yang jauh lebih kecil). Terbukti dengan mengutip Komlós, lolos telaah
 
 1. *Untuk setiap graf $r$-teratur dengan label $1,\dots,n$, $s(G)\le\sqrt2\,K\sqrt r\,(n+\frac12\log_2n)$. Dengan $K<6.9013$ konstantanya paling besar $9.77$, bukan lagi $55.2$. Penempatannya memerlukan paling banyak $\log_2n$ kali algoritma Komlós.*
 2. *Untuk kekuatan sembarang, $s(G,a)\le4\sqrt2\,KR\sqrt r$, dengan konstanta paling besar $39.1$.*
@@ -172,6 +172,69 @@ Untuk turun satu taraf, belah selang setiap kelas $C$ di tengah. Misalkan $m_1$ 
 Untuk butir 1 pembulatan pecahan tidak diperlukan. Semua kelas pada satu taraf berisi $m$ label berurutan dengan $m$ yang sama. Bila $m$ ganjil, satu titik langsung menerima label tengah, yang sama dengan rata-rata kelas, jadi nilainya tidak berubah. Titik yang tersisa dipasangkan; satu anggota setiap pasangan naik ke paruh atas dan yang lain turun. Nilainya berubah sebesar $\pm\frac12\lceil\frac m2\rceil\le\frac{m+1}4$. Kelas berikutnya berisi $\lfloor\frac m2\rfloor$ label. Jumlah perubahan atas semua taraf paling besar $\frac n2+\frac14\log_2n$, jadi $|w(v)-r\frac{n+1}2|\le K\sqrt{2r}(\frac n2+\frac14\log_2n)$. $\square$
 
 **Kedudukan.** Butir 1 sekaligus menghapus soal ketelitian bilangan diadik untuk label $1,\dots,n$: setiap taraf hanya satu pemanggilan algoritma penanda.
+
+### Teorema 12 (kesukaran untuk label $1,\dots,n$ pada graf umum). Terbukti dengan mengutip RN3DM, menunggu telaah
+
+*Menentukan apakah suatu graf memiliki pelabelan ajaib jarak, yaitu $s(G)=0$ untuk label $1,\dots,n$, NP-lengkap. Ini tetap benar untuk graf bipartit terhubung. Akibatnya, pada graf umum $s(G)$ tidak dapat dihampiri dalam faktor berhingga apa pun, kecuali $\mathrm P=\mathrm{NP}$.*
+
+Sumber nomor 2 mencantumkan kompleksitas untuk himpunan label $\{1,\dots,n\}$ sebagai pertanyaan terbuka nomor (3) pada bagian penutupnya. Teorema ini menjawabnya bila buktinya bertahan.
+
+**Asal.** RN3DM (Yu, Hoogeveen, dan Lenstra, 2004; sumber nomor 21 dan 22), dalam bentuk setara: diberikan $\tau_1,\dots,\tau_n\in[2,2n]$ berjumlah $n(n+1)$, adakah dua permutasi $\lambda,\mu$ dengan $\lambda(j)+\mu(j)=\tau_j$? Masalah ini NP-lengkap kuat.
+
+**Ukuran.** Tulis $T(m)=\frac{m(m+1)}2$. Pilih $D$ dan $N$ dengan $T(N)=2T(4D)$. Persamaan ini berbentuk Pell, $x^2-2y^2=-1$ dengan $x=2N+1$ dan $y=8D+1$. Penyelesaiannya tak hingga banyak dan perbandingan dua $D$ berurutan terbatas (misalnya $D=21,123$), jadi $D$ dapat dipilih sebesar polinomial yang diperlukan. Tulis $W=D(4D+1)$. Berlaku $N<2\cdot4D$.
+
+**Graf.** Sisi kolom $C$ berisi $N-4D$ titik. Ambil $D$ himpunan $A_1,\dots,A_D\subset C$. Untuk setiap $i$ buat empat titik baris: dua bertetangga dengan $A_i$ dan dua dengan $C\setminus A_i$. Sisi baris $B$ berisi $4D$ titik, dan seluruhnya ada $N$ titik.
+
+**Langkah 1, label baris terpaksa.** Misalkan $f$ bijeksi ke $\{1,\dots,N\}$ dengan semua jumlah lingkungan sama dengan $w$. Jumlahkan $f(u)f(v)$ atas semua sisi menurut kedua sisinya: $w\,f(C)=w\,f(B)$. Jadi $f(C)=f(B)=\frac12T(N)=T(4D)$. Karena $|B|=4D$, label $B$ tepat $\{1,\dots,4D\}$ dan label $C$ tepat $\{4D+1,\dots,N\}$. Selain itu $2w=f(A_i)+f(C\setminus A_i)=f(C)$, jadi $w=W$.
+
+**Langkah 2, isi $C$.** Label yang dimaksud, berurutan mulai $4D+1$: $n$ label $X_0$, lalu $g$ label $F$, lalu $n$ label $Y_0$, lalu sisanya $Z$. Titik $F$ dan $Z$ dinamai menurut label yang dimaksud. Selain itu ada titik $x_j,y_j$ untuk $1\le j\le n$. Tulis $f_0$ untuk label yang dimaksud, $k=\lfloor\sqrt{4D+n}\rfloor$, dan $g=\max\{2k+4,2n\}$.
+
+*Relasi.* Bila $P,Q\subset F$ saling lepas dan $f_0(P)=f_0(Q)$, pilih $T\subset Z$ dengan $f_0(T)=W-f_0(P)$ dan ambil $P\cup T$ serta $Q\cup T$ sebagai dua himpunan $A_i$. Pelabelan sah mana pun memenuhi $f(P)=f(Q)$. Himpunan $T$ ada karena $Z$ berisi label berurutan yang jumlahnya jauh di atas $W$, jadi semua jumlah di sekitar $W$ tercapai.
+
+Tulis $F=\{b+1,\dots,b+g\}$, $b=4D+n$. Himpunan yang dipakai:
+
+1. $\{b+i,b+i+3\}$ dan $\{b+i+1,b+i+2\}$ untuk $1\le i\le g-3$, serta $\{b+1,b+5\}$ dan $\{b+2,b+4\}$. Polinomial ciri relasi pertama ialah $(1-x)^2(1+x)$, dan relasi terakhir membuang $(-1)^i$. Jadi $f$ afin pada $F$: $f(i)=\alpha i+\beta$.
+2. $Q=\{b+1,\dots,b+k+1\}$ dan $P\subset\{b+k+2,\dots,b+g\}$ berukuran $k$ dengan $f_0(P)=f_0(Q)$. Himpunan $P$ ada: selisih $f_0(P)-f_0(Q)$ berawal dari $k^2-1-b\le0$ dan dapat dinaikkan satu demi satu sampai paling sedikit $k^2-1-b+3k\ge0$. Karena $|Q|=|P|+1$, diperoleh $\beta=0$.
+
+   Dua label berurutan pada $F$ berselisih $\alpha$, jadi $\alpha$ bulat dan positif. Bila $\alpha\ge2$, labelnya melebihi $2\cdot4D>N$. Jadi $\alpha=1$ dan $f=f_0$ pada $F$.
+3. $Z_1\cup F$ dan $Z_2\cup B_2$. Di sini $Z_1\subset Z$ dengan $f_0(Z_1)=W-f_0(F)$, $Z_2=Z\setminus Z_1$, dan $B_2$ berisi $n$ label terkecil dan $n$ label terbesar $F$. Karena $X_0\cup Y_0$ dan $B_2$ setangkup terhadap pusat yang sama, $f_0(B_2)=f_0(X_0)+f_0(Y_0)$, sehingga jumlah himpunan kedua juga $W$. Akibatnya $f(Z)=f(Z_1)+f(Z_2)=f_0(Z)$. Nilai itu ialah jumlah $|Z|$ label terbesar, jadi himpunan label $Z$ terpaksa tepat label teratas. Label yang tersisa bagi semua $x_j,y_j$ ialah $X_0\cup Y_0$.
+4. Untuk setiap $j$: $Z_1\cup(F\setminus\{p_j,p_j'\})\cup\{x_j,y_j\}$, dengan $p_j,p_j'\in F$ berbeda dan $p_j+p_j'=8D+n+g+\tau_j$. Dibandingkan dengan $Z_1\cup F$, ini memaksa $f(x_j)+f(y_j)=8D+n+g+\tau_j$.
+
+**Langkah 3, kesetaraan.** Dua label dari $X_0$ berjumlah kurang dari $8D+2n<8D+n+g+2$, dan dua label dari $Y_0$ berjumlah lebih dari $8D+2n+2g>8D+3n+g$ karena $g\ge2n$. Jadi setiap pasangan $x_j,y_j$ mengambil satu label dari masing-masing, yaitu $4D+\lambda$ dan $4D+n+g+\mu$ dengan $\lambda+\mu=\tau_j$. Itulah penyelesaian RN3DM. Sebaliknya, penyelesaian RN3DM memberi $f_0$ pada $C$ dengan semua jumlah baris $W$. Pada $B$, beri setiap dua titik kembar label $h$ dan $4D+1-h$. Setiap kolom bertetangga dengan tepat $D$ pasangan kembar, jadi jumlahnya $D(4D+1)=W$.
+
+**Langkah 4, banyak himpunan.** Yang dipakai $2(g-3)+2+2+2+n$ himpunan, yaitu $O(\sqrt D+n)$. Untuk $D$ berorde $n^2$ yang cukup besar banyaknya tidak melebihi $D$. Kekurangannya diisi dengan mengulang satu himpunan. $\square$
+
+**Kedudukan.** Graf ini jauh dari teratur, dan Langkah 1 memakai banyak titik yang berbeda pada kedua sisi. Pada graf teratur $n+1-f$ selalu ikut menjadi penyelesaian, sehingga label tidak dapat dipaksa dengan cara ini. Q.4 untuk graf teratur, yang bermakna bagi turnamen, tetap terbuka.
+
+## Telaah Teorema 10 dan 11 (2026-12-30 pukul 17.32 WIB, sesi penguji)
+
+- **Teorema 10, Langkah 1 lolos.** Calon yang tersisa ialah komplemen $D\cup S$, dan jumlah karakternya $-\hat D-\hat S$. Modulusnya paling besar $\frac{\sqrt q+1}2+\tau$, dibagi sekitar $\frac q2$ calon, sesuai $\delta$. Lema Hoeffding dipakai untuk peubah pada $[-1,1]$, jadi faktornya $\exp(\lambda\delta+\lambda^2/2)$. Dari keempat arah $\omega$ diperoleh modulus dengan tambahan faktor $\sqrt2$. Matriks sirkulan bersifat normal, jadi nilai singularnya modulus koefisien Fourier.
+- **Langkah 2 lolos.** Banyak baris per kelas $n_0/T$, dan ada $T$ kelas. Kolom bertemu $\ell$ baris per kelas, jadi tanda $(-1)^j$ saling menghapus karena $T$ genap. Syarat $V=\Omega(n_0)$ memerlukan $r=O(m)$; itulah asal $\gamma$.
+- **Langkah 3 lolos.** Dengan derajat paling besar $r$, setiap pasangan baris bertabrakan dengan paling banyak $2r$ pasangan kolom, dan sebaliknya. Setelah pencocokan sebelumnya dihitung, derajat minimum graf yang tersisa paling sedikit separuh, jadi pencocokan sempurna ada. Untuk $r$ ganjil semua $w$ ganjil dan berjumlah nol, jadi sebaran nol mustahil.
+- **Teorema 11 lolos.** Untuk $m$ genap pergeserannya $\frac m4$, untuk $m$ ganjil $\frac{m+1}4$. Ukuran kelas pada taraf ke-$i$ paling besar $n2^{-i}$, jadi jumlahnya paling besar $\frac n2+\frac14\log_2n$. Butir 2: $K\sqrt{2r}\cdot2R$ per titik, lalu dua kali untuk sebaran.
+- **Penjelasan yang wajib ditulis.** Konstanta $9.77$ hanya keberadaan. Algoritma deterministik polinomial pada sumber nomor 13 berkonstanta $37.54$, jadi konstanta algoritmisnya sekitar $53.1$.
+- **Landasan Komlós.** Ada uraian mandiri baru oleh Hollom (sumber nomor 23) dengan konstanta $18\sqrt3$. Penulisnya menyebut bukti-bukti awal dibantu AI, jadi terbitan jurnal tetap perlu ditunggu.
+
+## Gerbang (2026-12-30 pukul 17.32 WIB)
+
+1. Empat sesi, dua di antaranya sesi penguji sebelum kurasi: terpenuhi.
+2. Pencarian ulang dengan istilah lain (kesukaran pelabelan ajaib jarak, sigma labeling, turnamen handicap, diskrepansi dengan bijeksi, dan *nearly distance magic*) tidak menemukan pendahulu: terpenuhi, dengan catatan O'Neal dan Slater belum terbaca lengkap.
+3. Hasil utama terbukti dan tidak langsung mengikuti teorema terbit. Batas atas paling dekat dengan akibat langsung; kesukaran teratur tidak: terpenuhi.
+4. Kontribusi minimum tanpa Komlós: terpenuhi.
+5. Langkah pertama jelas: terpenuhi.
+6. Kelayakan artikel: terpenuhi, terutama lewat orde yang tepat bersama kesukarannya.
+
+Tampil sebagai RS-0009. Teorema 12 tidak dimuat karena menunggu telaah.
+
+Sumber tambahan yang dibuka pada sesi 17.32 WIB (lewat ringkasan halaman):
+
+21. [Yu, Hoogeveen, dan Lenstra (2004), *Minimizing Makespan in a Two-Machine Flow Shop with Delays and Unit-Time Operations is NP-Hard*](https://research-portal.uu.nl/en/publications/minimizing-makespan-in-a-two-machine-flow-shop-with-delays-and-un/) (abstrak): sumber kesukaran RN3DM.
+22. [*Finite Pinwheel Scheduling: the k-Visits Problem*](https://arxiv.org/pdf/2507.11681): definisi RN3DM dan pernyataan NP-lengkap kuat, mengutip nomor 21.
+23. [Hollom (2026), *Proving the Komlós Conjecture Slowly*](https://arxiv.org/pdf/2611.03427).
+24. [*A Survey of Distance Magic Graphs*](https://digitalcommons.mtu.edu/cgi/viewcontent.cgi?article=1834&context=etds): masalah terbuka pada Bab 6 tidak menyebut kompleksitas menentukan pelabelan ajaib jarak.
+25. [*Symmetric Numerical Three-Dimensional Matching* (2026)](https://arxiv.org/pdf/2608.01256) (sebagian) dan [*On the Complexity of Open Shop Scheduling with Time Lags*](https://arxiv.org/pdf/2107.08102): varian masalah asal, tidak dipakai.
+
+Sumber nomor 2 dibuka ulang dua kali; pertanyaan terbuka nomor (3) dikutip dari sana. Sumber nomor 2 juga mengutip Slater, *It Is All Labeling* (2016), untuk kesukaran dengan himpunan label umum; buku itu belum dibaca.
 
 ## Telaah Lema 5 sampai Akibat 9 (2026-12-30 pukul 14.32 WIB, sesi penguji)
 
@@ -223,6 +286,12 @@ Untuk butir 1 pembulatan pecahan tidak diperlukan. Semua kelas pada satu taraf b
 | | belahan Teorema 11, enam graf teratur acak, $64\le n\le512$, $4\le r\le20$, penyeimbang heuristik | penempatan selalu bijektif; sebaran $0.84$ sampai $0.96$ kali $n\sqrt r$ |
 | | jumlah koefisien Teorema 11 untuk $n<20000$ | tidak melebihi $\frac12(n+\log_2n+1)$; batas teorema, $\frac n2+\frac14\log_2n$, sedikit lebih rapat dan hanya dibuktikan |
 
+| `uji_label_berurutan.py` | reduksi Teorema 12, $n=2,3,4,5,8$, $D=123$, $N=696$ | graf bipartit terhubung; penyelesaian RN3DM memberi pelabelan bijektif dengan semua jumlah lingkungan $60639$ |
+| | rank relasi pada $F$ | tepat $\lvert F\rvert-1=47$ (modulo bilangan prima) |
+| | semua sasaran $\tau$ untuk $n=2,3,4$, atas semua penempatan label sisa | 23 terpenuhi dan 2 tidak, semuanya cocok dengan RN3DM |
+
+Pada Teorema 12 pemaksaan label $B$, $F$, dan $Z$ hanya dibuktikan; pelabelan lain pada graf 696 titik tidak dicari dengan pemecah kendala.
+
 Uji Teorema 6 memakai penyeimbang heuristik, bukan algoritma Komlós terbit, jadi yang diperiksa adalah kerangka pembulatannya, bukan konstantanya. Instans kasus tidak yang sebenarnya tidak dibuat; yang diperiksa hanya ketaksamaan energinya.
 
 Pencarian lokal hanya memberi batas atas. Rumus Teorema 2 melebihi batas sepele $rR$ untuk $r$ kecil; manfaatnya baru terasa untuk $r$ sekitar ratusan. Karena batasnya tidak pernah dilampaui, uji ini belum memeriksa bagian pengacakan ulang.
@@ -230,10 +299,10 @@ Pencarian lokal hanya memberi batas atas. Rumus Teorema 2 melebihi batas sepele 
 ## Pertanyaan dan Dugaan
 
 - **Q.1.** *Terjawab ya* (Teorema 6, lolos telaah).
-- **Q.2.** *Terjawab ya* (Teorema 8, lolos telaah; semua derajat besar pada Teorema 10, menunggu telaah).
+- **Q.2.** *Terjawab ya* (Teorema 8, lolos telaah; semua derajat besar pada Teorema 10, lolos telaah).
 - **Q.3.** Berapa sebaran graf teratur acak? Hitungan kasar momen pertama, $n!\cdot(\Delta/(n\sqrt r))^n\approx1$, menyarankan orde $\sqrt r$, tanpa faktor $n$. Ini heuristik, bukan dugaan yang sudah diuji; pencarian lokal belum mendekati nilai itu.
 - **Q.5.** Konstanta terbaik: kini di antara $\frac1{\sqrt3}\approx0.577$ dan $\sqrt2K\approx9.76$ (dengan $K<6.9013$, Teorema 11) untuk $r$ besar.
-- **Q.4.** Kesukaran untuk label $1,\dots,n$ (terbuka juga pada sumber nomor 2 untuk sebaran nol).
+- **Q.4.** Kesukaran untuk label $1,\dots,n$ (terbuka juga pada sumber nomor 2 untuk sebaran nol). *Untuk graf umum terjawab lewat Teorema 12 (menunggu telaah). Untuk graf teratur tetap terbuka.*
 
 ## Penilaian Jujur
 
@@ -262,6 +331,7 @@ Pencarian lokal hanya memberi batas atas. Rumus Teorema 2 melebihi batas sepele 
 
 ## Langkah Berikutnya
 
-1. Kurasi: nilai keenam syarat gerbang. Teorema 10 dan 11 perlu ditelaah sesi lain sebelum masuk kartu. Pada Teorema 10 serang Langkah 1 (rata-rata karakter atas calon yang tersisa) dan syarat Hall.
-2. Uji algoritma Teorema 11 pada rancangan turnamen nyata, dibandingkan dengan pencarian lokal dan program bilangan bulat.
-3. Q.4: cari matriks teratur yang intinya hanya fungsi linear (lihat bagian Yang Tidak Berhasil).
+1. Telaah Teorema 12 oleh sesi lain. Serang Langkah 1 (label baris terpaksa), butir 2 pada Langkah 2 ($\beta=0$ dan $\alpha=1$), dan bentuk RN3DM yang dipakai. Bila lolos, tambahkan ke RS-0009 pada kurasi.
+2. Cari celah hampiran yang lebih kuat atau versi yang mendekati teratur untuk Teorema 12.
+3. Uji algoritma Teorema 11 pada rancangan turnamen nyata, dibandingkan dengan pencarian lokal dan program bilangan bulat.
+4. Q.4 pada graf teratur: cari matriks teratur yang intinya hanya fungsi linear (lihat bagian Yang Tidak Berhasil).

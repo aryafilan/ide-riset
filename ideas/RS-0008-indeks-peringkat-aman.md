@@ -75,12 +75,14 @@ Pada artikel yang diperiksa, belum ada teorema yang menentukan kesukaran masalah
 6. *Harga linearisasi.* Tulis $\pi(F)$ untuk $r$ terkecil sehingga ada $L$ linear dengan $L\le F\le rL$. Algoritma baku berbobot $L$ memberi hasil paling buruk $\pi(F)$ kali optimum. Untuk titik berat pada trapesium $\pi\approx1.0831$, dan untuk median luas pada segitiga $\pi\approx1.0310$.
 7. *Jaminan seragam.* Indeks disebut wajar bila naik per komponen, homogen, dan ikut bergeser. Atas semua indeks wajar yang setangkup, nilai terburuk $\pi(F)$ ialah $2$ pada segitiga dan $5-2\sqrt2$ pada trapesium. Mulai lima parameter nilainya tak terbatas. Tanpa syarat setangkup, nilainya sudah tak terbatas pada segitiga.
 8. *Cukup satu angka.* Pada segitiga, faktor $2$ dicapai dengan hanya mengetahui $f=F(0,0,1)$, lewat bobot $a+(1-f)b+fc$. Pada trapesium, bila hanya $f=F(0,0,0,1)$ yang diketahui, faktor terbaik pada kasus terburuk ialah $\frac{1+\sqrt{17}}2\approx2.5616$.
+9. *Penerapan pada banyak skenario.* Setiap sisi memiliki $K$ biaya skenario, dengan $K$ tetap. Rata-rata berbobot terurut ialah $\sum_iw_ix_{(i)}$ dengan $x_{(1)}\ge\dots\ge x_{(K)}$ dan $w\ge0$. Bila $w_1\le\dots\le w_K$, masalahnya selesai dengan $K!$ masalah biasa. Bila $w_i>w_{i+1}$ untuk suatu $i$, lintasan terpendek, pohon merentang, dan penugasan NP-hard, bahkan untuk biaya bulat. Kasus $K=2$ dan beberapa kriteria khusus sudah dipetakan oleh Kasperski dan Zieliński.
 
 **Yang hanya teruji secara komputasi.**
 
 - Reduksi untuk titik berat cocok pada 400 masalah Partition, dan reduksi untuk median luas cocok pada 600 masalah.
 - Pada 300 graf $K_5$ acak berbobot trapesium, Kruskal yang membandingkan titik berat meleset pada 23 graf, dengan rasio terbesar $1.0091$. Jadi kesalahannya nyata, tetapi kecil pada data acak.
 - Pada 1418 indeks setangkup acak, wakil linear untuk trapesium berasio paling besar $2.052$, di bawah batas $5-2\sqrt2$.
+- Reduksi untuk rata-rata berbobot terurut cocok pada 1185 masalah dengan $2\le K\le5$.
 - Harga linearisasi median luas pada trapesium paling sedikit sekitar $1.0931$ menurut program linear pada kisi. Nilai tepatnya belum diketahui.
 
 ## Rencana Pembuktian dan Komputasi
@@ -88,7 +90,7 @@ Pada artikel yang diperiksa, belum ada teorema yang menentukan kesukaran masalah
 1. Tulis bukti kesukaran dan dikotomi dalam satu notasi, mulai dari lema titik sentuh. Nyatakan bagian yang sudah dikenal dengan rujukan yang tepat.
 2. Susun tabel letak indeks terbit pada ketiga kelas. Cocokkan setiap rumus dengan naskah aslinya, termasuk indeks yang bergantung pada luas kiri dan kanan.
 3. Rapikan bukti faktor $5-2\sqrt2$, yang masih berisi banyak kasus. Titik keputusan: bila tidak dapat dipendekkan, bagian harga linearisasi menjadi artikel kedua.
-4. Terapkan teorema kesukaran di luar bilangan fuzzy, misalnya pada optimasi dengan banyak skenario tetap. Titik keputusan: bila klasifikasinya sudah terbit di bidang itu, pakai sebagai pembanding saja.
+4. Tulis klasifikasi rata-rata berbobot terurut untuk banyak skenario tetap sebagai penerapan di luar bilangan fuzzy. Periksa dahulu literatur dengan istilah *ordered median*. Titik keputusan: bila klasifikasinya sudah terbit di sana, pakai sebagai pembanding saja.
 5. Tentukan harga linearisasi median luas pada trapesium, dengan cara yang sama seperti pada segitiga.
 6. Hitung ulang contoh jaringan dari artikel lintasan fuzzy yang memakai indeks taklinear. Bandingkan algoritma baku, bobot linear pengganti, dan solusi eksak, lalu laporkan juga bila jawabannya tidak berubah.
 7. Susun naskah beserta kode penguji.
@@ -119,3 +121,4 @@ Hasil ini memberi pedoman sederhana bagi pemakai optimasi fuzzy. Indeks linear a
 ## Riwayat Revisi
 
 - 2026-12-30: Ide dicatat setelah semua bukti pada bagian Bukti Awal ditelaah ulang dan pencarian literatur diulang.
+- 2026-12-30: Klasifikasi rata-rata berbobot terurut untuk banyak skenario tetap ditambahkan.

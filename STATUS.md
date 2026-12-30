@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** pada kurasi sore, menelaah Teorema 10 dan 11 pada L-009, lalu menilai L-009 terhadap gerbang. Akibat 18 (L-008) dapat ditambahkan ke RS-0008.
+- **Langkah berikutnya:** menelaah Teorema 12 pada L-009 (kesukaran label $1,\dots,n$ pada graf umum), lalu membuka benih baru. Bila lolos, Teorema 12 ditambahkan ke RS-0009 pada kurasi.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
-- **Kurasi terakhir:** 2026-12-30 pukul 05.32 WIB
-- **Terakhir diperbarui:** 2026-12-30 pukul 14.32 WIB
+- **Kurasi terakhir:** 2026-12-30 pukul 17.32 WIB
+- **Terakhir diperbarui:** 2026-12-30 pukul 17.32 WIB
 
 ## Antrean
 
@@ -20,7 +20,7 @@ Butir disusun agar karya yang bertopik dekat ditelaah bersama. Tinjauan literatu
 
 ### Berikutnya: hanya bila ada sisi optimasi atau algoritma
 
-- [x] PB-025: Magic Labelings of Distance at Most 2 (memicu gagasan L-009, belum matang)
+- [x] PB-025: Magic Labelings of Distance at Most 2 (memicu gagasan L-009, tampil sebagai RS-0009)
 - [ ] PB-026: Fungsi Iterasi dari Subdivisi dan Operasi Graf Garis pada Graf
 
 ### Ditahan: aljabar atau bilangan radio
@@ -44,7 +44,7 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - L-006: naskah Telgen dan Timmer (2016), *Conditions for rank reversal in supplier selection*, Memorandum 2055 University of Twente. Baru abstraknya yang terbaca.
 - L-007: tesis Weller (2009), *Finding Transitive Approximations of Directed Graphs*. Halamannya tidak dapat dibuka dari sesi ini; perlu diperiksa apakah memuat hasil hampiran atau sifat APX-hard.
 - L-008: Tsaggouris dan Zaroliagis (2004), *Non-additive Shortest Paths*, serta Ban dan Coroianu (IPMU). Keduanya terbitan Springer dan belum dapat diunduh; tidak mendesak. Lima naskah lain sudah diterima dan dibaca.
-- L-009: O'Neal dan Slater (2011), *An Introduction to Closed/Open Neighborhood Sums: Minimax, Maximin, and Spread*, doi 10.1007/s11786-011-0075-4. Baru abstrak dan pengantarnya yang terbaca; perlu diperiksa apakah memuat batas umum untuk graf teratur.
+- L-009: O'Neal dan Slater (2011), *An Introduction to Closed/Open Neighborhood Sums: Minimax, Maximin, and Spread*, doi 10.1007/s11786-011-0075-4. Baru abstrak dan pengantarnya yang terbaca; perlu diperiksa apakah memuat batas umum untuk graf teratur. Bila ada, juga Slater (2016), *It Is All Labeling*, yang dikutip untuk kesukaran dengan himpunan label umum.
 
 ## Versi Lengkap yang Tertunda
 
@@ -125,3 +125,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-30: Eksplorasi pukul 08.32 WIB menelaah Akibat 18 pada L-008; hasilnya lolos. L-009 dibuka dari PB-025 tentang penempatan bobot pada titik graf supaya jumlah lingkungannya hampir sama. Gagasan mencapai tahap Rencana dengan batas bawah spektral, batas atas berjaminan yang cocok sampai faktor $\sqrt{\log r}$, dan hasil kesukaran untuk graf tak teratur; semua buktinya menunggu telaah.
 - 2026-12-30: Eksplorasi pukul 11.32 WIB menelaah Teorema 1 sampai 3 pada L-009; ketiganya lolos dan gagasan naik ke tahap Penguji. Dua pertanyaan terbukanya terjawab: faktor logaritma pada batas atas hilang lewat hasil Komlós 2026, sehingga orde terburuknya tepat $\Theta(n\sqrt r)$, dan kesukaran menghampiri kini berlaku pada graf bipartit teratur dengan celah $c\sqrt r$. Semua hasil baru menunggu telaah.
 - 2026-12-30: Eksplorasi pukul 14.32 WIB menelaah Lema 5 sampai Akibat 9 pada L-009; semuanya lolos dan gagasan naik ke Matang. Hasil baru: kesukaran pada graf teratur kini berlaku untuk semua derajat yang cukup besar (Teorema 10), dan konstanta batas atas untuk label $1,\dots,n$ turun dari $55.2$ menjadi $9.77$ (Teorema 11). Keduanya menunggu telaah. Kesukaran untuk label $1,\dots,n$ tetap terbuka.
+- 2026-12-30: Kurasi pukul 17.32 WIB menampilkan L-009 sebagai RS-0009 setelah Teorema 10 dan 11 lolos telaah dan pencarian literatur diulang. RS-0008 kini memuat Akibat 18. Teorema 12 yang baru menunjukkan bahwa menentukan pelabelan ajaib jarak NP-lengkap pada graf bipartit, suatu pertanyaan terbuka pada Gupta dkk. (2021); hasil itu menunggu telaah dan belum ada pada kartu. Buktinya perlu diperiksa pemilik sebelum menjadi naskah.

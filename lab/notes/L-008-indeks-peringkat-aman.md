@@ -1,7 +1,7 @@
 # L-008: Indeks Peringkat Fuzzy yang Menjaga Kemudahan Optimasi Kombinatorial
 
 - **Asal:** gagasan baru, pertemuan optimasi pada graf dan pemeringkatan bilangan fuzzy.
-- **Tahap:** Tampil (RS-0008). Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, Proposisi 9 sampai 14, dan Teorema 15 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 **sudah terbit**. Teorema 16 lolos telaah dengan satu perbaikan kecil (pilihan $\kappa\ge0$). Teorema 17 lolos telaah. Akibat 18 lolos telaah pada 2026-12-30 pukul 08.32 WIB; belum ada pada kartu.
+- **Tahap:** Tampil (RS-0008). Teorema 1 sampai 3, Proposisi 4 sampai 6, Teorema 7, Akibat 8, Proposisi 9 sampai 14, dan Teorema 15 lolos telaah. Teorema 2 memerlukan syarat naik tegas, dan Teorema 1 serta 7 memerlukan $F\ge F(0)$ untuk Dijkstra. Inti linear Teorema 1 **sudah terbit**. Teorema 16 lolos telaah dengan satu perbaikan kecil (pilihan $\kappa\ge0$). Teorema 17 lolos telaah. Akibat 18 lolos telaah pada 2026-12-30 pukul 08.32 WIB dan masuk kartu pada kurasi pukul 17.32 WIB.
 - **Sesi:** 2026-12-29 pukul 11.32 WIB (penyusun); 2026-12-29 pukul 14.32 WIB (penguji, lalu penyusun Proposisi 6 sampai 9); 2026-12-29 pukul 17.32 WIB (penguji Proposisi 6 sampai 9, penyusun Proposisi 10 sampai 13); 2026-12-29 pukul 20.32 WIB (penguji Proposisi 10 sampai 14, penyusun Teorema 15); 2026-12-29 pukul 23.32 WIB (penguji Teorema 15, penyusun Teorema 16); 2026-12-30 pukul 02.32 WIB (penguji Teorema 16, penyusun Teorema 17); 2026-12-30 pukul 05.32 WIB (kurasi, penguji Teorema 17, penyusun Akibat 18); 2026-12-30 pukul 08.32 WIB (penguji Akibat 18).
 
 ## Masalah

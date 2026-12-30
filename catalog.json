@@ -268,7 +268,7 @@
       "contribution": "Indeks yang ikut bergeser dan setangkup selalu setara dengan indeks linear atau membuat masalahnya NP-hard. Meski begitu, bobot linear menjamin faktor $2$ pada segitiga dan $5-2\\sqrt2$ pada trapesium.",
       "exploration": [
         "Harga linearisasi median luas pada bilangan trapesium",
-        "Penerapan teorema kesukaran pada optimasi dengan banyak skenario tetap",
+        "Kriteria berskenario lain di luar rata-rata berbobot terurut",
         "Hitung ulang contoh jaringan yang memakai indeks taklinear"
       ],
       "related": [],
@@ -285,6 +285,42 @@
         "optimasi",
         "fuzzy",
         "graf"
+      ],
+      "status": "ready",
+      "labels": [],
+      "checked": "2026-12-30",
+      "created": "2026-12-30",
+      "updated": "2026-12-30"
+    },
+    {
+      "id": "RS-0009",
+      "title": "Penempatan Bobot pada Titik Graf dengan Jumlah Lingkungan Hampir Sama",
+      "slug": "penempatan-bobot-jumlah-lingkungan",
+      "path": "ideas/RS-0009-penempatan-bobot-jumlah-lingkungan.md",
+      "summary": "Pelabelan ajaib menuntut jumlah label tetangga tepat sama di setiap titik. Bila itu mustahil, seberapa kecil selisih terbesarnya dapat dibuat, dan dapatkah penempatannya ditemukan dengan cepat?",
+      "object": "Graf $r$-teratur dengan $n$ titik dan sekumpulan bobot yang harus ditempatkan pada titiknya, masing-masing tepat sekali.",
+      "importance": "Pada artikel yang diperiksa, syarat jumlah yang tepat sama sudah banyak dikaji. Batas umum untuk penyimpangannya, algoritma berjaminan, dan kesukaran menghampirinya belum ada.",
+      "potential": "Orde tepat $\\Theta(n\\sqrt r)$ untuk selisih terburuk, algoritma polinomial yang mencapainya, dan kesukaran pada graf bipartit teratur untuk semua derajat besar.",
+      "contribution": "Selisih terburuk pada graf $r$-teratur berorde $n\\sqrt r$ dan dapat dicapai dalam waktu polinomial. Untuk bobot $\\pm1$, jaminan $O(\\sqrt r)$ tidak dapat diperbaiki lebih dari konstanta kecuali $\\mathrm P=\\mathrm{NP}$.",
+      "exploration": [
+        "Kesukaran untuk label $1,\\dots,n$ pada graf teratur",
+        "Sebaran terkecil pada graf teratur acak",
+        "Perbandingan dengan program bilangan bulat pada rancangan turnamen nyata"
+      ],
+      "related": [],
+      "tags": [
+        "pelabelan ajaib jarak",
+        "jumlah lingkungan",
+        "diskrepansi",
+        "turnamen adil",
+        "NP-hard",
+        "algoritma hampiran"
+      ],
+      "primary_field": "optimasi",
+      "fields": [
+        "optimasi",
+        "graf",
+        "kombinatorika"
       ],
       "status": "ready",
       "labels": [],

@@ -1,0 +1,8 @@
+n=2 D=123 N=696 |F|=48 W=60639: semua jumlah lingkungan sama; rank relasi 47=|F|-1
+n=3 D=123 N=696 |F|=48 W=60639: semua jumlah lingkungan sama; rank relasi 47=|F|-1
+n=4 D=123 N=696 |F|=48 W=60639: semua jumlah lingkungan sama; rank relasi 47=|F|-1
+n=5 D=123 N=696 |F|=48 W=60639: semua jumlah lingkungan sama; rank relasi 47=|F|-1
+n=8 D=123 N=696 |F|=48 W=60639: semua jumlah lingkungan sama; rank relasi 47=|F|-1
+n=2: 2 sasaran terpenuhi dan 0 tidak, semuanya cocok dengan RN3DM
+n=3: 5 sasaran terpenuhi dan 0 tidak, semuanya cocok dengan RN3DM
+n=4: 16 sasaran terpenuhi dan 2 tidak, semuanya cocok dengan RN3DM

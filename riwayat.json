@@ -131,16 +131,17 @@
     {
       "id": "L-009",
       "title": "Penempatan bobot pada titik graf dengan jumlah lingkungan hampir sama",
-      "published": null,
+      "published": "RS-0009",
       "note": "lab/notes/L-009-sebaran-jumlah-lingkungan.md",
       "problem": "Pelabelan ajaib menuntut jumlah label tetangga tepat sama di setiap titik. Bila itu mustahil, seberapa kecil selisih terbesarnya dapat dibuat, dan dapatkah penempatan yang baik ditemukan dengan cepat? Pada turnamen tak lengkap, ini berarti menyamakan total kekuatan lawan.",
       "limits": [
         "Batas atas tanpa logaritma bergantung pada hasil Komlós tahun 2026 yang masih pracetak.",
-        "Kesukaran pada graf teratur terbukti untuk derajat yang cukup besar, dan untuk kekuatan $\\pm1$ atau kekuatan bulat dalam dua gugus yang berjauhan. Perluasan ke semua derajat besar menunggu telaah.",
-        "Konstanta batas atas untuk label $1,\\dots,n$ sekitar $9.77$ (menunggu telaah), sedangkan konstanta batas bawah sekitar $0.577$."
+        "Kesukaran pada graf teratur terbukti untuk derajat yang cukup besar, dan untuk kekuatan $\\pm1$ atau kekuatan bulat dalam dua gugus yang berjauhan.",
+        "Konstanta batas atas $9.77$ untuk label $1,\\dots,n$ hanya menyatakan keberadaan. Konstanta algoritmisnya sekitar $53.1$, sedangkan konstanta batas bawah sekitar $0.577$.",
+        "Kesukaran untuk label $1,\\dots,n$ baru terbukti pada graf umum dan menunggu telaah."
       ],
       "open": [
-        "Kesukaran untuk label $1,\\dots,n$.",
+        "Kesukaran untuk label $1,\\dots,n$ pada graf teratur.",
         "Berapa sebaran terkecil pada graf teratur acak?",
         "Berapa konstanta terbaik di depan $n\\sqrt r$?"
       ]
@@ -2301,6 +2302,80 @@
         {
           "label": "Berikutnya",
           "text": "Telaah kedua hasil baru oleh sesi lain, lalu uji pada rancangan turnamen nyata."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T17:32",
+      "idea": "L-008",
+      "kind": "tampil",
+      "title": "Klasifikasi rata-rata berbobot terurut ditambahkan ke RS-0008",
+      "text": "Kartu RS-0008 kini memuat penerapan pada banyak skenario tetap: bobot yang tidak turun membuat masalahnya mudah, dan bobot lain membuatnya NP-hard. Hasil itu sudah lolos telaah pada sesi pagi.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Keberatan",
+          "text": "Istilah *ordered median* belum dicari terpisah, jadi pendahulu di bidang itu masih mungkin ada."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T17:32",
+      "idea": "L-009",
+      "kind": "tampil",
+      "title": "L-009 lolos keenam syarat gerbang dan tampil sebagai RS-0009",
+      "text": "Kesukaran untuk semua derajat besar dan konstanta batas atas yang lebih kecil lolos telaah. Pencarian ulang dengan istilah lain tidak menemukan pendahulu, sehingga gagasan ini ditampilkan.",
+      "stage": "Matang → Tampil",
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Yang diserang: rata-rata karakter atas calon yang tersisa, keberadaan pencocokan sempurna, syarat ukuran derajat, dan jumlah pergeseran pada semua taraf. Semuanya benar."
+        },
+        {
+          "label": "Batasan",
+          "text": "Konstanta $9.77$ hanya menyatakan keberadaan. Algoritma polinomial yang terbit memberi sekitar $53.1$."
+        },
+        {
+          "label": "Kurasi",
+          "text": "Kontribusi minimumnya, yaitu batas spektral, batas atas berfaktor logaritma, dan kesukaran pada graf teratur, tidak bergantung pada hasil Komlós 2026."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Naskah O'Neal dan Slater (2011) baru terbaca abstrak dan pengantarnya; batas umum mungkin sudah ada di sana."
+        },
+        {
+          "label": "Sumber",
+          "text": "Hollom (2026) memberi uraian mandiri atas bukti elementer konjektur Komlós dengan konstanta $18\\sqrt3$."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-30T17:32",
+      "idea": "L-009",
+      "kind": "temuan",
+      "title": "Menentukan pelabelan ajaib jarak NP-lengkap pada graf bipartit",
+      "text": "Untuk label $1,\\dots,n$ pada graf umum, menentukan apakah semua jumlah lingkungan dapat dibuat sama ternyata NP-lengkap. Kompleksitasnya tercatat sebagai pertanyaan terbuka pada Gupta dkk. (2021). Buktinya menunggu telaah dan belum ada pada kartu.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Cara",
+          "text": "Pada graf bipartit yang semua jumlah lingkungannya sama, jumlah label kedua sisinya sama. Bila ukuran sisinya diambil dari persamaan Pell, satu sisi terpaksa menerima semua label terkecil."
+        },
+        {
+          "label": "Cara",
+          "text": "Relasi linear antarlabel memaksa sebagian titik berlabel tetap. Titik yang tersisa lalu meniru masalah dua permutasi dengan jumlah yang ditentukan, yang sudah diketahui NP-lengkap kuat."
+        },
+        {
+          "label": "Batasan",
+          "text": "Grafnya tidak teratur. Pada graf teratur, membalik urutan label selalu memberi penyelesaian lain, jadi cara ini tidak berlaku dan kasus turnamen tetap terbuka."
+        },
+        {
+          "label": "Uji",
+          "text": "Lima reduksi pada graf 696 titik memberi pelabelan yang sah, dan 25 sasaran kecil cocok dengan masalah asalnya. Pemaksaan labelnya dibuktikan, tidak dicari dengan pemecah kendala."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Telaah oleh sesi lain, lalu penambahan ke RS-0009 bila lolos."
         }
       ]
     }
