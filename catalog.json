@@ -300,8 +300,8 @@
       "summary": "Pelabelan ajaib menuntut jumlah label tetangga tepat sama di setiap titik. Bila itu mustahil, seberapa kecil selisih terbesarnya dapat dibuat, dan dapatkah penempatannya ditemukan dengan cepat?",
       "object": "Graf $r$-teratur dengan $n$ titik dan sekumpulan bobot yang harus ditempatkan pada titiknya, masing-masing tepat sekali.",
       "importance": "Pada artikel yang diperiksa, syarat jumlah yang tepat sama sudah banyak dikaji. Batas umum untuk penyimpangannya, algoritma berjaminan, dan kesukaran menghampirinya belum ada.",
-      "potential": "Orde tepat $\\Theta(n\\sqrt r)$ untuk selisih terburuk, algoritma polinomial yang mencapainya, dan kesukaran pada graf bipartit teratur untuk semua derajat besar.",
-      "contribution": "Selisih terburuk pada graf $r$-teratur berorde $n\\sqrt r$ dan dapat dicapai dalam waktu polinomial. Untuk bobot $\\pm1$, jaminan $O(\\sqrt r)$ tidak dapat diperbaiki lebih dari konstanta kecuali $\\mathrm P=\\mathrm{NP}$.",
+      "potential": "Orde tepat $\\Theta(n\\sqrt r)$ untuk selisih terburuk, algoritma polinomial yang mencapainya, kesukaran pada graf bipartit teratur untuk semua derajat besar, dan kesukaran menentukan pelabelan ajaib jarak dengan label $1,\\dots,n$.",
+      "contribution": "Selisih terburuk pada graf $r$-teratur berorde $n\\sqrt r$ dan dapat dicapai dalam waktu polinomial. Untuk bobot $\\pm1$, jaminan $O(\\sqrt r)$ tidak dapat diperbaiki lebih dari konstanta kecuali $\\mathrm P=\\mathrm{NP}$. Menentukan pelabelan ajaib jarak dengan label $1,\\dots,n$ NP-lengkap, juga pada graf bipartit.",
       "exploration": [
         "Kesukaran untuk label $1,\\dots,n$ pada graf teratur",
         "Sebaran terkecil pada graf teratur acak",
@@ -314,7 +314,8 @@
         "diskrepansi",
         "turnamen adil",
         "NP-hard",
-        "algoritma hampiran"
+        "algoritma hampiran",
+        "NP-lengkap"
       ],
       "primary_field": "optimasi",
       "fields": [
@@ -324,9 +325,9 @@
       ],
       "status": "ready",
       "labels": [],
-      "checked": "2026-12-30",
+      "checked": "2027-01-01",
       "created": "2026-12-30",
-      "updated": "2026-12-30"
+      "updated": "2027-01-01"
     }
   ]
 }

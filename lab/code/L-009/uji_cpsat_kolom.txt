@@ -1,0 +1,5 @@
+(a) tau=(2, 2, 8, 8) |C|=204 himpunan=100: INFEASIBLE (25.9 s)
+(a) tau=(2, 3, 7, 8) |C|=204 himpunan=100: INFEASIBLE (14.3 s)
+(b) tau=(2, 4, 6, 8): OPTIMAL (22.3 s) F=f0:True himpunan label Z = f0(Z):True label x,y = X0uY0:True
+(b) tau=(2, 4, 7, 7): OPTIMAL (21.0 s) F=f0:True himpunan label Z = f0(Z):True label x,y = X0uY0:True
+(c) tau=(2, 4, 6, 8), ada titik F berlabel bukan f0 atau titik Z berlabel di luar f0(Z): INFEASIBLE (26.0 s)

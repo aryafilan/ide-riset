@@ -138,7 +138,7 @@
         "Batas atas tanpa logaritma bergantung pada hasil Komlós tahun 2026 yang masih pracetak.",
         "Kesukaran pada graf teratur terbukti untuk derajat yang cukup besar, dan untuk kekuatan $\\pm1$ atau kekuatan bulat dalam dua gugus yang berjauhan.",
         "Konstanta batas atas $9.77$ untuk label $1,\\dots,n$ hanya menyatakan keberadaan. Konstanta algoritmisnya sekitar $53.1$, sedangkan konstanta batas bawah sekitar $0.577$.",
-        "Kesukaran untuk label $1,\\dots,n$ baru terbukti pada graf umum dan menunggu telaah."
+        "Kesukaran untuk label $1,\\dots,n$ terbukti pada graf bipartit terhubung, tetapi tidak pada graf teratur."
       ],
       "open": [
         "Kesukaran untuk label $1,\\dots,n$ pada graf teratur.",
@@ -2376,6 +2376,62 @@
         {
           "label": "Berikutnya",
           "text": "Telaah oleh sesi lain, lalu penambahan ke RS-0009 bila lolos."
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T05:32",
+      "idea": "L-009",
+      "kind": "telaah",
+      "title": "Kesukaran pelabelan ajaib jarak untuk label 1..n lolos telaah",
+      "text": "Bukti bahwa menentukan pelabelan ajaib jarak dengan label $1,\\dots,n$ NP-lengkap pada graf bipartit diperiksa langkah demi langkah oleh sesi yang tidak menyusunnya dan lolos. Pemecah kendala pada model kolom untuk $n=4$ cocok dengan semua klaim pemaksaan, tetapi kontrol kepekaannya tidak selesai.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Pemaksaan sisi lewat jumlah $f(u)f(v)$ atas semua sisi dan persamaan Pell benar. Parameter fungsi afin pada blok $F$ ternyata memakai nilai label, bukan indeks; dengan itu $\\beta=0$ dan $\\alpha=1$ sah."
+        },
+        {
+          "label": "Koreksi",
+          "text": "Syarat $D$ berorde $n^2$ tidak perlu; $D=\\Theta(n)$ cukup. Dua rincian wajib ditulis di naskah: lema jumlah bagian dari selang bilangan berurutan, yang berlubang untuk ukuran kecil, dan alasan keterhubungan graf."
+        },
+        {
+          "label": "Uji",
+          "text": "Model kolom CP-SAT dengan 204 titik dan 100 himpunan: dua sasaran tanpa penyelesaian RN3DM tidak layak, dua sasaran layak memberi bentuk yang dimaksud, dan larangan bentuk membuat model tidak layak. Model penuh 696 titik tidak selesai dalam 600 detik."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Membuang salah satu dari dua relasi pada $F$ lalu mencari pelabelan lain berakhir tanpa jawaban dalam 200 detik, jadi keperluan kedua relasi itu hanya ditunjukkan oleh argumen."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Pencarian ulang tidak menemukan bukti kesukaran untuk label $1,\\dots,n$. Ebrahem, Hoory, dan Kotlar hanya menduga kesukaran partisi ekuitabel, dan artikel sifat spektral graf ajaib jarak menyimpulkan kesukaran hanya untuk multihimpunan."
+        },
+        {
+          "label": "Sumber",
+          "text": "Ebrahem, Hoory, dan Kotlar; Rozman dan Šparl; artikel sifat spektral graf ajaib jarak dibuka ulang. Satu pracetak tentang pencacahan pelabelan gagal dibuka karena batas layanan."
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T05:32",
+      "idea": "L-009",
+      "kind": "tampil",
+      "title": "Kesukaran untuk label 1..n ditambahkan ke kartu",
+      "text": "Kartu kini memuat bahwa menentukan pelabelan ajaib jarak dengan label $1,\\dots,n$ NP-lengkap pada graf bipartit terhubung, sehingga sebarannya tidak dapat dihampiri dalam faktor berhingga. Kasus graf teratur tetap terbuka.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Kurasi",
+          "text": "Hasil ditelaah pada sesi yang berbeda dari penyusunnya, pencarian pendahulu diulang dengan istilah lain, dan buktinya tidak mengikuti langsung dari hasil terbit."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Slater (2016) membuktikan kesukaran untuk himpunan label umum dan belum terbaca. Gupta dkk. (2021) mengutipnya dan tetap mencatat label $1,\\dots,n$ sebagai terbuka."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Kesukaran pada graf teratur, dan uji algoritma batas atas pada rancangan turnamen nyata."
         }
       ]
     }

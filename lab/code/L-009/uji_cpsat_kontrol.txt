@@ -1,0 +1,2 @@
+k1: UNKNOWN (200.1 s); contoh label F yang berubah: []
+k2: UNKNOWN (200.1 s); contoh label F yang berubah: []

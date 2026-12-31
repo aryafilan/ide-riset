@@ -12,6 +12,6 @@ Catatan kerja lengkap untuk semua gagasan.
 | [L-006](notes/L-006-umpan-topsis.md) | Alternatif yang dapat dimenangkan dengan menambah umpan pada TOPSIS | Tampil (RS-0006, termasuk Teorema 12, 14, 16, 17', 20, serta Proposisi 13, 15, dan 18) | Normalisasi vektor; pertanyaan terbuka pada RS-0006 |
 | [L-007](notes/L-007-perbaikan-t-transitif.md) | Perubahan paling sedikit agar relasi fuzzy transitif terhadap suatu t-norm | Tampil (RS-0007; Teorema 2, 5, 7, 8, Proposisi 9, dan Akibat 3, 6, 10 serta Proposisi 11 dan Teorema 12 lolos telaah) | Cari digraf dengan celah LP penyuntingan di atas $\frac43$; RS-0007 sudah memuat rasio $3$ |
 | [L-008](notes/L-008-indeks-peringkat-aman.md) | Indeks peringkat fuzzy yang menjaga kemudahan optimasi kombinatorial | Tampil (RS-0008, termasuk Teorema 17 dan Akibat 18) | Cari pendahulu Akibat 18 dengan istilah *ordered median*; harga linearisasi median pada trapesium |
-| [L-009](notes/L-009-sebaran-jumlah-lingkungan.md) | Penempatan bobot pada titik graf dengan jumlah lingkungan hampir sama | Tampil (RS-0009, termasuk Teorema 10 dan 11) | Telaah Teorema 12 (label $1,\dots,n$ pada graf umum NP-lengkap) oleh sesi lain |
+| [L-009](notes/L-009-sebaran-jumlah-lingkungan.md) | Penempatan bobot pada titik graf dengan jumlah lingkungan hampir sama | Tampil (RS-0009, termasuk Teorema 10 sampai 12) | Kesukaran label $1,\dots,n$ pada graf teratur; uji algoritma Teorema 11 pada rancangan turnamen nyata |
 
-Batas enam gagasan aktif dihitung tanpa gagasan yang sudah tampil. Saat ini tidak ada; sesi berikutnya dapat membuka benih baru setelah menelaah Teorema 12 pada L-009.
+Batas enam gagasan aktif dihitung tanpa gagasan yang sudah tampil. Saat ini tidak ada; sesi berikutnya membuka benih baru sesuai arah minat.

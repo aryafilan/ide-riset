@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** menelaah Teorema 12 pada L-009 (kesukaran label $1,\dots,n$ pada graf umum), lalu membuka benih baru. Bila lolos, Teorema 12 ditambahkan ke RS-0009 pada kurasi.
+- **Langkah berikutnya:** membuka benih baru sesuai arah minat (optimasi pada graf, algoritma berjaminan, fuzzy). Teorema 12 pada L-009 sudah lolos telaah dan dimuat pada RS-0009.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
-- **Kurasi terakhir:** 2026-12-30 pukul 17.32 WIB
-- **Terakhir diperbarui:** 2026-12-30 pukul 17.32 WIB
+- **Kurasi terakhir:** 2027-01-01 pukul 05.32 WIB
+- **Terakhir diperbarui:** 2027-01-01 pukul 05.32 WIB
 
 ## Antrean
 
@@ -126,3 +126,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-30: Eksplorasi pukul 11.32 WIB menelaah Teorema 1 sampai 3 pada L-009; ketiganya lolos dan gagasan naik ke tahap Penguji. Dua pertanyaan terbukanya terjawab: faktor logaritma pada batas atas hilang lewat hasil Komlós 2026, sehingga orde terburuknya tepat $\Theta(n\sqrt r)$, dan kesukaran menghampiri kini berlaku pada graf bipartit teratur dengan celah $c\sqrt r$. Semua hasil baru menunggu telaah.
 - 2026-12-30: Eksplorasi pukul 14.32 WIB menelaah Lema 5 sampai Akibat 9 pada L-009; semuanya lolos dan gagasan naik ke Matang. Hasil baru: kesukaran pada graf teratur kini berlaku untuk semua derajat yang cukup besar (Teorema 10), dan konstanta batas atas untuk label $1,\dots,n$ turun dari $55.2$ menjadi $9.77$ (Teorema 11). Keduanya menunggu telaah. Kesukaran untuk label $1,\dots,n$ tetap terbuka.
 - 2026-12-30: Kurasi pukul 17.32 WIB menampilkan L-009 sebagai RS-0009 setelah Teorema 10 dan 11 lolos telaah dan pencarian literatur diulang. RS-0008 kini memuat Akibat 18. Teorema 12 yang baru menunjukkan bahwa menentukan pelabelan ajaib jarak NP-lengkap pada graf bipartit, suatu pertanyaan terbuka pada Gupta dkk. (2021); hasil itu menunggu telaah dan belum ada pada kartu. Buktinya perlu diperiksa pemilik sebelum menjadi naskah.
+- 2027-01-01: Kurasi pukul 05.32 WIB menambahkan Teorema 12 pada RS-0009 setelah buktinya lolos telaah: menentukan pelabelan ajaib jarak dengan label $1,\dots,n$ NP-lengkap pada graf bipartit. Pemecah kendala pada model kolom untuk $n=4$ cocok dengan semua klaim pemaksaan. Tidak ada gagasan baru yang ditampilkan karena tidak ada gagasan aktif lain. Kasus graf teratur tetap terbuka.

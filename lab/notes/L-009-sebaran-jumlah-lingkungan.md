@@ -1,8 +1,8 @@
 # L-009: Penempatan Bobot pada Titik Graf dengan Jumlah Lingkungan Hampir Sama
 
 - **Asal:** PB-025 (*Magic Labelings of Distance at Most 2*). Pelabelan ajaib menuntut semua jumlah lingkungan tepat sama; di sini penyimpangannya diminimumkan.
-- **Tahap:** Tampil (RS-0009). Teorema 1 sampai 3, Akibat 4, Lema 5, Teorema 6, Proposisi 7, Teorema 8, Akibat 9, serta Teorema 10 dan 11 lolos telaah sesi yang tidak menyusunnya. Teorema 12 terbukti dan **menunggu telaah** sesi lain; belum ada pada kartu.
-- **Sesi:** 2026-12-30 pukul 08.32 WIB (penyusun); 2026-12-30 pukul 11.32 WIB (penguji Teorema 1 sampai 3, penyusun Lema 5 sampai Akibat 9); 2026-12-30 pukul 14.32 WIB (penguji Lema 5 sampai Akibat 9, penyusun Teorema 10 dan 11); 2026-12-30 pukul 17.32 WIB (kurasi, penguji Teorema 10 dan 11, penyusun Teorema 12).
+- **Tahap:** Tampil (RS-0009). Teorema 1 sampai 3, Akibat 4, Lema 5, Teorema 6, Proposisi 7, Teorema 8, Akibat 9, serta Teorema 10 dan 11 lolos telaah sesi yang tidak menyusunnya. Teorema 12 lolos telaah pada 2027-01-01 pukul 05.32 WIB dan dimuat pada kartu.
+- **Sesi:** 2026-12-30 pukul 08.32 WIB (penyusun); 2026-12-30 pukul 11.32 WIB (penguji Teorema 1 sampai 3, penyusun Lema 5 sampai Akibat 9); 2026-12-30 pukul 14.32 WIB (penguji Lema 5 sampai Akibat 9, penyusun Teorema 10 dan 11); 2026-12-30 pukul 17.32 WIB (kurasi, penguji Teorema 10 dan 11, penyusun Teorema 12). 2027-01-01 pukul 05.32 WIB (kurasi, penguji Teorema 12).
 
 ## Masalah
 
@@ -173,7 +173,7 @@ Untuk butir 1 pembulatan pecahan tidak diperlukan. Semua kelas pada satu taraf b
 
 **Kedudukan.** Butir 1 sekaligus menghapus soal ketelitian bilangan diadik untuk label $1,\dots,n$: setiap taraf hanya satu pemanggilan algoritma penanda.
 
-### Teorema 12 (kesukaran untuk label $1,\dots,n$ pada graf umum). Terbukti dengan mengutip RN3DM, menunggu telaah
+### Teorema 12 (kesukaran untuk label $1,\dots,n$ pada graf umum). Terbukti dengan mengutip RN3DM, lolos telaah
 
 *Menentukan apakah suatu graf memiliki pelabelan ajaib jarak, yaitu $s(G)=0$ untuk label $1,\dots,n$, NP-lengkap. Ini tetap benar untuk graf bipartit terhubung. Akibatnya, pada graf umum $s(G)$ tidak dapat dihampiri dalam faktor berhingga apa pun, kecuali $\mathrm P=\mathrm{NP}$.*
 
@@ -206,6 +206,30 @@ Tulis $F=\{b+1,\dots,b+g\}$, $b=4D+n$. Himpunan yang dipakai:
 
 **Kedudukan.** Graf ini jauh dari teratur, dan Langkah 1 memakai banyak titik yang berbeda pada kedua sisi. Pada graf teratur $n+1-f$ selalu ikut menjadi penyelesaian, sehingga label tidak dapat dipaksa dengan cara ini. Q.4 untuk graf teratur, yang bermakna bagi turnamen, tetap terbuka.
 
+## Telaah Teorema 12 (2027-01-01 pukul 05.32 WIB, sesi penguji)
+
+Sesi ini tidak menyusun Teorema 12. Setiap langkah diserang, dan pemecah kendala dijalankan pada model yang tidak mengandaikan pemaksaan apa pun di $C$.
+
+- **Langkah 1 lolos.** $\sum_{uv\in E}f(u)f(v)$ dihitung dari sisi $B$ memberi $w\,f(B)$ dan dari sisi $C$ memberi $w\,f(C)$; $w>0$. Jadi $f(B)=\frac12T(N)=T(4D)$, dan $4D$ label berbeda berjumlah $T(4D)$ hanya bila labelnya $\{1,\dots,4D\}$. Persamaan Pell benar: $x^2-2y^2=-1$ dengan $x=2N+1$, $y=8D+1$ setara dengan $N(N+1)=2\cdot4D(4D+1)$. Syarat jumlah kolom tidak dipakai pada arah "sah $\Rightarrow$ RN3DM", jadi hanya membatasi lebih jauh.
+- **Langkah 2 butir 1 lolos.** Rekurens $a_{i+3}=a_{i+2}+a_{i+1}-a_i$ berpolinomial ciri $(x-1)^2(x+1)$, jadi $a_i=\alpha i+\beta+\gamma(-1)^i$. Relasi $\{b+1,b+5\}$ lawan $\{b+2,b+4\}$ memberi $-2\gamma=2\gamma$, jadi $\gamma=0$.
+- **Butir 2 lolos.** Parameter $f(x)=\alpha x+\beta$ memakai nilai label $x$, bukan indeks; dengan itu $f_0(P)=f_0(Q)$ dan $|Q|=|P|+1$ memang memberi $\beta=0$. Keberadaan $P$: selisih awal $k^2-1-b\le-1$ karena $k=\lfloor\sqrt b\rfloor$, dan rentang kenaikannya $k(g-2k-1)\ge3k$, sedangkan $b<(k+1)^2\le k^2+3k-1$ untuk $k\ge2$. $\alpha$ bulat karena label bulat, positif karena label positif, dan $\alpha\ge2$ memberi label $>2\cdot4D>N$.
+- **Butir 3 lolos.** $X_0\cup Y_0$ dan $B_2$ berpusat sama di $\frac{8D+2n+g+1}2$; $B_2$ terdiri atas dua blok saling lepas karena $g\ge2n$.
+- **Butir 4 dan Langkah 3 lolos.** $p+p'=2b+s$ dengan $s=g-n+\tau_j\in[g-n+2,g+n]$, dan $s\le2g-1$ karena $n<g$, jadi pasangan berbeda di $F$ ada. Ketaksamaan pemisah $X_0$ dan $Y_0$ diperiksa ulang: $8D+2n-1<8D+n+g+2$ dan $8D+2n+2g+3>8D+3n+g$.
+- **Langkah 4 lolos, dengan catatan.** Banyak himpunan $2g+n$; cukup $D=\Theta(n)$, jadi syarat "$D$ berorde $n^2$" tidak perlu. $D$ yang memenuhi $y\equiv1\pmod 8$ muncul pada pola berperiode empat ($y=169,985,\dots$), jadi perbandingan dua $D$ yang dapat dipakai terbatas.
+- **Dua rincian yang wajib ditulis di naskah.** (i) Keberadaan $T\subset Z$ dan $Z_1$ memerlukan lema jumlah bagian dari selang bilangan berurutan: untuk ukuran $s$ jumlahnya mengisi $[s\ell+\binom s2,\,sh-\binom s2]$ tanpa lubang, dan rentang ukuran berurutan bertumpang bila $s(h-\ell-s+1)\ge\ell$. Untuk ukuran kecil ada lubang, tetapi sasaran di sekitar $W\approx4D^2$ memerlukan $s\approx0.8D$, jauh di daerah yang bertumpang. (ii) Keterhubungan: setiap himpunan $A_i$ dan komplemennya tidak kosong karena jumlahnya $W=\frac12f(C)$; baris $Z_1\cup F$, $Z_2\cup B_2$, dan komplemen $Z_1\cup F$ menghubungkan semua kolom.
+- **Bentuk RN3DM.** Bentuknya sama dengan definisi pada sumber nomor 22; $\tau_j\in[2,2n]$ tanpa kehilangan keumuman, jadi angka berukuran polinomial dan kesukaran kuat cukup.
+- **Pemecah kendala.** Model kolom (Langkah 1 diandaikan karena terbukti dua baris): 204 titik kolom, label bijektif $\{4D+1,\dots,N\}$, dan 100 himpunan berbeda dengan jumlah $W$, untuk $n=4$, $D=123$. Kedua sasaran tanpa penyelesaian RN3DM terbukti tidak layak (14 sampai 26 detik). Dua sasaran yang layak memberi pelabelan yang bentuknya sesuai Langkah 2 dan 3. Dengan larangan bentuk (ada titik $F$ berlabel bukan $f_0$ atau titik $Z$ berlabel di luar $f_0(Z)$), model tidak layak. Model penuh 696 titik tanpa pengandaian apa pun tidak selesai dalam 600 detik.
+- **Kontrol kepekaan tidak berhasil.** Membuang relasi $\{b+1,b+5\}$ atau relasi $Q=P$ lalu mencari pelabelan lain berakhir UNKNOWN dalam 200 detik. Jadi uji ini tidak menunjukkan bahwa kedua relasi itu diperlukan; keperluannya hanya dari argumen.
+- **Pendahulu.** Pencarian ulang tidak menemukan bukti kesukaran untuk label $1,\dots,n$. Kenyataan bahwa soal ini terbuka didukung dua sumber baru: Ebrahem, Hoory, dan Kotlar menulis bahwa masalah partisi ekuitabel "mungkin NP-lengkap" tanpa bukti, dan sumber nomor 4 hanya menyimpulkan kesukaran untuk multihimpunan serta mencantumkan kompleksitas $p$-ajaib jarak sebagai Masalah 6. Slater (2016) tetap belum terbaca; risikonya kecil karena Gupta dkk. (2021) mengutipnya dan tetap mencantumkan label $1,\dots,n$ sebagai terbuka.
+- **Keputusan.** Teorema 12 lolos. Akibat tak terhampirinya juga lolos: $s(G)$ bulat, jadi hampiran berfaktor berhingga mana pun memutuskan $s(G)=0$.
+
+Sumber yang dibuka pada sesi ini:
+
+26. [Ebrahem, Hoory, dan Kotlar, *An Infinite Family of Counterexamples to a Conjecture on Distance Magic Labeling*](https://arxiv.org/html/2401.00807v2): masalah partisi ekuitabel dari $\{1,\dots,n\}$ disebut mungkin NP-lengkap, tanpa bukti (Pertanyaan 7.3).
+27. [Rozman dan Šparl, *Tetravalent Distance Magic Graphs of Small Order and an Infinite Family of Examples*](https://arxiv.org/html/2310.09033v2): pencarian komputer graf 4-teratur sampai orde 16; tidak membahas kompleksitas.
+- Sumber nomor 4 dibuka ulang dua kali: kalimat kesukaran di pengantarnya hanya untuk multihimpunan (mengutip Slater dan Gupta dkk.), dan Masalah 6 menanyakan kompleksitas $p$-ajaib jarak.
+- *Enumerating the Distance Magic Labelings of a Distance Magic Graph* (arXiv 2607.09393) gagal dibuka dua kali karena batas layanan pengambil halaman.
+
 ## Telaah Teorema 10 dan 11 (2026-12-30 pukul 17.32 WIB, sesi penguji)
 
 - **Teorema 10, Langkah 1 lolos.** Calon yang tersisa ialah komplemen $D\cup S$, dan jumlah karakternya $-\hat D-\hat S$. Modulusnya paling besar $\frac{\sqrt q+1}2+\tau$, dibagi sekitar $\frac q2$ calon, sesuai $\delta$. Lema Hoeffding dipakai untuk peubah pada $[-1,1]$, jadi faktornya $\exp(\lambda\delta+\lambda^2/2)$. Dari keempat arah $\omega$ diperoleh modulus dengan tambahan faktor $\sqrt2$. Matriks sirkulan bersifat normal, jadi nilai singularnya modulus koefisien Fourier.
@@ -225,6 +249,8 @@ Tulis $F=\{b+1,\dots,b+g\}$, $b=4D+n$. Himpunan yang dipakai:
 6. Kelayakan artikel: terpenuhi, terutama lewat orde yang tepat bersama kesukarannya.
 
 Tampil sebagai RS-0009. Teorema 12 tidak dimuat karena menunggu telaah.
+
+**Kurasi 2027-01-01 pukul 05.32 WIB.** Teorema 12 ditelaah sesi yang berbeda dari penyusunnya (syarat 1), pendahulu dicari ulang dengan istilah lain tanpa hasil (syarat 2), buktinya tidak mengikuti langsung dari Gupta dkk. atau Slater untuk multihimpunan (syarat 3), dan menjawab pertanyaan terbuka yang tercatat (syarat 6). Teorema 12 dimuat pada RS-0009. Catatan risiko: Slater (2016) belum terbaca.
 
 Sumber tambahan yang dibuka pada sesi 17.32 WIB (lewat ringkasan halaman):
 
@@ -289,6 +315,8 @@ Sumber nomor 2 dibuka ulang dua kali; pertanyaan terbuka nomor (3) dikutip dari 
 | `uji_label_berurutan.py` | reduksi Teorema 12, $n=2,3,4,5,8$, $D=123$, $N=696$ | graf bipartit terhubung; penyelesaian RN3DM memberi pelabelan bijektif dengan semua jumlah lingkungan $60639$ |
 | | rank relasi pada $F$ | tepat $\lvert F\rvert-1=47$ (modulo bilangan prima) |
 | | semua sasaran $\tau$ untuk $n=2,3,4$, atas semua penempatan label sisa | 23 terpenuhi dan 2 tidak, semuanya cocok dengan RN3DM |
+| `uji_cpsat_kolom.py` | model kolom CP-SAT Teorema 12, $n=4$, $D=123$, 204 titik kolom, 100 himpunan | 2 sasaran tanpa penyelesaian: tidak layak; 2 sasaran layak: bentuk sesuai; larangan bentuk: tidak layak |
+| `uji_cpsat_kontrol.py` | dua relasi pada $F$ dibuang | UNKNOWN dalam 200 detik; kepekaan tidak terbukti |
 
 Pada Teorema 12 pemaksaan label $B$, $F$, dan $Z$ hanya dibuktikan; pelabelan lain pada graf 696 titik tidak dicari dengan pemecah kendala.
 
@@ -302,7 +330,7 @@ Pencarian lokal hanya memberi batas atas. Rumus Teorema 2 melebihi batas sepele 
 - **Q.2.** *Terjawab ya* (Teorema 8, lolos telaah; semua derajat besar pada Teorema 10, lolos telaah).
 - **Q.3.** Berapa sebaran graf teratur acak? Hitungan kasar momen pertama, $n!\cdot(\Delta/(n\sqrt r))^n\approx1$, menyarankan orde $\sqrt r$, tanpa faktor $n$. Ini heuristik, bukan dugaan yang sudah diuji; pencarian lokal belum mendekati nilai itu.
 - **Q.5.** Konstanta terbaik: kini di antara $\frac1{\sqrt3}\approx0.577$ dan $\sqrt2K\approx9.76$ (dengan $K<6.9013$, Teorema 11) untuk $r$ besar.
-- **Q.4.** Kesukaran untuk label $1,\dots,n$ (terbuka juga pada sumber nomor 2 untuk sebaran nol). *Untuk graf umum terjawab lewat Teorema 12 (menunggu telaah). Untuk graf teratur tetap terbuka.*
+- **Q.4.** Kesukaran untuk label $1,\dots,n$ (terbuka juga pada sumber nomor 2 untuk sebaran nol). *Untuk graf umum terjawab lewat Teorema 12 (lolos telaah 2027-01-01; sebelumnya menunggu telaah). Untuk graf teratur tetap terbuka.*
 
 ## Penilaian Jujur
 
@@ -331,7 +359,7 @@ Pencarian lokal hanya memberi batas atas. Rumus Teorema 2 melebihi batas sepele 
 
 ## Langkah Berikutnya
 
-1. Telaah Teorema 12 oleh sesi lain. Serang Langkah 1 (label baris terpaksa), butir 2 pada Langkah 2 ($\beta=0$ dan $\alpha=1$), dan bentuk RN3DM yang dipakai. Bila lolos, tambahkan ke RS-0009 pada kurasi.
+1. *(Selesai 2027-01-01, lolos)* Telaah Teorema 12. Teorema 12 dimuat pada RS-0009.
 2. Cari celah hampiran yang lebih kuat atau versi yang mendekati teratur untuk Teorema 12.
 3. Uji algoritma Teorema 11 pada rancangan turnamen nyata, dibandingkan dengan pencarian lokal dan program bilangan bulat.
 4. Q.4 pada graf teratur: cari matriks teratur yang intinya hanya fungsi linear (lihat bagian Yang Tidak Berhasil).

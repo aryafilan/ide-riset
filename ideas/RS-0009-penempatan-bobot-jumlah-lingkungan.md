@@ -5,7 +5,7 @@
 | ID | RS-0009 |
 | Bidang | optimasi, graf, kombinatorika |
 | Status | ready |
-| Literatur dicek | 2026-12-30 |
+| Literatur dicek | 2027-01-01 |
 
 ## Sekilas
 
@@ -29,16 +29,17 @@ Untuk $a=(1,\dots,n)$ ditulis $s(G)$. Graf $G$ ajaib jarak tepat bila $s(G)=0$.
 
 ## Tinjauan Literatur Singkat
 
-Ukuran sebaran ini diperkenalkan oleh O'Neal dan Slater. Kajian sesudahnya hampir seluruhnya tentang sebaran nol. Syarat spektral untuk graf ajaib jarak sudah dikenal: graf teratur seperti itu harus memiliki nilai eigen nol. Gupta dkk. menunjukkan bahwa keadilan yang tepat NP-hard, juga pada kelas graf yang sempit, tetapi tidak membahas hampiran. Artikel tentang undian adil memilih graf pertandingannya sekaligus, sehingga masalahnya berbeda. Pewarnaan dengan banyak tetangga merah dan biru yang sama ialah kasus kekuatan $\pm1$, dan kesukarannya diketahui untuk graf umum. Alat yang diperlukan berasal dari teori diskrepansi. Charikar, Newman, dan Nikolov membuktikan bahwa diskrepansi nol sukar dibedakan dari orde akar. Bansal dan Nagarajan memberi pembulatan yang menjaga matroid dengan galat berfaktor logaritma. Pada 2026 konjektur Komlós dibuktikan oleh Guo, Fang, dan Lu, lalu secara elementer oleh Karingula dan Lovett. Konstantanya diperkecil oleh Akbas dan Sra, dan Hollom menulis ulang bukti elementernya. Hubungan hasil itu dengan penempatan bobot secara bijektif tidak ditemukan pada artikel yang diperiksa.
+Ukuran sebaran ini diperkenalkan oleh O'Neal dan Slater. Kajian sesudahnya hampir seluruhnya tentang sebaran nol. Syarat spektral untuk graf ajaib jarak sudah dikenal: graf teratur seperti itu harus memiliki nilai eigen nol. Gupta dkk. menunjukkan bahwa keadilan yang tepat NP-hard, juga pada kelas graf yang sempit, tetapi untuk multihimpunan kekuatan sembarang; kompleksitas untuk label $1,\dots,n$ mereka catat sebagai pertanyaan terbuka, dan Ebrahem, Hoory, dan Kotlar hanya menduga kesukaran untuk partisi ekuitabel yang berkaitan. Hampiran tidak dibahas. Artikel tentang undian adil memilih graf pertandingannya sekaligus, sehingga masalahnya berbeda. Pewarnaan dengan banyak tetangga merah dan biru yang sama ialah kasus kekuatan $\pm1$, dan kesukarannya diketahui untuk graf umum. Alat yang diperlukan berasal dari teori diskrepansi. Charikar, Newman, dan Nikolov membuktikan bahwa diskrepansi nol sukar dibedakan dari orde akar. Bansal dan Nagarajan memberi pembulatan yang menjaga matroid dengan galat berfaktor logaritma. Pada 2026 konjektur Komlós dibuktikan oleh Guo, Fang, dan Lu, lalu secara elementer oleh Karingula dan Lovett. Konstantanya diperkecil oleh Akbas dan Sra, dan Hollom menulis ulang bukti elementernya. Hubungan hasil itu dengan penempatan bobot secara bijektif tidak ditemukan pada artikel yang diperiksa.
 
 ## Celah Riset
 
-Pada artikel yang diperiksa, belum ada batas atas atau batas bawah umum untuk sebaran pada graf teratur, algoritma berjaminan, ataupun kesukaran menghampirinya. Isi artikel O'Neal dan Slater baru terbaca pada abstrak dan pengantarnya, jadi celah ini masih perlu dicocokkan dengan naskah lengkapnya.
+Pada artikel yang diperiksa, belum ada batas atas atau batas bawah umum untuk sebaran pada graf teratur, algoritma berjaminan, ataupun kesukaran menghampirinya. Kompleksitas menentukan pelabelan ajaib jarak dengan label $1,\dots,n$ juga belum terjawab. Isi artikel O'Neal dan Slater baru terbaca pada abstrak dan pengantarnya, jadi celah ini masih perlu dicocokkan dengan naskah lengkapnya.
 
 ## Artikel Terdekat
 
 - [O'Neal dan Slater (2011), An Introduction to Closed/Open Neighborhood Sums: Minimax, Maximin, and Spread](https://link.springer.com/doi/10.1007/s11786-011-0075-4): pendahulu definisi sebaran. Baru abstrak dan pengantarnya yang terbaca.
 - [Gupta dkk. (2021), Multivariate Analysis of Scheduling Fair Competitions](https://arxiv.org/pdf/2102.03857): grafnya diberikan dan jumlahnya harus tepat sama. Tidak ada hampiran atau batas untuk penyimpangan.
+- [Ebrahem, Hoory, dan Kotlar, An Infinite Family of Counterexamples to a Conjecture on Distance Magic Labeling](https://arxiv.org/html/2401.00807v2): partisi $\{1,\dots,n\}$ berjumlah sama untuk ukuran blok yang diberikan, dengan dugaan bahwa masalahnya mungkin NP-lengkap. Di sini kesukaran untuk label $1,\dots,n$ dibuktikan pada graf bipartit.
 - [Finding Fair Draws for Incomplete Round Robin Tournaments (2026)](https://arxiv.org/pdf/2607.17901): grafnya dipilih bersama undiannya. Tidak ada jaminan hampiran atau batas spektral.
 - [On Structural and Spectral Properties of Distance Magic Graphs](https://arxiv.org/html/2302.05652v2): syarat spektral untuk sebaran nol. Batas bawah di sini adalah versi kuantitatifnya.
 - [Neighborhood Balanced Colorings](https://arxiv.org/html/2407.19793v1): kasus kekuatan $\pm1$ dengan sebaran nol. Graf pada bukti kesukarannya tidak dinyatakan teratur.
@@ -53,6 +54,7 @@ Pada artikel yang diperiksa, belum ada batas atas atau batas bawah umum untuk se
 
 - **Utama:** sebaran terburuk pada graf $r$-teratur berorde tepat $\Theta(n\sqrt r)$ untuk setiap $r$, dan penempatan seorde itu ditemukan dalam waktu polinomial.
 - **Utama:** pada graf bipartit $r$-teratur berkekuatan $\pm1$, untuk setiap $r$ yang cukup besar, sebaran terkecil yang mungkin NP-hard dibedakan dari $c\sqrt r$. Jadi jaminan $O(\sqrt r)$ tidak dapat diperbaiki lebih dari konstanta, kecuali $\mathrm P=\mathrm{NP}$.
+- **Tambahan:** menentukan pelabelan ajaib jarak dengan label $1,\dots,n$ NP-lengkap, juga pada graf bipartit terhubung. Ini menjawab pertanyaan terbuka pada Gupta dkk. (2021) untuk graf umum.
 - **Minimum:** batas bawah spektral, batas atas $O(R\sqrt{r\log r})$ lewat lema lokal Lovász, dan hasil kesukarannya. Ketiganya tidak memerlukan hasil Komlós 2026.
 
 ## Bukti Awal
@@ -78,12 +80,20 @@ Gagasan kuncinya ada dua.
    Reduksinya berangkat dari pembelahan himpunan berukuran empat menjadi dua lawan dua. Matriks sirkulan dari residu kuadratik memperbesar kegagalan sampai orde akar dan menjaga semua jumlah baris dan kolom tetap sama. Sisa derajat diisi blok $2\times2$ yang hanya mengubah jumlah sebesar konstanta.
 6. *Akibat.* Pewarnaan dua warna dengan banyak tetangga merah dan biru yang sama NP-lengkap pada graf bipartit $r$-teratur untuk setiap $r$ genap yang cukup besar. Untuk kekuatan bulat positif yang semuanya berbeda dan berukuran polinomial, sebaran pada graf teratur tidak dapat dihampiri dalam faktor polinomial apa pun, kecuali $\mathrm P=\mathrm{NP}$.
 
+7. *Kesukaran untuk label $1,\dots,n$.* Menentukan apakah $s(G)=0$ NP-lengkap, juga pada graf bipartit terhubung. Akibatnya $s(G)$ pada graf umum tidak dapat dihampiri dalam faktor berhingga apa pun, kecuali $\mathrm P=\mathrm{NP}$. Reduksinya dari RN3DM: diberikan $\tau_1,\dots,\tau_n$, adakah dua permutasi $\lambda,\mu$ dengan $\lambda(j)+\mu(j)=\tau_j$? Gagasan kuncinya tiga.
+   - *Pemaksaan sisi.* Bila semua jumlah lingkungan pada graf bipartit sama dengan $w$, maka $\sum_{uv\in E}f(u)f(v)=w\,f(B)=w\,f(C)$, jadi kedua sisi berjumlah label sama. Bila $|B|=4D$ dan $T(N)=2T(4D)$, dengan $T(m)=\frac{m(m+1)}2$, sisi $B$ terpaksa menerima tepat label $1,\dots,4D$. Ukuran ini berasal dari persamaan Pell $x^2-2y^2=-1$ dengan $x=2N+1$ dan $y=8D+1$.
+   - *Relasi linear.* Setiap titik baris memaksa jumlah label tetangganya sama dengan $W=D(4D+1)$. Dua baris yang berbeda hanya pada $P$ dan $Q$ memaksa $f(P)=f(Q)$. Relasi $f(b+i)+f(b+i+3)=f(b+i+1)+f(b+i+2)$ beserta dua relasi tambahan memaksa satu blok titik berlabel tepat seperti yang dimaksud, dan relasi jumlah memaksa himpunan label blok teratas.
+   - *Peniruan.* Titik yang tersisa harus menerima dua blok label yang berjauhan, dan baris sasaran memaksa $f(x_j)+f(y_j)=8D+n+g+\tau_j$. Jadi setiap pasangan mengambil satu label dari tiap blok, yaitu penyelesaian RN3DM.
+
+   Cara ini tidak berlaku pada graf teratur: di sana $n+1-f$ selalu ikut menjadi penyelesaian, sehingga label tidak dapat dipaksa.
+
 **Yang hanya teruji secara komputasi.**
 
 - Batas spektral tidak dilanggar pada 24 graf teratur kecil yang diperiksa menyeluruh dan 60 kasus kekuatan acak.
 - Pada gabungan graf insidensi bidang proyektif berorde $2,3,5$, pencarian lokal memberi sebaran $0.557$ sampai $0.606$ kali $n\sqrt r$, dekat dengan batas bawahnya.
 - Pada enam graf teratur acak dengan $64\le n\le512$, belahan bertingkat dengan penyeimbang heuristik memberi $0.84$ sampai $0.96$ kali $n\sqrt r$. Algoritma Komlós yang terbit belum dijalankan, jadi konstantanya belum teruji.
 - Reduksi kesukaran diperiksa pada 144 masalah asal yang dapat dibelah, dan ketaksamaan kuncinya pada 6103 pewarnaan, tanpa pelanggaran.
+- Reduksi kesukaran label $1,\dots,n$ pada graf 696 titik: penyelesaian RN3DM selalu memberi pelabelan yang sah. Pada model kolomnya, pemecah kendala membuktikan bahwa kedua sasaran tanpa penyelesaian untuk $n=4$ tidak memberi pelabelan, dan bahwa bentuk yang dipaksa tidak dapat dilanggar.
 - Pada graf teratur acak, pencarian lokal memberi sebaran $0.077$ sampai $0.108$ kali $n\sqrt r$. Jadi kasus terburuk jauh lebih besar daripada kasus lazim.
 
 ## Rencana Pembuktian dan Komputasi
@@ -102,7 +112,7 @@ Pada turnamen tak lengkap, setiap tim hanya bertemu sebagian lawan. Rancangan pe
 
 ## Risiko dan Jalan Mundur
 
-- **Pendahulu yang belum terbaca.** O'Neal dan Slater (2011) mungkin memuat batas umum. Naskahnya perlu diperoleh sebelum menulis.
+- **Pendahulu yang belum terbaca.** O'Neal dan Slater (2011) mungkin memuat batas umum. Naskahnya perlu diperoleh sebelum menulis. Slater (2016) membuktikan kesukaran untuk himpunan label umum dan perlu dibaca untuk memastikan label $1,\dots,n$ tidak tercakup; Gupta dkk. (2021) mengutipnya dan tetap mencatat kasus itu terbuka.
 - **Landasan yang masih pracetak.** Batas atas tanpa logaritma mengutip hasil Komlós 2026. Bila landasan itu runtuh, batas dengan faktor $\sqrt{\log r}$ tetap berlaku.
 - **Batas atas dinilai rutin.** Setelah Komlós tersedia, buktinya pendek. Naskah perlu menonjolkan orde yang tepat dan kesukaran pada graf teratur.
 - **Celah akar sudah dikenal.** Yang baru ialah keteraturan penuh pada kedua sisi dan semua derajat besar, bukan celahnya.
@@ -120,4 +130,5 @@ Pada turnamen tak lengkap, setiap tim hanya bertemu sebagian lawan. Rancangan pe
 
 ## Riwayat Revisi
 
+- 2027-01-01: Kesukaran untuk label $1,\dots,n$ pada graf bipartit ditambahkan setelah buktinya ditelaah ulang dan diperiksa dengan pemecah kendala.
 - 2026-12-30: Ide dicatat setelah semua bukti pada bagian Bukti Awal ditelaah ulang dan pencarian literatur diulang.
