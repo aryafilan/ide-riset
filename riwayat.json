@@ -145,6 +145,22 @@
         "Berapa sebaran terkecil pada graf teratur acak?",
         "Berapa konstanta terbaik di depan $n\\sqrt r$?"
       ]
+    },
+    {
+      "id": "L-010",
+      "title": "Konsensus berbiaya minimum dengan opini kelompok OWA",
+      "published": null,
+      "note": "lab/notes/L-010-konsensus-owa.md",
+      "problem": "Pakar menggeser opini dengan biaya sekecil mungkin sampai semuanya dekat dengan opini kelompok yang dihitung dengan OWA. Pustaka menyebut masalah ini NP-hard tanpa bukti dan menyelesaikannya dengan program biner. Untuk bobot mana masalahnya benar-benar sukar, dan untuk bobot mana ada algoritma polinomial?",
+      "limits": [
+        "Opini berupa satu bilangan pada $[0,1]$ dan biaya linear $c_k|x_k-o_k|$.",
+        "Hasil polinomial sejauh ini hanya untuk bobot yang konstan di tengah dengan banyak bobot ujung tetap."
+      ],
+      "open": [
+        "Apakah OWA-MCC dengan bobot sebagai masukan NP-hard?",
+        "Apakah bobot median dan bobot bertangga polinomial?",
+        "Untuk bobot mana daerah layaknya cembung?"
+      ]
     }
   ],
   "entries": [
@@ -2432,6 +2448,44 @@
         {
           "label": "Berikutnya",
           "text": "Kesukaran pada graf teratur, dan uji algoritma batas atas pada rancangan turnamen nyata."
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T08:32",
+      "idea": "L-010",
+      "kind": "buka",
+      "title": "OWA-MCC dibuka: kendala konsensus ditulis ulang pada celah nilai terurut",
+      "text": "Kendala konsensus OWA setara dengan $R-\\varepsilon\\le\\sum_iW_id_i\\le\\varepsilon$ pada celah nilai terurut. Bobot yang konstan di tengah, termasuk rata-rata terpangkas, dapat diselesaikan dengan banyak program linear yang polinomial. Semua bukti menunggu telaah; kesukaran kasus umum masih dugaan.",
+      "stage": "Benih → Uji",
+      "points": [
+        {
+          "label": "Masalah",
+          "text": "Pustaka menyebut OWA-MCC NP-hard tanpa bukti. Program biner yang dipakai sudah kehabisan waktu pada sepuluh pakar bila bobotnya umum."
+        },
+        {
+          "label": "Cara",
+          "text": "Kendala $|x_k-g|\\le\\varepsilon$ ditulis sebagai dua kendala linear pada celah $d_i=y_i-y_{i+1}$ dengan bobot $W_i=\\omega_1+\\dots+\\omega_i$. Sifat kombinatorialnya muncul karena pakar murah dapat melompati pakar mahal dan menggeser peringkat celah."
+        },
+        {
+          "label": "Temuan",
+          "text": "Proposisi 2: syarat cukup kecembungan. Proposisi 3: paling banyak dua blok nilai di luar opini semula. Proposisi 4: bobot yang konstan di tengah dengan $a$ dan $b$ bobot ujung tetap diselesaikan dengan $O(n^{a+b})$ program linear."
+        },
+        {
+          "label": "Uji",
+          "text": "Pada 300 instans acak, urutan opini semula tidak optimal pada 122 instans, dengan rasio sampai $9.90$. Algoritma Proposisi 4 cocok dengan enumerasi pada 145 instans, dan Proposisi 3 tidak dilanggar pada 200 instans."
+        },
+        {
+          "label": "Tidak berhasil",
+          "text": "Syarat kecembungan Proposisi 2 ternyata tidak perlu: bobot turun $(0.6,0.3,0.1)$ tetap memberi daerah cembung. Reduksi kesukaran dengan pakar murah berbiaya nol gagal karena nilai kontinu membuat jumlahnya dapat diatur sembarang."
+        },
+        {
+          "label": "Sumber",
+          "text": "García-Zamora dkk. (2022, 2025, dan 2025), Zhang dkk. (2011, hanya abstrak), dan Zhang dkk. (2022, sebagian)."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Telaah Proposisi 1 sampai 4, algoritma untuk bobot median, dan pemeriksaan Zhang dkk. (2013)."
         }
       ]
     }
