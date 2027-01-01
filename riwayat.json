@@ -154,12 +154,13 @@
       "problem": "Pakar menggeser opini dengan biaya sekecil mungkin sampai semuanya dekat dengan opini kelompok yang dihitung dengan OWA. Pustaka menyebut masalah ini NP-hard tanpa bukti dan menyelesaikannya dengan program biner. Untuk bobot mana masalahnya benar-benar sukar, dan untuk bobot mana ada algoritma polinomial?",
       "limits": [
         "Opini berupa satu bilangan pada $[0,1]$ dan biaya linear $c_k|x_k-o_k|$.",
-        "Hasil polinomial sejauh ini hanya untuk bobot yang konstan di tengah dengan banyak bobot ujung tetap."
+        "Hasil polinomial berlaku untuk bobot yang konstan di tengah dengan banyak bobot ujung tetap, dan untuk banyak bobot tak nol yang tetap.",
+        "Kesukaran dengan dua nilai biaya hanya kesukaran lemah."
       ],
       "open": [
-        "Apakah OWA-MCC dengan bobot sebagai masukan NP-hard?",
-        "Apakah bobot median dan bobot bertangga polinomial?",
-        "Untuk bobot mana daerah layaknya cembung?"
+        "Apakah OWA-MCC dengan banyak nilai biaya NP-hard kuat?",
+        "Adakah jaminan hampiran bila toleransi boleh sedikit dilonggarkan?",
+        "Apakah peta ini meluas ke konsensus menyeluruh (CMCC)?"
       ]
     }
   ],
@@ -2486,6 +2487,78 @@
         {
           "label": "Berikutnya",
           "text": "Telaah Proposisi 1 sampai 4, algoritma untuk bobot median, dan pemeriksaan Zhang dkk. (2013)."
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T11:32",
+      "idea": "L-010",
+      "kind": "temuan",
+      "title": "Konsensus OWA terbukti sukar walaupun hanya ada dua nilai biaya",
+      "text": "Dengan satu nilai biaya masalahnya satu program linear, tetapi dengan dua nilai biaya sudah NP-hard. Median murni dapat diselesaikan dalam waktu polinomial, sedangkan campuran rata-rata dan median NP-hard. Semua bukti baru menunggu telaah.",
+      "stage": "Uji → Rencana",
+      "points": [
+        {
+          "label": "Cara",
+          "text": "Biaya dan kendala ditulis per taraf $t$ lewat himpunan $S_t=\\{k:x_k\\ge t\\}$. Biaya melihat siapa yang berpindah, sedangkan kendala hanya melihat banyaknya anggota $S_t$."
+        },
+        {
+          "label": "Temuan",
+          "text": "Teorema 5: NP-hard untuk biaya $c_k\\in\\{1,M\\}$ dengan $M>1$ tetap dan bobot $0$ atau $\\frac1m$, lewat Subset Sum."
+        },
+        {
+          "label": "Temuan",
+          "text": "Teorema 6: bila banyak bobot tak nol $K$ tetap, cukup $O(n^{K+2})$ masalah penugasan. Teorema 7: $(1-\\lambda)\\cdot$rata-rata$+\\lambda\\cdot$median NP-hard untuk setiap $\\lambda\\in(0,1)$ tetap."
+        },
+        {
+          "label": "Temuan",
+          "text": "Teorema 9: untuk banyak nilai biaya yang tetap ada algoritma pseudo-polinomial. Buktinya masih ringkas dan belum diuji."
+        },
+        {
+          "label": "Uji",
+          "text": "Reduksi Teorema 5 dicocokkan pada 160 instans dan Teorema 7 pada 200 instans. Algoritma Teorema 6 cocok dengan enumerasi pada 150 instans. Tidak ada pelanggaran."
+        },
+        {
+          "label": "Batasan",
+          "text": "Pemrograman dinamis pada Teorema 9 memerlukan banyak nilai biaya yang tetap, karena pakar murah yang sudah dipakai harus diingat. Skema hampiran penuh tidak diklaim karena kendalanya dapat menjadi hampir berupa kesamaan."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Kesukaran meminimumkan OWA pada politop sembarang sudah terbit (arXiv 2308.08522) dan wajib dirujuk. Di sini daerahnya jauh lebih khusus dan reduksinya berbeda."
+        },
+        {
+          "label": "Sumber",
+          "text": "Zhang, Dong, dan Xu (2013, hanya abstrak), arXiv 2308.08522, arXiv 2510.09166, arXiv 2511.01614 (dibuka ulang), dan Mathematics 13(19) 3098 (sebagian)."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Telaah semua hasil baru oleh sesi lain, lalu mencari jaminan hampiran bila toleransi dilonggarkan."
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T11:32",
+      "idea": "L-010",
+      "kind": "telaah",
+      "title": "Empat hasil awal OWA-MCC lolos telaah dan daerah cembungnya terkarakterisasi",
+      "text": "Proposisi 1 sampai 4 lolos telaah. Proposisi 8 yang baru memberi syarat perlu dan cukup agar daerah layak cembung; buktinya menunggu telaah.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Pada Proposisi 4, bila tidak ada ujung yang ditebak, kendala harus ditulis untuk semua pakar. Kode uji sudah melakukannya."
+        },
+        {
+          "label": "Temuan",
+          "text": "Daerah layak cembung tepat bila ($\\omega_n\\ge\\frac12$ atau $\\omega_1\\ge\\dots\\ge\\omega_{n-1}$) dan ($\\omega_1\\ge\\frac12$ atau $\\omega_2\\le\\dots\\le\\omega_n$), untuk $n\\ge3$ dan $\\varepsilon<\\frac12$."
+        },
+        {
+          "label": "Pelajaran",
+          "text": "Bobot turun tidak selalu memberi daerah cembung. Contoh lama $(0.6,0.3,0.1)$ cembung karena $\\omega_1\\ge\\frac12$."
+        },
+        {
+          "label": "Uji",
+          "text": "Dari 3000 bobot acak, 1409 memenuhi syarat dan tidak ada penyangkalnya. Sebanyak 1591 lainnya semuanya memiliki penyangkal eksplisit."
         }
       ]
     }

@@ -1,0 +1,1 @@
+instans 150 median murni 28 selisih terbesar 1.7763568394002505e-14

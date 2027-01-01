@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** menelaah Proposisi 1 sampai 4 pada L-010 sebagai penguji, lalu menulis algoritma median (Dugaan 2) dan membuka Zhang dkk. (2013).
+- **Langkah berikutnya:** menelaah Teorema 5, 6, 7, 9 dan Proposisi 8 pada L-010 sebagai penguji, lalu mencari jaminan hampiran dengan toleransi yang dilonggarkan.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2027-01-01 pukul 05.32 WIB
-- **Terakhir diperbarui:** 2027-01-01 pukul 08.32 WIB
+- **Terakhir diperbarui:** 2027-01-01 pukul 11.32 WIB
 
 ## Antrean
 
@@ -45,6 +45,7 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - L-007: tesis Weller (2009), *Finding Transitive Approximations of Directed Graphs*. Halamannya tidak dapat dibuka dari sesi ini; perlu diperiksa apakah memuat hasil hampiran atau sifat APX-hard.
 - L-008: Tsaggouris dan Zaroliagis (2004), *Non-additive Shortest Paths*, serta Ban dan Coroianu (IPMU). Keduanya terbitan Springer dan belum dapat diunduh; tidak mendesak. Lima naskah lain sudah diterima dan dibaca.
 - L-009: O'Neal dan Slater (2011), *An Introduction to Closed/Open Neighborhood Sums: Minimax, Maximin, and Spread*, doi 10.1007/s11786-011-0075-4. Baru abstrak dan pengantarnya yang terbaca; perlu diperiksa apakah memuat batas umum untuk graf teratur. Bila ada, juga Slater (2016), *It Is All Labeling*, yang dikutip untuk kesukaran dengan himpunan label umum.
+- L-010: Zhang, Dong, dan Xu (2013), *Maximum expert consensus models with linear cost function and aggregation operators*, doi 10.1016/j.cie.2013.06.001. Baru abstraknya yang terbaca; perlu diperiksa apakah memuat bukti kesukaran.
 
 ## Versi Lengkap yang Tertunda
 
@@ -128,3 +129,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2026-12-30: Kurasi pukul 17.32 WIB menampilkan L-009 sebagai RS-0009 setelah Teorema 10 dan 11 lolos telaah dan pencarian literatur diulang. RS-0008 kini memuat Akibat 18. Teorema 12 yang baru menunjukkan bahwa menentukan pelabelan ajaib jarak NP-lengkap pada graf bipartit, suatu pertanyaan terbuka pada Gupta dkk. (2021); hasil itu menunggu telaah dan belum ada pada kartu. Buktinya perlu diperiksa pemilik sebelum menjadi naskah.
 - 2027-01-01: Kurasi pukul 05.32 WIB menambahkan Teorema 12 pada RS-0009 setelah buktinya lolos telaah: menentukan pelabelan ajaib jarak dengan label $1,\dots,n$ NP-lengkap pada graf bipartit. Pemecah kendala pada model kolom untuk $n=4$ cocok dengan semua klaim pemaksaan. Tidak ada gagasan baru yang ditampilkan karena tidak ada gagasan aktif lain. Kasus graf teratur tetap terbuka.
 - 2027-01-01: Eksplorasi pukul 08.32 WIB membuka L-010 tentang konsensus berbiaya minimum dengan opini kelompok OWA. Gagasan mencapai tahap Uji: kendala konsensus ditulis ulang pada celah nilai terurut, dan bobot yang konstan di tengah (termasuk rata-rata terpangkas) terbukti dapat diselesaikan dalam waktu polinomial. Semua hasil menunggu telaah; kesukaran kasus umum masih dugaan.
+- 2027-01-01: Eksplorasi pukul 11.32 WIB menelaah Proposisi 1 sampai 4 pada L-010; semuanya lolos dan gagasan naik ke tahap Rencana. Kesukaran OWA-MCC kini terbukti walaupun hanya ada dua nilai biaya, dan juga untuk campuran rata-rata dan median, sedangkan median murni polinomial. Daerah layak yang cembung terkarakterisasi. Semua hasil baru menunggu telaah.

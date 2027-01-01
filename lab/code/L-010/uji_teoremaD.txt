@@ -1,0 +1,1 @@
+instans ya/tidak {True: 135, False: 65} pelanggaran 0 celah terkecil kasus tidak 0.05714285714300971 detik 83
