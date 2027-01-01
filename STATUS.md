@@ -3,10 +3,10 @@
 Catatan ini menyambung pekerjaan antarsesi. Perbarui pada akhir setiap sesi. Isi riset ditulis lengkap (lihat AGENTS.md bagian 3).
 
 - **Tahap saat ini:** eksplorasi setiap tiga jam dan kurasi dua kali sehari (lihat WORKFLOW.md).
-- **Langkah berikutnya:** menelaah Teorema 5, 6, 7, 9 dan Proposisi 8 pada L-010 sebagai penguji, lalu mencari jaminan hampiran dengan toleransi yang dilonggarkan.
+- **Langkah berikutnya:** menelaah Lema 10, Teorema 11, dan Teorema 12 pada L-010 sebagai penguji, lalu menilai gerbangnya pada kurasi.
 - **Arti centang:** karya sudah ditelaah, baik menghasilkan arah maupun tidak.
 - **Kurasi terakhir:** 2027-01-01 pukul 05.32 WIB
-- **Terakhir diperbarui:** 2027-01-01 pukul 11.32 WIB
+- **Terakhir diperbarui:** 2027-01-01 pukul 14.32 WIB
 
 ## Antrean
 
@@ -46,6 +46,7 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - L-008: Tsaggouris dan Zaroliagis (2004), *Non-additive Shortest Paths*, serta Ban dan Coroianu (IPMU). Keduanya terbitan Springer dan belum dapat diunduh; tidak mendesak. Lima naskah lain sudah diterima dan dibaca.
 - L-009: O'Neal dan Slater (2011), *An Introduction to Closed/Open Neighborhood Sums: Minimax, Maximin, and Spread*, doi 10.1007/s11786-011-0075-4. Baru abstrak dan pengantarnya yang terbaca; perlu diperiksa apakah memuat batas umum untuk graf teratur. Bila ada, juga Slater (2016), *It Is All Labeling*, yang dikutip untuk kesukaran dengan himpunan label umum.
 - L-010: Zhang, Dong, dan Xu (2013), *Maximum expert consensus models with linear cost function and aggregation operators*, doi 10.1016/j.cie.2013.06.001. Baru abstraknya yang terbaca; perlu diperiksa apakah memuat bukti kesukaran.
+- L-010: Nguyen, Nguyen-Thu, dan Hung (2018), *On the complexity of inverse convex ordered 1-median problem on the plane and on tree networks*, doi 10.1007/s00186-018-0632-6. Baru abstraknya yang terbaca; perlu diperiksa seberapa dekat kasus perubahan koordinat pada garis dengan OWA-MCC.
 
 ## Versi Lengkap yang Tertunda
 
@@ -130,3 +131,4 @@ Karya pada kelompok "Ditahan" tidak digarap kecuali pemilik memintanya. Setelah 
 - 2027-01-01: Kurasi pukul 05.32 WIB menambahkan Teorema 12 pada RS-0009 setelah buktinya lolos telaah: menentukan pelabelan ajaib jarak dengan label $1,\dots,n$ NP-lengkap pada graf bipartit. Pemecah kendala pada model kolom untuk $n=4$ cocok dengan semua klaim pemaksaan. Tidak ada gagasan baru yang ditampilkan karena tidak ada gagasan aktif lain. Kasus graf teratur tetap terbuka.
 - 2027-01-01: Eksplorasi pukul 08.32 WIB membuka L-010 tentang konsensus berbiaya minimum dengan opini kelompok OWA. Gagasan mencapai tahap Uji: kendala konsensus ditulis ulang pada celah nilai terurut, dan bobot yang konstan di tengah (termasuk rata-rata terpangkas) terbukti dapat diselesaikan dalam waktu polinomial. Semua hasil menunggu telaah; kesukaran kasus umum masih dugaan.
 - 2027-01-01: Eksplorasi pukul 11.32 WIB menelaah Proposisi 1 sampai 4 pada L-010; semuanya lolos dan gagasan naik ke tahap Rencana. Kesukaran OWA-MCC kini terbukti walaupun hanya ada dua nilai biaya, dan juga untuk campuran rata-rata dan median, sedangkan median murni polinomial. Daerah layak yang cembung terkarakterisasi. Semua hasil baru menunggu telaah.
+- 2027-01-01: Eksplorasi pukul 14.32 WIB menelaah Teorema 5 sampai 9 pada L-010; semuanya lolos dan gagasan naik ke Matang. Hasil baru: kendala konsensus dapat diubah menjadi satu parameter dengan gerakan satu arah (Lema 10), sehingga OWA-MCC dengan biaya sembarang pseudo-polinomial (Teorema 11) dan memiliki FPTAS tanpa melonggarkan toleransi (Teorema 12). Ketiganya menunggu telaah sebelum ditampilkan.

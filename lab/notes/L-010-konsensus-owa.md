@@ -1,8 +1,8 @@
 # L-010: Konsensus Berbiaya Minimum dengan Opini Kelompok OWA
 
 - **Asal:** arah minat fuzzy dan optimasi (pengambilan keputusan kelompok). Bukan dari antrean karya lama.
-- **Tahap:** Rencana (dibuka 2027-01-01 pukul 08.32 WIB). Proposisi 1 sampai 4 **lolos telaah** pada sesi 11.32 WIB. Teorema 5, 6, 7, dan 9 serta Proposisi 8 disusun pada sesi 11.32 WIB dan **menunggu telaah** sesi lain.
-- **Sesi:** 2027-01-01 pukul 08.32 WIB (penyusun); 2027-01-01 pukul 11.32 WIB (penguji Proposisi 1 sampai 4, penyusun Teorema 5 sampai 9).
+- **Tahap:** Matang (dibuka 2027-01-01 pukul 08.32 WIB). Proposisi 1 sampai 4 lolos telaah pada sesi 11.32 WIB. Teorema 5, 6, 7, 9 dan Proposisi 8 **lolos telaah** pada sesi 14.32 WIB. Lema 10, Teorema 11, dan Teorema 12 disusun pada sesi 14.32 WIB dan **menunggu telaah** sesi lain.
+- **Sesi:** 2027-01-01 pukul 08.32 WIB (penyusun); 2027-01-01 pukul 11.32 WIB (penguji Proposisi 1 sampai 4, penyusun Teorema 5 sampai 9); 2027-01-01 pukul 14.32 WIB (penguji Teorema 5 sampai 9, penyusun Lema 10, Teorema 11, dan Teorema 12).
 
 ## Masalah
 
@@ -87,7 +87,7 @@ Tulis $O_t=\{k:o_k\ge t\}$ dan $S_t=\{k:x_k\ge t\}$. Keluarga $S_t$ tersarang tu
 $$\sum_kc_k|x_k-o_k|=\int c(S_t\triangle O_t)\,dt,\qquad \sum_iW_id_i=\int_{y_n}^{y_1}W_{|S_t|}\,dt.$$
 Semua bukti di bawah memakai bentuk ini. Biaya dihitung per taraf $t$, sedangkan kendala hanya melihat banyaknya anggota $S_t$.
 
-### Teorema 5 (kesukaran dengan dua nilai biaya) — terbukti, menunggu telaah
+### Teorema 5 (kesukaran dengan dua nilai biaya) — lolos telaah 14.32 WIB
 
 **Pernyataan.** Untuk setiap bilangan rasional tetap $M>1$, menentukan apakah OWA-MCC memiliki penyelesaian berbiaya paling besar $C$ adalah NP-hard, walaupun $c_k\in\{1,M\}$ dan setiap bobot bernilai $0$ atau $\frac1m$ dengan $n=5m$.
 
@@ -110,13 +110,13 @@ Jadi biaya $\ge\theta\int\delta+2mM\eta\ge\theta B+(2M-\theta)m\eta$. Agar tidak
 
 **Ketajaman.** Dengan satu nilai biaya, urutan opini terjaga dan OWA-MCC menjadi satu program linear (sudah terbit). Jadi batasnya tepat antara satu dan dua nilai biaya.
 
-### Teorema 6 (sedikit peringkat berbobot) — terbukti, menunggu telaah
+### Teorema 6 (sedikit peringkat berbobot) — lolos telaah 14.32 WIB
 
 **Pernyataan.** Bila banyak bobot tak nol paling besar $K$ dengan $K$ tetap, OWA-MCC diselesaikan dengan menyelesaikan $O(n^{K+2})$ masalah penugasan. Ini memuat median, kuantil, dan model Ben-Arieh.
 
 *Bukti.* Sebut peringkat $1$, $n$, dan peringkat berbobot tak nol **istimewa**. Menurut Proposisi 3 ada optimum dengan paling banyak dua blok nilai di luar $O$, dan blok itu ditentukan oleh kendala yang ketat, jadi memuat peringkat istimewa. Tebak untuk setiap peringkat istimewa: nilainya di $O$, atau ia termasuk blok bebas pertama atau kedua (selang berurutan). Nilai blok bebas diperoleh dari satu atau dua kendala ketat yang taksingular. Setelah semua nilai istimewa $v_1\ge\dots\ge v_q$ tetap, kendala konsensus hanya perlu diperiksa. Sisanya masalah penugasan pakar ke posisi: posisi istimewa menuntut nilai $v_j$, dan posisi di antaranya membolehkan selang $[v_{j+1},v_j]$ dengan biaya $c_k$ kali jarak $o_k$ ke selang itu. Urutan di dalam selang dapat ditata ulang tanpa mengubah kendala. $\square$
 
-### Teorema 7 (campuran rata-rata dan median) — terbukti, menunggu telaah
+### Teorema 7 (campuran rata-rata dan median) — lolos telaah 14.32 WIB
 
 **Pernyataan.** Untuk setiap bilangan rasional tetap $\lambda\in(0,1)$, OWA-MCC dengan opini kelompok
 $$g(x)=(1-\lambda)\cdot\text{rata-rata}(x)+\lambda\cdot\text{median}(x)$$
@@ -134,7 +134,7 @@ Bila $z\ge1$: untuk $h^+\le D$ berlaku $\Phi\ge zD$, sehingga suku $\Phi$ melebi
 
 **Kedudukan.** Proposisi 4 menangani bobot yang konstan kecuali pada ujung. Teorema 7 menunjukkan bahwa satu pengecualian di **tengah** sudah membuat masalahnya sukar.
 
-### Proposisi 8 (kecembungan, menjawab Q.2) — terbukti, menunggu telaah
+### Proposisi 8 (kecembungan, menjawab Q.2) — lolos telaah 14.32 WIB
 
 **Pernyataan.** Misalkan $n\ge3$ dan $0<\varepsilon<\frac12$. Daerah layak OWA-MCC cembung bila dan hanya bila kedua syarat berikut berlaku:
 
@@ -145,7 +145,7 @@ Bila $z\ge1$: untuk $h^+\le D$ berlaku $\Phi\ge zD$, sehingga suku $\Phi$ melebi
 
 Akibatnya bobot turun **tidak** selalu memberi daerah cembung: untuk $n\ge4$ diperlukan pula $\omega_1\ge\frac12$ atau nilai tengah yang konstan. Contoh $(0.6,0.3,0.1)$ dari sesi sebelumnya cembung karena $\omega_1\ge\frac12$. Hasil terbit tentang bobot turun memakai biaya seragam, jadi tidak bertentangan.
 
-### Teorema 9 (waktu pseudo-polinomial) — bukti ringkas, belum diuji, menunggu telaah
+### Teorema 9 (waktu pseudo-polinomial) — lolos telaah 14.32 WIB, dicakup Teorema 11
 
 **Pernyataan.** Misalkan hanya ada $\kappa$ nilai biaya yang berbeda dengan $\kappa$ tetap, opini dan $\varepsilon$ kelipatan $\frac1Q$, dan bobot kelipatan $\frac1Z$. OWA-MCC dapat diselesaikan dalam waktu polinomial dalam $n$, $Q$, dan $Z$. Jadi kesukaran Teorema 5 hanya kesukaran lemah.
 
@@ -160,7 +160,7 @@ Akibatnya bobot turun **tidak** selalu memberi daerah cembung: untuk $n\ge4$ dip
 | Bobot tak nol paling banyak $K$ (median, kuantil) | Polinomial (Teorema 6) |
 | Bobot konstan kecuali pada $a+b$ ujung (rata-rata terpangkas) | Polinomial (Proposisi 4) |
 | Bobot konstan kecuali pada satu peringkat tengah | NP-hard (Teorema 7) |
-| Banyak nilai biaya: NP-hard kuat atau pseudo-polinomial? | Terbuka |
+| Banyak nilai biaya sembarang | Pseudo-polinomial (Teorema 11) dan memiliki FPTAS (Teorema 12); menunggu telaah |
 
 ### Literatur tambahan
 
@@ -184,15 +184,100 @@ Halaman García-Zamora dkk. (arXiv 2511.01614) dibuka ulang: kata NP-hard hanya 
 - Syarat tersarang pada $S_t$ menghalangi pemrograman dinamis untuk banyak nilai biaya: pakar murah yang sudah dipakai harus diingat. Karena itu Teorema 9 memerlukan $\kappa$ tetap.
 - Skema hampiran penuh tidak diklaim. Bila $R$ mendekati $2\varepsilon$, kendala $R-\varepsilon\le\sum W_id_i\le\varepsilon$ menjadi hampir berupa kesamaan, sehingga penskalaan biasa tidak menjaga kelayakan.
 
+## Sesi 2027-01-01 pukul 14.32 WIB
+
+### Telaah Teorema 5 sampai 9
+
+Semuanya lolos setelah setiap langkah dihitung ulang.
+
+- **Teorema 5.** Banyak pakar hilang yang diperlukan per taraf ($3\ell-1$, $3\ell$, dan $3\ell-2$) benar. Pada kasus kesamaan perlu ditulis bahwa $\delta=0$ hampir di mana-mana pada $(u_i,q_i]$, sehingga $\int_{I_i}\delta=a_i$.
+- **Teorema 6.** Blok bebas yang tidak memuat peringkat istimewa tidak muncul pada kendala mana pun, sehingga tidak mungkin ada pada titik ekstrem. Syarat itu cukup untuk pembuktian.
+- **Teorema 7.** Perlu ditulis bahwa pakar kaku di $v$ dan di atasnya berjumlah $m+2+2e\ge r$; dari situ $h\ge-\Phi$. Batas $m_k\ge\delta_k-h^+$ boleh bernilai negatif.
+- **Proposisi 8.** Keterangan "bila perlu ditambahkan padanya" tidak diperlukan karena $j\le n-2$.
+- **Teorema 9.** Pertukaran, titik ekstrem, dan pemrograman dinamisnya sah. Hasil ini kini dicakup Teorema 11, yang tidak memerlukan banyak nilai biaya tetap.
+
+Kedua reduksi dijalankan ulang (48 instans Teorema 5 dan 60 instans Teorema 7) tanpa pelanggaran.
+
+### Lema 10 (satu parameter dan satu arah) — terbukti, menunggu telaah
+
+Tulis $g$ untuk OWA, $P_\gamma(o)$ untuk $o$ yang setiap komponennya dipotong ke $[\gamma-\varepsilon,\gamma+\varepsilon]$, $K(\gamma)=\sum_kc_k|o_k-P_\gamma(o)_k|$, dan $\Phi(\gamma)=g(P_\gamma(o))-\gamma$.
+
+**Pernyataan.**
+(i) $x$ layak bila dan hanya bila ada $\gamma$ dengan $x\in[\gamma-\varepsilon,\gamma+\varepsilon]^n$ dan $g(x)=\gamma$.
+(ii) Untuk $\gamma$ tetap dengan $\Phi(\gamma)\ge0$, ada penyelesaian termurah dengan $x\le P_\gamma(o)$. Biayanya $K(\gamma)$ ditambah biaya termurah menurunkan $P_\gamma(o)$ di dalam jendela sampai $g(x)\le\gamma$. Bila $\Phi(\gamma)\le0$, berlaku pernyataan cermin dengan menaikkan.
+(iii) $\Phi$ tidak naik terhadap $\gamma$.
+
+*Bukti.* (i) langsung dari definisi. (ii) Untuk $x$ di dalam jendela, biayanya $K(\gamma)+\sum c_k|x_k-P_\gamma(o)_k|$. Ganti $x$ dengan $x'=\min\{x,P_\gamma(o)\}$: biayanya tidak naik dan $g(x')\le\gamma$. Gerakkan $x'$ lurus menuju $P_\gamma(o)$; biayanya turun, dan karena $g$ kontinu serta $g(P_\gamma(o))\ge\gamma$, suatu saat $g=\gamma$. Titik itu layak. (iii) $P_\gamma(o)$ naik paling banyak sebesar kenaikan $\gamma$ pada setiap komponen, dan OWA monoton serta setara terhadap geseran, jadi $g(P_\gamma(o))$ berkonstanta Lipschitz $1$. $\square$
+
+**Arti.** Kendala dua sisi $R-\varepsilon\le\sum W_id_i\le\varepsilon$ berubah menjadi **satu** kendala monoton $g(x)\le\gamma$. Sifat "hampir berupa kesamaan" yang menghalangi skema hampiran pada sesi 11.32 WIB hilang, dan toleransi tidak perlu dilonggarkan.
+
+### Pemrograman dinamis selang
+
+Ambil $\gamma$ tetap dengan $\Phi(\gamma)>0$; kasus lain lewat $x\mapsto1-x$ dan bobot yang dibalik. Tulis $o'=P_\gamma(o)$ dan $l=\max\{\gamma-\varepsilon,0\}$. Titik patah $b_1>\dots>b_m$ ialah nilai $o'_k>l$, ditambah beberapa nilai tambahan bila perlu, dengan $b_{m+1}=l$. Taraf $i$ adalah selang $(b_{i+1},b_i]$. Misalkan $x$ hanya bernilai pada titik patah. Tulis $A_i$ himpunan pakar yang turun melewati taraf $i$, $N_i$ pakar dengan $o'_k=b_i$, dan $M_i=\#\{k:o'_k\ge b_i\}$. Maka $A_i\subseteq A_{i-1}\cup N_i$, biayanya $\sum_i(b_i-b_{i+1})c(A_i)$, dan
+$$g(x)-l=\sum_i(b_i-b_{i+1})\,W_{M_i-|A_i|}.$$
+
+**Ambang.** Urutkan pakar menurut biaya dengan pemecah seri yang tetap. Ada pilihan termurah yang setiap $A_i$-nya berupa $|A_i|$ pakar termurah dari $A_{i-1}\cup N_i$. Bila $e\in A_i$ lebih mahal daripada $f\in(A_{i-1}\cup N_i)\setminus A_i$, ganti $e$ dengan $f$ pada semua taraf mulai $i$ selama $e$ masih aktif; semua $|A_i|$ tetap. Jadi ada ambang $\theta_i$ sehingga $k\in A_i$ tepat bila peringkat biaya $k$ tidak melebihi $\theta_s$ untuk setiap taraf $s$ dari asal $k$ sampai $i$.
+
+**Rekursi.** Pecah selang taraf $[i,j]$ pada taraf $s$ yang ambangnya paling kecil, $\theta^*$. Pakar yang berasal dari $[i,j]$ dengan peringkat paling besar $\theta^*$ tidak pernah berhenti di dalam $[i,j]$, jadi biayanya pasti. Misalkan $F(i,j,\theta,e)$ memuat pasangan (biaya, $J$) tak terdominasi untuk taraf $i..j$ bila semua ambangnya $\ge\theta$, dengan $e$ pakar berperingkat $\le\theta$ yang masuk dari atas, dan biaya hanya dihitung untuk pakar berperingkat $>\theta$ yang berasal dari $[i,j]$. Maka $F(i,j,\theta,e)$ diperoleh dari semua $s$ dan $\theta^*\ge\theta$ dengan menjumlahkan
+- biaya pasti pakar asal $[i,j]$ berperingkat dalam $(\theta,\theta^*]$, dihitung sampai akhir taraf $j$;
+- suku taraf $s$, yaitu $(b_s-b_{s+1})W_{M_s-e'}$ dengan $e'=e+\#\{\text{asal }[i,s],\ \text{peringkat}\le\theta^*\}$;
+- satu unsur $F(i,s-1,\theta^*,e)$ dan satu unsur $F(s+1,j,\theta^*,e')$.
+
+Ada $O(n^4)$ keadaan dengan $O(n^2)$ pilihan $(s,\theta^*)$. Banyak nilai biaya tidak berpengaruh.
+
+### Teorema 11 (pseudo-polinomial untuk biaya sembarang) — terbukti, menunggu telaah
+
+**Pernyataan.** Bila opini dan $\varepsilon$ kelipatan $\frac1Q$ serta bobot kelipatan $\frac1Z$, OWA-MCC diselesaikan secara eksak dalam waktu polinomial terhadap $n$, $Q$, $Z$, dan panjang biner biaya $c$.
+
+*Bukti.* Menurut Proposisi 3, nilai bebas pada titik ekstrem ditentukan oleh paling banyak dua persamaan kendala. Setelah dikalikan $Z$, koefisiennya bilangan bulat yang mutlaknya $\le Z$, jadi determinannya bilangan bulat $D$ dengan $|D|\le2Z^2$. Semua nilai opini optimum berupa kelipatan $\frac1{QD}$ dan $\gamma=g(x)$ kelipatan $\frac1{QDZ}$. Coba semua $D$ dan semua $\gamma$ yang demikian, lalu tambahkan semua kelipatan $\frac1{QD}$ di dalam jendela sebagai titik patah. Banyaknya polinomial dalam $Q$ dan $Z$, dan semua $J$ kelipatan dari satu bilangan yang penyebutnya polinomial dalam $Q$ dan $Z$. Jadi untuk setiap nilai $J$ cukup disimpan biaya terkecilnya. $\square$
+
+Akibatnya OWA-MCC **tidak** NP-hard kuat (kecuali P $=$ NP) dengan pengodean uner untuk opini, $\varepsilon$, dan bobot. Kesukaran lemah pada Teorema 5 dan 7 tidak dapat ditingkatkan.
+
+### Teorema 12 (skema hampiran penuh) — terbukti, menunggu telaah
+
+**Pernyataan.** OWA-MCC dengan bobot dan biaya sembarang memiliki FPTAS: untuk setiap $\delta\in(0,1]$ diperoleh penyelesaian yang **layak secara eksak** dengan biaya paling besar $(1+\delta)$ kali optimum, dalam waktu polinomial terhadap panjang masukan dan $\frac1\delta$.
+
+*Bukti.* Nilai optimum $0$ hanya bila $o$ sendiri layak. Ambil penyelesaian optimal di titik ekstrem dan $\gamma^*=g(x^*)$; anggap $\Phi(\gamma^*)>0$.
+
+1. *Kisi untuk $\gamma$.* Misalkan $a$ titik $o_k\pm\varepsilon$ (atau $0$) terbesar yang tidak melebihi $\gamma^*$. Naikkan $\gamma^*$ ke $\gamma'\le(1+\delta)(\gamma^*-a)+a$ tanpa melewati titik semacam itu yang berikutnya. Ambil $x'=\max\{x^*,\gamma'-\varepsilon\}$. Karena geseran itu, $g(x')\le\gamma'$ dan $x'$ berada di jendela $\gamma'$. Biaya hanya bertambah pada pakar dengan $o_k\le\gamma^*-\varepsilon$. Pergeserannya semula paling sedikit $\gamma^*-a$ dan bertambah paling besar $\delta(\gamma^*-a)$, jadi biaya total naik paling besar dengan faktor $1+\delta$. Bila $\Phi(\gamma')<0$, pakai nol $\gamma_0$ dari $\Phi$ di antara $\gamma^*$ dan $\gamma'$; biaya $K(\gamma_0)$ terbatas oleh hitungan yang sama.
+2. *Kisi untuk satu nilai bebas.* Untuk $\gamma'$ tetap hanya ada satu kendala selain batas, jadi ada paling banyak satu blok bernilai $b_i-z$ di luar titik patah. Setiap pakar pada blok itu telah turun paling sedikit $z$. Memperbesar $z$ menjadi paling besar $(1+\delta)z$ di dalam taraf yang sama menurunkan $g$ dan menaikkan biaya paling besar dengan faktor $1+\delta$.
+3. *Ukuran kisi.* $\gamma^*-a$ dan $z$ yang tidak nol berupa bilangan rasional dengan panjang biner polinomial, jadi kisi geometriknya memuat polinomial$/\delta$ titik. Titik kisi dibulatkan ke bilangan rasional pendek.
+4. *Pembulatan biaya.* Setelah $\gamma'$ dan $z$ ditebak, semua nilai berada pada $m\le n+2$ titik patah. Untuk tebakan nilai $V$, bulatkan setiap biaya pasti ke bawah menjadi kelipatan $u=\delta V/m$, dan simpan $J$ terkecil untuk setiap biaya bulat sampai $V$. Ada paling banyak $m$ suku, jadi kesalahannya paling besar $\delta V$. Nilai $V$ dicari pada kisi geometrik.
+5. *Kelayakan.* Hasilnya memenuhi $g(x)\le\gamma'$; menurut Lema 10 gerakan menuju $P_{\gamma'}(o)$ memberi $g=\gamma'$ tanpa menambah biaya.
+
+Ketiga faktor digabung dan $\delta$ diperkecil dengan tetapan. $\square$
+
+**Gabungan dengan Teorema 5 dan 7.** Peta kini tertutup untuk kesukaran umum: masalahnya NP-hard dalam arti lemah dan memiliki FPTAS, untuk bobot dan biaya apa pun.
+
+### Uji
+
+- `dp_selang.py`: pemrograman dinamis selang dengan garis depan Pareto.
+- `uji_dp.py` → `uji_dp.txt`, $3\le n\le6$, separuh instans memuat opini seri:
+  - (A) 400 instans dengan $\gamma$ acak, 201 memerlukan gerakan: pemrograman dinamis cocok dengan enumerasi semua pilihan titik patah.
+  - (B) 378 instans: nilai pada $\gamma=g(x^*)$ sama dengan optimum OWA-MCC dari enumerasi permutasi; selisih terbesar $1.5\times10^{-8}$. Optimum memakai arah turun pada 141 instans, arah naik pada 150, dan hanya pemotongan pada 87.
+  - (C) sebagian instans (B): kisi $\gamma$ dan satu nilai bebas dengan $\delta=0.1$ memberi rasio terbesar $1.0614$, di bawah batas $1.21$.
+- `uji_dp_skala.py` → `uji_dp_skala.txt`: pembulatan biaya pada 158 instans tanpa pelanggaran (kekurangan terbesar $0.075$ dengan batas $0.1$). Satu pemrograman dinamis untuk $n=14$ memakan $0.2$ detik.
+- **Belum diuji:** FPTAS dari awal sampai akhir dengan semua kisi, Teorema 11 dengan semua penyebut $D$, dan perbandingan waktu dengan program biner.
+
+### Pencarian ulang pendahulu
+
+Tujuh pencarian dengan istilah lain (*inverse ordered median*, *bribery*, *distortion risk measure*, *pseudo-polynomial consensus*) dan enam halaman. Tidak ditemukan bukti kesukaran atau skema hampiran untuk OWA-MCC.
+
+9. [Gassner (2012), *An inverse approach to convex ordered median problems in trees*, J. Comb. Optim. 23(2)](https://ideas.repec.org/a/spr/jcomop/v23y2012i2d10.1007_s10878-010-9353-3.html) (abstrak): mengubah panjang sisi dengan biaya terkecil supaya suatu titik menjadi median terurut; NP-hard pada pohon. **Wajib dirujuk.** Bedanya: kendalanya keoptimalan lokasi, bukan jarak ke nilai OWA.
+10. [Nguyen, Nguyen-Thu, dan Hung (2018), *On the complexity of inverse convex ordered 1-median problem on the plane and on tree networks*, Math. Methods Oper. Res. 88(2)](https://ideas.repec.org/a/spr/mathme/v88y2018i2d10.1007_s00186-018-0632-6.html) (abstrak): NP-hard pada garis bila bobot atau koordinat boleh diubah. **Wajib dirujuk**, terutama kasus koordinat pada garis, yang paling dekat dengan menggeser opini. Teks lengkapnya perlu dibaca.
+11. [Chassein, Goerigk, Kasperski, dan Zieliński, *Approximating multiobjective combinatorial optimization problems with the OWA criterion* (arXiv 1804.03594)](https://arxiv.org/pdf/1804.03594) (lewat ringkasan halaman): OWA sebagai fungsi tujuan atas $K$ skenario; FPTAS hanya untuk $K$ tetap, dan bobot umum tidak dapat dihampiri pada lintasan terpendek. Tidak membahas perubahan masukan berbiaya minimum.
+
+Tiga halaman lain dibuka dan tidak terkait: arXiv 2603.28574, Ferraioli dan Ventre (2019), serta Guo dkk. (EJOR 2023, hanya abstrak).
+
 ## Rencana Penyelesaian
 
-1. Telaah Teorema 5 sampai 9 oleh sesi lain; uji Teorema 9 dengan kode. **Titik keputusan:** bila Teorema 5 dan 7 bertahan, artikel berupa peta kerumitan OWA-MCC.
-2. Tentukan status banyak nilai biaya: cari reduksi dari 3-Partition, atau pemrograman dinamis tanpa syarat $\kappa$ tetap. Jalan mundur: dinyatakan sebagai pertanyaan terbuka.
-3. Cari jaminan hampiran bila toleransi boleh dilonggarkan menjadi $(1+\tau)\varepsilon$. Gagasan kunci: pelonggaran menghapus sifat kesamaan pada kendala, sehingga penskalaan $\sum W_id_i$ pada Teorema 9 menjadi sah.
-4. Perluas ke konsensus menyeluruh (CMCC), yang menambahkan syarat rata-rata jarak.
-5. Bandingkan algoritma Teorema 6 dan Proposisi 4 dengan program biner terbit pada 10 sampai beberapa ratus pakar, termasuk kasus yang dimenangkan program biner.
-6. Tulis naskah. Kontribusi minimum bila butir 2 dan 3 gagal: Teorema 5, 6, 7, dan Proposisi 8.
+1. Telaah Lema 10, Teorema 11, dan Teorema 12 oleh sesi lain. **Titik keputusan:** bila bertahan, artikel berupa peta kerumitan lengkap OWA-MCC dengan FPTAS. Bila Teorema 12 gagal, jalan mundurnya peta tanpa FPTAS (Teorema 5, 6, 7, 9 dan Proposisi 8).
+2. Baca teks lengkap Nguyen dkk. (2018) dan Zhang, Dong, dan Xu (2013) untuk memastikan tidak ada hasil yang mendahului.
+3. Susun algoritma praktis: pangkas pencarian $\gamma$ dengan batas bawah $K(\gamma)$ yang cembung, dan rapatkan waktu pemrograman dinamis.
+4. Perluas ke konsensus menyeluruh (CMCC), yang menambahkan syarat rata-rata jarak, dan ke biaya naik dan turun yang berbeda. Lema 10 tetap berlaku untuk biaya tak setangkup; CMCC belum diperiksa.
+5. Bandingkan dengan program biner terbit pada 10 sampai beberapa ratus pakar, dengan anggaran waktu yang sama, termasuk kasus yang dimenangkan program biner.
+6. Tulis naskah.
 
 ## Langkah Berikutnya
 
-Sesi lain berperan sebagai penguji untuk Teorema 5, 6, 7, 9 dan Proposisi 8, terutama pembagian kasus per taraf pada Teorema 5 serta peran pakar kaku atas pada Teorema 7. Setelah itu butir 3 rencana. Bahan yang dicari: teks lengkap Zhang, Dong, dan Xu (2013).
+Sesi lain menelaah Lema 10, Teorema 11, dan Teorema 12, terutama argumen ambang, pembagian biaya pada rekursi, dan kisi $\gamma$ ketika $\Phi$ berganti tanda. Setelah itu kurasi menilai gerbang. Bahan yang dicari: teks lengkap Nguyen dkk. (2018) dan Zhang, Dong, dan Xu (2013).

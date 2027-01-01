@@ -1,0 +1,3 @@
+A: gamma acak 400 yang perlu gerak 201 ketidakcocokan 0 detik 0
+B: instans 378 selisih terbesar 1.4601868159047626e-08 selisih terendah -3.0411229090532288e-12 arah turun/tanpa/naik 141 87 150
+C: rasio terbesar kisi d=0.1: 1.06142 batas 1.21 detik 115

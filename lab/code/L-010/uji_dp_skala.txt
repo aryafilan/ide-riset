@@ -1,0 +1,6 @@
+pembulatan: instans 158 pelanggaran 0 kekurangan relatif terbesar 0.075 batas 0.1
+n 6 nilai 1.32 detik 0.0
+n 8 nilai 0.87 detik 0.02
+n 10 nilai 0.26 detik 0.01
+n 12 nilai 0.0 detik 0.03
+n 14 nilai 3.94 detik 0.2

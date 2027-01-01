@@ -154,12 +154,12 @@
       "problem": "Pakar menggeser opini dengan biaya sekecil mungkin sampai semuanya dekat dengan opini kelompok yang dihitung dengan OWA. Pustaka menyebut masalah ini NP-hard tanpa bukti dan menyelesaikannya dengan program biner. Untuk bobot mana masalahnya benar-benar sukar, dan untuk bobot mana ada algoritma polinomial?",
       "limits": [
         "Opini berupa satu bilangan pada $[0,1]$ dan biaya linear $c_k|x_k-o_k|$.",
-        "Hasil polinomial berlaku untuk bobot yang konstan di tengah dengan banyak bobot ujung tetap, dan untuk banyak bobot tak nol yang tetap.",
-        "Kesukaran dengan dua nilai biaya hanya kesukaran lemah."
+        "Waktu polinomial eksak berlaku untuk bobot yang konstan di tengah dengan banyak bobot ujung tetap, dan untuk banyak bobot tak nol yang tetap.",
+        "Kesukarannya hanya kesukaran lemah. Skema hampiran untuk bobot dan biaya sembarang masih menunggu telaah."
       ],
       "open": [
-        "Apakah OWA-MCC dengan banyak nilai biaya NP-hard kuat?",
-        "Adakah jaminan hampiran bila toleransi boleh sedikit dilonggarkan?",
+        "Apakah skema hampiran penuh untuk bobot dan biaya sembarang bertahan setelah ditelaah?",
+        "Apakah algoritmanya unggul atas program biner pada ratusan pakar?",
         "Apakah peta ini meluas ke konsensus menyeluruh (CMCC)?"
       ]
     }
@@ -2559,6 +2559,74 @@
         {
           "label": "Uji",
           "text": "Dari 3000 bobot acak, 1409 memenuhi syarat dan tidak ada penyangkalnya. Sebanyak 1591 lainnya semuanya memiliki penyangkal eksplisit."
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T14:32",
+      "idea": "L-010",
+      "kind": "telaah",
+      "title": "Semua hasil kesukaran OWA-MCC lolos telaah dan gagasan naik ke Matang",
+      "text": "Teorema 5, 6, 7, 9 dan Proposisi 8 diperiksa ulang langkah demi langkah dan lolos. Pencarian dengan istilah lain tidak menemukan bukti kesukaran OWA-MCC yang mendahului.",
+      "stage": "Rencana → Matang",
+      "points": [
+        {
+          "label": "Telaah",
+          "text": "Rincian yang perlu ditulis di naskah: kasus kesamaan pada Teorema 5, dan banyaknya pakar kaku di $v$ ke atas, yaitu $m+2+2e\\ge r$, pada Teorema 7."
+        },
+        {
+          "label": "Uji",
+          "text": "Reduksi dijalankan ulang pada 48 instans Teorema 5 dan 60 instans Teorema 7 tanpa pelanggaran."
+        },
+        {
+          "label": "Pendahulu",
+          "text": "Masalah *inverse ordered median* wajib dirujuk. Nguyen dkk. (2018) membuktikan versi pada garis NP-hard bila koordinat boleh diubah. Kendalanya keoptimalan lokasi, bukan jarak ke nilai OWA."
+        },
+        {
+          "label": "Keberatan",
+          "text": "Teks lengkap Nguyen dkk. (2018) serta Zhang, Dong, dan Xu (2013) belum terbaca; baru abstraknya."
+        },
+        {
+          "label": "Sumber",
+          "text": "Gassner (2012, abstrak), Nguyen dkk. (2018, abstrak), dan arXiv 1804.03594 (lewat ringkasan halaman). Tiga halaman lain dibuka dan tidak terkait."
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T14:32",
+      "idea": "L-010",
+      "kind": "temuan",
+      "title": "OWA-MCC memiliki skema hampiran penuh untuk bobot dan biaya sembarang",
+      "text": "Kendala konsensus dapat diubah menjadi satu parameter $\\gamma$ dengan gerakan satu arah. Akibatnya masalah ini pseudo-polinomial untuk biaya sembarang dan memiliki FPTAS tanpa melonggarkan toleransi. Buktinya tersusun dan menunggu telaah.",
+      "stage": null,
+      "points": [
+        {
+          "label": "Masalah",
+          "text": "Sesi sebelumnya memperkirakan toleransi harus dilonggarkan, karena kendala dua sisi dapat menjadi hampir berupa kesamaan. Banyak nilai biaya juga harus tetap."
+        },
+        {
+          "label": "Cara",
+          "text": "Opini dipotong ke jendela $[\\gamma-\\varepsilon,\\gamma+\\varepsilon]$, lalu pakar cukup digeser ke satu arah sampai OWA-nya sama dengan $\\gamma$. Tersisa satu kendala yang monoton."
+        },
+        {
+          "label": "Temuan",
+          "text": "Pada setiap taraf, pakar yang tetap bergeser selalu yang termurah. Memecah taraf pada ambang terkecil memberi pemrograman dinamis dengan $O(n^4)$ keadaan, berapa pun banyak nilai biayanya."
+        },
+        {
+          "label": "Temuan",
+          "text": "Teorema 11: waktu pseudo-polinomial untuk biaya sembarang, sehingga kesukarannya hanya lemah. Teorema 12: FPTAS dengan penyelesaian yang layak secara eksak."
+        },
+        {
+          "label": "Uji",
+          "text": "Pemrograman dinamis cocok dengan enumerasi pada 400 instans dan dengan optimum pada 378 instans. Pembulatan ke kisi dengan $\\delta=0.1$ memberi rasio terbesar $1.0614$."
+        },
+        {
+          "label": "Batasan",
+          "text": "FPTAS dari awal sampai akhir dan perbandingan dengan program biner belum diuji."
+        },
+        {
+          "label": "Berikutnya",
+          "text": "Telaah Lema 10, Teorema 11, dan Teorema 12 oleh sesi lain, lalu penilaian gerbang pada kurasi."
         }
       ]
     }
